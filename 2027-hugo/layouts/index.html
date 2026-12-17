@@ -1,0 +1,62 @@
+{{ define "main" }}
+{{- $k := site.Data.konferenz -}}
+<figure class="foto">
+	<img src="{{ partial "logo-src.html" $k.foto }}" alt="{{ $k.foto_alt }}">
+	<figcaption class="foto-nachweis">{{ $k.foto_nachweis }}</figcaption>
+</figure>
+<h1>{{ $k.intro_titel }}</h1>
+<div class="einleitung">{{ .Content }}</div>
+<section class="abschnitt">
+	<h2>
+		<span class="nur-phase" data-phase="vor">Die Konferenzwoche</span>
+		<span class="nur-phase" data-phase="shop">Die Konferenzwoche</span>
+		<span class="nur-phase" data-phase="nach">So war die Konferenzwoche</span>
+	</h2>
+	<ul class="woche">
+		{{- range $k.woche }}
+		<li{{ if .haupt }} class="haupt"{{ end }}><b>{{ .tag }} {{ .datum }}</b><b>{{ .was }}</b><span>{{ .detail }}</span></li>
+		{{- end }}
+	</ul>
+</section>
+<section class="abschnitt">
+	<div class="nur-phase" data-phase="vor">
+		<h2>Dabei sein</h2>
+		{{ partial "wege.html" . }}
+	</div>
+	<div class="nur-phase" data-phase="shop">
+		<h2>Dabei sein</h2>
+		{{ partial "wege.html" . }}
+	</div>
+	<div class="nur-phase" data-phase="nach">
+		<h2>Nachlese</h2>
+		<div class="wege">
+			<div>
+				<h3>Vorträge ansehen</h3>
+				<p>Die Aufzeichnungen der Vorträge stehen auf media.ccc.de.</p>
+				<a href="{{ $k.links.videos }}">Zu den Videos</a>
+			</div>
+			<div>
+				<h3>Programm nachlesen</h3>
+				<p>Alle Vorträge, Workshops und Vortragenden im Fahrplan.</p>
+				<a href="{{ $k.links.fahrplan }}">Zum Fahrplan</a>
+			</div>
+			<div>
+				<h3>Danke</h3>
+				<p>An alle Helfenden, Vortragenden, Sponsoren und Teilnehmenden.</p>
+				<a href="{{ (site.GetPage "sponsor").RelPermalink }}">Unsere Sponsoren</a>
+			</div>
+		</div>
+	</div>
+</section>
+<section class="abschnitt">
+	<h2>Veranstalter</h2>
+	<p>{{ $k.veranstalter | markdownify }}</p>
+	{{ partial "verzeichnis.html" (dict "stufen" (slice "Veranstalter") "eintraege" site.Data.sponsoren "gross" false) }}
+</section>
+<section class="abschnitt">
+	<h2>Sponsoren</h2>
+	<p>{{ $k.dank }}</p>
+	{{ partial "verzeichnis.html" (dict "stufen" (slice "Platin" "Gold" "Silber" "Bronze") "eintraege" site.Data.sponsoren "gross" false) }}
+	<p><a href="{{ (site.GetPage "sponsor").RelPermalink }}">Sponsor werden</a></p>
+</section>
+{{ end }}

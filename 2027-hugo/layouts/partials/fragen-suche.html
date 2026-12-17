@@ -1,0 +1,32 @@
+<script>
+(function () {
+	var s = document.getElementById("fragensuche");
+	var b = document.getElementById("alleauf");
+	if (!s || !b) return;
+	function zeigeZiel() {
+		var ziel = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+		if (ziel && ziel.matches("details.frage")) { ziel.open = true; ziel.scrollIntoView(); }
+	}
+	zeigeZiel();
+	window.addEventListener("hashchange", zeigeZiel);
+	s.addEventListener("input", function () {
+		var q = s.value.toLowerCase();
+		document.querySelectorAll("details.frage").forEach(function (d) {
+			var hit = !q || d.textContent.toLowerCase().indexOf(q) !== -1;
+			d.parentNode.style.display = hit ? "" : "none";
+			if (q && hit) d.open = true;
+		});
+		document.querySelectorAll("section.teil").forEach(function (sec) {
+			var liste = sec.querySelector("li.frage-eintrag");
+			if (!liste) return;
+			var hat = sec.querySelector("li.frage-eintrag:not([style*='display: none'])");
+			sec.style.display = (!q || hat) ? "" : "none";
+		});
+	});
+	b.addEventListener("click", function () {
+		var auf = b.textContent === "Alle aufklappen";
+		document.querySelectorAll("details.frage").forEach(function (d) { d.open = auf; });
+		b.textContent = auf ? "Alle zuklappen" : "Alle aufklappen";
+	});
+})();
+</script>

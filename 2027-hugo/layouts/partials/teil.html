@@ -1,0 +1,25 @@
+{{- $raw := .html -}}
+{{- $id := "" -}}
+{{- $idm := findRESubmatch `<h3\b[^>]*\sid="([^"]*)"` $raw 1 -}}
+{{- if $idm }}{{ $id = index (index $idm 0) 1 }}{{ end -}}
+{{- $raw = replaceRE `(<h3\b[^>]*?)\s+id="[^"]*"` `${1}` $raw 1 -}}
+{{- $h3tag := index (findRE `<h3\b[^>]*>` $raw 1) 0 -}}
+{{- $klasse := "teil" -}}
+{{- if in $h3tag "data-schritt" }}{{ $klasse = printf "%s teil--schritt" $klasse }}{{ end -}}
+{{- if in $h3tag "hinweis" }}{{ $klasse = printf "%s teil--hinweis" $klasse }}{{ end -}}
+{{- $h4count := len (findRE `<h4\b` $raw) -}}
+{{- $eintraege := and (eq .fragen 0) (ge $h4count 2) -}}
+{{- if $eintraege -}}
+	{{- $klasse = printf "%s teil--eintraege" $klasse -}}
+	{{- $stuecke := split $raw "<h4" -}}
+	{{- $kopf := index $stuecke 0 -}}
+	{{- $liste := "" -}}
+	{{- range $s := after 1 $stuecke -}}
+		{{- $liste = printf "%s%s" $liste (partial "eintrag.html" (printf "<h4%s" $s)) -}}
+	{{- end -}}
+	{{- $raw = printf `%s<div class="eintraege">%s</div>` $kopf $liste -}}
+{{- end -}}
+{{- if and (gt .fragen 0) (in $raw "<details") }}{{ $klasse = printf "%s teil--fragen" $klasse }}{{ end -}}
+{{- $idattr := "" -}}
+{{- if $id }}{{ $idattr = printf ` id="%s"` $id }}{{ end -}}
+{{- return (dict "html" (printf `<section class="%s"%s>%s</section>` $klasse $idattr $raw) "eintraege" $eintraege) -}}

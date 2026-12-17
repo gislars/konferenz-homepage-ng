@@ -1,0 +1,14 @@
+{{- $html := . -}}
+{{- $id := "" -}}
+{{- $idm := findRESubmatch `<h4\b[^>]*\sid="([^"]*)"` $html 1 -}}
+{{- if $idm }}{{ $id = index (index $idm 0) 1 }}{{ end -}}
+{{- $html = replaceRE `(<h4\b[^>]*?)\s+id="[^"]*"` `${1}` $html 1 -}}
+{{- $badge := "" -}}
+{{- $tm := findRESubmatch `(?s)<h4\b[^>]*>(.*?)</h4>` $html 1 -}}
+{{- if $tm -}}
+	{{- $zm := findRESubmatch `(\d{1,2}[:.]\d{2})\s*Uhr` (index (index $tm 0) 1) 1 -}}
+	{{- if $zm }}{{ $badge = printf `<span class="zeit">%s Uhr</span>` (index (index $zm 0) 1) }}{{ end -}}
+{{- end -}}
+{{- $idattr := "" -}}
+{{- if $id }}{{ $idattr = printf ` id="%s"` $id }}{{ end -}}
+{{- return (printf `<article class="eintrag"%s>%s%s</article>` $idattr $badge $html) -}}

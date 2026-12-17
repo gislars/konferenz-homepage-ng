@@ -1,0 +1,4 @@
+{{- /* Zeigt den Inhalt nur in einer Phase: vor, shop oder nach. Aufruf: {{% phase "shop" %}} … {{% /phase %}} */ -}}
+<div class="nur-phase" data-phase="{{ .Get 0 }}">
+{{ .Inner }}
+</div>

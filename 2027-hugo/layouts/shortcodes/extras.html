@@ -1,0 +1,10 @@
+{{- /* Liste der hinzubuchbaren Extras aus data/konferenz.yaml (extras) */ -}}
+<div class="extras">
+	{{- range site.Data.konferenz.extras }}
+	<article class="extra">
+		<h4>{{ if .seite }}<a href="{{ (site.GetPage .seite).RelPermalink }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}{{ with .wann }} <span class="extra__wann">· {{ . }}</span>{{ end }}</h4>
+		<p class="extra__preis">{{ .preis }}</p>
+		{{ with .hinweis }}<p>{{ . | markdownify }}</p>{{ end }}
+	</article>
+	{{- end }}
+</div>

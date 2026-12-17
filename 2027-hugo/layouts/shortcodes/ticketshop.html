@@ -1,0 +1,6 @@
+{{- /* pretix-Ticketshop. Steht in der Anmeldeseite innerhalb von {{% phase "shop" %}}. */ -}}
+{{- $shop := site.Data.konferenz.links.shop -}}
+<div id="shop">
+	<pretix-widget event="{{ $shop }}"></pretix-widget>
+	<noscript><p>JavaScript ist in Ihrem Browser deaktiviert. Öffnen Sie den <a href="{{ $shop }}">Ticketshop direkt bei pretix</a>.</p></noscript>
+</div>

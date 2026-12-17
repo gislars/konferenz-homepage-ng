@@ -1,0 +1,29 @@
+<script>
+(function () {
+	var phase = document.documentElement.dataset.phase;
+	if (new URLSearchParams(location.search).get("phase")) {
+		document.querySelectorAll("a[href]").forEach(function (a) {
+			var href = a.getAttribute("href");
+			if (!href || href.charAt(0) === "#" || href.indexOf("://") !== -1 || href.indexOf("mailto:") === 0 || href.indexOf("phase=") !== -1) return;
+			a.setAttribute("href", href + (href.indexOf("?") === -1 ? "?" : "&") + "phase=" + encodeURIComponent(phase));
+		});
+	}
+	if (document.querySelector("pretalx-schedule")) {
+		var f = document.createElement("script");
+		f.src = "https://pretalx.com/fossgis2027/widgets/schedule.js";
+		f.async = true;
+		document.body.appendChild(f);
+	}
+	if (document.querySelector("pretix-widget")) {
+		var l = document.createElement("link");
+		l.rel = "stylesheet";
+		l.href = {{ site.Data.konferenz.links.pretix_css | jsonify | safeJS }};
+		document.head.appendChild(l);
+		var s = document.createElement("script");
+		s.src = {{ site.Data.konferenz.links.pretix_js | jsonify | safeJS }};
+		s.async = true;
+		s.crossOrigin = "anonymous";
+		document.body.appendChild(s);
+	}
+})();
+</script>

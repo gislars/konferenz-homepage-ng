@@ -1,0 +1,1 @@
+{{- return (. | replaceRE `(?s)<li>\s*(?:<p>\s*)?<strong>([^<]{8,})</strong>\s*(?:<br\s*/?>\s*)?(.*?)</li>` `<li class="frage-eintrag"><details class="frage"><summary>$1</summary><div class="antwort">$2</div></details></li>`) -}}

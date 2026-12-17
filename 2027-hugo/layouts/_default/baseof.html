@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="de">
+<head>
+	{{ partial "kopf.html" . }}
+</head>
+<body>
+	{{ partial "wechsel.html" . }}
+	<div class="app">
+		{{ partial "leiste.html" . }}
+		<main class="inhalt-rahmen">
+			{{ block "main" . }}{{ end }}
+			{{ partial "fuss.html" . }}
+		</main>
+	</div>
+	{{ partial "phase-links.html" . }}
+</body>
+</html>

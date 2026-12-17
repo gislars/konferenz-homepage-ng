@@ -1,0 +1,19 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}FOSSGIS-Konferenz {{ site.Data.konferenz.jahr }}{{ else }}{{ .Title }} · FOSSGIS {{ site.Data.konferenz.jahr }}{{ end }}</title>
+{{- $css := resources.Get "css/site.css" | minify -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+<script>
+(function () {
+	var start = {{ site.Data.konferenz.shop_start | jsonify | safeJS }};
+	var ende = {{ site.Data.konferenz.konferenz_ende | jsonify | safeJS }};
+	var q = new URLSearchParams(location.search).get("phase");
+	var phase = (q === "vor" || q === "shop" || q === "nach") ? q : "";
+	if (!phase) {
+		var d = new Date();
+		var heute = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+		phase = heute < start ? "vor" : (heute <= ende ? "shop" : "nach");
+	}
+	document.documentElement.dataset.phase = phase;
+})();
+</script>

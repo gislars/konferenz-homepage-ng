@@ -1,0 +1,5 @@
+{{- if hasPrefix .Destination "http" -}}
+<img src="{{ .Destination }}" alt="{{ .Text }}">
+{{- else -}}
+<img src="{{ strings.TrimPrefix "/" .Destination | relURL }}" alt="{{ .Text }}">
+{{- end -}}

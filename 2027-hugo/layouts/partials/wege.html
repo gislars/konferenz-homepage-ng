@@ -1,0 +1,18 @@
+{{- $k := site.Data.konferenz -}}
+<div class="wege">
+	<div>
+		<h3>Teilnehmen</h3>
+		<p>Tickets vor Ort und online, Workshops ab 130 €.</p>
+		<a href="{{ (site.GetPage "anmeldung").RelPermalink }}">Preise und Anmeldung</a>
+	</div>
+	<div>
+		<h3>Helfen</h3>
+		<p>Ab 10 Stunden Mithilfe ist die Teilnahme kostenfrei. Registrierung ab {{ $k.helfen_start_text }}.</p>
+		<a href="{{ (site.GetPage "helfen").RelPermalink }}">Aufgaben und Ablauf</a>
+	</div>
+	<div>
+		<h3>Sponsern</h3>
+		<p>Sponsoring und Firmenausstellung finanzieren die Konferenz.</p>
+		<a href="{{ (site.GetPage "sponsor").RelPermalink }}">Sponsoren und Sponsoring</a>
+	</div>
+</div>

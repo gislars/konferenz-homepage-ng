@@ -1,0 +1,2 @@
+{{- /* Inhalt erscheint nur, wenn in data/konferenz.yaml vor_ort_ausgebucht: true steht. */ -}}
+{{- if site.Data.konferenz.vor_ort_ausgebucht }}{{ .Inner }}{{ end -}}

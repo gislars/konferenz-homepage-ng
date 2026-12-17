@@ -1,0 +1,9 @@
+{{- $nurH3 := .nurH3 -}}
+{{- range .headings -}}
+	{{- if or (and $nurH3 (eq .Level 3)) (and (not $nurH3) (eq .Level 2)) }}
+<li><a href="#{{ .ID }}">{{ .Title | plainify }}</a></li>
+	{{- end -}}
+	{{- with .Headings -}}
+		{{- partial "toc-eintraege.html" (dict "headings" . "nurH3" $nurH3) -}}
+	{{- end -}}
+{{- end -}}

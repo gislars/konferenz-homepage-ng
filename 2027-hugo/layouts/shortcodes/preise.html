@@ -1,0 +1,28 @@
+{{- /* Preistabelle aus data/konferenz.yaml (tickets, leistungen) */ -}}
+{{- $k := site.Data.konferenz -}}
+<div class="tabelle-rahmen">
+	<table class="vergleich">
+		<caption>Preise und Leistungen <small>(alle Preise inkl. MwSt.)</small></caption>
+		<thead><tr><td></td><th scope="col">Vor Ort in {{ $k.ort }}</th><th scope="col">Online</th></tr></thead>
+		<tbody>
+			{{- range $k.tickets }}
+			<tr>
+				<th scope="row">{{ .name }}{{ with .hinweis }}<small>{{ . | markdownify }}</small>{{ end }}</th>
+				<td class="preis">{{ with .vor_ort }}{{ . }}{{ else }}{{ partial "ja-nein.html" false }}{{ end }}</td>
+				<td class="preis">{{ with .online }}{{ . }}{{ else }}{{ partial "ja-nein.html" false }}{{ end }}{{ with .online_hinweis }}<small>{{ . }}</small>{{ end }}</td>
+			</tr>
+			{{- end }}
+		</tbody>
+		<tbody>
+			<tr class="gruppe"><th scope="rowgroup" colspan="3">Enthalten</th></tr>
+			{{- range $k.leistungen }}
+			<tr>
+				<th scope="row">{{ .text }}</th>
+				{{- range slice .vor_ort .online }}
+				<td>{{ if eq (printf "%T" .) "string" }}{{ . | markdownify }}{{ else }}{{ partial "ja-nein.html" . }}{{ end }}</td>
+				{{- end }}
+			</tr>
+			{{- end }}
+		</tbody>
+	</table>
+</div>

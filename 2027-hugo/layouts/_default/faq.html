@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{- /* FAQ: In der Markdown-Datei ist "## " ein Themenbereich und "### " eine Frage. Alles darunter ist die Antwort. */ -}}
+{{- $bereiche := split .Content "<h2" -}}
+<h1 class="seitenkopf">{{ .Title }}</h1>
+<div class="inhalt seite-fragen">
+	<div class="fragen-werkzeug">
+		<label>Fragen durchsuchen <input type="search" id="fragensuche" placeholder="z. B. Rechnung, Workshop, Barrierefreiheit"></label>
+		<button type="button" id="alleauf">Alle aufklappen</button>
+	</div>
+	<div class="einleitung">{{ index $bereiche 0 | safeHTML }}</div>
+	{{- range after 1 $bereiche }}
+	{{- $teile := split . "<h3" }}
+	{{- $bereich := index $teile 0 | replaceRE `(?s)^( id="[^"]*")?[^>]*>(.*?)</h2>` `<section class="teil teil--fragen"$1><h3>$2</h3>` }}
+	{{ $bereich | safeHTML }}
+	{{- if gt (len $teile) 1 }}
+	<ul>
+		{{- range after 1 $teile }}
+		<li class="frage-eintrag">{{ replaceRE `(?s)^( id="[^"]*")?[^>]*>(.*?)</h3>` `<details class="frage"$1><summary>$2</summary><div class="antwort">` . | safeHTML }}</div></details></li>
+		{{- end }}
+	</ul>
+	{{- end }}
+	</section>
+	{{- end }}
+</div>
+{{ partial "fragen-suche.html" . }}
+{{ end }}

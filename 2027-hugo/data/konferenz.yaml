@@ -1,0 +1,142 @@
+# Jährliche Eckdaten. Texte der einzelnen Seiten stehen in content/*.md.
+jahr: 2027
+ort: Heidelberg
+datum: "9.–13. März 2027"
+ort_lang: "audiMAX der Universität Heidelberg, Im Neuenheimer Feld 289, 69120 Heidelberg"
+logo: img/fossgis-logo-2027.png
+foto: img/heigit-audimax_201_1_HP.jpg
+foto_alt: "Das audiMAX der Universität Heidelberg"
+foto_nachweis: "Foto: HeiGIT"
+
+# Diese beiden Tage schalten die Hinweise um (vor dem Verkauf, Shop offen, nach der Konferenz).
+# Als Text lassen, nicht als Datum ohne Anführungszeichen.
+shop_start: "2027-01-07"
+shop_start_text: "Donnerstag, 07.01.2027"
+konferenz_ende: "2027-03-13"
+helfen_start_text: "Anfang Januar"
+
+intro_titel: "Willkommen zur FOSSGIS-Konferenz 2027"
+
+woche:
+  - tag: Dienstag
+    datum: "09.03."
+    was: Workshops
+    detail: "180 Minuten, Mathematikon"
+    haupt: false
+  - tag: Mittwoch
+    datum: "10.03."
+    was: Konferenz
+    detail: "Vorträge im audiMAX, Workshops 90 Min."
+    haupt: true
+  - tag: Donnerstag
+    datum: "11.03."
+    was: Konferenz
+    detail: "Vorträge im audiMAX, Workshops 90 Min."
+    haupt: true
+  - tag: Freitag
+    datum: "12.03."
+    was: Konferenz
+    detail: "Vorträge im audiMAX, Workshops 90 Min."
+    haupt: true
+  - tag: Samstag
+    datum: "13.03."
+    was: OSM-Samstag
+    detail: "und Community Sprint, Mathematikon, kostenfrei"
+    haupt: false
+
+# Anmeldeseite: Preistabelle, Leistungen und Extras. Texte dürfen Markdown enthalten.
+# vor_ort_ausgebucht: true zeigt auf der Anmeldeseite den Hinweis auf Onlinetickets und Warteliste.
+vor_ort_ausgebucht: false
+
+tickets:
+  - name: Regulär
+    vor_ort: "385 €"
+    online: "100 €"
+  - name: Ermäßigt
+    hinweis: "Schüler:innen, Azubis, Freiwilligendienstleistende, Studierende, Rentner:innen, Arbeitslose (mit Nachweis)"
+    vor_ort: "140 €"
+    online: "30 €"
+  - name: Beitragende
+    hinweis: "[Bedingungen siehe unten](#Kostenfrei)"
+    vor_ort: "0 €"
+    online: "0 €"
+    online_hinweis: "nur Community-Ticket"
+  - name: Samstagticket
+    hinweis: "nur für den OSM-Samstag und Community Sprint am 13.03."
+    vor_ort: "0 €"
+    online: ""
+
+# true = enthalten, false = nicht enthalten, Text = steht so in der Zelle
+leistungen:
+  - text: "Vorträge Mi–Fr"
+    vor_ort: "im audiMAX und als Stream"
+    online: "als Livestream"
+  - text: "Chat und Fragenfunktion"
+    vor_ort: true
+    online: true
+  - text: "Anwendertreffen"
+    vor_ort: "vor Ort und online"
+    online: "online"
+  - text: "Pausensnacks, Konferenztasche"
+    vor_ort: true
+    online: false
+  - text: "Abendveranstaltung, Tagungsband, T-Shirt"
+    vor_ort: "ohne Aufpreis, bitte [mitbestellen](#Extras)"
+    online: false
+
+extras:
+  - name: "Workshop, 180 Minuten"
+    wann: "Dienstag, 09.03."
+    preis: "180 €"
+    hinweis: "nur mit Konferenzticket vor Ort, keine Ermäßigung, begrenzte Plätze"
+  - name: "Workshop, 90 Minuten"
+    wann: "Mittwoch bis Freitag"
+    preis: "130 €"
+    hinweis: "nur mit Konferenzticket vor Ort, keine Ermäßigung, begrenzte Plätze"
+  - name: "Mittagessen in der Mensa"
+    wann: "tageweise"
+    preis: "8,50 € pro Tag"
+    hinweis: "Vollzeitstudierende 5 € pro Tag"
+  - name: Exkursionen
+    seite: rahmenprogramm/exkursionen
+    preis: "je nach Angebot"
+    hinweis: "begrenzte Plätze"
+  - name: "Abendveranstaltung, Tagungsband, T-Shirt"
+    preis: "0 €"
+    hinweis: "nur mit Konferenzticket vor Ort, solange der Vorrat reicht, über eine [Spende](https://fossgis.de/verein/spenden/) freuen wir uns"
+
+# seite = Dateiname in content/ ohne Endung. Die Beschriftung ist nur die Navigation.
+menue:
+  - seite: programm
+    text: Programm
+  - seite: rahmenprogramm
+    text: Rahmenprogramm
+  - seite: anmeldung
+    text: Anmeldung
+  - seite: standort
+    text: Standort
+  - seite: helfen
+    text: Helfen
+  - seite: sponsor
+    text: Sponsoren
+  - seite: team
+    text: Team
+  - seite: faq
+    text: FAQ
+
+links:
+  shop: "https://pretix.eu/fossgis/2027/"
+  pretix_css: "https://pretix.eu/fossgis/2027/widget/v2.css"
+  pretix_js: "https://pretix.eu/widget/v2.de.js"
+  fahrplan: "https://pretalx.com/fossgis2027/schedule/"
+  videos: "https://media.ccc.de/c/fossgis2027"
+  sponsoring_pdf: "https://files.fossgis.de/Konferenz/2027/Informationen_finanzielle_Unterstuetzung_FOSSGIS2027.pdf"
+  matrix: "https://matrix.to/#/!XajsOFLRhsznebfosT:matrix.org?"
+  matrix_name: "#FOSSGIS2027:matrix.org"
+  mail: "konferenz-orga@fossgis.de"
+  mail_programm: "programm@fossgis.de"
+  impressum: "https://www.fossgis.de/impressum/"
+  alle_konferenzen: "https://fossgis-konferenz.de/liste.html"
+
+dank: "Die FOSSGIS-Konferenz wird durch die freundliche Unterstützung dieser Sponsoren möglich."
+veranstalter: "Die FOSSGIS-Konferenz 2027 wird vom gemeinnützigen [FOSSGIS e.V.](https://www.fossgis.de/) und der [OpenStreetMap-Community](https://www.openstreetmap.de/) in Kooperation mit dem [Geographischen Institut, Abt. Geoinformatik](https://www.geog.uni-heidelberg.de/de) der Universität Heidelberg und der [HeiGIT gGmbH](https://heigit.org/de/) organisiert."

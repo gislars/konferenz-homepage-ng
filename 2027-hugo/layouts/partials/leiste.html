@@ -1,0 +1,60 @@
+{{- $k := site.Data.konferenz -}}
+{{- $seite := . -}}
+<aside class="leiste">
+	<a class="marke" href="{{ site.Home.RelPermalink }}">
+		<img src="{{ partial "logo-src.html" $k.logo }}" alt="">
+		<span class="name">FOSSGIS-Konferenz</span>
+		<span class="ort">{{ $k.ort }}</span>
+		<span class="datum">{{ $k.datum }}</span>
+	</a>
+	<nav class="menue" aria-label="Hauptmenü">
+		<ul>
+			{{- range $k.menue }}
+			{{- $eintrag := . }}
+			{{- with site.GetPage $eintrag.seite }}
+			<li><a href="{{ .RelPermalink }}"{{ if eq .Params.nav $seite.Params.nav }} aria-current="page"{{ end }}>{{ $eintrag.text }}</a></li>
+			{{- end }}
+			{{- end }}
+		</ul>
+	</nav>
+	{{- with $seite.Params.abschnitte }}
+	<nav class="toc" aria-label="Auf dieser Seite">
+		<p>Auf dieser Seite</p>
+		<ol>
+			{{- range . }}
+			<li><a href="#{{ .id }}">{{ .text }}</a></li>
+			{{- end }}
+		</ol>
+	</nav>
+	{{- else }}
+	{{- $nurH3 := and (ne $seite.Layout "faq") (gt (len (findRE `<h3\b` $seite.Content)) 0) -}}
+	{{- with $seite.Fragments.Headings }}
+	<nav class="toc" aria-label="Auf dieser Seite">
+		<p>Auf dieser Seite</p>
+		<ol>
+			{{- partial "toc-eintraege.html" (dict "headings" . "nurH3" $nurH3) -}}
+		</ol>
+	</nav>
+	{{- end }}
+	{{- end }}
+	<div class="status">
+		<div class="nur-phase" data-phase="vor">
+			<p class="status__kopf">Ticketverkauf ab {{ $k.shop_start_text }}</p>
+			<a class="knopf" href="{{ (site.GetPage "anmeldung").RelPermalink }}">Preise und Bedingungen</a>
+		</div>
+		<div class="nur-phase" data-phase="shop">
+			<p class="status__kopf">Ticketshop offen</p>
+			<a class="knopf" href="{{ (site.GetPage "anmeldung").RelPermalink }}#Anmeldeformular">Jetzt anmelden</a>
+		</div>
+		<div class="nur-phase" data-phase="nach">
+			<p class="status__kopf">Die Konferenz hat stattgefunden</p>
+			<a class="knopf" href="{{ $k.links.videos }}">Vorträge ansehen</a>
+		</div>
+	</div>
+	<div class="platin">
+		<p>Platinsponsoren</p>
+		{{- range where site.Data.sponsoren "stufe" "Platin" }}
+		<a href="{{ partial "ziel.html" .url }}"><img src="{{ partial "logo-src.html" .logo }}" alt="{{ .name }}"></a>
+		{{- end }}
+	</div>
+</aside>

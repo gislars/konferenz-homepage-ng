@@ -1,0 +1,12 @@
+# Ausschnitt zum Prüfen: fertiges HTML, das später als Ordner /2027/ auf dem Webserver liegt.
+# baseURL ist die Adresse dieses Jahrgangs. Links werden daraus /2027/….
+baseURL = "https://fossgis-konferenz.de/2027/"
+languageCode = "de-de"
+title = "FOSSGIS-Konferenz 2027"
+disableKinds = ["taxonomy", "term"]
+
+[markup.goldmark.renderer]
+unsafe = true
+
+[markup.goldmark.parser.attribute]
+block = true

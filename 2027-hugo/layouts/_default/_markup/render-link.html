@@ -1,0 +1,15 @@
+{{- $ziel := .Destination -}}
+{{- if or (hasPrefix $ziel "http") (hasPrefix $ziel "mailto:") (hasPrefix $ziel "#") -}}
+<a href="{{ $ziel | safeURL }}"{{ if hasPrefix $ziel "http" }} target="_blank" rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- else -}}
+{{- $home := site.Home.RelPermalink -}}
+{{- $href := $ziel -}}
+{{- if hasPrefix $ziel "/" -}}
+	{{- if not (or (hasPrefix $ziel $home) (eq $ziel $home)) -}}
+		{{- $href = printf "%s%s" ($home | replaceRE "/$" "") $ziel -}}
+	{{- end -}}
+{{- else -}}
+	{{- $href = $ziel | relURL -}}
+{{- end -}}
+<a href="{{ $href }}">{{ .Text | safeHTML }}</a>
+{{- end -}}
