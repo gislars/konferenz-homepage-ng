@@ -4,8 +4,6 @@ description: "Allgemeine Geschäftsbedingungen für Tickets und Zusatzleistungen
 nav: agb
 ---
 
-## Allgemeine Geschäftsbedingungen FOSSGIS-Konferenz
-
 Der FOSSGIS e.V. richtet als Veranstalter die FOSSGIS-Konferenz aus. Für die Konferenz werden die Tickets, Workshops, Sponsorenpakete und Ausstellerpakete über die Internetseite verkauft. Für das Vertragsverhältnis gelten die nachfolgenden allgemeinen Geschäftsbedingungen:
 
 ### Konferenztickets

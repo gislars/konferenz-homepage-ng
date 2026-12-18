@@ -4,8 +4,6 @@ description: "Konferenzorte der FOSSGIS-Konferenz, Anreise mit Bahn, ÖPNV und A
 nav: standort
 ---
 
-## Standort, Infos zu Anreise und Übernachtung {#Standort}
-
 ### Konferenzort
 
 **Adresse:**\
@@ -14,7 +12,7 @@ Im Neuenheimer Feld 289\
 69120 Heidelberg
 
 <div class="einbettung">
-<iframe allow="geolocation" allowfullscreen="" src="https://umap.openstreetmap.de/en/map/fossgis-2027_136954?scaleControl=false&amp;miniMap=false&amp;scrollWheelZoom=false&amp;zoomControl=true&amp;editMode=disabled&amp;moreControl=true&amp;searchControl=null&amp;tilelayersControl=null&amp;embedControl=null&amp;datalayersControl=true&amp;onLoadPanel=none&amp;captionBar=false&amp;captionMenus=true" title="Karte mit den Konferenzorten"></iframe>
+<iframe loading="lazy" allow="geolocation" allowfullscreen="" src="https://umap.openstreetmap.de/en/map/fossgis-2027_136954?scaleControl=false&amp;miniMap=false&amp;scrollWheelZoom=false&amp;zoomControl=true&amp;editMode=disabled&amp;moreControl=true&amp;searchControl=null&amp;tilelayersControl=null&amp;embedControl=null&amp;datalayersControl=true&amp;onLoadPanel=none&amp;captionBar=false&amp;captionMenus=true" title="Karte mit den Konferenzorten"></iframe>
 </div>
 
 [See full screen](https://umap.openstreetmap.de/en/map/fossgis-2027_136954?scaleControl=false&miniMap=false&scrollWheelZoom=true&zoomControl=true&editMode=disabled&moreControl=true&searchControl=null&tilelayersControl=null&embedControl=null&datalayersControl=true&onLoadPanel=none&captionBar=false&captionMenus=true)

@@ -12,7 +12,7 @@
 {{- with $liste }}
 <div class="hinweise">
 	{{- range . }}
-	<a class="hinweis-box" href="{{ .link }}"{{ if hasPrefix .link "http" }} target="_blank" rel="noopener"{{ end }}{{ with .ab }} data-ab="{{ . }}"{{ end }}{{ with .bis }} data-bis="{{ . }}"{{ end }}>
+	<a class="hinweis-box" href="{{ .link }}"{{ with .ab }} data-ab="{{ . }}"{{ end }}{{ with .bis }} data-bis="{{ . }}"{{ end }}>
 		{{- with .absender }}<span class="label">{{ . }}</span>{{ end }}
 		<span class="hinweis-box__titel">{{ with .bild }}<img src="{{ (printf "%s" .) | relURL }}" width="22" height="22" alt="">{{ end }}{{ .titel }}</span>
 		{{- with .text }}<span class="hinweis-box__text">{{ . }}</span>{{ end }}

@@ -47,7 +47,7 @@ Geprüft werden:
 - **Regeln:** alle Felder in `data/konferenz.yaml` (erlaubte Felder und Pflichtfelder aus `werkzeug/konferenz.schema.json`), Dateinamen, Kopfdaten jeder Seite, Menü ↔ Seiten, Sponsoren ↔ Logos und Profilseiten (auch die Angaben im Seitenkopf), Team und Rahmenprogramm (Pflichtfelder, Tippfehler in Feldnamen, Datumsformat), ungenutzte Datenfelder, feste Jahreszahlen in Vorlagen.
 - **Doppelte Angaben:** Werte aus `data/konferenz.yaml` (Daten, Links), die in einem Text noch fest stehen; Konferenzwoche passt zu Beginn und Ende; Jahr in `hugo.toml`, Ordnername und Datumsangaben passen zusammen.
 - **Links:** alle internen Links, Sprungmarken und Bilder.
-- **Barrierefreiheit:** Alternativtexte, Überschriftenebenen, Linktexte, Titel von Einbettungen, Sprache, Farbkontrast (WCAG AA).
+- **Barrierefreiheit:** Alternativtexte, Überschriftenebenen und leere Überschriften, Linktexte, Link „Zum Inhalt“, Titel von Einbettungen, Sprache, Farbkontrast (WCAG AA). Links öffnen keinen neuen Tab; ein `target="_blank"` im Text meldet die Prüfung als Fehler.
 - **Handy:** jede Seite bei 320 und 375 px Breite, nichts darf seitlich überstehen; Tippziele mindestens 24 px.
 - **Suchmaschinen:** jede Seite hat eine eigene Beschreibung.
 - **Hinweise:** wo noch das Vorjahr steht und welche Dateien in `static/` gerade keine Seite benutzt (erlaubt, z. B. eine Bildversion für später).
@@ -115,7 +115,7 @@ Text der Seite.
 
 ### Abschnitte
 
-`###` beginnt einen Abschnitt, er erscheint links unter „Auf dieser Seite“. `####` ist eine Zwischenüberschrift darin. Eine Sprungmarke für Links schreibt man hinter die Überschrift: `#### Mit dem Auto {#anreise-auto}`. Termine mit Uhrzeit gibt es nur im Rahmenprogramm; sie kommen aus `data/rahmenprogramm.yaml` (siehe unten).
+`##` ist eine Überschrift über mehreren Abschnitten und erscheint immer so, wie sie in der Datei steht; den Seitentitel (`title:`) nicht als `##` wiederholen. `###` beginnt einen Abschnitt, er erscheint links unter „Auf dieser Seite“. `####` ist eine Zwischenüberschrift darin. Eine Sprungmarke für Links schreibt man hinter die Überschrift: `#### Mit dem Auto {#anreise-auto}`. Termine mit Uhrzeit gibt es nur im Rahmenprogramm; sie kommen aus `data/rahmenprogramm.yaml` (siehe unten).
 
 ### Rahmenprogramm und Exkursionen
 
@@ -180,7 +180,7 @@ Kurze Beschreibung der Aufgabe. Dazu gehört:
 {{< /frage >}}
 ```
 
-Jeder Eintrag braucht eine eigene Zeile `{{< /frage >}}`. Die Adresse zum Verlinken entsteht aus dem Titel (`/helfen/#beispielaufgabe-freiwillig`). Eine kürzere legt eine zweite Angabe fest: `{{< frage "Beispielaufgabe (freiwillig)" "beispiel" >}}`. `make pruefen` meldet ein fehlendes Ende, einen leeren Titel und zwei Einträge mit derselben Adresse.
+Jeder Eintrag braucht eine eigene Zeile `{{< /frage >}}`. Die Adresse zum Verlinken entsteht aus dem Titel (`/helfen/#beispielaufgabe-freiwillig`). Bei langen Titeln lieber eine kurze Adresse als zweite Angabe festlegen, sie lässt sich besser weitergeben: `{{< frage "Beispielaufgabe (freiwillig)" "beispiel" >}}`. `make pruefen` meldet ein fehlendes Ende, einen leeren Titel und zwei Einträge mit derselben Adresse.
 
 ### Anmeldeseite ändern
 
@@ -370,6 +370,8 @@ make bauen
 Gebaut und veröffentlicht wird, wenn sich etwas geändert hat, zum Beispiel nachdem ein Bereich freigeschaltet wurde; es gibt keine zeitgesteuerte Veröffentlichung. Entwürfe (`draft: true`) nimmt `make bauen` nie mit.
 
 Der Ordner `public/` ist die fertige Website. Seinen Inhalt legt man so auf den Server, wie heute der Ordner `2027/` liegt. PHP wird dafür nicht gebraucht. `public/` wird bei jedem Bau neu erzeugt und nicht eingecheckt.
+
+Für Adressen, die es nicht gibt, liegt `404.html` im Ordner. Der Webserver muss einmalig so eingestellt sein, dass er sie bei Fehler 404 zeigt (bei Apache z. B. `ErrorDocument 404 /2027/404.html` mit der jeweiligen Jahreszahl).
 
 ## Übergangsweise: Änderungen aus den PHP-Seiten übernehmen
 

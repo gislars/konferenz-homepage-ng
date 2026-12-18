@@ -1,8 +1,5 @@
 {{- /* Jede Überschrift ### wird ein Abschnitt; was davor steht, die Einleitung. */ -}}
 {{- $html := .html -}}
-{{- if findRE `<h3\b` $html -}}
-	{{- $html = replaceRE `(?s)^\s*<h2\b[^>]*>.*?</h2>\s*` "" $html 1 -}}
-{{- end -}}
 {{- $bloecke := split $html "<h3" -}}
 {{- $einleitung := trim (index $bloecke 0) " \n\r\t" -}}
 {{- $out := "" -}}

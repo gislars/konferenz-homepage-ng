@@ -1,6 +1,9 @@
 {{- /* Suchleiste über aufklappbaren Einträgen (FAQ, Helfen). Aufruf: partial "fragen-werkzeug.html" (dict "label" "…" "beispiel" "…") */ -}}
 <div class="fragen-werkzeug" role="search">
-	<label>{{ .label }} <span class="suchfeld"><input type="search" id="fragensuche" placeholder="{{ .beispiel }}" autocomplete="off"><button type="button" class="suchfeld__leeren" id="suchleeren" aria-label="Suche löschen" hidden>×</button></span></label>
+	<div class="suchgruppe">
+		<label for="fragensuche">{{ .label }}</label>
+		<span class="suchfeld"><input type="search" id="fragensuche" placeholder="{{ .beispiel }}" autocomplete="off"><button type="button" class="suchfeld__leeren" id="suchleeren" aria-label="Suche löschen" hidden>×</button></span>
+	</div>
 	<button type="button" id="alleauf">Alle aufklappen</button>
 	<p class="fragen-status" id="fragenstatus" aria-live="polite"></p>
 </div>

@@ -6,10 +6,12 @@
 	{{< /frage >}}
 	Die Adresse zum Verlinken entsteht aus dem Titel (/helfen/#catering-freiwillig--bezahlt); eine eigene als zweite Angabe:
 	{{< frage "Catering (freiwillig / bezahlt)" "catering" >}}
+	Der Titel ist eine Überschrift h4 (unter Abschnitten ###), damit Screenreader die Einträge über Überschriften finden;
+	hat die Seite keine ##, rückt aufbereiten.html alle Ebenen gleichmäßig hoch.
 */ -}}
 {{- $titel := .Get 0 -}}
 {{- if not $titel }}{{ errorf "{{< frage >}} in %s: der Titel fehlt, z. B. {{< frage \"Catering\" >}}" .Position }}{{ end -}}
 {{- $anker := .Get 1 | default (anchorize $titel) -}}
-<div class="frage-eintrag"><details class="frage" id="{{ $anker }}"><summary>{{ $titel | markdownify }}</summary><div class="antwort">
+<div class="frage-eintrag"><details class="frage" id="{{ $anker }}"><summary><h4 class="frage__titel">{{ $titel | markdownify }}</h4></summary><div class="antwort">
 {{ .Inner | .Page.RenderString (dict "display" "block") }}
 </div></details></div>

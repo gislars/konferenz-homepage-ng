@@ -1,6 +1,6 @@
 {{- $ziel := .Destination -}}
 {{- if or (hasPrefix $ziel "http") (hasPrefix $ziel "mailto:") (hasPrefix $ziel "#") -}}
-<a href="{{ $ziel | safeURL }}"{{ if hasPrefix $ziel "http" }} target="_blank" rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>
+<a href="{{ $ziel | safeURL }}">{{ .Text | safeHTML }}</a>
 {{- else -}}
 {{- $home := site.Home.RelPermalink -}}
 {{- $href := $ziel -}}

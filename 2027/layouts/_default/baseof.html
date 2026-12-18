@@ -1,16 +1,24 @@
 <!doctype html>
-<html lang="de">
+{{- /* Phase zum Zeitpunkt des Baus (vor dem Verkauf, Shop offen, nach der Konferenz). Ohne JavaScript bleibt sie stehen;
+	sonst setzt das Script in kopf.html die Phase des heutigen Tages (ADR 0006). */ -}}
+{{- $k := partialCached "konferenz.html" "k" -}}
+{{- $heute := now.Format "2006-01-02" -}}
+{{- $phase := cond (lt $heute $k.shop_start) "vor" (cond (le $heute $k.konferenz_ende) "shop" "nach") }}
+<html lang="de" data-phase="{{ $phase }}">
 <head>
 	{{ partial "kopf.html" . }}
 </head>
 <body>
+	<a class="sprunglink" href="#inhalt">Zum Inhalt</a>{{/* für Tastatur und Screenreader: Menü und Seitenleiste überspringen */}}
 	{{ partial "beta-hinweis.html" . }}
 	<div class="app">
 		{{ partial "leiste.html" . }}
-		<main class="inhalt-rahmen">
-			{{ block "main" . }}{{ end }}
+		<div class="inhalt-rahmen">
+			<main id="inhalt" tabindex="-1">
+				{{ block "main" . }}{{ end }}
+			</main>
 			{{ partial "fuss.html" . }}
-		</main>
+		</div>
 	</div>
 	{{ partial "phase-links.html" . }}
 </body>

@@ -6,7 +6,7 @@ Die Entscheidungen gelten für alle Jahrgänge (`2027`, `2028`, …), solange ke
 
 ## Eine Entscheidung festhalten
 
-1. `0000-vorlage.md` kopieren, nächste freie Nummer vergeben, Titel klein mit Bindestrichen: `0020-titel-der-entscheidung.md`.
+1. `0000-vorlage.md` kopieren, nächste freie Nummer vergeben, Titel klein mit Bindestrichen: `0023-titel-der-entscheidung.md`.
 2. Kontext, Möglichkeiten, Entscheidung und Folgen kurz ausfüllen. Ist noch nichts entschieden, Status `vorgeschlagen`.
 3. In die Liste unten eintragen.
 
@@ -35,3 +35,6 @@ Eine angenommene Entscheidung wird nicht umgeschrieben. Ändert sich etwas, ents
 | [0017](0017-aufklappbare-eintraege-per-shortcode.md) | Aufklappbare Einträge per Shortcode `frage` | angenommen |
 | [0018](0018-keine-gliederung-nach-vermutung.md) | Keine Gliederung nach Vermutung: Termine nur aus dem Rahmenprogramm | angenommen |
 | [0019](0019-schema-und-aufteilung-der-konferenzdaten.md) | Schema für konferenz.yaml, feste Adressen in hugo.toml, Jobbörse als Datei | angenommen |
+| [0020](0020-menue-in-allen-phasen-gleich.md) | Das Menü sieht in allen Phasen gleich aus | angenommen |
+| [0021](0021-folgen-aus-dem-layout-review.md) | Sofort-Änderungen aus dem Layout-Review | angenommen |
+| [0022](0022-links-ohne-neuen-tab.md) | Links öffnen keinen neuen Tab | angenommen |

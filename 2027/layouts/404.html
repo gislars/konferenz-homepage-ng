@@ -1,0 +1,7 @@
+{{ define "main" }}
+{{- /* Seite für Adressen, die es nicht gibt. Der Webserver muss für Fehler 404 auf /<jahr>/404.html verweisen. */ -}}
+<h1 class="seitenkopf">Seite nicht gefunden</h1>
+<div class="inhalt seite-text">
+	<p>Diese Adresse gibt es auf der Website der FOSSGIS-Konferenz {{ (partialCached "konferenz.html" "k").jahr }} nicht (mehr). Weiter geht es über das Menü oder die <a href="{{ site.Home.RelPermalink }}">Startseite</a>; viele Antworten stehen in den <a href="{{ (site.GetPage "faq").RelPermalink }}">häufigen Fragen</a>.</p>
+</div>
+{{ end }}

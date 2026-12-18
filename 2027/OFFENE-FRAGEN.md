@@ -24,6 +24,11 @@ Keine persönlichen Daten eintragen (siehe Regel in `LIESMICH.md`).
 - [ ] **Sichtbarkeit:** Die Seite ist nur aus der FAQ verlinkt, nicht von der Programmseite (2026 war sie dort verlinkt, in der alten 2027-Fassung auskommentiert). Versteckt lassen oder freischalten? Freischalten von Hand mit `draft: true` (siehe `doku/entscheidungen/0015-veroeffentlichen-von-hand.md`).
 - [ ] **Bilder:** Der Satz „Hier ein paar Ansichten …“ steht ohne Bilder da. Screenshots ergänzen (die von 2026 liegen in `2026/programm/img/`) oder den Satz streichen?
 
+## Gestaltung und Sponsoren (aus dem Layout-Review)
+
+- [ ] **Sichtbarkeit der Sponsorenstufen:** Platin und Bronze haben heute gleich große Logos, die Stufe steht nur als kleine Beschriftung. Welche Stufe bekommt welche Logogröße und Platzierung? Sollen Platin-Logos auf dem Handy auch auf Unterseiten erscheinen (heute ausgeblendet)? Das ist eine Frage der Sponsoring-Gegenleistung.
+- [ ] **Kacheln ohne Profilseite:** Veranstalter und Medienpartner führen direkt auf fremde Websites, die übrigen auf eine Profilseite, bei gleicher Optik. Externe Ziele kennzeichnen oder für alle eine kurze Profilseite?
+
 ## Vor dem Veröffentlichen
 
 - [ ] **Testdaten entfernen:** Standnummern 1–14, Lorem-ipsum-Stellenangebote und die zum Test aktivierten Vorträge in `content/sponsor/*.md`.

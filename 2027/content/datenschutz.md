@@ -4,8 +4,6 @@ description: "Datenschutzerklärung der FOSSGIS-Konferenz: welche Daten bei Anme
 nav: datenschutz
 ---
 
-## Datenschutzerklärung FOSSGIS-Konferenz
-
 Der Schutz persönlicher Daten hat bei uns oberste Priorität. Wann immer möglich, setzen wir Datenschutz in Form von Datensparsamkeit um und erheben und speichern so wenige Daten wie möglich. Im Folgenden erläutern wir detailliert, welche Daten wir erheben und wer darauf Zugriff hat. Wir weisen darauf hin, dass die Datenübertragung im Internet immer Sicherheitslücken aufweisen kann. Ein lückenloser Schutz der Daten vor dem Zugriff durch Dritte ist nicht möglich, auch wenn wir höchstmögliche Standards anstreben.
 
 Die verantwortliche Stelle für die Datenverarbeitung der mit Pretix/FOSSGIS-Konferenz 2027 erfassten personenbezogenen Informationen ist:\

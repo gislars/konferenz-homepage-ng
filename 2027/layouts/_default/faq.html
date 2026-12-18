@@ -12,7 +12,7 @@
 	{{- if gt (len $teile) 1 }}
 	<ul>
 		{{- range after 1 $teile }}
-		<li class="frage-eintrag">{{ replaceRE `(?s)^( id="[^"]*")?[^>]*>(.*?)</h3>` `<details class="frage"$1><summary>$2</summary><div class="antwort">` . | safeHTML }}</div></details></li>
+		<li class="frage-eintrag">{{ replaceRE `(?s)^( id="[^"]*")?[^>]*>(.*?)</h3>` `<details class="frage"$1><summary><h3 class="frage__titel">$2</h3></summary><div class="antwort">` . | safeHTML }}</div></details></li>
 		{{- end }}
 	</ul>
 	{{- end }}

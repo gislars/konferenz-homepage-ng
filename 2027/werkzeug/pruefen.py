@@ -127,6 +127,9 @@ CSS_ERLAUBT = {
     'font-style': re.compile(r'^normal$'),
     'font-family': re.compile(r'^var\(--font-sans\)$|^inherit$'),
 }
+FARBE_FEST = re.compile(r'#[0-9a-fA-F]{3,8}\b|\b(rgb|hsl)a?\(')
+UMBRUCH_HART = re.compile(r'overflow-wrap\s*:\s*anywhere|word-break\s*:\s*break-all')
+UMBRUCH_ERLAUBT = ('.steckbrief dd',)   # lange Adressen und E-Mails dürfen überall umbrechen
 INHALT_STIL = re.compile(r'<(font|b|i|u|big|small)\b|\sstyle="(?![^"]*--pretalx)|\*\*\*[^*\n]+\*\*\*')
 
 
@@ -141,6 +144,12 @@ def pruefe_gestaltung():
             if not CSS_ERLAUBT[name].match(wert):
                 fund('Fehler', f'assets/css/site.css:{n}', 'gestaltung',
                      f'{name}: {wert} ist kein Wert der Skala; erlaubt: {CSS_ERLAUBT[name].pattern}')
+        if FARBE_FEST.search(z):
+            fund('Fehler', f'assets/css/site.css:{n}', 'gestaltung',
+                 f'feste Farbe „{FARBE_FEST.search(z).group(0)}…“; als Variable in :root anlegen und mit var(--…) verwenden')
+        if UMBRUCH_HART.search(z) and not z.strip().startswith(UMBRUCH_ERLAUBT):
+            fund('Fehler', f'assets/css/site.css:{n}', 'gestaltung',
+                 'zerreißt Wörter mitten im Wort (auch in Tabellen); overflow-wrap: break-word verwenden, anywhere nur für lange Adressen')
     for wurzel, _, dateien in os.walk(f'{PROJEKT}/content'):
         for d in dateien:
             if d.endswith('.md'):
@@ -671,6 +680,8 @@ def pruefe_html(ziel, port, pfad):
     for f in glob.glob(f'{ziel}/**/*.html', recursive=True):
         u = '/' + os.path.relpath(f, ziel).replace('index.html', '')
         s = open(f, encoding='utf-8').read()
+        if 'http-equiv="refresh"' in s:   # Weiterleitung (aliases im Seitenkopf), keine eigene Seite
+            continue
         seiten[u] = (s, set(re.findall(r'\sid="([^"]+)"', s)))
     beschreibungen = defaultdict(list)
     for u, (s, ids) in sorted(seiten.items()):
@@ -719,6 +730,16 @@ def pruefe_html(ziel, port, pfad):
             if b > a + 1:
                 fund('Warnung', u, 'ueberschrift', f'Überschrift springt von h{a} auf h{b}')
                 break
+        for ebene, inhalt in re.findall(r'<h([1-6])\b[^>]*>(.*?)</h\1>', s, re.S):
+            if not html.unescape(re.sub(r'<[^>]+>', '', inhalt)).strip():
+                fund('Fehler', u, 'ueberschrift', f'leere Überschrift h{ebene}; Text ergänzen oder die Überschrift entfernen')
+        if 'target="_blank"' in haupt or "target='_blank'" in haupt:
+            fund('Fehler', u, 'neuer-tab', 'Link öffnet einen neuen Tab (target="_blank"); Links bleiben im Tab (ADR 0022), target entfernen')
+        if 'class="sprunglink"' not in s or 'id="inhalt"' not in s:
+            fund('Fehler', u, 'sprunglink', 'Link „Zum Inhalt“ oder id="inhalt" fehlt (layouts/_default/baseof.html); nötig für Tastatur und Screenreader')
+        adressen = re.findall(r'<a\b[^>]*>\s*((?:https?://|www\.)[^<]*)</a>', haupt)
+        if adressen:   # Hinweis, weil eine ausgeschriebene Adresse manchmal gewollt ist (z. B. Streitschlichtung in den AGB)
+            fund('Hinweis', u, 'linktext', f'{len(adressen)}× Adresse als Linktext (z. B. „{html.unescape(adressen[0])[:50]}“); Screenreader lesen sie Zeichen für Zeichen. Besser sprechend: [Speisekarte des Cafés](https://…)')
     for text, orte in beschreibungen.items():
         if len(orte) > 1:
             fund('Warnung', orte[0], 'suchmaschine', f'gleiche Seitenbeschreibung auf {len(orte)} Seiten: {", ".join(orte[1:4])}; jede Seite braucht ihre eigene')

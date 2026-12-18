@@ -33,14 +33,14 @@
 			<li><span class="label">Im Programm</span>
 				<ul class="auftritt__vortraege">
 					{{- range sort . "beginn" }}
-					<li><span class="zeit">{{ partial "termin.html" .beginn }}</span> · {{ .raum }} · {{ .art }}<br><a href="{{ .url }}" target="_blank" rel="noopener">{{ .titel }}</a></li>
+					<li><span class="zeit">{{ partial "termin.html" .beginn }}</span> · {{ .raum }} · {{ .art }}<br><a href="{{ .url }}">{{ .titel }}</a></li>
 					{{- end }}
 				</ul>
 			</li>
 			{{- end }}
 			{{- with $jobs }}
 			<li><span class="label">Stellenangebote</span>
-				<ul>{{ range . }}<li><a href="{{ .url }}" target="_blank" rel="noopener">{{ .titel }}</a></li>{{ end }}</ul>
+				<ul>{{ range . }}<li><a href="{{ .url }}">{{ .titel }}</a></li>{{ end }}</ul>
 			</li>
 			{{- end }}
 		</ul>
@@ -48,13 +48,13 @@
 	</div>
 	<aside class="steckbrief" aria-label="Auf einen Blick">
 		<div class="steckbrief__logo">{{ with $s.e.logo }}<img src="{{ partial "logo-src.html" . }}" alt="Logo {{ $s.e.name }}">{{ end }}</div>
-		{{- with $p.website }}<a class="knopf" href="{{ . }}" target="_blank" rel="noopener">Zur Website</a>{{ end }}
+		{{- with $p.website }}<a class="knopf" href="{{ . }}">Zur Website</a>{{ end }}
 		<dl>
-			{{- range $links }}<dt>{{ .text }}</dt><dd><a href="{{ .url }}" target="_blank" rel="noopener">{{ replaceRE `^https?://(www\.)?` "" .url | strings.TrimSuffix "/" }}</a></dd>{{ end }}
+			{{- range $links }}<dt>{{ .text }}</dt><dd><a href="{{ .url }}">{{ replaceRE `^https?://(www\.)?` "" .url | strings.TrimSuffix "/" }}</a></dd>{{ end }}
 			{{- with $p.email }}<dt>E-Mail</dt><dd><a href="mailto:{{ . }}">{{ . }}</a></dd>{{ end }}
 			{{- with $p.telefon }}<dt>Telefon</dt><dd><a href="tel:{{ replaceRE `[^+\d]` "" (replace . "(0)" "") }}">{{ . }}</a></dd>{{ end }}
 			{{- with $adresse }}<dt>Adresse</dt><dd>{{ delimit . "<br>" | safeHTML }}</dd>{{ end }}
-			{{- with $social }}<dt>Folgen</dt><dd><ul>{{ range . }}<li><a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a></li>{{ end }}</ul></dd>{{ end }}
+			{{- with $social }}<dt>Folgen</dt><dd><ul>{{ range . }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}</ul></dd>{{ end }}
 		</dl>
 	</aside>
 </div>
