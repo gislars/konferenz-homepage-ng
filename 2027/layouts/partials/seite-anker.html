@@ -1,0 +1,9 @@
+{{- /*
+	Adresse aus seite: und anker: eines Eintrags in data/konferenz.yaml, z. B. seite: anmeldung, anker: Kostenfrei.
+	Leer, wenn seite fehlt oder die Seite (noch) nicht veröffentlicht ist; dann erscheint der Text ohne Link.
+	Aufruf: {{ $ziel := partial "seite-anker.html" . }}
+*/ -}}
+{{- $url := "" -}}
+{{- with .seite }}{{ with site.GetPage . }}{{ with .RelPermalink }}{{ $url = . }}{{ end }}{{ end }}{{ end -}}
+{{- if and $url .anker }}{{ $url = printf "%s#%s" $url .anker }}{{ end -}}
+{{- return $url -}}

@@ -1,4 +1,4 @@
-{{- /* Preistabelle aus data/konferenz.yaml (tickets, leistungen) */ -}}
+{{- /* Preistabelle aus data/konferenz.yaml (tickets, leistungen); Texte als Markdown, Links über seite/anker */ -}}
 {{- $k := partialCached "konferenz.html" "k" -}}
 <div class="tabelle-rahmen">
 	<table class="vergleich">
@@ -6,18 +6,20 @@
 		<thead><tr><td></td><th scope="col">Vor Ort in {{ $k.ort }}</th><th scope="col">Online</th></tr></thead>
 		<tbody>
 			{{- range $k.tickets }}
+			{{- $ziel := partial "seite-anker.html" . }}
 			<tr>
-				<th scope="row">{{ .name }}{{ with .hinweis }}<small>{{ . | markdownify }}</small>{{ end }}</th>
-				<td class="preis">{{ with .vor_ort }}{{ . }}{{ else }}{{ partial "ja-nein.html" false }}{{ end }}</td>
-				<td class="preis">{{ with .online }}{{ . }}{{ else }}{{ partial "ja-nein.html" false }}{{ end }}{{ with .online_hinweis }}<small>{{ . }}</small>{{ end }}</td>
+				<th scope="row">{{ .name | markdownify }}{{ with .hinweis }}<small>{{ if $ziel }}<a href="{{ $ziel }}">{{ . | markdownify }}</a>{{ else }}{{ . | markdownify }}{{ end }}</small>{{ end }}</th>
+				<td class="preis">{{ with .vor_ort }}{{ . | markdownify }}{{ else }}{{ partial "ja-nein.html" false }}{{ end }}{{ with .vor_ort_hinweis }}<small>{{ . | markdownify }}</small>{{ end }}</td>
+				<td class="preis">{{ with .online }}{{ . | markdownify }}{{ else }}{{ partial "ja-nein.html" false }}{{ end }}{{ with .online_hinweis }}<small>{{ . | markdownify }}</small>{{ end }}</td>
 			</tr>
 			{{- end }}
 		</tbody>
 		<tbody>
 			<tr class="gruppe"><th scope="rowgroup" colspan="3">Enthalten</th></tr>
 			{{- range $k.leistungen }}
+			{{- $ziel := partial "seite-anker.html" . }}
 			<tr>
-				<th scope="row">{{ .text }}</th>
+				<th scope="row">{{ if $ziel }}<a href="{{ $ziel }}">{{ .text | markdownify }}</a>{{ else }}{{ .text | markdownify }}{{ end }}</th>
 				{{- range slice .vor_ort .online }}
 				<td>{{ if eq (printf "%T" .) "string" }}{{ . | markdownify }}{{ else }}{{ partial "ja-nein.html" . }}{{ end }}</td>
 				{{- end }}

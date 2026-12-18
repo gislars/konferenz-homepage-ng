@@ -2,8 +2,11 @@
 	Eckdaten aus data/konferenz.yaml plus daraus berechnete Werte, damit nichts doppelt gepflegt wird.
 	Aufruf in Vorlagen: {{ $k := partialCached "konferenz.html" "k" }}
 	Berechnet: jahr, datum („9.–13. März JJJJ“), beginn_text, ende_text („TT.MM.JJJJ“), ende_kurz („TT.MM.“),
-	shop_start_text („Donnerstag, 07.01.2027“), preis_vor_ort, woche[].tag/.datum,
-	links.fahrplan, links.pretix_css, beschreibung (mit Datum und Ort davor)
+	shop_start_text („Donnerstag, 07.01.2027“), ende_wochentag („Samstag“), woche[].tag/.datum,
+	woche_text („Di Workshops, Mi–Fr Konferenz, Sa OSM-Samstag“), haupttage_text („Mittwoch bis Freitag“, aus haupt: true),
+	regulaer, ermaessigt (Ticket mit art: regulaer bzw. ermaessigt), preis_vor_ort (Preis des regulären Tickets),
+	tickets (mit vor_ort „0–385 €“ bei vor_ort_frei_waehlbar), links.fahrplan, links.pretix_css,
+	beschreibung (mit Datum und Ort davor)
 */ -}}
 {{- $k := hugo.Data.konferenz -}}
 {{- $beginn := time.AsTime $k.konferenz_beginn -}}
@@ -20,6 +23,39 @@
 	{{- $tag := $beginn.AddDate 0 0 $i -}}
 	{{- $woche = $woche | append (merge $w (dict "tag" ($tag | time.Format "Monday") "datum" ($tag | time.Format "02.01."))) -}}
 {{- end -}}
+{{- /* Wochentext: gleiche Tage hintereinander zusammenfassen, Wochentag kurz (erste zwei Buchstaben) */ -}}
+{{- $teile := slice -}}
+{{- range $i, $w := $woche -}}
+	{{- if or (eq $i 0) (ne $w.was (index $woche (sub $i 1)).was) -}}
+		{{- $letzter := $w -}}
+		{{- $weiter := true -}}
+		{{- range $m, $x := $woche -}}
+			{{- if and $weiter (gt $m $i) -}}
+				{{- if eq $x.was $w.was }}{{ $letzter = $x }}{{ else }}{{ $weiter = false }}{{ end -}}
+			{{- end -}}
+		{{- end -}}
+		{{- $tage := substr $w.tag 0 2 -}}
+		{{- if ne $letzter.datum $w.datum }}{{ $tage = printf "%s–%s" $tage (substr $letzter.tag 0 2) }}{{ end -}}
+		{{- $teile = $teile | append (printf "%s %s" $tage $w.was) -}}
+	{{- end -}}
+{{- end -}}
+{{- $haupttage := "" -}}
+{{- with where $woche "haupt" true -}}
+	{{- $haupttage = (index . 0).tag -}}
+	{{- if gt (len .) 1 }}{{ $haupttage = printf "%s bis %s" $haupttage (index . (sub (len .) 1)).tag }}{{ end -}}
+{{- end -}}
+{{- /* Tickets: reguläres und ermäßigtes über art, nicht über die Reihenfolge */ -}}
+{{- $regulaer := dict -}}
+{{- $ermaessigt := dict -}}
+{{- range $k.tickets -}}
+	{{- if eq .art "regulaer" }}{{ $regulaer = . }}{{ else if eq .art "ermaessigt" }}{{ $ermaessigt = . }}{{ end -}}
+{{- end -}}
+{{- $tickets := slice -}}
+{{- range $k.tickets -}}
+	{{- $t := . -}}
+	{{- if .vor_ort_frei_waehlbar }}{{ $t = merge . (dict "vor_ort" (printf "0–%s" ($regulaer.vor_ort | default ""))) }}{{ end -}}
+	{{- $tickets = $tickets | append $t -}}
+{{- end -}}
 {{- $links := merge $k.links (dict
 	"fahrplan" (printf "%sschedule/" $k.links.pretalx)
 	"pretix_css" (printf "%swidget/v2.css" $k.links.shop)) -}}
@@ -30,7 +66,13 @@
 	"ende_text" ($ende | time.Format "02.01.2006")
 	"ende_kurz" ($ende | time.Format "02.01.")
 	"shop_start_text" ($start | time.Format "Monday, 02.01.2006")
-	"preis_vor_ort" (index $k.tickets 0).vor_ort
+	"ende_wochentag" ($ende | time.Format "Monday")
+	"regulaer" $regulaer
+	"ermaessigt" $ermaessigt
+	"tickets" $tickets
+	"preis_vor_ort" ($regulaer.vor_ort | default "")
 	"woche" $woche
+	"woche_text" (delimit $teile ", ")
+	"haupttage_text" $haupttage
 	"links" $links
 	"beschreibung" (printf "FOSSGIS-Konferenz %s in %s. %s" $datum $k.ort $k.beschreibung)) -}}

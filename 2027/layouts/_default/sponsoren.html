@@ -2,7 +2,7 @@
 {{- $k := partialCached "konferenz.html" "k" -}}
 <h1 class="seitenkopf">Sponsoren</h1>
 <div class="inhalt">
-	<p>{{ $k.dank }}</p>
+	<p>{{ $k.dank | markdownify }}</p>
 	{{ partial "verzeichnis.html" (dict "stufen" (slice "Platin" "Gold" "Silber" "Bronze" "Medienpartner") "eintraege" (partialCached "sponsorenliste.html" "s") "gross" true) }}
 	<section class="abschnitt">
 		<h2>Veranstalter</h2>

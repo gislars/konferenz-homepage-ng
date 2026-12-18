@@ -1,19 +1,19 @@
 {{ define "main" }}
 {{- /* Kopf mit Eckdaten aus data/konferenz.yaml. Der Text darunter steht in content/anmeldung/_index.md. */ -}}
 {{- $k := partialCached "konferenz.html" "k" -}}
-{{- $regulaer := index $k.tickets 0 -}}
-{{- $ermaessigt := index $k.tickets 1 -}}
+{{- $regulaer := $k.regulaer -}}
+{{- $ermaessigt := $k.ermaessigt -}}
 <h1 class="seitenkopf">{{ .Title }}</h1>
 <div class="inhalt">
 	<section class="eckdaten" aria-label="Auf einen Blick">
 		<dl>
-			<div><dt>Wann</dt><dd class="kern">{{ $k.datum }}</dd><dd>Di Workshops, Mi–Fr Konferenz, Sa OSM-Samstag</dd></div>
-			<div><dt>Wo</dt><dd class="kern">{{ $k.ort }} oder online</dd><dd>Universität, audiMAX und Mathematikon (<a href="{{ (site.GetPage "standort").RelPermalink }}">Anfahrt</a>)</dd></div>
-			<div><dt>Preise</dt><dd class="kern">{{ if $k.vor_ort_ausgebucht }}vor Ort ausgebucht{{ else }}{{ $regulaer.vor_ort }} vor Ort{{ end }}, {{ $regulaer.online }} online</dd><dd>ermäßigt {{ $ermaessigt.vor_ort }} bzw. {{ $ermaessigt.online }}, <a href="#Kostenfrei">kostenfrei für Beitragende</a></dd></div>
+			<div><dt>Wann</dt><dd class="kern">{{ $k.datum }}</dd><dd>{{ $k.woche_text | markdownify }}</dd></div>
+			<div><dt>Wo</dt><dd class="kern">{{ $k.ort }} oder online</dd><dd>{{ with $k.ort_detail }}{{ . | markdownify }} {{ end }}(<a href="{{ (site.GetPage "standort").RelPermalink }}">Anfahrt</a>)</dd></div>
+			<div><dt>Preise</dt><dd class="kern">{{ if $k.vor_ort_ausgebucht }}vor Ort ausgebucht{{ else }}{{ $regulaer.vor_ort }} vor Ort{{ end }}, {{ $regulaer.online }} online</dd><dd>{{ with $ermaessigt.name }}ermäßigt {{ $ermaessigt.vor_ort }} bzw. {{ $ermaessigt.online }}, {{ end }}<a href="#Kostenfrei">kostenfrei für Beitragende</a></dd></div>
 		</dl>
 		<div class="nur-phase" data-phase="vor"><p class="eckdaten__status">Der Ticketverkauf startet am <b>{{ $k.shop_start_text }}</b>.</p></div>
 		<div class="nur-phase" data-phase="shop"><p class="eckdaten__status"><a class="knopf" href="#Anmeldeformular">Zum Ticketshop</a></p></div>
-		<div class="nur-phase" data-phase="nach"><p class="eckdaten__status">Die FOSSGIS-Konferenz {{ $k.jahr }} hat stattgefunden, der Ticketshop ist geschlossen. <a href="{{ $k.links.videos }}">Vorträge auf media.ccc.de ansehen</a></p></div>
+		<div class="nur-phase" data-phase="nach"><p class="eckdaten__status">Die FOSSGIS-Konferenz {{ $k.jahr }} hat stattgefunden, der Ticketshop ist geschlossen. <a href="{{ $k.links.videos }}">Vortragsaufzeichnungen ansehen</a></p></div>
 		<ol class="wegweiser" aria-label="In drei Schritten zum Ticket">
 			<li><a href="#Tickets"><b>Ticket aussuchen</b></a><span>vor Ort oder online</span></li>
 			<li><a href="#Extras"><b>Extras wählen</b></a><span>Workshops, Mittagessen, Exkursionen</span></li>

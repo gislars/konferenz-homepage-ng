@@ -14,7 +14,7 @@
 	</h2>
 	<ul class="woche">
 		{{- range $k.woche }}
-		<li{{ if .haupt }} class="haupt"{{ end }}><b class="zeit">{{ .tag }} {{ .datum }}</b><b>{{ .was }}</b><span>{{ .detail }}</span></li>
+		<li{{ if .haupt }} class="haupt"{{ end }}><b class="zeit">{{ .tag }} {{ .datum }}</b><b>{{ .was | markdownify }}</b><span>{{ .detail | markdownify }}</span></li>
 		{{- end }}
 	</ul>
 </section>
@@ -32,7 +32,7 @@
 		<div class="wege">
 			<div>
 				<h3>Vorträge ansehen</h3>
-				<p>Die Aufzeichnungen der Vorträge stehen auf media.ccc.de.</p>
+				<p>Die Aufzeichnungen der Vorträge sind online.</p>
 				<a href="{{ $k.links.videos }}">Zu den Videos</a>
 			</div>
 			<div>
@@ -55,7 +55,7 @@
 </section>
 <section class="abschnitt">
 	<h2>Sponsoren</h2>
-	<p>{{ $k.dank }}</p>
+	<p>{{ $k.dank | markdownify }}</p>
 	{{ partial "verzeichnis.html" (dict "stufen" (slice "Platin" "Gold" "Silber" "Bronze" "Medienpartner") "eintraege" (partialCached "sponsorenliste.html" "s") "gross" false) }}
 	<p><a href="{{ (site.GetPage "sponsor").RelPermalink }}">Sponsor werden</a></p>
 </section>

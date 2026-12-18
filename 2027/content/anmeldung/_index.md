@@ -9,7 +9,7 @@ layout: anmeldung
 
 {{< preise >}}
 
-Für die Konferenz von Mittwoch bis Freitag gibt es keine Tagestickets. Tickets sind personengebunden und nicht übertragbar. Bei ermäßigten Tickets zeigen Sie den Nachweis beim Check-in vor Ort vor.
+Für die Konferenz von {{% wert "haupttage_text" %}} gibt es keine Tagestickets. Tickets sind personengebunden und nicht übertragbar. Bei ermäßigten Tickets zeigen Sie den Nachweis beim Check-in vor Ort vor.
 {.hinweis}
 
 ### Kostenfreies Ticket für Beitragende {#Kostenfrei}
@@ -17,7 +17,7 @@ Für die Konferenz von Mittwoch bis Freitag gibt es keine Tagestickets. Tickets 
 Wer zur Konferenz beiträgt, kann kostenfrei vor Ort teilnehmen. Ein kostenfreies Onlineticket gibt es nur als Community-Ticket.
 
 - **Vortrag oder Workshop** (keine Lightning Talks, keine Poster): Sie bekommen automatisch einen Gutscheincode per E-Mail, einen pro Einreichung.
-- **Mindestens 10 Stunden Helfen:** ab Anfang Januar im Helfer:innensystem registrieren (siehe [Helfen](/helfen/)) und den Gutscheincode per [E-Mail an das Helfer:innenteam](mailto:helfen@fossgis.de?subject=Anfrage_Gutscheincode_Helferticket) anfordern.
+- **Mindestens 10 Stunden Helfen:** ab {{% wert "helfen_start_text" %}} im Helfer:innensystem registrieren (siehe [Helfen](/helfen/)) und den Gutscheincode per [E-Mail an das Helfer:innenteam](mailto:helfen@fossgis.de?subject=Anfrage_Gutscheincode_Helferticket) anfordern.
 - **Anderer Beitrag zur Community**, zum Beispiel aktives Mapping bei OpenStreetMap ([mindestens 42 Mappingtage in den letzten 365 Tagen](https://blog.openstreetmap.org/2020/08/20/active-osm-contributor-membership-program/)) oder Entwicklung freier GIS-Software: im Ticketshop das Community-Ticket bestellen und Ihren Beitrag in der Begründung beschreiben. Das Orgateam prüft die Bestellung und gibt das Ticket erst danach frei. Sie erhalten eine Zusage oder Absage.
 
 Beim Einlösen eines Gutscheincodes zeigt der Ticketshop zunächst den normalen Preis an. Sie entscheiden selbst, wie viel Sie zahlen, von 0 bis {{% wert "preis_vor_ort" %}}.
@@ -30,7 +30,7 @@ Nachdem Sie im Ticketshop Ihr Ticket ausgewählt haben, können Sie im nächsten
 
 Die Workshops sind interaktiv und finden in einem Raum mit Laptops im [Mathematikon](/standort/) statt, meist mit [OSGeoLive](https://live.osgeo.org/de/index.html). Welche es gibt, steht im [Programm](/programm/).
 
-Die Konferenz geht bis Freitag. Am Samstag, {{% wert "ende_kurz" %}}, folgen im Mathematikon der **OSM-Samstag und der Community Sprint**. Beide sind kostenfrei, bitte buchen Sie dafür im Ticketshop das Samstagticket.
+Im Anschluss an die Konferenz folgen am {{% wert "ende_wochentag" %}}, {{% wert "ende_kurz" %}}, im Mathematikon der **OSM-Samstag und der Community Sprint**. Beide sind kostenfrei, bitte buchen Sie dafür im Ticketshop das Samstagticket.
 
 ## Bestellen und bezahlen {#Anmeldeformular data-schritt="3"}
 

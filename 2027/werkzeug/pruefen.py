@@ -347,6 +347,99 @@ def pruefe_personendaten():
                          f'„{wert}“ sieht nach persönlichen Daten aus; in Doku und Code nur Platzhalter (info@beispiel.de, +49 30 123456)')
 
 
+KONFERENZ_LISTEN = {   # Liste in data/konferenz.yaml: (Pflichtfelder, erlaubte Felder)
+    'woche': ({'was'}, {'was', 'detail', 'haupt'}),
+    'tickets': ({'name'}, {'name', 'art', 'hinweis', 'vor_ort', 'online', 'vor_ort_hinweis', 'online_hinweis',
+                           'vor_ort_frei_waehlbar', 'seite', 'anker'}),
+    'leistungen': ({'text'}, {'text', 'vor_ort', 'online', 'seite', 'anker'}),
+    'extras': ({'name', 'preis'}, {'name', 'wann', 'preis', 'hinweis', 'seite', 'anker'}),
+    'menue': ({'seite', 'text'}, {'seite', 'text'}),
+}
+LINK_IM_TEXT = re.compile(r'\]\(|<a\s', re.I)
+WOCHENTAGE = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag']
+
+
+def eintrag_zeile(liste, i):
+    """Zeile des i-ten Eintrags (ab 0) der Liste „liste:“ in data/konferenz.yaml, als 'pfad:zeile'."""
+    pd = f'{PROJEKT}/data/konferenz.yaml'
+    drin, n = False, -1
+    for nr, z in enumerate(open(pd, encoding='utf-8'), 1):
+        if re.match(rf'^{liste}:', z):
+            drin = True
+        elif drin and re.match(r'^\S', z) and not z.startswith('#'):
+            break
+        elif drin and re.match(r'^\s*- ', z):
+            n += 1
+            if n == i:
+                return f'data/konferenz.yaml:{nr}'
+    return zeile(pd, f'{liste}:')
+
+
+def pruefe_konferenz_listen(k, beginn=None, ende=None):
+    """Felder und Werte der Listen in data/konferenz.yaml (Tippfehler, Preise als Text, art, seite/anker, Links)."""
+    for liste, (pflicht, erlaubt) in KONFERENZ_LISTEN.items():
+        eintraege = k.get(liste) or []
+        if not isinstance(eintraege, list):
+            fund('Fehler', zeile(f'{PROJEKT}/data/konferenz.yaml', f'{liste}:'), liste, f'„{liste}:“ muss eine Liste sein (Einträge mit „- “)')
+            continue
+        for i, e in enumerate(eintraege):
+            ort = eintrag_zeile(liste, i)
+            if not felder_pruefen(e, ort, liste, pflicht, erlaubt):
+                if not isinstance(e, dict):
+                    continue
+            # Preise und Texte: keine Zahlen (0 erschiene als „nicht enthalten“), keine Links in Texten, die selbst Link sind
+            for f in ('vor_ort', 'online', 'preis') if liste in ('tickets', 'extras') else ():
+                if isinstance(e.get(f), (int, float)) and not isinstance(e.get(f), bool):
+                    fund('Fehler', ort, liste, f'{f}: {e[f]} bitte als Text in Anführungszeichen schreiben, z. B. {f}: "{e[f]} €"')
+            if liste == 'leistungen':
+                for f in ('vor_ort', 'online'):
+                    if f in e and e[f] is not None and not isinstance(e[f], (bool, str)):
+                        fund('Fehler', ort, liste, f'{f}: nur true (enthalten), false (nicht enthalten) oder ein Text in Anführungszeichen')
+            if liste == 'woche' and e.get('haupt') not in (None, True, False):
+                fund('Fehler', ort, liste, 'haupt: nur true oder false')
+            if e.get('anker') and not e.get('seite'):
+                fund('Fehler', ort, liste, 'anker: braucht auch seite: (die Seite, auf der die Sprungmarke steht)')
+            if liste != 'menue' and e.get('seite') and not seitendatei(e['seite']):  # menue prüft pruefe_quellen
+                fund('Fehler', ort, liste, f"seite: {e['seite']} gibt es nicht in content/ (Dateiname ohne .md, z. B. anmeldung oder rahmenprogramm/exkursionen)")
+            als_link = {'tickets': 'hinweis', 'leistungen': 'text', 'extras': 'name'}.get(liste)
+            if liste == 'menue' or (als_link and e.get('seite')):
+                feld = 'text' if liste == 'menue' else als_link
+                if LINK_IM_TEXT.search(str(e.get(feld) or '')):
+                    fund('Fehler', ort, liste, f'{feld}: enthält einen Link, wird aber selbst schon als Link angezeigt; den Link im Text entfernen')
+            for feld, wert in e.items():
+                if isinstance(wert, str) and re.search(r'\]\(#', wert):
+                    fund('Fehler', ort, liste, f'{feld}: Sprungmarke im Text („(#…)“); stattdessen seite: und anker: verwenden, dann prüft make pruefen das Ziel')
+            if liste == 'tickets' and e.get('vor_ort_frei_waehlbar') and e.get('vor_ort'):
+                fund('Fehler', ort, liste, 'vor_ort und vor_ort_frei_waehlbar schließen sich aus; vor_ort löschen (der Betrag „0–…“ wird aus dem regulären Preis berechnet)')
+            if liste == 'tickets' and e.get('art') not in (None, '', 'regulaer', 'ermaessigt'):
+                fund('Fehler', ort, liste, f"art: {e.get('art')} gibt es nicht; erlaubt: regulaer, ermaessigt oder weglassen")
+            # wann: Wochentag und Datum müssen zur Konferenzwoche passen (sonst steht dort meist noch das Vorjahr)
+            if liste == 'extras' and isinstance(e.get('wann'), str) and beginn and ende:
+                for tag, monat in re.findall(r'(?<![\d.])(\d{1,2})\.(\d{1,2})\.(?!\d)', e['wann']):
+                    try:
+                        d = datetime(beginn.year, int(monat), int(tag))
+                    except ValueError:
+                        fund('Fehler', ort, liste, f'wann: „{tag}.{monat}.“ ist kein gültiges Datum')
+                        continue
+                    if not beginn <= d <= ende:
+                        fund('Fehler', ort, liste, f'wann: {tag}.{monat}. liegt nicht in der Konferenzwoche ({beginn:%d.%m.}–{ende:%d.%m.}); noch vom Vorjahr?')
+                    genannt = [w for w in WOCHENTAGE if w in e['wann']]
+                    if len(genannt) == 1 and genannt[0] != WOCHENTAGE[d.weekday()]:
+                        fund('Fehler', ort, liste, f'wann: der {tag}.{monat}.{beginn.year} ist ein {WOCHENTAGE[d.weekday()]}, nicht {genannt[0]}')
+    tickets = [t for t in (k.get('tickets') or []) if isinstance(t, dict)]
+    arten = [t.get('art') for t in tickets]
+    ort = zeile(f'{PROJEKT}/data/konferenz.yaml', 'tickets:')
+    if arten.count('regulaer') != 1:
+        fund('Fehler', ort, 'tickets', f'genau ein Ticket braucht „art: regulaer“ (gefunden: {arten.count("regulaer")}); sein Preis steht oben auf der Anmeldeseite')
+    if arten.count('ermaessigt') > 1:
+        fund('Fehler', ort, 'tickets', 'höchstens ein Ticket darf „art: ermaessigt“ haben')
+    if k.get('woche') and not any(isinstance(w, dict) and w.get('haupt') for w in k['woche']):
+        fund('Warnung', zeile(f'{PROJEKT}/data/konferenz.yaml', 'woche:'), 'woche', 'kein Tag mit „haupt: true“; der Text „Mittwoch bis Freitag“ (haupttage_text) bleibt dann leer')
+    for feld in ('beschreibung', 'foto_alt'):
+        if LINK_IM_TEXT.search(str(k.get(feld) or '')) or re.search(r'\*\*|__', str(k.get(feld) or '')):
+            fund('Warnung', zeile(f'{PROJEKT}/data/konferenz.yaml', f'{feld}:'), 'daten', f'{feld}: wird nicht als Markdown angezeigt (Suchmaschinen bzw. Alternativtext); bitte ohne Links und Formatierung')
+
+
 def pruefe_quellen(daten):
     k = daten['konferenz']
     # Dateinamen
@@ -466,6 +559,7 @@ def pruefe_quellen(daten):
         start, beginn, ende = (datetime.strptime(str(k[f]), '%Y-%m-%d') for f in ('shop_start', 'konferenz_beginn', 'konferenz_ende'))
     except (KeyError, ValueError) as fehler:
         fund('Fehler', 'data/konferenz.yaml', 'daten', f'shop_start, konferenz_beginn, konferenz_ende als "JJJJ-MM-TT" angeben ({fehler})')
+        pruefe_konferenz_listen(k)
     else:
         if not start < beginn <= ende:
             fund('Fehler', zeile(f'{PROJEKT}/data/konferenz.yaml', 'shop_start:'), 'daten', 'Reihenfolge stimmt nicht: shop_start < konferenz_beginn <= konferenz_ende')
@@ -478,6 +572,7 @@ def pruefe_quellen(daten):
         tage = (ende - beginn).days + 1
         if len(k.get('woche') or []) != tage:
             fund('Fehler', zeile(f'{PROJEKT}/data/konferenz.yaml', 'woche:'), 'daten', f'woche hat {len(k.get("woche") or [])} Einträge, die Konferenz dauert {tage} Tage (ein Eintrag pro Tag)')
+        pruefe_konferenz_listen(k, beginn, ende)
 
         # Werte aus data/konferenz.yaml, die in Texten noch fest stehen
         fest = {f'{d:%d.%m.%Y}': n for d, n in ((start, 'shop_start_text'), (beginn, 'beginn_text'), (ende, 'ende_text'))}

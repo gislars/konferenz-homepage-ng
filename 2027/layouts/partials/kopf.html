@@ -56,7 +56,7 @@
 	"location" (slice (dict "@type" "Place" "name" $k.ort "address" $k.ort_lang) (dict "@type" "VirtualLocation" "url" .Permalink))
 	"image" (slice (strings.TrimPrefix "/" $k.foto | absURL))
 	"organizer" (dict "@type" "Organization" "name" "FOSSGIS e.V." "url" "https://www.fossgis.de/")
-	"offers" (dict "@type" "Offer" "url" (absURL "anmeldung/") "price" (replaceRE `[^0-9,]` "" (index $k.tickets 0).vor_ort) "priceCurrency" "EUR" "validFrom" $k.shop_start)
+	"offers" (dict "@type" "Offer" "url" (absURL "anmeldung/") "price" (replaceRE `[^0-9,]` "" $k.preis_vor_ort) "priceCurrency" "EUR" "validFrom" $k.shop_start)
 	"url" .Permalink
 	| jsonify (dict "indent" "  ") | safeJS }}
 </script>

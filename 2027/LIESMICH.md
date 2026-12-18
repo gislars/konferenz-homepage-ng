@@ -140,6 +140,10 @@ Damit ein Datum, ein Preis oder ein Link nur an einer Stelle steht, schreibt man
 | `{{% wert "datum" %}}` | 9.–13. März 2027 |
 | `{{% wert "beginn_text" %}}`, `{{% wert "ende_text" %}}` | 09.03.2027, 13.03.2027 |
 | `{{% wert "shop_start_text" %}}` | Donnerstag, 07.01.2027 |
+| `{{% wert "haupttage_text" %}}` | Mittwoch bis Freitag (die Tage mit `haupt: true` in `woche`) |
+| `{{% wert "ende_wochentag" %}}`, `{{% wert "ende_kurz" %}}` | Samstag, 13.03. |
+| `{{% wert "woche_text" %}}` | Di Workshops, Mi–Fr Konferenz, Sa OSM-Samstag |
+| `{{% wert "helfen_start_text" %}}` | Anfang Januar |
 | `{{% wert "preis_vor_ort" %}}` | 385 € |
 | `{{% wert "jahr" %}}` | 2027 |
 | `[Ticketshop]({{% wert "links.shop" %}})` | Link auf den Ticketshop; ebenso `links.pretalx`, `links.fahrplan`, `links.sponsoring_pdf` … |
@@ -164,6 +168,16 @@ Suche, Aufklappen und „Auf dieser Seite“ entstehen automatisch. Jede Frage h
 
 Der Text steht in `content/anmeldung/_index.md`. Preise, Leistungen und Extras stehen in `data/konferenz.yaml` (`tickets`, `leistungen`, `extras`) und erscheinen über `{{< preise >}}` und `{{< extras >}}` im Text. Was nur vor dem Verkauf, während des Verkaufs oder nach der Konferenz sichtbar sein soll, steht zwischen `{{% phase "vor" %}}` (oder `"shop"`, `"nach"`) und `{{% /phase %}}`. Ist vor Ort ausgebucht, `vor_ort_ausgebucht: true` setzen.
 
+
+Worauf man in `data/konferenz.yaml` achten muss (die Kommentare in der Datei erklären jedes Feld, `make pruefen` meldet Fehler mit Zeilennummer):
+
+- **Preise immer als Text** in Anführungszeichen: `"385 €"`, `"0 €"`. Leer oder fehlend erscheint als „–“ (gibt es nicht).
+- **`art: regulaer`** hat genau ein Ticket; sein Preis steht oben auf der Anmeldeseite und bei `{{% wert "preis_vor_ort" %}}`. **`art: ermaessigt`** hat höchstens eins. Die Reihenfolge der Tickets bestimmt nur die Reihenfolge in der Tabelle.
+- **`vor_ort_frei_waehlbar: true`** statt eines Preises ergibt „0–385 €“, die obere Grenze kommt aus dem regulären Ticket.
+- **Links auf eine Stelle der Website** nicht als `[Text](#marke)` schreiben, sondern mit `seite:` und `anker:` (z. B. `seite: anmeldung`, `anker: Kostenfrei`). Dann prüft `make pruefen` das Ziel, und solange die Seite nicht veröffentlicht ist, erscheint der Text ohne Link.
+- **Markdown** (`**fett**`, `*kursiv*`, `[Link](https://…)`) geht in allen Texten von `woche`, `tickets`, `leistungen` und `extras`, außer in Texten, die selbst ein Link werden, und im Menü.
+- **`woche`:** ein Eintrag pro Tag ab `konferenz_beginn`. `haupt: true` markiert die Konferenztage mit Vorträgen; daraus entstehen die Hervorhebung auf der Startseite und „Mittwoch bis Freitag“ in den Texten. Gleiche `was` hintereinander werden zu „Mi–Fr Konferenz“ zusammengefasst.
+- **`extras.wann`** mit Datum („Dienstag, 09.03.“): `make pruefen` meldet, wenn Wochentag oder Konferenzwoche nicht passen.
 ### Neuer Sponsor
 
 Jeder Sponsor, Medienpartner und Veranstalter hat **genau eine Datei**: `content/sponsor/<name>.md`. Darin steht alles, von der Stufe bis zu den Stellenangeboten.

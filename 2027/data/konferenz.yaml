@@ -3,6 +3,7 @@
 # werden aus den Datumsangaben berechnet. In Texten: {{% wert "datum" %}}, siehe LIESMICH.md.
 ort: Heidelberg
 ort_lang: "audiMAX der Universität Heidelberg, Im Neuenheimer Feld 289, 69120 Heidelberg"
+ort_detail: "Universität, audiMAX und Mathematikon"  # kurz, welche Gebäude; steht oben auf der Anmeldeseite unter dem Ort
 logo: img/fossgis-logo-2027.png
 foto: img/heigit-audimax-201-1-hp.jpg
 foto_alt: "Das audiMAX der Universität Heidelberg"
@@ -19,7 +20,14 @@ helfen_start_text: "Anfang Januar"
 # Zusammen höchstens etwa 160 Zeichen. Einzelne Seiten haben im Kopf eine eigene „description:“.
 beschreibung: "Freie Software für Geoinformationssysteme, Open Data und OpenStreetMap, vor Ort und online."
 
+# Texte in woche, tickets, leistungen und extras (und dank, veranstalter, jobboerse) dürfen Markdown enthalten:
+# **fett**, *kursiv*, [Link](https://…). Ausnahme: Texte, die selbst ein Link werden (mit seite:), und menue: dort keine Links.
+
 # Ein Eintrag pro Tag, der erste ist konferenz_beginn. Wochentag und Datum werden berechnet.
+#   was     Pflicht: Art des Tages; gleiche Tage hintereinander werden zusammengefasst („Mi–Fr Konferenz“)
+#   detail  kurze Zeile dazu
+#   haupt   true = Haupttag der Konferenz (Vorträge): auf der Startseite hervorgehoben und Grundlage für
+#           {{% wert "haupttage_text" %}} („Mittwoch bis Freitag“)
 woche:
   - was: Workshops
     detail: "180 Minuten, Mathematikon"
@@ -37,21 +45,32 @@ woche:
     detail: "und Community Sprint, Mathematikon, kostenfrei"
     haupt: false
 
-# Anmeldeseite: Preistabelle, Leistungen und Extras. Texte dürfen Markdown enthalten.
+# Anmeldeseite: Preistabelle, Leistungen und Extras.
 # vor_ort_ausgebucht: true zeigt auf der Anmeldeseite den Hinweis auf Onlinetickets und Warteliste.
 vor_ort_ausgebucht: false
 
+# tickets: eine Zeile der Preistabelle je Ticket, in dieser Reihenfolge.
+#   Preise immer als Text in Anführungszeichen ("385 €", "0 €"); leer oder fehlend = „–“ (gibt es nicht).
+#   art      regulaer: genau ein Ticket; sein Preis steht oben auf der Anmeldeseite und in {{% wert "preis_vor_ort" %}}
+#            ermaessigt: höchstens ein Ticket; steht oben auf der Anmeldeseite. Bei allen anderen weglassen.
+#   vor_ort_frei_waehlbar  true = Betrag vor Ort frei wählbar von 0 bis zum regulären Preis (statt vor_ort)
+#   hinweis, vor_ort_hinweis, online_hinweis  kleine Zeile unter dem Namen bzw. Preis
+#   seite, anker  verlinken den hinweis, z. B. seite: anmeldung, anker: Kostenfrei
 tickets:
   - name: Regulär
+    art: regulaer
     vor_ort: "385 €"
     online: "100 €"
   - name: Ermäßigt
+    art: ermaessigt
     hinweis: "Schüler:innen, Azubis, Freiwilligendienstleistende, Studierende, Rentner:innen, Arbeitslose (mit Nachweis)"
     vor_ort: "140 €"
     online: "30 €"
   - name: Beitragende
-    hinweis: "[Bedingungen siehe unten](#Kostenfrei)"
-    vor_ort: "0–385 €"  # Betrag frei wählbar; obere Grenze = regulärer Preis, bei Preisänderung mit anpassen
+    hinweis: "Bedingungen siehe unten"
+    seite: anmeldung
+    anker: Kostenfrei
+    vor_ort_frei_waehlbar: true
     online: "0 €"
     online_hinweis: "nur Community-Ticket"
   - name: Samstagticket
@@ -59,9 +78,11 @@ tickets:
     vor_ort: "0 €"
     online: ""
 
-# true = enthalten, false = nicht enthalten, Text = steht so in der Zelle
+# leistungen: was im Ticket enthalten ist.
+#   vor_ort, online  true = enthalten (✓), false = nicht enthalten (–), Text = steht so in der Zelle
+#   seite, anker     verlinken den text der Zeile
 leistungen:
-  - text: "Vorträge Mi–Fr"
+  - text: "Vorträge"
     vor_ort: "im audiMAX und als Stream"
     online: "als Livestream"
   - text: "Chat und Fragenfunktion"
@@ -74,10 +95,15 @@ leistungen:
     vor_ort: true
     online: false
   - text: "Abendveranstaltung, Tagungsband, T-Shirt"
-    vor_ort: "ohne Aufpreis, bitte [mitbestellen](#Extras)"
+    seite: anmeldung
+    anker: Extras
+    vor_ort: "ohne Aufpreis, bitte mitbestellen"
     online: false
 
-# extras: seite (optional) verlinkt den Namen auf eine Seite, anker (optional) auf eine Stelle darin
+# extras: hinzubuchbare Extras, in dieser Reihenfolge.
+#   name, preis  Pflicht; Preis als Text ("130 €")
+#   wann         z. B. "Dienstag, 09.03."; make pruefen prüft Wochentag und Konferenzwoche
+#   seite, anker verlinken den Namen; ist die Seite noch nicht veröffentlicht, erscheint er ohne Link
 extras:
   - name: "Workshop, 180 Minuten"
     wann: "Dienstag, 09.03."
