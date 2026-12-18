@@ -19,30 +19,48 @@ Diese Seite enthält einen Einblick in die Aufgaben, die das Konferenzorganisati
 
 ### Wie kannst Du bei der Durchführung der Konferenz unterstützen? {#HelfenvorOrt}
 
-- **Freiwillig Helfende** (ab 10 h helfen gibt es ein kostenfreies Helfer:innenticket)\
-    Die Konferenz wird vorwiegend durch ehrenamtliches Engagement getragen.
-- **Bezahlt Helfende** (Aufwandsentschädigung über FOSSGIS e.V.)\
-    Für Aufgaben, die während der Umsetzung unbedingt gemacht werden müssen, steht ein Budget für Aufwandsentschädigungen bereit. Meist werden dafür Studierende der jeweiligen Hochschule einbezogen, bitte vorab per Mail beim Orgateam melden. Das Orgateam behält sich vor die Aufgaben zuzuweisen.
+{{< frage "Freiwillig Helfende (ab 10 h helfen gibt es ein kostenfreies Helfer:innenticket)" >}}
+Die Konferenz wird vorwiegend durch ehrenamtliches Engagement getragen.
+{{< /frage >}}
+
+{{< frage "Bezahlt Helfende (Aufwandsentschädigung über FOSSGIS e.V.)" >}}
+Für Aufgaben, die während der Umsetzung unbedingt gemacht werden müssen, steht ein Budget für Aufwandsentschädigungen bereit. Meist werden dafür Studierende der jeweiligen Hochschule einbezogen, bitte vorab per Mail beim Orgateam melden. Das Orgateam behält sich vor die Aufgaben zuzuweisen.
+{{< /frage >}}
 
 #### Helfen vor Ort
 
-- **Sessionleitung** (freiwillig)\
-    Die Sessionleitung moderiert den jeweiligen Track, kündigt Vortrag und Vortragende an und gibt organisatorische Informationen an die Teilnehmenden. Sessionleitung ist vor Ort und moderiert aus dem Hörsaal.
-- **Videomitschnitt an der Kamera** (freiwillig)\
-    Um jeden Vortrag live zu streamen und im Nachgang als Videoaufnahme zur Verfügung stellen zu können, braucht es Menschen, die an der Kamera sitzen und den Vortrag mitschneiden. An der Einführungsschulung sollte zwingend teilgenommen werden. Schon erfahrene Helfende am Video können sich vorab melden und Freischaltung im Helfersystem erfragen.
-- **Hörsaalhelfer:in** (freiwillig / bezahlt)\
-    In jedem Hörsaal gibt es eine verantwortliche Person, die das Videoteam und die Sessionleitung sowie die Vortragenden unterstützt.
-- **Hybridhelfer:in** (freiwillig / bezahlt)\
-    In jedem BoF-/Communitysession-Raum (Anwendertreffen, Expert:innen) gibt es eine verantwortliche Person, die die Sessionleitung technisch unterstützt.
-- **Workshophelfer:in** (freiwillig)\
-    In jedem Workshopraum gibt es eine verantwortliche Person, die die Workshopleitung und Teilnehmenden während des Workshops unterstützt.
-- **Welcome Desk** (freiwillig / bezahlt)\
-    Der Welcome Desk ist die Servicestelle für alle Teilnehmer:innen. Eine detaillierte Beschreibung findet sich im [Handbuch](https://www.fossgis.de/wiki/Handbuch#Ablauf_und_Organisation_des_Welcome_Desk). Am Welcome Desk läuft der Ticket-Checkin, Taschen, T-Shirts und Tagungsbände werden herausgegeben, Fragen von Teilnehmenden finden Beantwortung.
-- **Catering** (freiwillig / bezahlt)\
-    Die Pausenversorgung für die Konferenzteilnehmenden ist wichtig und wird von einem Caterer erledigt. Helfer:innen untersützen den Caterer bei diversen Aufgaben während der Veranstaltung.
-- **Auf- und Abbau** (freiwillig / bezahlt)\
-    Am Dienstag, den {{% wert "beginn_text" %}}, wird ab 12 Uhr aufgebaut, jede Hilfe ist willkommen. Treffpunkt im Foyer des audiMAX.\
-    Der Abbau startet nach dem Sektempfang am Freitag.
+{{< frage "Sessionleitung (freiwillig)" >}}
+Die Sessionleitung moderiert den jeweiligen Track, kündigt Vortrag und Vortragende an und gibt organisatorische Informationen an die Teilnehmenden. Sessionleitung ist vor Ort und moderiert aus dem Hörsaal.
+{{< /frage >}}
+
+{{< frage "Videomitschnitt an der Kamera (freiwillig)" >}}
+Um jeden Vortrag live zu streamen und im Nachgang als Videoaufnahme zur Verfügung stellen zu können, braucht es Menschen, die an der Kamera sitzen und den Vortrag mitschneiden. An der Einführungsschulung sollte zwingend teilgenommen werden. Schon erfahrene Helfende am Video können sich vorab melden und Freischaltung im Helfersystem erfragen.
+{{< /frage >}}
+
+{{< frage "Hörsaalhelfer:in (freiwillig / bezahlt)" >}}
+In jedem Hörsaal gibt es eine verantwortliche Person, die das Videoteam und die Sessionleitung sowie die Vortragenden unterstützt.
+{{< /frage >}}
+
+{{< frage "Hybridhelfer:in (freiwillig / bezahlt)" >}}
+In jedem BoF-/Communitysession-Raum (Anwendertreffen, Expert:innen) gibt es eine verantwortliche Person, die die Sessionleitung technisch unterstützt.
+{{< /frage >}}
+
+{{< frage "Workshophelfer:in (freiwillig)" >}}
+In jedem Workshopraum gibt es eine verantwortliche Person, die die Workshopleitung und Teilnehmenden während des Workshops unterstützt.
+{{< /frage >}}
+
+{{< frage "Welcome Desk (freiwillig / bezahlt)" >}}
+Der Welcome Desk ist die Servicestelle für alle Teilnehmer:innen. Eine detaillierte Beschreibung findet sich im [Handbuch](https://www.fossgis.de/wiki/Handbuch#Ablauf_und_Organisation_des_Welcome_Desk). Am Welcome Desk läuft der Ticket-Checkin, Taschen, T-Shirts und Tagungsbände werden herausgegeben, Fragen von Teilnehmenden finden Beantwortung.
+{{< /frage >}}
+
+{{< frage "Catering (freiwillig / bezahlt)" >}}
+Die Pausenversorgung für die Konferenzteilnehmenden ist wichtig und wird von einem Caterer erledigt. Helfer:innen untersützen den Caterer bei diversen Aufgaben während der Veranstaltung.
+{{< /frage >}}
+
+{{< frage "Auf- und Abbau (freiwillig / bezahlt)" >}}
+Am Dienstag, den {{% wert "beginn_text" %}}, wird ab 12 Uhr aufgebaut, jede Hilfe ist willkommen. Treffpunkt im Foyer des audiMAX.\
+Der Abbau startet nach dem Sektempfang am Freitag.
+{{< /frage >}}
 
 ### Schritte, die zu tun sind, um Vor-Ort-Helfer:in zu werden
 
@@ -51,29 +69,46 @@ Diese Seite enthält einen Einblick in die Aufgaben, die das Konferenzorganisati
 
 ### Wo kannst Du bei der Vorbereitung und Organisation der Konferenz unterstützen?
 
-- **Programmkomitee**\
-    Call for Participation formulieren, Einreichungen reviewen, Programm gestalten, bei Umsetzung des Programms unterstützen. Bei Interesse bitte bis Ende Juli 2026 an [E-Mail an das Programmkomitee](mailto:programm@fossgis.de?subject=Fragen_zum_PKO). Das Programmkomitee FOSSGIS 2027 trifft sich Ende August 2026 in einem [Online-Treffen](https://fossgis.de/aktivit%C3%A4ten/termine/).
-- **Presse- und Öffentlichkeitsarbeit**\
-    Pressetexte schreiben, Verbindungen zur Presse herstellen, Konferenz bekannter machen, raus aus der Blase, neue Menschen erreichen. Teilnehmende informieren.
-- **Helfer:innenkoordination**\
-    Engelsystem, Überblick, Helfer:innen anwerben, Jobbeschreibungen, Job-Schichten koordinieren - genau das hier ^ gut zu organisieren ;-)
-- **Technische Umsetzung**\
-    Unterstützung der technischen Umsetzung der Konferenz in Zusammenarbeit mit dem VOC (Videoteam), bspw. für Online-Vorträge vorab aufgezeichnete Vorträge einsammeln und zur Verfügung stellen, Mails aus Pretalx versenden, Videoaufzeichnung während der Konferenz unterstützen.
-- **Workshoporganisation**\
-    Online oder Vor-Ort-Workshop, was braucht es für die gute Umsetzung, Kommunikation mit Workshopleiter:innen, Information der TN.
-- **Rahmenprogramm**
-    - OpenStreetMap-Event\
-        organisieren (Unconference, Mappingevent...) und moderieren.
-    - **Community-Sprint**\
-        Vorbereiten und Umsetzen.
-- **Programmheft/ Tagungsband**\
-    Programm als gedruckte Ausgabe im Format A6 für die TN sowie Tagungsband im Format A4.
-- **Teilnehmer:innenbetreuung/ Welcome Desk**\
-    Im Arbeitspaket Teilnehmer:innenbetreuung stecken mehrere Aufgaben. Die Informationen zur Konferenz im Vorfeld so aufbereiten, dass es für die TN übersichtlich und nachvollziehbar ist (Website, TN-Mail). Welcome Desk organisieren ist in erster Linie eine Aufgabe des lokalen Teams. Einen Code of Conduct zu formulieren, steht schon lange auf der Agenda (Beispiel: https://2021.foss4g.org/about/coc.html).
-- **Statistik und Teilnehmer:innenbefragung**\
-    Onlinebefragung für Konferenz und Workshops + Auswertung.
-- **Bildungszeit**\
-    Die Konferenz als Bildungszeit zu bewerben, kann es für viele Arbeitnehmer:innen attraktiver machen. Es muss für alle Bundesländer ein Antrag gestellt werden. Im ersten Schritt die kostenfreien, bei entsprechendem Bedarf können auch die kostenpflichtigen beantragt werden. TN bekommen im Ticketsystem die Frage, ob sie Bildungsurlaub in Anspruch nehmen möchten, es wird nach Bundesland gefragt. Am Ende muss es gegenüber dem genehmigenden Bundesland abgerechnet werden.
+{{< frage "Programmkomitee" >}}
+Call for Participation formulieren, Einreichungen reviewen, Programm gestalten, bei Umsetzung des Programms unterstützen. Bei Interesse bitte bis Ende Juli 2026 an [E-Mail an das Programmkomitee](mailto:programm@fossgis.de?subject=Fragen_zum_PKO). Das Programmkomitee FOSSGIS 2027 trifft sich Ende August 2026 in einem [Online-Treffen](https://fossgis.de/aktivit%C3%A4ten/termine/).
+{{< /frage >}}
+
+{{< frage "Presse- und Öffentlichkeitsarbeit" >}}
+Pressetexte schreiben, Verbindungen zur Presse herstellen, Konferenz bekannter machen, raus aus der Blase, neue Menschen erreichen. Teilnehmende informieren.
+{{< /frage >}}
+
+{{< frage "Helfer:innenkoordination" >}}
+Engelsystem, Überblick, Helfer:innen anwerben, Jobbeschreibungen, Job-Schichten koordinieren - genau das hier ^ gut zu organisieren ;-)
+{{< /frage >}}
+
+{{< frage "Technische Umsetzung" >}}
+Unterstützung der technischen Umsetzung der Konferenz in Zusammenarbeit mit dem VOC (Videoteam), bspw. für Online-Vorträge vorab aufgezeichnete Vorträge einsammeln und zur Verfügung stellen, Mails aus Pretalx versenden, Videoaufzeichnung während der Konferenz unterstützen.
+{{< /frage >}}
+
+{{< frage "Workshoporganisation" >}}
+Online oder Vor-Ort-Workshop, was braucht es für die gute Umsetzung, Kommunikation mit Workshopleiter:innen, Information der TN.
+{{< /frage >}}
+
+{{< frage "Rahmenprogramm" >}}
+  * OpenStreetMap-Event organisieren (Unconference, Mappingevent …) und moderieren; 
+  * Community-Sprint vorbereiten und umsetzen.
+{{< /frage >}}
+
+{{< frage "Programmheft/ Tagungsband" >}}
+Programm als gedruckte Ausgabe im Format A6 für die TN sowie Tagungsband im Format A4.
+{{< /frage >}}
+
+{{< frage "Teilnehmer:innenbetreuung/ Welcome Desk" >}}
+Im Arbeitspaket Teilnehmer:innenbetreuung stecken mehrere Aufgaben. Die Informationen zur Konferenz im Vorfeld so aufbereiten, dass es für die TN übersichtlich und nachvollziehbar ist (Website, TN-Mail). Welcome Desk organisieren ist in erster Linie eine Aufgabe des lokalen Teams. Einen Code of Conduct zu formulieren, steht schon lange auf der Agenda (Beispiel: https://2021.foss4g.org/about/coc.html).
+{{< /frage >}}
+
+{{< frage "Statistik und Teilnehmer:innenbefragung" >}}
+Onlinebefragung für Konferenz und Workshops + Auswertung.
+{{< /frage >}}
+
+{{< frage "Bildungszeit" >}}
+Die Konferenz als Bildungszeit zu bewerben, kann es für viele Arbeitnehmer:innen attraktiver machen. Es muss für alle Bundesländer ein Antrag gestellt werden. Im ersten Schritt die kostenfreien, bei entsprechendem Bedarf können auch die kostenpflichtigen beantragt werden. TN bekommen im Ticketsystem die Frage, ob sie Bildungsurlaub in Anspruch nehmen möchten, es wird nach Bundesland gefragt. Am Ende muss es gegenüber dem genehmigenden Bundesland abgerechnet werden.
+{{< /frage >}}
 
 Bei Interesse mitzumachen oder Fragen, freuen wir uns über eine [E-Mail](mailto:konferenz-orga@fossgis.de?subject=Anfrage_Konferenz_vorbereiten) .
 

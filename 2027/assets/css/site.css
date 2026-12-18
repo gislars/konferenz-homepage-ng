@@ -161,7 +161,7 @@ ul.kontakt { list-style: none; padding: 0; }
 ul.kontakt li { display: grid; grid-template-columns: 7em 1fr; padding: var(--space-1) 0; border-bottom: 1px solid var(--break); max-width: none; }
 
 .inhalt ul:has(> li.frage-eintrag) { list-style: none; padding: 0; margin: 0; }
-.inhalt li.frage-eintrag { max-width: none; }
+.inhalt .frage-eintrag { max-width: none; }
 details.frage { border-bottom: 1px solid var(--break); }
 details.frage summary { cursor: pointer; padding: var(--space-2) 2em var(--space-2) 0; font-weight: 700; list-style: none; position: relative; }
 details.frage summary::-webkit-details-marker { display: none; }

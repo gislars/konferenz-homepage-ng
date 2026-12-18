@@ -12,7 +12,7 @@
 	var status = document.getElementById("fragenstatus");
 	var leeren = document.getElementById("suchleeren");
 	if (!feld || !knopf) return;
-	var eintraege = Array.prototype.slice.call(document.querySelectorAll("li.frage-eintrag"));
+	var eintraege = Array.prototype.slice.call(document.querySelectorAll(".frage-eintrag"));
 	var abschnitte = Array.prototype.slice.call(document.querySelectorAll("section.teil"));
 	var einleitung = document.querySelector(".inhalt .einleitung");
 	var vorher = null;   // Auf-/Zu-Zustand vor der Suche
@@ -76,7 +76,7 @@
 			if (hit) { treffer++; markiere(d, q); }
 		});
 		abschnitte.forEach(function (s) {
-			if (s.querySelector("li.frage-eintrag")) {
+			if (s.querySelector(".frage-eintrag")) {
 				zeige(s, eintraege.some(function (li) { return s.contains(li) && sichtbar(li); }));
 			} else {
 				var hit = s.textContent.toLowerCase().indexOf(q) !== -1;

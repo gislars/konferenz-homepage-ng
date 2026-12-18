@@ -68,6 +68,7 @@ Auf GitHub läuft dieselbe Prüfung bei jedem Pull Request (`.github/workflows/w
 | eine Seite entfernen | Datei in `content/` löschen | `make pruefen` meldet Links, die dann ins Leere führen |
 | eine Seite oder einen ganzen Bereich (z. B. Rahmenprogramm) erst später veröffentlichen | Seitenkopf der Seite bzw. `_index.md` des Bereichs | siehe „Seiten und Bereiche freischalten“ |
 | eine FAQ-Frage ändern | `content/faq.md` | siehe unten |
+| einen aufklappbaren Eintrag auf einer anderen Seite (z. B. eine Aufgabe auf der Helfen-Seite) | `content/<seite>.md` | `{{< frage "Titel" >}}` … `{{< /frage >}}`, siehe „Aufklappbare Einträge“ |
 | Stand, Vorträge oder Stellenangebote eines Sponsors | `content/sponsor/<name>.md`; Vorträge vorschlagen lassen mit `make fahrplan` | siehe „Sponsoren auf der Konferenz“ |
 | einen Sponsor hinzufügen | `make sponsor NAME=<name>` legt `content/sponsor/<name>.md` mit allen Feldern an | siehe unten |
 | einen Hinweis in der Seitenleiste zeigen (z. B. OpenStreetMap-Schulungen) | `data/hinweise.yaml` | ein Eintrag je Hinweis; mit `ausser`/`nur` die Seiten wählen, mit `ab`/`bis` den Zeitraum; abschalten = Eintrag löschen |
@@ -163,6 +164,21 @@ Nein.
 ```
 
 Suche, Aufklappen und „Auf dieser Seite“ entstehen automatisch. Jede Frage hat eine eigene Adresse, zum Beispiel `/faq/#wird-es-tagestickets-geben`.
+
+### Aufklappbare Einträge
+
+Auf anderen Seiten als der FAQ (z. B. die Aufgaben auf der Helfen-Seite) steht jeder aufklappbare Eintrag zwischen `{{< frage "Titel" >}}` und `{{< /frage >}}`. Dazwischen geht jedes Markdown, auch Listen und mehrere Absätze:
+
+```markdown
+{{< frage "Beispielaufgabe (freiwillig)" >}}
+Kurze Beschreibung der Aufgabe. Dazu gehört:
+
+- erster Punkt
+- zweiter Punkt
+{{< /frage >}}
+```
+
+Jeder Eintrag braucht eine eigene Zeile `{{< /frage >}}`. Die Adresse zum Verlinken entsteht aus dem Titel (`/helfen/#beispielaufgabe-freiwillig`). Eine kürzere legt eine zweite Angabe fest: `{{< frage "Beispielaufgabe (freiwillig)" "beispiel" >}}`. `make pruefen` meldet ein fehlendes Ende, einen leeren Titel und zwei Einträge mit derselben Adresse.
 
 ### Anmeldeseite ändern
 

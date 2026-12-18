@@ -1,6 +1,5 @@
 {{- /* Gleiche Gliederung wie in der PHP-Vorlage: h3 wird ein Abschnitt, ab zwei h4 ein Termin-Eintrag. */ -}}
 {{- $html := .html -}}
-{{- if .fragen }}{{ $html = partial "fragen.html" $html }}{{ end -}}
 {{- $fragen := len (findRE `frage-eintrag` $html) -}}
 {{- if findRE `<h3\b` $html -}}
 	{{- $html = replaceRE `(?s)^\s*<h2\b[^>]*>.*?</h2>\s*` "" $html 1 -}}

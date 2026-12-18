@@ -2,7 +2,7 @@
 {{- /* Seiten mit Suchfeld über den aufklappbaren Einträgen: Beschriftung und Beispiel. Die FAQ hat eine eigene Vorlage (faq.html). */ -}}
 {{- $suchen := dict "helfen" (dict "label" "Aufgaben durchsuchen" "beispiel" "z. B. Video, Catering, Welcome Desk") -}}
 {{- $s := index $suchen $name -}}
-{{- $a := partial "aufbereiten.html" (dict "html" .Content "suche" (ne $s nil) "fragen" (in (slice "faq" "helfen" "bildungszeit") $name)) -}}
+{{- $a := partial "aufbereiten.html" (dict "html" .Content "suche" (ne $s nil)) -}}
 <h1 class="seitenkopf">{{ .Title }}</h1>
 <div class="inhalt {{ $a.typ }}">
 	{{- if eq $a.typ "seite-fragen" }}

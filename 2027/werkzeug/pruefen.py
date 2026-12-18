@@ -209,6 +209,29 @@ def pruefe_freischaltung():
                  'Für den ganzen Bereich stattdessen schreiben: „cascade:“ und darunter eingerückt „  draft: true“')
 
 
+def pruefe_fragen():
+    """Shortcode {{< frage "Titel" >}} … {{< /frage >}}: vollständig, mit Titel, jede Adresse nur einmal pro Seite."""
+    for p in sorted(glob.glob(f'{PROJEKT}/content/**/*.md', recursive=True)):
+        text = open(p, encoding='utf-8').read()
+        rel = os.path.relpath(p, PROJEKT)
+        auf = list(re.finditer(r'\{\{<\s*frage\b(.*?)>\}\}', text))
+        zu = len(re.findall(r'\{\{<\s*/frage\s*>\}\}', text))
+        if len(auf) != zu:
+            fund('Fehler', rel, 'fragen', f'{len(auf)}× {{{{< frage … >}}}}, aber {zu}× {{{{< /frage >}}}}; jede Frage endet mit einer eigenen Zeile {{{{< /frage >}}}}')
+        anker = defaultdict(list)
+        for m in auf:
+            nr = text[:m.start()].count('\n') + 1
+            angaben = re.findall(r'"([^"]*)"', m.group(1))
+            if not angaben or not angaben[0].strip():
+                fund('Fehler', f'{rel}:{nr}', 'fragen', 'Titel fehlt; so schreiben: {{< frage "Titel der Frage" >}}')
+                continue
+            a = angaben[1] if len(angaben) > 1 else re.sub(r'[^\w\s-]', '', angaben[0].lower()).strip().replace(' ', '-')
+            anker[a].append(nr)
+        for a, nrn in anker.items():
+            if len(nrn) > 1:
+                fund('Fehler', f'{rel}:{nrn[0]}', 'fragen', f'zwei Fragen mit derselben Adresse #{a} (Zeilen {", ".join(map(str, nrn))}); Titel unterscheiden oder eine eigene Adresse als zweite Angabe angeben')
+
+
 def pruefe_hinweise(hinweise):
     ort = 'data/hinweise.yaml'
     if not isinstance(hinweise, list):
@@ -866,6 +889,7 @@ def main():
     pruefe_doppelte_felder()
     pruefe_entwuerfe()
     pruefe_freischaltung()
+    pruefe_fragen()
     pruefe_personendaten()
     pruefe_gestaltung()
 
