@@ -8,8 +8,7 @@
 <div class="einleitung">{{ .Content }}</div>
 <section class="abschnitt">
 	<h2>
-		<span class="nur-phase" data-phase="vor">Die Konferenzwoche</span>
-		<span class="nur-phase" data-phase="shop">Die Konferenzwoche</span>
+		<span class="nur-phase" data-phase="vor shop woche">Die Konferenzwoche</span>
 		<span class="nur-phase" data-phase="nach">So war die Konferenzwoche</span>
 	</h2>
 	<ul class="woche">
@@ -19,13 +18,38 @@
 	</ul>
 </section>
 <section class="abschnitt">
-	<div class="nur-phase" data-phase="vor">
+	<div class="nur-phase" data-phase="vor shop">
 		<h2>Dabei sein</h2>
 		{{ partial "wege.html" . }}
 	</div>
-	<div class="nur-phase" data-phase="shop">
-		<h2>Dabei sein</h2>
-		{{ partial "wege.html" . }}
+	<div class="nur-phase" data-phase="woche">
+		<h2>Während der Konferenz</h2>
+		<div class="wege">
+			<div>
+				<h3>Fahrplan</h3>
+				<p>Alle Vorträge und Workshops mit Zeit und Raum.</p>
+				<a href="{{ $k.links.fahrplan }}">Zum Fahrplan</a>
+			</div>
+			<div>
+				<h3>Vor Ort</h3>
+				<p>Anreise, Gebäude und Karte.</p>
+				<a href="{{ (site.GetPage "standort").RelPermalink }}">Zum Standort</a>
+			</div>
+			{{- $rahmen := "" }}{{ with site.GetPage "rahmenprogramm" }}{{ $rahmen = .RelPermalink }}{{ end }}
+			{{- if $rahmen }}{{/* nur, wenn das Rahmenprogramm freigeschaltet ist; sonst die FAQ */}}
+			<div>
+				<h3>Rahmenprogramm</h3>
+				<p>Abendveranstaltung, Exkursionen und Treffen.</p>
+				<a href="{{ $rahmen }}">Zum Rahmenprogramm</a>
+			</div>
+			{{- else }}
+			<div>
+				<h3>Fragen</h3>
+				<p>Antworten zu Ticket, Zugang und Ablauf.</p>
+				<a href="{{ (site.GetPage "faq").RelPermalink }}">Zu den häufigen Fragen</a>
+			</div>
+			{{- end }}
+		</div>
 	</div>
 	<div class="nur-phase" data-phase="nach">
 		<h2>Nachlese</h2>

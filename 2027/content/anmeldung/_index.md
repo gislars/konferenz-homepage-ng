@@ -45,11 +45,11 @@ Die Konferenz vor Ort ist ausgebucht. Onlinetickets sind weiterhin erhältlich. 
 {{% /ausgebucht %}}
 
 {{% phase "vor" %}}
-Der Ticketshop wird am {{% wert "shop_start_text" %}} hier freigeschaltet.
+Der Ticketshop wird hier ab {{% wert "shop_start_text" %}} freigeschaltet.
 {.kasten}
 {{% /phase %}}
 
-{{% phase "shop" %}}
+{{% phase "shop" "woche" %}}
 Haben Sie einen Gutscheincode? Den lösen Sie unten im Ticketshop ein. Falls der Ticketshop nicht angezeigt wird, öffnen Sie ihn [direkt bei pretix]({{% wert "links.shop" %}}).
 
 {{< ticketshop >}}
@@ -63,7 +63,7 @@ Der Ticketshop ist geschlossen. Rechnung und Bestellung finden Sie weiterhin üb
 ## Nach der Bestellung {#Danach}
 
 - Per E-Mail erhalten Sie einen Link zu Ihrer Bestellung. Dort finden Sie sofort die Rechnung und nach Zahlungseingang das Ticket. Über den Link können Sie die Bestellung auch ändern oder bis 14 Tage vor der Konferenz kostenfrei stornieren.
-- Am 04.03.2027 schicken wir Ihnen alle Infos zur Teilnahme.
+- {{% frist "infos_teilnehmende" "Am" %}} schicken wir Ihnen alle Infos zur Teilnahme.
 - Workshops nachbuchen: siehe [FAQ](/faq/).
 
 ## Noch Fragen?

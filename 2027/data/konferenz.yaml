@@ -13,12 +13,33 @@ foto:
   alt: "Das audiMAX der Universität Heidelberg"  # was auf dem Bild zu sehen ist (für Screenreader), ohne Formatierung
   nachweis: "Foto: HeiGIT"
 
-# Datumsangaben immer als "JJJJ-MM-TT" in Anführungszeichen.
-# shop_start und konferenz_ende schalten die Hinweise um (vor dem Verkauf, Shop offen, nach der Konferenz).
+# Datumsangaben immer als "JJJJ-MM-TT" in Anführungszeichen. Beim Ticketstart geht anfangs auch nur der Monat
+# ("2027-01"); der Verkauf schaltet sich erst ein, wenn der Tag eingetragen ist.
+# Sie schalten die Hinweise um: vor shop_start „vor“, ab shop_start „shop“, ab konferenz_beginn „woche“,
+# nach konferenz_ende „nach“.
 shop_start: "2027-01-07"
 konferenz_beginn: "2027-03-09"
 konferenz_ende: "2027-03-13"
 helfen_start_text: "Anfang Januar"
+
+# Fristen und Termine rund um die Konferenz. Im Text: {{% frist "cfp_ende" %}} ergibt „1. November 2026“.
+# Datum als "JJJJ-MM-TT"; steht nur der Monat fest, "JJJJ-MM" (ergibt „Januar 2027“, im Text z. B. „Anfang …“).
+# Datum ändern: nur hier. Neue Frist: Zeile mit eigenem Namen ergänzen (Kleinbuchstaben und _), dann im Text verwenden.
+fristen:
+  cfp_start: "2026-10-01"           # Call for Participation öffnet
+  cfp_ende: "2026-11-01"            # Call for Participation schließt
+  voting_start: "2026-11-02"        # Community-Voting beginnt
+  voting_ende: "2026-11-15"         # Community-Voting endet
+  zusagen: "2026-12-01"             # Benachrichtigung der Vortragenden
+  fullpaper: "2026-12-21"           # Full-Paper für den Academic Track
+  review: "2027-01-07"              # Rückmeldungen zu Academic-Track-Einreichungen
+  programm: "2027-01"               # Programmveröffentlichung
+  drucksachen: "2027-02-01"         # Textbeitrag und Logo der Sponsoren für Drucksachen
+  tagungsband: "2027-02-02"         # Beiträge für den Tagungsband
+  infos_teilnehmende: "2027-03-04"  # Versand der Infos an die Teilnehmenden
+  helfen_infos: "2027-01"           # Informationstermine und Schulungen für Helfende beginnen
+  programmkomitee_melden: "2026-07-31" # Interesse an der Mitarbeit im Programmkomitee melden
+  programmkomitee_treffen: "2026-08" # Online-Treffen des Programmkomitees
 
 # Für Suchmaschinen. Davor steht automatisch „FOSSGIS-Konferenz 9.–13. März 2027 in Heidelberg.“
 # Zusammen höchstens etwa 160 Zeichen. Einzelne Seiten haben im Kopf eine eigene „description:“.

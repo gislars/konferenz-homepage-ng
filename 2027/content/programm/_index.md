@@ -9,7 +9,7 @@ nav: programm
 - **Direkter Link zum Programm:** [Fahrplan bei pretalx]({{% wert "links.fahrplan" %}})
 - **Vortragende:** [Liste der Vortragenden]({{% wert "links.pretalx" %}}speaker/)
 - **Highlights:** [ausgewählte Beiträge]({{% wert "links.pretalx" %}}featured/)
-- **Anmeldung Teilnahme** ab Januar 2027
+- **Anmeldung Teilnahme** ab {{% frist "shop_start" %}}
 - **[Call for Participation](/callforpapers/#CfP)** FOSSGIS 2027 zum Nachlesen
 
 ## Konferenz-Programm auf einem Blick {#programmquer}

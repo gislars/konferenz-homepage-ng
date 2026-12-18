@@ -56,18 +56,29 @@
     },
     "shop_start": {
       "type": "string",
-      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
-      "description": "Beginn des Ticketverkaufs; schaltet die Hinweise um. Als \"JJJJ-MM-TT\" in Anführungszeichen."
+      "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$",
+      "description": "Beginn des Ticketverkaufs; schaltet von Phase „vor“ auf „shop“. Als \"JJJJ-MM-TT\" in Anführungszeichen; steht nur der Monat fest, \"JJJJ-MM\" (dann bleibt die Phase „vor“, bis der Tag eingetragen ist)."
     },
     "konferenz_beginn": {
       "type": "string",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
-      "description": "Erster Konferenztag. Als \"JJJJ-MM-TT\" in Anführungszeichen."
+      "description": "Erster Konferenztag; schaltet auf Phase „woche“. Als \"JJJJ-MM-TT\" in Anführungszeichen."
     },
     "konferenz_ende": {
       "type": "string",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
       "description": "Letzter Konferenztag. Als \"JJJJ-MM-TT\" in Anführungszeichen."
+    },
+    "fristen": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$"
+      },
+      "description": "Fristen und Termine, je Zeile Name: \"JJJJ-MM-TT\" oder \"JJJJ-MM\". Im Text: {{% frist \"name\" %}}."
     },
     "helfen_start_text": {
       "type": "string",

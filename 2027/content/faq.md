@@ -47,7 +47,7 @@ TODO Orga: Wer fotografiert, wofür werden die Fotos genutzt, und wie kann man z
 
 ### Ab wann werden Tickets verkauft?
 
-ab Januar 2027
+Ab {{% frist "shop_start" %}}.
 
 ### Wird es Videoaufzeichnungen von Vorträgen geben?
 
@@ -71,7 +71,7 @@ Ja, Sie arbeiten mindestens 10 Stunden für ein Ticket! Informationen finden Sie
 
 ### Ich brauche mein Ticket nicht.
 
-Sie können Ihr Ticket bis 14 Tage vor der Konferenz stornieren. In der Bestellbestätigung, die Sie per E-Mail erhalten, finden Sie einen Link, über den Sie Ihre Bestellung ändern oder stornieren können. Ansonsten können Sie uns auch einfach eine E-Mail an [konferenz-orga@fossgis.de](mailto:konferenz-orga@fossgis.de?subject=Bestellung_FOSSGIS-Konferenz_aendern) schreiben. Ab dem Zeitpunkt des Versandes der Informationen für Teinehmende, ist keine kostenfreie Stonierung mehr möglich.
+Sie können Ihr Ticket bis 14 Tage vor der Konferenz stornieren. In der Bestellbestätigung, die Sie per E-Mail erhalten, finden Sie einen Link, über den Sie Ihre Bestellung ändern oder stornieren können. Ansonsten können Sie uns auch einfach eine E-Mail an [konferenz-orga@fossgis.de](mailto:konferenz-orga@fossgis.de?subject=Bestellung_FOSSGIS-Konferenz_aendern) schreiben. Ab dem Zeitpunkt des Versandes der Informationen für Teilnehmende ist keine kostenfreie Stornierung mehr möglich.
 
 ### Wo finde ich mein Konferenzticket?
 
@@ -123,9 +123,9 @@ Bitte melden Sie sich bei uns und teilen uns den richtigen und den fälschlich a
 
 Die Überweisungen werden automatisch sowie einmal pro Woche händisch überprüft. Sobald der Zahlungseingang festgestellt ist, wird es im Bestellstatus eingepflegt. Da Überweisungen ein paar Tage dauern können, bitten wir um etwas Geduld. Wenn der Verwendungszweck richtig angegeben wurde (Bestellnummer!) und sobald der Bestellstatus auf bezahlt steht, erhalten Sie eine E-Mail. PayPal-Zahlungen werden sofort als bezahlt markiert.
 
-### Welche Chancen habe ich, wenn die Veranstaltung ausvekauft ist?
+### Welche Chancen habe ich, wenn die Veranstaltung ausverkauft ist?
 
-Wenn die Veranstaltung ausverkauft ist, können Sie schauen, ob die Warteliste aktiviert ist. Wenn keine Warteliste aktiviert ist, können keine weiteren Tickets verkauft werden, weil die Obergrenze der Anzahl der Teilnehmednen erreicht ist.
+Wenn die Veranstaltung ausverkauft ist, können Sie schauen, ob die Warteliste aktiviert ist. Wenn keine Warteliste aktiviert ist, können keine weiteren Tickets verkauft werden, weil die Obergrenze der Anzahl der Teilnehmenden erreicht ist.
 
 ### Wie funktioniert die Warteliste?
 
@@ -204,7 +204,7 @@ Bitte senden Sie eine Email mit Angabe der gewünschten Sponsoringkategorie sowi
 
 ### Drucksache-Fristen für Textbeitrag und Logo?
 
-01. Februar 2027
+{{% frist "drucksachen" %}}
 
 ### Gibt es Sponsorentickets?
 
@@ -260,10 +260,10 @@ Ja, jede:r braucht ein Ticket.
 
 ### Was wäre mein Job als Helfer:in?
 
-Wir benötigen Helfer:innen für Videoaufzeichnung, an der Technik, Sessionleitung, beim Catering sowie beim Auf- und Abbau. Genaue Beschreibungen der Aufgaben sind im Helfersystem zu finden. Das Konferenzorgateam bietet im Januar und Februar 2027, also zeitnah zur Konferenz Helfer:inneninformationstermine an.
+Wir benötigen Helfer:innen für Videoaufzeichnung, an der Technik, Sessionleitung, beim Catering sowie beim Auf- und Abbau. Genaue Beschreibungen der Aufgaben sind im Helfersystem zu finden. Das Konferenzorgateam bietet ab {{% frist "helfen_infos" %}}, also zeitnah zur Konferenz, Helfer:inneninformationstermine an.
 
 ## Kontakt zum Konferenzorgateam
 
 - Matrixkanal: [#FOSSGIS2027:matrix.org](https://matrix.to/#/#fossgis_helfen:matrix.org)
 - Fragen an das Konferenzorgateam bitte per E-Mail an [konferenz-orga@fossgis.de](mailto:konferenz-orga@fossgis.de?subject=Konferenzorganisationsteam_erreichen)
-- Fragen an das Programmkomiteee bitte per Mail an [programm@fossgis.de](mailto:Programm@fossgis.de?subject=Programmkomitee_erreichen)
+- Fragen an das Programmkomitee bitte per Mail an [programm@fossgis.de](mailto:Programm@fossgis.de?subject=Programmkomitee_erreichen)

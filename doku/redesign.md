@@ -2,7 +2,7 @@
 
 Änderungen, die erst mit dem neuen Design umgesetzt werden, damit Daten und Vorlagen nicht zweimal umgebaut werden. Ist ein Punkt erledigt, hier löschen und, wenn nötig, eine Entscheidung in `entscheidungen/` festhalten.
 
-Befunde und Empfehlungen zum Platzhalter-Layout stehen im [Layout-Review vom 2026-12-18](reviews/2026-12-18-layout-review.md).
+Befunde und Empfehlungen zum Platzhalter-Layout stehen im [Layout-Review vom 2026-12-18](reviews/2026-12-18-layout-review.md), zu Aufbau, Auffindbarkeit und Inhalten im [UX-Review vom 2026-12-18](reviews/2026-12-18-ux-review.md).
 
 - **Konferenzwoche mit Datum je Tag** statt Reihenfolge; Art des Tages statt `haupt: true/false` ([0016](entscheidungen/0016-konferenzdaten-ohne-darstellung.md)).
 - **Tickets und Leistungen** über das Zwei-Spalten-Modell (`vor_ort` / `online`) hinaus, z. B. Leistungen je Ticket ([0016](entscheidungen/0016-konferenzdaten-ohne-darstellung.md)).
@@ -21,3 +21,13 @@ Aus dem [Layout-Review](reviews/2026-12-18-layout-review.md) (Kennungen wie dort
 - **Bilder automatisch verkleinern** über Hugos Bildverarbeitung in `logo-src.html` (1×/2× der Anzeigegröße, `width`/`height`, Startfoto mit `srcset` und `fetchpriority="high"`) (W7). Dann auch `make pruefen` melden lassen, wenn ein Bild viel größer ausgeliefert als angezeigt wird.
 - **Optik:** Konferenzwoche bündig (K-1), Inhaltsspalte und linker Rand (K-2), größere Abstände in der Fußzeile (K-12), Druck-Stylesheet (K-13), niedrigere Karte auf dem Handy mit Link „Karte groß öffnen“ (K-14), `<time>` für Zeitangaben (K-11).
 - **Musterseite** mit allen Bausteinen und Zuständen (leer, lang, abgesagt, ausgebucht, Phasen), Dunkelmodus und `prefers-reduced-motion` vor dem Design entscheiden (Abschnitt 4 des Reviews).
+
+Aus dem [UX-Review](reviews/2026-12-18-ux-review.md) (Kennungen wie dort). Reine Inhaltsfragen für die Orga (Verhaltenskodex, Barrierefreiheit vor Ort, Helfen, Widersprüche in Texten) stehen nur dort.
+
+- **Vor dem Redesign entschieden:** Phase `woche` ([0023](entscheidungen/0023-phase-konferenzwoche.md), S1) und Fristen als Daten ([0024](entscheidungen/0024-fristen-als-daten.md), D1) sind umgesetzt; die Startseite zeigt in der Konferenzwoche schon einen eigenen Abschnitt, den das Redesign gestalten soll. Menübenennung (S3) bleibt, Räume als Daten (O3, D6) erst, wenn Geodaten der Gebäude und Räume vorliegen ([0025](entscheidungen/0025-menue-und-raeume-bleiben.md)).
+- **Navigation:** Weg „Vortragen“ auf der Startseite in der Einreichungszeit, umschaltbar über die Fristen `cfp_start`/`cfp_ende` (S2); Brotkrümel und automatische Liste der Unterseiten statt „Zurück“-Links im Text, zusammen mit den Hugo-Menüs (S4); Kontakt in der Fußzeile, Shortcode für Kontaktadressen (S5); Anker „Sponsor werden“ (S7); Hinweise bei Suche ohne Treffer, seitenweite Suche prüfen (S8); `naechste_konferenz`, letzte Jahrgänge in der Fußzeile, ab 2028 `aliases` für alte PHP-Adressen (S9).
+- **FAQ neu ordnen:** „Zugang“ in „Vor Ort“ und „Online teilnehmen“ teilen, Aussteller-Inhalte nach `/sponsoren/`, Antworten kurz mit Link auf die Fachseite (S6, D4).
+- **Bausteine für die Konferenzwoche:** Seite „Vor Ort“ als Spickzettel (O4), Kasten „Online dabei?“ (O5), Nachlese mit Schalter `videos_online`, Feedback und Ausblick (O7), Kalender-Export für das Rahmenprogramm (T6). Keine eigene Jetzt-Ansicht und kein Offline-Modus, als ADR festhalten (T7).
+- **Fremde Inhalte:** Karte erst nach Klick, ohne `allow="geolocation"`, zusammen mit K-14; erlaubte fremde Hosts in `make pruefen` (T1).
+- **Kleinere Technik:** `lang="en"` für englische Teile (T2), Video mit Untertiteln (T3), Favicon und Web-Manifest (T4), Bedienelemente erst mit JavaScript einblenden (T5).
+- **Englische Kurzseite** `/en/` aus `konferenz.yaml`, keine Vollübersetzung (O8). Wäre eine neue Entscheidung.

@@ -389,7 +389,8 @@ def schema_felder(teil):
 
 
 KONFERENZ_LISTEN = {n: schema_felder(t['items']) for n, t in KONFERENZ_SCHEMA['properties'].items() if t.get('type') == 'array'}
-KONFERENZ_BLOECKE = {n: schema_felder(t) for n, t in KONFERENZ_SCHEMA['properties'].items() if t.get('type') == 'object'}
+# Blöcke mit festen Feldern (ort, foto, links); fristen hat frei wählbare Namen und wird in pruefe_fristen geprüft
+KONFERENZ_BLOECKE = {n: schema_felder(t) for n, t in KONFERENZ_SCHEMA['properties'].items() if t.get('type') == 'object' and 'properties' in t}
 
 
 def pruefe_konferenz_felder(k):
@@ -405,6 +406,48 @@ def pruefe_konferenz_felder(k):
         if block in k:
             felder_pruefen(k[block], zeile(pd, f'{block}:'), 'daten', pflicht, erlaubt, name=block)
 LINK_IM_TEXT = re.compile(r'\]\(|<a\s', re.I)
+MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']
+# Feste Datumsangaben im Text: „04.03.2027“, „1. November 2026“, „Januar 2027“
+DATUM_IM_TEXT = re.compile(rf'(?<![\d.])\d{{1,2}}\.\d{{1,2}}\.20\d\d(?!\d)|(?<![\w])(?:\d{{1,2}}\.\s*)?(?:{"|".join(MONATE)})\s+20\d\d(?!\d)')
+
+
+def pruefe_fristen(k):
+    """fristen: in data/konferenz.yaml: Namen und Datumsformat, ungenutzte Fristen, Datumsangaben, die fest im Text stehen (ADR 0024)."""
+    pd = f'{PROJEKT}/data/konferenz.yaml'
+    fristen = k.get('fristen') or {}
+    if not isinstance(fristen, dict):
+        fund('Fehler', zeile(pd, 'fristen:'), 'fristen', 'fristen: je Zeile Name und Datum, z. B.  cfp_ende: "2026-11-01"')
+        return
+    texte = {p: open(p, encoding='utf-8').read() for p in glob.glob(f'{PROJEKT}/content/**/*.md', recursive=True)}
+    alle = ''.join(texte.values())
+    fest = {}   # Schreibweisen der Fristen, die im Text nicht fest stehen sollen
+    for name, wert in fristen.items():
+        ort = zeile(pd, f'{name}:')
+        if not re.fullmatch(r'[a-z][a-z0-9_]*', str(name)):
+            fund('Fehler', ort, 'fristen', f'Name „{name}“: nur Kleinbuchstaben, Ziffern und _, z. B. cfp_ende')
+        try:
+            d = datetime.strptime(str(wert), '%Y-%m-%d')
+            fest.update({f'{d:%d.%m.%Y}': name, f'{d.day}. {MONATE[d.month - 1]} {d.year}': name, f'{d:%d}. {MONATE[d.month - 1]} {d.year}': name})
+        except ValueError:
+            try:
+                datetime.strptime(str(wert), '%Y-%m')
+            except ValueError:
+                fund('Fehler', ort, 'fristen', f'{name}: „{wert}“ ist kein Datum; "JJJJ-MM-TT" oder, wenn nur der Monat feststeht, "JJJJ-MM" in Anführungszeichen')
+        if not re.search(rf'frist "{re.escape(str(name))}"', alle):
+            fund('Hinweis', ort, 'fristen', f'Frist „{name}“ steht in keinem Text; verwenden mit {{{{% frist "{name}" %}}}} oder Zeile löschen')
+    for p, text in sorted(texte.items()):
+        rel = os.path.relpath(p, PROJEKT)
+        uebrig = []
+        for n, z in enumerate(text.splitlines(), 1):
+            if z.startswith('Stand'):   # „Stand der AGB: …“ ist ein festes Datum mit Absicht
+                continue
+            for wert, name in fest.items():
+                if wert in z:
+                    fund('Warnung', f'{rel}:{n}', 'fristen', f'„{wert}“ steht schon in data/konferenz.yaml (fristen: {name}); {{{{% frist "{name}" %}}}} schreiben')
+            uebrig += [m for m in DATUM_IM_TEXT.findall(z) if m not in fest]
+        if uebrig:
+            fund('Hinweis', rel, 'fristen', f'{len(uebrig)}× festes Datum im Text (z. B. „{uebrig[0]}“); wenn es eine Frist der Konferenz ist, '
+                 f'in data/konferenz.yaml unter fristen: eintragen und {{{{% frist "name" %}}}} schreiben')
 WOCHENTAGE = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag']
 
 
@@ -596,6 +639,7 @@ def pruefe_quellen(daten):
             fund('Hinweis', f'static/{rel}', 'unbenutzt', 'wird derzeit auf keiner Seite verwendet (erlaubt, z. B. für einen späteren Austausch)')
 
     pruefe_konferenz_felder(k)
+    pruefe_fristen(k)
 
     # Jobbörse: Platzhalter der Vorlage dürfen nicht veröffentlicht werden
     pj = f'{PROJEKT}/content/jobboerse.md'
@@ -612,9 +656,11 @@ def pruefe_quellen(daten):
 
     # Datumsangaben und Konferenzwoche
     try:
-        start, beginn, ende = (datetime.strptime(str(k[f]), '%Y-%m-%d') for f in ('shop_start', 'konferenz_beginn', 'konferenz_ende'))
+        start_genau = len(str(k.get('shop_start', ''))) != 7   # "JJJJ-MM": Tag des Ticketstarts steht noch nicht fest
+        start = datetime.strptime(str(k['shop_start']), '%Y-%m-%d' if start_genau else '%Y-%m')
+        beginn, ende = (datetime.strptime(str(k[f]), '%Y-%m-%d') for f in ('konferenz_beginn', 'konferenz_ende'))
     except (KeyError, ValueError) as fehler:
-        fund('Fehler', 'data/konferenz.yaml', 'daten', f'shop_start, konferenz_beginn, konferenz_ende als "JJJJ-MM-TT" angeben ({fehler})')
+        fund('Fehler', 'data/konferenz.yaml', 'daten', f'konferenz_beginn, konferenz_ende als "JJJJ-MM-TT" angeben, shop_start ebenso oder als "JJJJ-MM" ({fehler})')
         pruefe_konferenz_listen(k)
     else:
         if not start < beginn <= ende:
@@ -631,7 +677,10 @@ def pruefe_quellen(daten):
         pruefe_konferenz_listen(k, beginn, ende)
 
         # Werte aus data/konferenz.yaml, die in Texten noch fest stehen
-        fest = {f'{d:%d.%m.%Y}': n for d, n in ((start, 'shop_start_text'), (beginn, 'beginn_text'), (ende, 'ende_text'))}
+        if not start_genau and datetime.now() >= start:
+            fund('Warnung', zeile(f'{PROJEKT}/data/konferenz.yaml', 'shop_start:'), 'daten',
+                 f'shop_start: der {start:%m/%Y} hat begonnen, aber der Tag des Ticketstarts fehlt; bis er als "JJJJ-MM-TT" eingetragen ist, zeigt die Website keinen Ticketshop')
+        fest = {f'{d:%d.%m.%Y}': n for d, n in ((start, 'shop_start_text'), (beginn, 'beginn_text'), (ende, 'ende_text')) if d is not start or start_genau}
         # nur Links, die sich jedes Jahr ändern (mit Jahreszahl); Vereinskanäle u. Ä. dürfen auch im Text stehen
         fest.update({w: f'links.{n}' for n, w in (k.get('links') or {}).items()
                      if isinstance(w, str) and w.startswith('http') and str(beginn.year) in w})
@@ -739,7 +788,7 @@ def pruefe_html(ziel, port, pfad):
             fund('Fehler', u, 'sprunglink', 'Link „Zum Inhalt“ oder id="inhalt" fehlt (layouts/_default/baseof.html); nötig für Tastatur und Screenreader')
         adressen = re.findall(r'<a\b[^>]*>\s*((?:https?://|www\.)[^<]*)</a>', haupt)
         if adressen:   # Hinweis, weil eine ausgeschriebene Adresse manchmal gewollt ist (z. B. Streitschlichtung in den AGB)
-            fund('Hinweis', u, 'linktext', f'{len(adressen)}× Adresse als Linktext (z. B. „{html.unescape(adressen[0])[:50]}“); Screenreader lesen sie Zeichen für Zeichen. Besser sprechend: [Speisekarte des Cafés](https://…)')
+            fund('Hinweis', u, 'linktext', f'{len(adressen)}× Adresse als Linktext (z. B. „{html.unescape(adressen[0])[:50]}“); Screenreader lesen sie Zeichen für Zeichen. Besser sprechend: [Name der Seite](https://…)')
     for text, orte in beschreibungen.items():
         if len(orte) > 1:
             fund('Warnung', orte[0], 'suchmaschine', f'gleiche Seitenbeschreibung auf {len(orte)} Seiten: {", ".join(orte[1:4])}; jede Seite braucht ihre eigene')

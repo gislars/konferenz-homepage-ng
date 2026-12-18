@@ -1,9 +1,12 @@
 <!doctype html>
-{{- /* Phase zum Zeitpunkt des Baus (vor dem Verkauf, Shop offen, nach der Konferenz). Ohne JavaScript bleibt sie stehen;
-	sonst setzt das Script in kopf.html die Phase des heutigen Tages (ADR 0006). */ -}}
+{{- /* Phase zum Zeitpunkt des Baus: vor (vor dem Verkauf), shop (Verkauf bis zum Tag vor der Konferenz),
+	woche (Konferenzwoche), nach (nach der Konferenz). Ohne JavaScript bleibt sie stehen;
+	sonst setzt das Script in kopf.html die Phase des heutigen Tages (ADR 0006, 0023). */ -}}
 {{- $k := partialCached "konferenz.html" "k" -}}
 {{- $heute := now.Format "2006-01-02" -}}
-{{- $phase := cond (lt $heute $k.shop_start) "vor" (cond (le $heute $k.konferenz_ende) "shop" "nach") }}
+{{- /* Steht beim Ticketstart nur der Monat fest ("JJJJ-MM"), bleibt es bei „vor“, bis der Tag eingetragen ist. */ -}}
+{{- $vor := or (eq (len $k.shop_start) 7) (lt $heute $k.shop_start) -}}
+{{- $phase := cond $vor "vor" (cond (lt $heute $k.konferenz_beginn) "shop" (cond (le $heute $k.konferenz_ende) "woche" "nach")) }}
 <html lang="de" data-phase="{{ $phase }}">
 <head>
 	{{ partial "kopf.html" . }}

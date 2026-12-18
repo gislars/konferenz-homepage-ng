@@ -15,9 +15,9 @@ Im Neuenheimer Feld 289\
 <iframe loading="lazy" allow="geolocation" allowfullscreen="" src="https://umap.openstreetmap.de/en/map/fossgis-2027_136954?scaleControl=false&amp;miniMap=false&amp;scrollWheelZoom=false&amp;zoomControl=true&amp;editMode=disabled&amp;moreControl=true&amp;searchControl=null&amp;tilelayersControl=null&amp;embedControl=null&amp;datalayersControl=true&amp;onLoadPanel=none&amp;captionBar=false&amp;captionMenus=true" title="Karte mit den Konferenzorten"></iframe>
 </div>
 
-[See full screen](https://umap.openstreetmap.de/en/map/fossgis-2027_136954?scaleControl=false&miniMap=false&scrollWheelZoom=true&zoomControl=true&editMode=disabled&moreControl=true&searchControl=null&tilelayersControl=null&embedControl=null&datalayersControl=true&onLoadPanel=none&captionBar=false&captionMenus=true)
+[Karte in voller Größe öffnen](https://umap.openstreetmap.de/en/map/fossgis-2027_136954?scaleControl=false&miniMap=false&scrollWheelZoom=true&zoomControl=true&editMode=disabled&moreControl=true&searchControl=null&tilelayersControl=null&embedControl=null&datalayersControl=true&onLoadPanel=none&captionBar=false&captionMenus=true)
 
-Die Konferenz findet hauptsächlich im audiMAX der Uni Heidelberg statt. Die Workshops und der OSM-Samstag sowie Community Spring im Mathematikum (205). Die Räumlichkeiten sind weitestgehend barrierefrei zugänglich. Für Fragen zum Erreichen der Räume, zögern Sie nicht das Konferenz-Team anzusprechen.
+Die Konferenz findet hauptsächlich im audiMAX der Uni Heidelberg statt. Die Workshops, der OSM-Samstag und der Community Sprint finden im Mathematikon (205) statt. Die Räumlichkeiten sind weitestgehend barrierefrei zugänglich. Bei Fragen zum Erreichen der Räume zögern Sie nicht, das Konferenz-Team anzusprechen.
 
 ### Anreise {#Anreise}
 

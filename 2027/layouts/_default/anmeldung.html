@@ -11,8 +11,8 @@
 			<div><dt>Wo</dt><dd class="kern">{{ $k.ort.name }} oder online</dd><dd>{{ with $k.ort.detail }}{{ . | markdownify }} {{ end }}(<a href="{{ (site.GetPage "standort").RelPermalink }}">Anfahrt</a>)</dd></div>
 			<div><dt>Preise</dt><dd class="kern">{{ if $k.vor_ort_ausgebucht }}vor Ort ausgebucht{{ else }}{{ $regulaer.vor_ort }} vor Ort{{ end }}, {{ $regulaer.online }} online</dd><dd>{{ with $ermaessigt.name }}ermäßigt {{ $ermaessigt.vor_ort }} bzw. {{ $ermaessigt.online }}, {{ end }}<a href="#Kostenfrei">kostenfrei für Beitragende</a></dd></div>
 		</dl>
-		<div class="nur-phase" data-phase="vor"><p class="eckdaten__status">Der Ticketverkauf startet am <b>{{ $k.shop_start_text }}</b>.</p></div>
-		<div class="nur-phase" data-phase="shop"><p class="eckdaten__status"><a class="knopf" href="#Anmeldeformular">Zum Ticketshop</a></p></div>
+		<div class="nur-phase" data-phase="vor"><p class="eckdaten__status">Ticketverkauf ab <b>{{ $k.shop_start_text }}</b>.</p></div>
+		<div class="nur-phase" data-phase="shop woche"><p class="eckdaten__status"><a class="knopf" href="#Anmeldeformular">Zum Ticketshop</a></p></div>
 		<div class="nur-phase" data-phase="nach"><p class="eckdaten__status">Die FOSSGIS-Konferenz {{ $k.jahr }} hat stattgefunden, der Ticketshop ist geschlossen. <a href="{{ $k.links.videos }}">Vortragsaufzeichnungen ansehen</a></p></div>
 		<ol class="wegweiser" aria-label="In drei Schritten zum Ticket">
 			<li><a href="#Tickets"><b>Ticket aussuchen</b></a><span>vor Ort oder online</span></li>

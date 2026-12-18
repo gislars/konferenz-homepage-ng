@@ -1,6 +1,6 @@
 # 0006: Zeitabhängige Teile im Browser umschalten
 
-- **Status:** angenommen
+- **Status:** angenommen, ergänzt durch [0023](0023-phase-konferenzwoche.md) (Phase `woche`)
 - **Datum:** vor 2026-12-18, nachgetragen am 2026-12-18
 
 ## Kontext

@@ -1,0 +1,23 @@
+{{- /*
+	Eine Frist oder ein Termin aus data/konferenz.yaml im Fließtext (ADR 0024).
+	{{% frist "cfp_ende" %}} → „1. November JJJJ“; bei "JJJJ-MM" nur Monat und Jahr („Januar JJJJ“).
+	{{% frist "name" "am" %}} → „am 1. November JJJJ“ oder, solange nur der Monat feststeht, „im Januar JJJJ“;
+	"Am" am Satzanfang ergibt „Am …“ bzw. „Im …“. So passt der Satz vor und nach dem Festlegen des Tages.
+	Namen: alle unter fristen:, außerdem shop_start, konferenz_beginn und konferenz_ende.
+*/ -}}
+{{- $k := hugo.Data.konferenz -}}
+{{- $name := .Get 0 -}}
+{{- $form := .Get 1 | default "" -}}
+{{- if not (in (slice "" "am" "Am") $form) }}{{ errorf "{{%% frist %q %q %%}} in %s: als zweite Angabe geht nur \"am\" oder \"Am\"" $name $form .Position }}{{ end -}}
+{{- $wert := "" -}}
+{{- if and $k.fristen (isset $k.fristen $name) }}{{ $wert = index $k.fristen $name -}}
+{{- else if in (slice "shop_start" "konferenz_beginn" "konferenz_ende") $name }}{{ $wert = index $k $name -}}
+{{- else }}{{ errorf "{{%% frist %q %%}} in %s: diese Frist gibt es nicht; in data/konferenz.yaml unter fristen: eintragen" $name .Position }}{{ end -}}
+{{- $wert = string $wert -}}
+{{- $monat := eq (len $wert) 7 -}}
+{{- with $form }}{{ if $monat }}{{ cond (eq . "Am") "Im" "im" }}{{ else }}{{ . }}{{ end }} {{ end -}}
+{{- if $monat -}}
+	{{- time.AsTime (printf "%s-01" $wert) | time.Format "January 2006" -}}
+{{- else if $wert -}}
+	{{- time.AsTime $wert | time.Format "2. January 2006" -}}
+{{- end -}}

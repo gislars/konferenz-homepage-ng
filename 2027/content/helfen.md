@@ -70,7 +70,7 @@ Der Abbau startet nach dem Sektempfang am Freitag.
 ### Wo kannst Du bei der Vorbereitung und Organisation der Konferenz unterstützen?
 
 {{< frage "Programmkomitee" >}}
-Call for Participation formulieren, Einreichungen reviewen, Programm gestalten, bei Umsetzung des Programms unterstützen. Bei Interesse bitte bis Ende Juli 2026 an [E-Mail an das Programmkomitee](mailto:programm@fossgis.de?subject=Fragen_zum_PKO). Das Programmkomitee FOSSGIS 2027 trifft sich Ende August 2026 in einem [Online-Treffen](https://fossgis.de/aktivit%C3%A4ten/termine/).
+Call for Participation formulieren, Einreichungen reviewen, Programm gestalten, bei Umsetzung des Programms unterstützen. Bei Interesse bitte bis {{% frist "programmkomitee_melden" %}} an [E-Mail an das Programmkomitee](mailto:programm@fossgis.de?subject=Fragen_zum_PKO). Das Programmkomitee FOSSGIS 2027 trifft sich {{% frist "programmkomitee_treffen" "am" %}} in einem [Online-Treffen](https://fossgis.de/aktivit%C3%A4ten/termine/).
 {{< /frage >}}
 
 {{< frage "Presse- und Öffentlichkeitsarbeit" >}}
@@ -99,7 +99,7 @@ Programm als gedruckte Ausgabe im Format A6 für die TN sowie Tagungsband im For
 {{< /frage >}}
 
 {{< frage "Teilnehmer:innenbetreuung/ Welcome Desk" >}}
-Im Arbeitspaket Teilnehmer:innenbetreuung stecken mehrere Aufgaben. Die Informationen zur Konferenz im Vorfeld so aufbereiten, dass es für die TN übersichtlich und nachvollziehbar ist (Website, TN-Mail). Welcome Desk organisieren ist in erster Linie eine Aufgabe des lokalen Teams. Einen Code of Conduct zu formulieren, steht schon lange auf der Agenda (Beispiel: https://2021.foss4g.org/about/coc.html).
+Im Arbeitspaket Teilnehmer:innenbetreuung stecken mehrere Aufgaben. Die Informationen zur Konferenz im Vorfeld so aufbereiten, dass es für die TN übersichtlich und nachvollziehbar ist (Website, TN-Mail). Welcome Desk organisieren ist in erster Linie eine Aufgabe des lokalen Teams. Einen Code of Conduct zu formulieren, steht schon lange auf der Agenda (Beispiel: [Code of Conduct der FOSS4G 2021](https://2021.foss4g.org/about/coc.html)).
 {{< /frage >}}
 
 {{< frage "Statistik und Teilnehmer:innenbefragung" >}}
@@ -114,4 +114,4 @@ Bei Interesse mitzumachen oder Fragen, freuen wir uns über eine [E-Mail](mailto
 
 Zusätzlich zu den vorbereitenden Aufgaben, gibt es verschiedene Helfer:innenaufgaben, die während der Konferenz zu erledigen sind, siehe [Helfen vor Ort](#HelfenvorOrt). Die Schichten werden über das Helfer:innensystem gemanagt.
 
-Im Wikihandbuch ist die Organisation der Konferenz einmal komplett beschrieben: <https://www.fossgis.de/wiki/Handbuch>. Das Konferenzteam organisiert sich über ein internes Ticketsystem sowie regelmäßige Abstimmungstreffen.
+Im [Handbuch im FOSSGIS-Wiki](https://www.fossgis.de/wiki/Handbuch) ist die Organisation der Konferenz einmal komplett beschrieben. Das Konferenzteam organisiert sich über ein internes Ticketsystem sowie regelmäßige Abstimmungstreffen.

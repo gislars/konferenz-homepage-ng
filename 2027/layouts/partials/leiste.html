@@ -48,6 +48,10 @@
 			<p class="status__kopf">Ticketshop offen</p>
 			<a class="knopf" href="{{ (site.GetPage "anmeldung").RelPermalink }}#Anmeldeformular">Jetzt anmelden</a>
 		</div>
+		<div class="nur-phase" data-phase="woche">
+			<p class="status__kopf">Die Konferenz läuft</p>
+			<a class="knopf" href="{{ $k.links.fahrplan }}">Zum Fahrplan</a>
+		</div>
 		<div class="nur-phase" data-phase="nach">
 			<p class="status__kopf">Die Konferenz hat stattgefunden</p>
 			<a class="knopf" href="{{ $k.links.videos }}">Vorträge ansehen</a>

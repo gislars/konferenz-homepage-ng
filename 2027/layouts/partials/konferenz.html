@@ -2,7 +2,7 @@
 	Eckdaten aus data/konferenz.yaml plus daraus berechnete Werte, damit nichts doppelt gepflegt wird.
 	Aufruf in Vorlagen: {{ $k := partialCached "konferenz.html" "k" }}
 	Berechnet: jahr, datum („9.–13. März JJJJ“), beginn_text, ende_text („TT.MM.JJJJ“), ende_kurz („TT.MM.“),
-	shop_start_text („Donnerstag, 07.01.2027“), ende_wochentag („Samstag“), woche[].tag/.datum,
+	shop_start_text („Donnerstag, 07.01.2027“; steht nur der Monat fest: „Januar JJJJ“), ende_wochentag („Samstag“), woche[].tag/.datum,
 	woche_text („Di Workshops, Mi–Fr Konferenz, Sa OSM-Samstag“), haupttage_text („Mittwoch bis Freitag“, aus haupt: true),
 	regulaer, ermaessigt (Ticket mit art: regulaer bzw. ermaessigt), preis_vor_ort (Preis des regulären Tickets),
 	tickets (mit vor_ort „0–385 €“ bei vor_ort_frei_waehlbar), links.fahrplan, links.pretix_css,
@@ -11,7 +11,8 @@
 {{- $k := hugo.Data.konferenz -}}
 {{- $beginn := time.AsTime $k.konferenz_beginn -}}
 {{- $ende := time.AsTime $k.konferenz_ende -}}
-{{- $start := time.AsTime $k.shop_start -}}
+{{- $start_genau := ne (len $k.shop_start) 7 -}}
+{{- $start := time.AsTime (cond $start_genau $k.shop_start (printf "%s-01" $k.shop_start)) -}}
 {{- $datum := "" -}}
 {{- if eq $beginn.Month $ende.Month -}}
 	{{- $datum = printf "%d.–%s" $beginn.Day ($ende | time.Format "2. January 2006") -}}
@@ -65,7 +66,7 @@
 	"beginn_text" ($beginn | time.Format "02.01.2006")
 	"ende_text" ($ende | time.Format "02.01.2006")
 	"ende_kurz" ($ende | time.Format "02.01.")
-	"shop_start_text" ($start | time.Format "Monday, 02.01.2006")
+	"shop_start_text" (cond $start_genau ($start | time.Format "Monday, 02.01.2006") ($start | time.Format "January 2006"))
 	"ende_wochentag" ($ende | time.Format "Monday")
 	"regulaer" $regulaer
 	"ermaessigt" $ermaessigt

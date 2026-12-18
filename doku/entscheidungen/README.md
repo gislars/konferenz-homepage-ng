@@ -6,7 +6,7 @@ Die Entscheidungen gelten für alle Jahrgänge (`2027`, `2028`, …), solange ke
 
 ## Eine Entscheidung festhalten
 
-1. `0000-vorlage.md` kopieren, nächste freie Nummer vergeben, Titel klein mit Bindestrichen: `0023-titel-der-entscheidung.md`.
+1. `0000-vorlage.md` kopieren, nächste freie Nummer vergeben, Titel klein mit Bindestrichen: `0026-titel-der-entscheidung.md`.
 2. Kontext, Möglichkeiten, Entscheidung und Folgen kurz ausfüllen. Ist noch nichts entschieden, Status `vorgeschlagen`.
 3. In die Liste unten eintragen.
 
@@ -21,7 +21,7 @@ Eine angenommene Entscheidung wird nicht umgeschrieben. Ändert sich etwas, ents
 | [0003](0003-ein-ordner-pro-jahrgang.md) | Ein Ordner pro Jahrgang | angenommen |
 | [0004](0004-eckdaten-nur-an-einer-stelle.md) | Eckdaten nur an einer Stelle | angenommen |
 | [0005](0005-eine-datei-pro-sponsor.md) | Eine Datei pro Sponsor mit vorausgefüllten Feldern | angenommen |
-| [0006](0006-zeitabhaengiges-im-browser.md) | Zeitabhängige Teile im Browser umschalten | angenommen |
+| [0006](0006-zeitabhaengiges-im-browser.md) | Zeitabhängige Teile im Browser umschalten | angenommen, ergänzt durch 0023 |
 | [0007](0007-entwuerfe-und-verborgene-eintraege.md) | Entwürfe und nicht gezeigte Einträge | angenommen |
 | [0008](0008-automatik-schlaegt-vor.md) | Automatik schlägt vor, freigeschaltet wird von Hand | angenommen |
 | [0009](0009-regeln-als-pruefung.md) | Regeln werden von `make pruefen` durchgesetzt | angenommen |
@@ -38,3 +38,6 @@ Eine angenommene Entscheidung wird nicht umgeschrieben. Ändert sich etwas, ents
 | [0020](0020-menue-in-allen-phasen-gleich.md) | Das Menü sieht in allen Phasen gleich aus | angenommen |
 | [0021](0021-folgen-aus-dem-layout-review.md) | Sofort-Änderungen aus dem Layout-Review | angenommen |
 | [0022](0022-links-ohne-neuen-tab.md) | Links öffnen keinen neuen Tab | angenommen |
+| [0023](0023-phase-konferenzwoche.md) | Eigene Phase für die Konferenzwoche | angenommen |
+| [0024](0024-fristen-als-daten.md) | Fristen als Daten in konferenz.yaml | angenommen |
+| [0025](0025-menue-und-raeume-bleiben.md) | Menübenennung bleibt, Räume vorerst nicht als Daten | angenommen |

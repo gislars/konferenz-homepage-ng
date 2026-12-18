@@ -1,4 +1,8 @@
-{{- /* Zeigt den Inhalt nur in einer Phase: vor, shop oder nach. Aufruf: {{% phase "shop" %}} … {{% /phase %}} */ -}}
-<div class="nur-phase" data-phase="{{ .Get 0 }}">
+{{- /* Zeigt den Inhalt nur in bestimmten Phasen: vor, shop, woche, nach (ADR 0006, 0023).
+	Aufruf: {{% phase "shop" %}} … {{% /phase %}}, für mehrere Phasen {{% phase "shop" "woche" %}} … {{% /phase %}} */ -}}
+{{- $erlaubt := slice "vor" "shop" "woche" "nach" -}}
+{{- if not .Params }}{{ errorf "{{%% phase %%}} in %s: Phase fehlt; so schreiben: {{%% phase \"shop\" %%}}" .Position }}{{ end -}}
+{{- range .Params }}{{ if not (in $erlaubt .) }}{{ errorf "{{%% phase %q %%}} in %s: diese Phase gibt es nicht; erlaubt sind vor, shop, woche, nach" . $.Position }}{{ end }}{{ end -}}
+<div class="nur-phase" data-phase="{{ delimit .Params " " }}">
 {{ .Inner }}
 </div>

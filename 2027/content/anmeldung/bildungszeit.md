@@ -29,7 +29,7 @@ Den inhaltlichen Ablaufplan finden Sie im [Programm](/programm/). Für die notwe
 
 Nach dem Bildungsurlaub: Sie laden sich Ihre Teilnahmebescheingung, welche wir Ihnen in Ihrer Bestellung zur Verfügung stellen herunter und geben diese bei Ihrem Arbeitgeber ab.
 
-Für einige Länder gibt es Vordrucke für die Beantragung und Abrechnung beim Arbeitgeber. Hierzu informieren Sie sich bitte unter <https://www.bildungsurlaub.de/>.
+Für einige Länder gibt es Vordrucke für die Beantragung und Abrechnung beim Arbeitgeber. Hierzu informieren Sie sich bitte auf [bildungsurlaub.de](https://www.bildungsurlaub.de/).
 
 ### Anerkennung {#Anerkennung}
 

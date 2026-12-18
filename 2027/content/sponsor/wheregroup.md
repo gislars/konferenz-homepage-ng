@@ -70,7 +70,7 @@ Die **WhereGroup** berät und begleitet bei der Planung, Migration und Einführu
 
 **Auf dem Laufenden bleiben:**
 
-- Einblicke in unsere Arbeit im Blog: <https://wheregroup.com/blog/>
-- WhereGroup-Newsletter abonnieren: <https://wheregroup.com/unternehmen/newsletter/>
+- Einblicke in unsere Arbeit im [Blog der WhereGroup](https://wheregroup.com/blog/)
+- [WhereGroup-Newsletter abonnieren](https://wheregroup.com/unternehmen/newsletter/)
 
 Außerdem bietet das Schulungsinstitut der **WhereGroup** - die **FOSS Academy** - praxisorientierte Schulungen zum Thema „GIS mit Open-Source-Software“ an.

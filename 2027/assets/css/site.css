@@ -37,12 +37,15 @@ img { max-width: 100%; height: auto; }
 .foto-nachweis { font-size: var(--text-xs); color: var(--surface); background: var(--overlay); padding: 1px 6px; }
 
 .nur-phase { display: none; }
-html[data-phase="vor"] .nur-phase[data-phase="vor"],
-html[data-phase="shop"] .nur-phase[data-phase="shop"],
-html[data-phase="nach"] .nur-phase[data-phase="nach"] { display: block; }
-html[data-phase="vor"] span.nur-phase[data-phase="vor"],
-html[data-phase="shop"] span.nur-phase[data-phase="shop"],
-html[data-phase="nach"] span.nur-phase[data-phase="nach"] { display: inline; }
+/* data-phase eines Blocks kann mehrere Phasen nennen: data-phase="shop woche" */
+html[data-phase="vor"] .nur-phase[data-phase~="vor"],
+html[data-phase="shop"] .nur-phase[data-phase~="shop"],
+html[data-phase="woche"] .nur-phase[data-phase~="woche"],
+html[data-phase="nach"] .nur-phase[data-phase~="nach"] { display: block; }
+html[data-phase="vor"] span.nur-phase[data-phase~="vor"],
+html[data-phase="shop"] span.nur-phase[data-phase~="shop"],
+html[data-phase="woche"] span.nur-phase[data-phase~="woche"],
+html[data-phase="nach"] span.nur-phase[data-phase~="nach"] { display: inline; }
 
 
 .sprunglink { position: absolute; left: -9999px; top: var(--space-2); z-index: 10; background: var(--surface); color: var(--ink); padding: var(--space-2) var(--space-3); font-weight: 700; }

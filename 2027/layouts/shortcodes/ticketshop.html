@@ -1,4 +1,4 @@
-{{- /* pretix-Ticketshop. Steht in der Anmeldeseite innerhalb von {{% phase "shop" %}}. */ -}}
+{{- /* pretix-Ticketshop. Steht in der Anmeldeseite innerhalb von {{% phase "shop" "woche" %}}. */ -}}
 {{- $shop := (partialCached "konferenz.html" "k").links.shop -}}
 <div id="shop">
 	<pretix-widget event="{{ $shop }}"></pretix-widget>

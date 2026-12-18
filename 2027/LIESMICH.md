@@ -32,7 +32,7 @@ Namen von Vortragenden, Team und Sponsoren dürfen **auf der Website** stehen (I
 make vorschau
 ```
 
-Die Seiten liegen dann unter http://localhost:1313/2027/ und aktualisieren sich beim Speichern. Welche Hinweise erscheinen, hängt vom heutigen Datum ab: vor dem Ticketverkauf (bis 6. Januar 2027), Shop offen (7. Januar bis 13. März 2027) oder nach der Konferenz. Zum Testen lässt sich der Zeitpunkt an die Adresse anhängen: `?phase=vor`, `?phase=shop` oder `?phase=nach`, zum Beispiel http://localhost:1313/2027/anmeldung/?phase=shop.
+Die Seiten liegen dann unter http://localhost:1313/2027/ und aktualisieren sich beim Speichern. Welche Hinweise erscheinen, hängt vom heutigen Datum ab. Es gibt vier Phasen: `vor` (vor `shop_start`), `shop` (Ticketverkauf bis zum Tag vor der Konferenz), `woche` (von `konferenz_beginn` bis `konferenz_ende`) und `nach`. Zum Testen lässt sich die Phase an die Adresse anhängen: `?phase=vor`, `?phase=shop`, `?phase=woche` oder `?phase=nach`, zum Beispiel http://localhost:1313/2027/anmeldung/?phase=shop.
 
 ## Prüfen
 
@@ -64,6 +64,7 @@ Auf GitHub läuft dieselbe Prüfung bei jedem Pull Request (`.github/workflows/w
 |---|---|---|
 | Datum, Ort, Preise, Ticketstart, Links ändern | `data/konferenz.yaml` | Kommentare in der Datei erklären die Felder; jede Angabe steht nur dort |
 | ein Datum, einen Preis oder Link aus `konferenz.yaml` im Text nennen | `content/<seite>.md` | `{{% wert "datum" %}}`, siehe unten |
+| eine Frist ändern (Call for Papers, Tagungsband, Drucksachen …) | `data/konferenz.yaml`, Liste `fristen` | im Text steht `{{% frist "name" %}}`, siehe „Fristen“ |
 | einen Text ändern | `content/<seite>.md` | normales Markdown |
 | eine neue Seite anlegen | `content/<name>.md` oder `content/<bereich>/<name>.md` | Kopf mit `title`, `description`, `nav`, siehe unten |
 | einen Menüpunkt hinzufügen oder entfernen | `data/konferenz.yaml`, Liste `menue` | `seite:` ist der Dateiname ohne `.md` |
@@ -142,7 +143,7 @@ Damit ein Datum, ein Preis oder ein Link nur an einer Stelle steht, schreibt man
 |---|---|
 | `{{% wert "datum" %}}` | 9.–13. März 2027 |
 | `{{% wert "beginn_text" %}}`, `{{% wert "ende_text" %}}` | 09.03.2027, 13.03.2027 |
-| `{{% wert "shop_start_text" %}}` | Donnerstag, 07.01.2027 |
+| `{{% wert "shop_start_text" %}}` | Donnerstag, 07.01.2027 (steht nur der Monat fest: Januar 2027; im Text mit „ab“ davor) |
 | `{{% wert "haupttage_text" %}}` | Mittwoch bis Freitag (die Tage mit `haupt: true` in `woche`) |
 | `{{% wert "ende_wochentag" %}}`, `{{% wert "ende_kurz" %}}` | Samstag, 13.03. |
 | `{{% wert "woche_text" %}}` | Di Workshops, Mi–Fr Konferenz, Sa OSM-Samstag |
@@ -152,6 +153,34 @@ Damit ein Datum, ein Preis oder ein Link nur an einer Stelle steht, schreibt man
 | `[Ticketshop]({{% wert "links.shop" %}})` | Link auf den Ticketshop; ebenso `links.pretalx`, `links.fahrplan`, `links.sponsoring_pdf` … |
 
 Ein falscher Name bricht den Bau mit einer Meldung ab. `make pruefen` meldet Stellen, an denen ein solcher Wert noch fest im Text steht.
+
+### Fristen
+
+Termine rund um die Konferenz (Call for Papers, Voting, Tagungsband, Drucksachen, Infos an Teilnehmende …) stehen in `data/konferenz.yaml` unter `fristen:`, je Zeile ein Name und ein Datum:
+
+```yaml
+fristen:
+  cfp_ende: "2026-11-01"     # Call for Participation schließt
+  programm: "2027-01"        # nur der Monat steht fest
+```
+
+Im Text schreibt man `{{% frist "cfp_ende" %}}`, das ergibt „1. November 2026“; bei einem Monat ergibt es „Januar 2027“. Auch `shop_start`, `konferenz_beginn` und `konferenz_ende` gehen so.
+
+**Erst der Monat, später der Tag:** Zu Beginn der Planung steht oft nur der Monat fest. Dann `"2027-01"` eintragen und, sobald der Tag feststeht, `"2027-01-12"`. Den Satz im Text so schreiben, dass er für beides passt:
+
+| im Text | nur Monat | mit Tag |
+|---|---|---|
+| `ab {{% frist "helfen_infos" %}}` | ab Januar 2027 | ab 12. Januar 2027 |
+| `bis {{% frist "cfp_ende" %}}` | bis November 2026 | bis 1. November 2026 |
+| `{{% frist "infos_teilnehmende" "am" %}}` | im März 2027 | am 4. März 2027 |
+| `{{% frist "infos_teilnehmende" "Am" %}}` (Satzanfang) | Im März 2027 | Am 4. März 2027 |
+
+Nicht passend sind feste Wörter wie „Anfang“ oder „Ende“ vor der Frist, weil sie mit einem Tag falsch klingen.
+
+- **Ticketstart:** `shop_start` darf anfangs auch nur der Monat sein. Die Website zeigt dann „Ticketverkauf ab Januar 2027“ und schaltet den Ticketshop erst ein, wenn der Tag eingetragen ist. `make pruefen` warnt, wenn der Monat begonnen hat und der Tag noch fehlt.
+- **Frist ändern:** nur das Datum in `data/konferenz.yaml`. Alle Stellen im Text ändern sich mit.
+- **Neue Frist:** eine Zeile mit eigenem Namen ergänzen (Kleinbuchstaben und `_`) und im Text verwenden.
+- `make pruefen` meldet ein falsches Datumsformat, ein Datum, das noch fest im Text steht, und Fristen, die kein Text verwendet.
 
 ### FAQ ändern
 
@@ -184,7 +213,7 @@ Jeder Eintrag braucht eine eigene Zeile `{{< /frage >}}`. Die Adresse zum Verlin
 
 ### Anmeldeseite ändern
 
-Der Text steht in `content/anmeldung/_index.md`. Preise, Leistungen und Extras stehen in `data/konferenz.yaml` (`tickets`, `leistungen`, `extras`) und erscheinen über `{{< preise >}}` und `{{< extras >}}` im Text. Was nur vor dem Verkauf, während des Verkaufs oder nach der Konferenz sichtbar sein soll, steht zwischen `{{% phase "vor" %}}` (oder `"shop"`, `"nach"`) und `{{% /phase %}}`. Ist vor Ort ausgebucht, `vor_ort_ausgebucht: true` setzen.
+Der Text steht in `content/anmeldung/_index.md`. Preise, Leistungen und Extras stehen in `data/konferenz.yaml` (`tickets`, `leistungen`, `extras`) und erscheinen über `{{< preise >}}` und `{{< extras >}}` im Text. Was nur vor dem Verkauf, während des Verkaufs, in der Konferenzwoche oder nach der Konferenz sichtbar sein soll, steht zwischen `{{% phase "vor" %}}` (oder `"shop"`, `"woche"`, `"nach"`) und `{{% /phase %}}`. Für mehrere Phasen alle nennen: `{{% phase "shop" "woche" %}}` (so steht der Ticketshop da, damit er auch während der Konferenz erreichbar bleibt). Ist vor Ort ausgebucht, `vor_ort_ausgebucht: true` setzen.
 
 
 Worauf man in `data/konferenz.yaml` achten muss (die Kommentare in der Datei erklären jedes Feld, `make pruefen` meldet Fehler mit Zeilennummer):
@@ -340,7 +369,7 @@ Der alte Jahrgang bleibt, wie er ist. Der neue entsteht als Kopie:
 
 1. `cp -r 2027 2028` (ohne `public/` und `resources/`), danach nur noch in `2028` arbeiten.
 2. `hugo.toml`: in `baseURL` die Jahreszahl ändern.
-3. `data/konferenz.yaml` von oben nach unten durchgehen: Ort, Adresse, Logo, Foto, Ticketstart, Konferenzbeginn und -ende, Beschreibung, Woche, Preise, Extras, Menü, alle Links (pretix, pretalx, Videos, Sponsoring-PDF), Veranstalter. Jahr und Datumstexte rechnet die Website selbst aus. Feste Adressen, die sich selten ändern (Impressum, Liste aller Konferenzen, Skript des Ticketshops), stehen unter `[params]` in `hugo.toml`.
+3. `data/konferenz.yaml` von oben nach unten durchgehen: Ort, Adresse, Logo, Foto, Ticketstart, Konferenzbeginn und -ende, Fristen, Beschreibung, Woche, Preise, Extras, Menü, alle Links (pretix, pretalx, Videos, Sponsoring-PDF), Veranstalter. Jahr und Datumstexte rechnet die Website selbst aus. Feste Adressen, die sich selten ändern (Impressum, Liste aller Konferenzen, Skript des Ticketshops), stehen unter `[params]` in `hugo.toml`.
 4. `data/rahmenprogramm.yaml` und `data/team.yaml` neu füllen.
 5. `content/sponsor/` und `static/img/s/` leeren und neu befüllen (je Sponsor eine Datei).
 6. Texte in `content/` überarbeiten. `make pruefen` zeigt unter `vorjahr`, in welchen Dateien noch das alte Jahr steht, und meldet, wenn Ordner, `baseURL` und Datumsangaben nicht zusammenpassen.

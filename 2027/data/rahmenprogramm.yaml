@@ -26,7 +26,7 @@
   zeitangabe: "ab 18:30 Uhr"
   text: |
     Am Abend vor der FOSSGIS-Konferenz besteht die Möglichkeit bei einem gemeinsamen Abendessen alte Gesichter wiederzusehen und neue Bekanntschaften zu machen. Alle schon angereisten Konferenzteilnehmenden sind willkommen im [Café Extrablatt Heidelberg](https://www.openstreetmap.org/node/1537481833), Hauptstraße 53, 69117 Heidelberg-Altstadt. Jeder bezahlt seine Rechnung selbst.\
-    Speisekarte: [https://cafe-extrablatt.de/Speisekarte](https://cafe-extrablatt.de/fileadmin/pdf/Speisekarten/Cafe-Extrablatt-Heidelberg-Speisekarte-Web.pdf?1780560283)
+    [Speisekarte des Cafés (PDF)](https://cafe-extrablatt.de/fileadmin/pdf/Speisekarten/Cafe-Extrablatt-Heidelberg-Speisekarte-Web.pdf?1780560283)
 
 - titel: "Exkursion – Karten, Menschen und Wandel in Heidelberg"
   anker: karten-menschen-wandel
@@ -34,7 +34,7 @@
   exkursion:
     treffpunkt: "Brückenstraße 26, 69120 Heidelberg"
     betreuung: "Lisa"
-    dauer: "xx Minuten"
+    dauer: ""  # Dauer noch offen, bei der Orga erfragen
     anmeldung: "Anmeldung erforderlich, Schutzgebühr: 5 EUR"
   kurz: "Die Tour folgt der Geschichte der Heidelberger Mapping-Community und ihrer Rolle in der OSM-Forschung …"
   text: |

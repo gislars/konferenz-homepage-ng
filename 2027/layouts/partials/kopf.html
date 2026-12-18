@@ -6,13 +6,14 @@
 <script>
 (function () {
 	var start = {{ (partialCached "konferenz.html" "k").shop_start | jsonify | safeJS }};
+	var beginn = {{ (partialCached "konferenz.html" "k").konferenz_beginn | jsonify | safeJS }};
 	var ende = {{ (partialCached "konferenz.html" "k").konferenz_ende | jsonify | safeJS }};
 	var q = new URLSearchParams(location.search).get("phase");
-	var phase = (q === "vor" || q === "shop" || q === "nach") ? q : "";
+	var phase = (q === "vor" || q === "shop" || q === "woche" || q === "nach") ? q : "";
 	if (!phase) {
 		var d = new Date();
 		var heute = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-		phase = heute < start ? "vor" : (heute <= ende ? "shop" : "nach");
+		phase = (start.length === 7 || heute < start) ? "vor" : (heute < beginn ? "shop" : (heute <= ende ? "woche" : "nach"));  // nur Monat bekannt: noch kein Verkauf
 	}
 	document.documentElement.dataset.phase = phase;
 })();
