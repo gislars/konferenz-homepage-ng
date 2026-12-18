@@ -21,7 +21,7 @@ Keine persönlichen Daten eintragen (siehe Regel in `LIESMICH.md`).
 
 ## Apps-Seite (`content/programm/apps.md`)
 
-- [ ] **Sichtbarkeit:** Die Seite ist nur aus der FAQ verlinkt, nicht von der Programmseite (2026 war sie dort verlinkt, in der alten 2027-Fassung auskommentiert). Versteckt lassen oder freischalten?
+- [ ] **Sichtbarkeit:** Die Seite ist nur aus der FAQ verlinkt, nicht von der Programmseite (2026 war sie dort verlinkt, in der alten 2027-Fassung auskommentiert). Versteckt lassen oder freischalten? Freischalten von Hand mit `draft: true` (siehe `doku/entscheidungen/0015-veroeffentlichen-von-hand.md`).
 - [ ] **Bilder:** Der Satz „Hier ein paar Ansichten …“ steht ohne Bilder da. Screenshots ergänzen (die von 2026 liegen in `2026/programm/img/`) oder den Satz streichen?
 
 ## Vor dem Veröffentlichen

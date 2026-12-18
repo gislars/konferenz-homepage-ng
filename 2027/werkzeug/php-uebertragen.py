@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Überträgt die PHP-Seiten des Jahrgangs 2027 (Stand upstream/master) nach 2027-hugo/content.
+"""Überträgt die PHP-Seiten des Jahrgangs 2027 (Ordner 2027/ im alten Repository, Stand upstream/master) nach content/.
 
-Aufruf aus dem Hauptordner: python3 2027-hugo/werkzeug/php-uebertragen.py "$PWD" upstream/master 2027-hugo/content [kopieren]
+Aufruf im Jahrgangsordner: python3 werkzeug/php-uebertragen.py <Pfad zum alten Repository> upstream/master content [kopieren]
 Ohne "kopieren" werden fehlende Bilder und PDFs nur angezeigt, nicht nach static/ kopiert.
 Die Kopfdaten (front matter) der vorhandenen Markdown-Dateien bleiben erhalten.
 """
 import os, re, subprocess, sys
 from bs4 import BeautifulSoup, Comment
 
-REPO, REF, ZIEL = sys.argv[1:4]
-CONTENT = os.path.join(REPO, '2027-hugo', 'content')
+REPO, REF, ZIEL = sys.argv[1:4]  # REPO: altes Repository mit den PHP-Seiten
+PROJEKT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CONTENT = os.path.join(PROJEKT, 'content')
 
 SPONSOR = {'104_bkg': 'bkg', '103_camp2camp': 'camptocamp', '002_dataport': 'dataport', '205_Feelgood': 'feelgood',
            'fossgis-ev': 'fossgis-ev', '204_gbd': 'gbd', '206_GIS-Consult': 'gis-consult', '203_lutraconsulting': 'lutra',
@@ -204,7 +205,7 @@ for php, (md, url, zurueck) in SEITEN.items():
     open(ziel, 'w').write(kopf + '\n' + text)
 
 # benötigte Bilder und PDFs nach static/ kopieren, sofern sie dort fehlen
-STATIC = os.path.join(REPO, '2027-hugo', 'static')
+STATIC = os.path.join(PROJEKT, 'static')
 for alt, neu in sorted(dateien_gebraucht):
     ziel = os.path.join(STATIC, neu)
     if os.path.exists(ziel):

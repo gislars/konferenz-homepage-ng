@@ -1,0 +1,19 @@
+# 0006: Zeitabhängige Teile im Browser umschalten
+
+- **Status:** angenommen
+- **Datum:** vor 2026-12-18, nachgetragen am 2026-12-18
+
+## Kontext
+
+Manche Texte gelten nur vor dem Ticketverkauf, während des Verkaufs oder nach der Konferenz; Hinweise in der Seitenleiste nur für einen Zeitraum. Eine statische Seite ([0002](0002-statische-website-mit-hugo.md)) ändert sich erst beim nächsten Bau, und einen automatischen Bau gibt es nicht.
+
+## Entscheidung
+
+- Seiten kennen drei **Phasen**: `vor`, `shop`, `nach`. Der Browser entscheidet anhand von `shop_start` und `konferenz_ende` aus `data/konferenz.yaml`, ohne Neubau. Im Text: `{{% phase "shop" %}} … {{% /phase %}}`.
+- **Hinweiskästen** in `data/hinweise.yaml` haben `ab`/`bis`.
+- Zum Testen lässt sich die Phase an die Adresse hängen: `?phase=vor`, `?phase=shop`, `?phase=nach`.
+
+## Folgen
+
+- Alle Phasen stehen im HTML; ausgeblendete Teile sind im Quelltext sichtbar. Für vertrauliche Inhalte ist das kein Versteck.
+- Ganze Seiten und Bereiche erscheinen dagegen nicht nach Datum, sondern werden von Hand freigeschaltet: [0015](0015-veroeffentlichen-von-hand.md).

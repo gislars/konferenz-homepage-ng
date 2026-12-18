@@ -11,9 +11,10 @@
 		<ul>
 			{{- range $k.menue }}
 			{{- $eintrag := . }}
-			{{- with site.GetPage $eintrag.seite }}
+			{{- /* Noch nicht veröffentlichte Bereiche (draft) haben keine Adresse und erscheinen nicht im Menü */ -}}
+			{{- with site.GetPage $eintrag.seite }}{{ if .RelPermalink }}
 			<li><a href="{{ .RelPermalink }}"{{ if eq .Params.nav $seite.Params.nav }} aria-current="page"{{ end }}>{{ $eintrag.text }}</a></li>
-			{{- end }}
+			{{- end }}{{ end }}
 			{{- end }}
 		</ul>
 	</nav>

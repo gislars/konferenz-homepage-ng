@@ -1,17 +1,17 @@
 # Prüft die Hugo-Website bei jedem Pull Request und jedem Push auf main und baut eine Vorschau.
 # Die Vorschau veröffentlicht website-vorschau.yml: Pull Requests unter https://<organisation>.github.io/<repository>/pr-<nummer>/,
 # der Stand von main (Beta-Vorschau) direkt unter https://<organisation>.github.io/<repository>/.
-# Geprüft wird der neueste Jahrgang (der Ordner JJJJ-hugo mit der höchsten Jahreszahl).
-# Lokal läuft dieselbe Prüfung mit: make -C 2027-hugo pruefen
+# Geprüft wird der neueste Jahrgang (der Ordner JJJJ mit der höchsten Jahreszahl).
+# Lokal läuft dieselbe Prüfung mit: make -C 2027 pruefen
 name: Website prüfen
 
 on:
   pull_request:
     types: [opened, synchronize, reopened, labeled]
-    paths: ["*-hugo/**", ".github/workflows/website-*.yml"]
+    paths: ["[0-9][0-9][0-9][0-9]/**", "doku/**", ".github/workflows/website-*.yml"]
   push:
     branches: [main]
-    paths: ["*-hugo/**"]
+    paths: ["[0-9][0-9][0-9][0-9]/**"]
 
 permissions:
   contents: read
@@ -29,7 +29,7 @@ jobs:
       - name: Neuesten Jahrgang finden
         id: jahrgang
         run: |
-          ORDNER=$(ls -d [0-9][0-9][0-9][0-9]-hugo | sort | tail -1)
+          ORDNER=$(ls -d [0-9][0-9][0-9][0-9]/ | tr -d / | sort | tail -1)
           echo "Jahrgang: $ORDNER"
           echo "ordner=$ORDNER" >> "$GITHUB_OUTPUT"
 

@@ -179,6 +179,36 @@ def pruefe_entwuerfe():
                  f'noch nicht veröffentlicht: {"; ".join(fragen) or "Text"}. Zum Veröffentlichen ausfüllen und die Zeilen {{{{< entwurf >}}}} / {{{{< /entwurf >}}}} löschen')
 
 
+DATUMSFELDER = {'date', 'publishdate', 'pubdate', 'published', 'expirydate', 'unpublishdate'}
+
+
+def pruefe_freischaltung():
+    """Freischalten nur von Hand (doku/entscheidungen/0015): ein Bereich mit cascade/draft, keine Datumsfelder."""
+    for p in sorted(glob.glob(f'{PROJEKT}/content/**/*.md', recursive=True)):
+        kd = kopfdaten(p) or {}
+        rel = os.path.relpath(p, PROJEKT)
+        cascade = kd.get('cascade')
+        cascade = cascade[0] if isinstance(cascade, list) and cascade else cascade
+        cascade = cascade if isinstance(cascade, dict) else {}
+        for feld in list(kd) + list(cascade):
+            if str(feld).lower() in DATUMSFELDER:
+                fund('Warnung', zeile(p, f'{feld}:'), 'freischalten',
+                     f'„{feld}:“ hat keine Wirkung: Seiten werden nicht nach Datum, sondern von Hand freigeschaltet. '
+                     'Feld löschen; noch nicht zeigen mit „draft: true“ (ganzer Bereich: „cascade:“ mit „draft: true“ darunter)')
+        if os.path.basename(p) != '_index.md':
+            continue
+        unterseiten = [d for d in glob.glob(os.path.join(os.path.dirname(p), '**', '*.md'), recursive=True) if d != p]
+        if cascade.get('draft') is True:
+            ordner = os.path.relpath(os.path.dirname(p), f'{PROJEKT}/content')
+            fund('Hinweis', rel, 'freischalten',
+                 f'Bereich /{ordner}/ ist noch nicht veröffentlicht ({len(unterseiten) + 1} Seiten, Menüpunkt ausgeblendet). '
+                 'Zum Freischalten die Zeilen „cascade:“ und „draft: true“ löschen')
+        elif kd.get('draft') is True and unterseiten:
+            fund('Fehler', zeile(p, 'draft:'), 'freischalten',
+                 f'„draft: true“ blendet nur diese Seite aus, die {len(unterseiten)} Unterseiten bleiben ohne Menü erreichbar. '
+                 'Für den ganzen Bereich stattdessen schreiben: „cascade:“ und darunter eingerückt „  draft: true“')
+
+
 def pruefe_hinweise(hinweise):
     ort = 'data/hinweise.yaml'
     if not isinstance(hinweise, list):
@@ -305,6 +335,7 @@ def pruefe_personendaten():
     dateien = [f'{PROJEKT}/LIESMICH.md', f'{PROJEKT}/Makefile', f'{PROJEKT}/hugo.toml']
     dateien += glob.glob(f'{PROJEKT}/werkzeug/*.py') + glob.glob(f'{PROJEKT}/layouts/**/*.html', recursive=True)
     dateien += glob.glob(f'{os.path.dirname(PROJEKT)}/.github/workflows/website-*.yml')
+    dateien += glob.glob(f'{os.path.dirname(PROJEKT)}/doku/**/*.md', recursive=True)
     for pd in dateien:
         if not os.path.isfile(pd):
             continue
@@ -442,7 +473,7 @@ def pruefe_quellen(daten):
         ordner = os.path.basename(PROJEKT)
         if f'/{beginn.year}/' not in basis:
             fund('Fehler', zeile(f'{PROJEKT}/hugo.toml', 'baseURL'), 'jahr', f'baseURL {basis} passt nicht zu konferenz_beginn {beginn.year}')
-        if re.fullmatch(r'\d{4}-hugo', ordner) and not ordner.startswith(str(beginn.year)):
+        if re.fullmatch(r'\d{4}', ordner) and ordner != str(beginn.year):
             fund('Fehler', 'data/konferenz.yaml', 'jahr', f'Ordner {ordner} passt nicht zu konferenz_beginn {beginn.year}')
         tage = (ende - beginn).days + 1
         if len(k.get('woche') or []) != tage:
@@ -504,6 +535,9 @@ def pruefe_html(ziel, port, pfad):
         haupt = s[s.find('<main'):s.rfind('</main>')] if '<main' in s else s
         for h in re.findall(r'(?:href|src)="([^"]*)"', s):
             h = html.unescape(h)
+            if not h.strip():
+                fund('Fehler', u, 'link', 'Link ohne Ziel (href=""); meist zeigt eine Vorlage auf eine Seite, die nicht veröffentlicht ist')
+                continue
             if h.startswith(('mailto:', 'data:', 'tel:', '?')):
                 continue
             x = urlparse(urljoin(basis + u, h))
@@ -736,6 +770,7 @@ def main():
     pruefe_sponsorseiten()
     pruefe_doppelte_felder()
     pruefe_entwuerfe()
+    pruefe_freischaltung()
     pruefe_personendaten()
     pruefe_gestaltung()
 

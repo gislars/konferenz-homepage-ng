@@ -1,0 +1,14 @@
+{{- /* Liste der hinzubuchbaren Extras aus data/konferenz.yaml (extras) */ -}}
+<div class="extras">
+	{{- range (partialCached "konferenz.html" "k").extras }}
+	{{- $extra := . }}
+	{{- /* Link nur, wenn die Seite veröffentlicht ist; ein noch nicht freigeschalteter Bereich erscheint als Text */ -}}
+	{{- $ziel := false }}
+	{{- with .seite }}{{ with site.GetPage . }}{{ if .RelPermalink }}{{ $ziel = . }}{{ end }}{{ end }}{{ end }}
+	<article class="extra">
+		<h3>{{ with $ziel }}<a href="{{ .RelPermalink }}{{ with $extra.anker }}#{{ . }}{{ end }}">{{ $extra.name }}</a>{{ else }}{{ .name }}{{ end }}{{ with .wann }} <span class="extra__wann">· {{ . }}</span>{{ end }}</h3>
+		<p class="extra__preis">{{ .preis }}</p>
+		{{ with .hinweis }}<p>{{ . | markdownify }}</p>{{ end }}
+	</article>
+	{{- end }}
+</div>

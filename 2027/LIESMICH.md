@@ -1,9 +1,10 @@
 # Konferenz-Website mit Hugo
 
 Der Jahrgang 2027 als Hugo-Projekt. Die Gestaltung (Layout A) ist vorerst ein Platzhalter.
-Jeder Jahrgang hat einen eigenen Ordner (`2027-hugo`, `2028-hugo`, …). Ältere Jahrgänge werden nicht mehr verändert.
+Jeder Jahrgang hat einen eigenen Ordner, benannt nur nach der Jahreszahl (`2027`, `2028`, …). Ältere Jahrgänge werden nicht mehr verändert.
 Alle Befehle laufen im Ordner des Jahrgangs; `make` ohne Ziel zeigt die Übersicht.
 Was inhaltlich noch geklärt werden muss, steht in `OFFENE-FRAGEN.md`.
+Warum etwas so gebaut ist (und welche technischen Entscheidungen noch offen sind), steht in `doku/entscheidungen/` im Hauptverzeichnis des Repositorys.
 
 ## Ablauf einer Änderung
 
@@ -19,7 +20,7 @@ Die Vorschau muss einmalig eingerichtet werden, siehe „Vorschau einrichten“ 
 
 ## Regel: keine persönlichen Daten in Doku und Code
 
-Namen von Vortragenden, Team und Sponsoren dürfen **auf der Website** stehen (Inhalte unter `content/` und `data/`). In der **Projektdokumentation und im Code** haben persönliche Daten nichts zu suchen: keine echten Namen, E-Mail-Adressen, Telefonnummern, Kontonamen oder Biografie-Auszüge in `LIESMICH.md`, `Makefile`, `werkzeug/`, `layouts/`, `hugo.toml` und den Workflows, auch nicht in Kommentaren oder als Beispiel.
+Namen von Vortragenden, Team und Sponsoren dürfen **auf der Website** stehen (Inhalte unter `content/` und `data/`). In der **Projektdokumentation und im Code** haben persönliche Daten nichts zu suchen: keine echten Namen, E-Mail-Adressen, Telefonnummern, Kontonamen oder Biografie-Auszüge in `LIESMICH.md`, `Makefile`, `werkzeug/`, `layouts/`, `hugo.toml`, den Workflows und `doku/`, auch nicht in Kommentaren oder als Beispiel.
 
 - Beispiele nur mit Platzhaltern: „Vorname Nachname“, „Beispiel GmbH“, `info@beispiel.de`, `+49 30 123456`, pretalx-Code `ABCDEF`.
 - Hilfsskripte schreiben ins Repo nur neutrale Angaben. `make fahrplan` zeigt den Beleg (wer, welche Stelle der Biografie) nur im Terminal an und trägt in die Sponsorenseite nur Code und Titel ein.
@@ -65,6 +66,7 @@ Auf GitHub läuft dieselbe Prüfung bei jedem Pull Request (`.github/workflows/w
 | eine neue Seite anlegen | `content/<name>.md` oder `content/<bereich>/<name>.md` | Kopf mit `title`, `description`, `nav`, siehe unten |
 | einen Menüpunkt hinzufügen oder entfernen | `data/konferenz.yaml`, Liste `menue` | `seite:` ist der Dateiname ohne `.md` |
 | eine Seite entfernen | Datei in `content/` löschen | `make pruefen` meldet Links, die dann ins Leere führen |
+| eine Seite oder einen ganzen Bereich (z. B. Rahmenprogramm) erst später veröffentlichen | Seitenkopf der Seite bzw. `_index.md` des Bereichs | siehe „Seiten und Bereiche freischalten“ |
 | eine FAQ-Frage ändern | `content/faq.md` | siehe unten |
 | Stand, Vorträge oder Stellenangebote eines Sponsors | `content/sponsor/<name>.md`; Vorträge vorschlagen lassen mit `make fahrplan` | siehe „Sponsoren auf der Konferenz“ |
 | einen Sponsor hinzufügen | `make sponsor NAME=<name>` legt `content/sponsor/<name>.md` mit allen Feldern an | siehe unten |
@@ -75,6 +77,22 @@ Auf GitHub läuft dieselbe Prüfung bei jedem Pull Request (`.github/workflows/w
 | eine Person im Team | `data/team.yaml`, Foto mit `werkzeug/bild.py` | Felder stehen oben in der Datei |
 | einen Termin im Rahmenprogramm oder eine Exkursion hinzufügen, absagen, entfernen | nur `data/rahmenprogramm.yaml` | siehe unten |
 | das Aussehen ändern | `assets/css/site.css`, `layouts/` | |
+
+### Seiten und Bereiche freischalten
+
+Die Website wird schrittweise veröffentlicht: Ein Bereich erscheint erst, wenn die Orga ihn freigibt. Es gibt keine Zeitsteuerung; wer freischaltet, baut und veröffentlicht danach (siehe „Veröffentlichen“).
+
+- **Eine Seite** noch nicht zeigen: `draft: true` in den Seitenkopf. Zum Freischalten die Zeile löschen.
+- **Einen ganzen Bereich** mit Unterseiten noch nicht zeigen, z. B. das Rahmenprogramm: in `content/rahmenprogramm/_index.md` in den Seitenkopf
+
+  ```yaml
+  cascade:
+    draft: true   # Bereich noch nicht veröffentlicht; zum Freischalten beide Zeilen löschen
+  ```
+
+  Damit fehlen die Übersicht, alle Unterseiten und der Menüpunkt; der Eintrag in `menue` bleibt stehen und erscheint beim Freischalten wieder. Ein Link aus einem Text auf den Bereich wird von `make pruefen` gemeldet; solche Stellen in einen Entwurf (`{{< entwurf >}}`) setzen.
+- Datumsfelder wie `publishDate` oder `expiryDate` wirken nicht; `make pruefen` meldet sie.
+- Welche Bereiche gerade nicht veröffentlicht sind, zeigt `make pruefen` als Hinweis.
 
 ### Neue Seite
 
@@ -288,7 +306,7 @@ Das Skript verkleinert, komprimiert, entfernt Metadaten (Kamera, GPS-Ort), korri
 
 Der alte Jahrgang bleibt, wie er ist. Der neue entsteht als Kopie:
 
-1. `cp -r 2027-hugo 2028-hugo` (ohne `public/` und `resources/`), danach nur noch in `2028-hugo` arbeiten.
+1. `cp -r 2027 2028` (ohne `public/` und `resources/`), danach nur noch in `2028` arbeiten.
 2. `hugo.toml`: in `baseURL` die Jahreszahl ändern.
 3. `data/konferenz.yaml` von oben nach unten durchgehen: Ort, Adresse, Logo, Foto, Ticketstart, Konferenzbeginn und -ende, Beschreibung, Woche, Preise, Extras, Menü, alle Links (pretix, pretalx, Videos, Sponsoring-PDF), Veranstalter. Jahr und Datumstexte rechnet die Website selbst aus.
 4. `data/rahmenprogramm.yaml` und `data/team.yaml` neu füllen.
@@ -317,6 +335,8 @@ make hugo-version        # zeigt, ob die richtige Version gefunden wird
 make bauen
 ```
 
+Gebaut und veröffentlicht wird, wenn sich etwas geändert hat, zum Beispiel nachdem ein Bereich freigeschaltet wurde; es gibt keine zeitgesteuerte Veröffentlichung. Entwürfe (`draft: true`) nimmt `make bauen` nie mit.
+
 Der Ordner `public/` ist die fertige Website. Seinen Inhalt legt man so auf den Server, wie heute der Ordner `2027/` liegt. PHP wird dafür nicht gebraucht. `public/` wird bei jedem Bau neu erzeugt und nicht eingecheckt.
 
 ## Übergangsweise: Änderungen aus den PHP-Seiten übernehmen
@@ -342,7 +362,7 @@ So lässt sich alles ausprobieren, ohne das Hauptrepository anzufassen. Die Vors
 1. Branch mit den Workflows in den Fork pushen, z. B. `hugo-umstellung`.
 2. Im Fork: Settings → General → Default branch → auf `hugo-umstellung` umstellen (nur für den Test).
 3. Im Fork: Actions-Tab öffnen; falls GitHub fragt, Workflows erlauben.
-4. Einen Test-Branch von `hugo-umstellung` anlegen, eine Kleinigkeit in `2027-hugo/` ändern, pushen und einen Pull Request **im Fork** öffnen: Base-Repository ist der Fork, Base-Branch `hugo-umstellung` (nicht das Hauptrepository).
+4. Einen Test-Branch von `hugo-umstellung` anlegen, eine Kleinigkeit im Jahrgangsordner (z. B. `2027/`) ändern, pushen und einen Pull Request **im Fork** öffnen: Base-Repository ist der Fork, Base-Branch `hugo-umstellung` (nicht das Hauptrepository).
 5. Warten, bis „Website prüfen“ und „Website-Vorschau veröffentlichen“ durchgelaufen sind (Actions-Tab). Danach gibt es den Branch `gh-pages`.
 6. Pages einschalten wie oben in Schritt 3. Der Kommentar im Pull Request enthält den Link.
 7. Test-Pull-Request schließen: „Website-Vorschau aufräumen“ entfernt den Ordner `pr-<nummer>` aus `gh-pages`.

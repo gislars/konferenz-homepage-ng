@@ -4,6 +4,12 @@ baseURL = "https://fossgis-konferenz.de/2027/"
 locale = "de-DE"
 disableKinds = ["taxonomy", "term", "rss"]
 
+# Veröffentlicht wird von Hand (doku/entscheidungen/0015): Entwürfe (draft: true) baut Hugo nie mit,
+# Datumsangaben im Seitenkopf blenden dagegen nichts aus, auch nicht in der Zukunft oder abgelaufen.
+buildDrafts = false
+buildFuture = true
+buildExpired = true
+
 [markup.goldmark.renderer]
 unsafe = true
 

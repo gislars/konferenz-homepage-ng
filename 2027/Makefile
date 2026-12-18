@@ -1,4 +1,4 @@
-# Befehle für die Konferenz-Website. Aufruf im Jahrgangsordner (z. B. 2027-hugo): make pruefen
+# Befehle für die Konferenz-Website. Aufruf im Jahrgangsordner (z. B. 2027): make pruefen
 .PHONY: hilfe vorschau pruefen pruefen-schnell bilder sponsor fahrplan fahrplan-ansehen bauen hugo-version hugo-installieren
 
 # Pfad des Jahrgangs aus hugo.toml, z. B. /2027/
