@@ -1,5 +1,5 @@
 {{- /* Preistabelle aus data/konferenz.yaml (tickets, leistungen) */ -}}
-{{- $k := site.Data.konferenz -}}
+{{- $k := partialCached "konferenz.html" "k" -}}
 <div class="tabelle-rahmen">
 	<table class="vergleich">
 		<caption>Preise und Leistungen <small>(alle Preise inkl. MwSt.)</small></caption>

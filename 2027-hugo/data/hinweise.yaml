@@ -1,0 +1,24 @@
+# Hinweise in der Seitenleiste (auf dem Handy unter dem Menü), z. B. auf Angebote des FOSSGIS e.V.
+# Mehrere Einträge möglich, sie erscheinen in dieser Reihenfolge. Hinweis abschalten: Eintrag löschen.
+#
+# Felder:
+#   titel     Pflicht: fette Hauptzeile
+#   link      Pflicht: Ziel des Hinweises (die ganze Box ist der Link)
+#   absender  kleine Zeile darüber, z. B. "Neu vom FOSSGIS e.V."
+#   text      kurze Zeile darunter
+#   linktext  sichtbare Adresse; fehlt sie, wird sie aus link gebildet
+#   bild      Symbol aus static/, wird 22 px groß gezeigt
+#   ab, bis   "JJJJ-MM-TT": Hinweis nur in diesem Zeitraum (beide Tage eingeschlossen)
+#   ausser    Seiten ohne den Hinweis, als Pfad wie unter content/ ohne .md:
+#               "/sponsor/*"  alle einzelnen Sponsorenseiten (die Übersicht /sponsoren/ zeigt ihn weiter)
+#               "/faq"        nur die FAQ
+#               "/"           nur die Startseite
+#   nur       umgekehrt: Hinweis nur auf diesen Seiten (gleiche Schreibweise)
+
+- titel: "OpenStreetMap-Schulungen"
+  absender: "Neu vom FOSSGIS e.V."
+  text: "Start im Februar 2027"
+  link: "https://openstreetmap-campus.de/"
+  linktext: "openstreetmap-campus.de"
+  bild: "img/fossgis-kompass.svg"
+  ausser: ["/sponsor/*"]

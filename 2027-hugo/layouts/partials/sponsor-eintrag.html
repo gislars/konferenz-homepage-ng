@@ -1,0 +1,4 @@
+{{- /* Angaben zur Sponsorenseite für die Vorlage: Stufe als Text und alle Sponsoren mit Profilseite zum Blättern */ -}}
+{{- $stufe := dict "Platin" "Platin-Sponsor" "Gold" "Gold-Sponsor" "Silber" "Silber-Sponsor" "Bronze" "Bronze-Sponsor" "Medienpartner" "Medienpartner" "Veranstalter" "Veranstalter" -}}
+{{- $profile := where (partialCached "sponsorenliste.html" "s") "profil" true -}}
+{{- return dict "e" (dict "name" (or .Params.name .Title) "logo" .Params.logo "url" (printf "%s/" .Path)) "alle" $profile "stufe_text" (index $stufe (or .Params.stufe "")) -}}

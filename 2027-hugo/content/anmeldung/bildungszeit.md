@@ -1,5 +1,6 @@
 ---
 title: "Bildungszeit"
+description: "Bildungszeit (Bildungsurlaub) für die FOSSGIS-Konferenz: in welchen Bundesländern sie anerkannt ist und welche Unterlagen Sie brauchen."
 nav: anmeldung
 ---
 
@@ -22,7 +23,7 @@ Es ist jeweils das Bundesland zuständig, wo sich der Arbeitsort befindet. Die g
 
 Reichen Sie bei Ihrem Arbeitgeber, am besten dort, wo Sie auch Ihren Antrag auf Erholungsurlaub anmelden, folgende Unterlagen ein:
 
-- Formloses Schreiben: “Hiermit mache ich meinen Anspruch auf Freistellung für Bildungszeit vom 09.03.bis 13.03.2027 geltend. Beigefügt sind Ablaufplan, Anerkennungsbescheid und Anmeldebestätigung”.
+- Formloses Schreiben: “Hiermit mache ich meinen Anspruch auf Freistellung für Bildungszeit vom {{% wert "beginn_text" %}} bis {{% wert "ende_text" %}} geltend. Beigefügt sind Ablaufplan, Anerkennungsbescheid und Anmeldebestätigung”.
 
 Den inhaltlichen Ablaufplan finden Sie im [Programm](/programm/). Für die notwendige Anmeldebestätigung nutzen Sie entweder die Bestell-Email oder Ihre Rechnung, die Sie bei Konferenzticketbuchung erhalten. Anerkennungsbescheid siehe jeweiliges Bundesland.
 
@@ -34,8 +35,8 @@ Für einige Länder gibt es Vordrucke für die Beantragung und Abrechnung beim A
 
 Folgende Bundesländer erkennen die FOSSGIS-Konferenz als Bildungsurlaub an:
 
-- **Thüringen** - [Download Anerkennungsbescheid](/data/2026-05-20_Aenderungsbescheid_Thueringen_Anerkennung_Bildungszeit_FOSSGIS2027.pdf)
-- **Sachsen-Anhalt** - [Download Anerkennungsbescheid](/data/2024-12-03_Bescheid_Anerkennung_Bildungsveranstaltung_Sachsen-Anhalt.pdf)
+- **Thüringen** - [Download Anerkennungsbescheid](/data/2026-05-20-aenderungsbescheid-thueringen-anerkennung-bildungszeit-fossgis2027.pdf)
+- **Sachsen-Anhalt** - [Download Anerkennungsbescheid](/data/2024-12-03-bescheid-anerkennung-bildungsveranstaltung-sachsen-anhalt.pdf)
 - weitere folgen, sobald Anerkennung da ist
 
 Nutzen Sie für Ihre Beantragung Ihrer Bildungsfreistellung beim Arbeitgeber den jeweils verlinkten Anerkennungsbescheid. Ihre Teilnahmebestätigung ist nach der Konferenz in Ihrer Bestellung downloadbar.

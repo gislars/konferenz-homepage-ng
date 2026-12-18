@@ -1,5 +1,6 @@
 ---
 title: "Call for Participation"
+description: "Call for Participation der FOSSGIS-Konferenz: Themen, Einreichungstypen, Fristen und Community Voting."
 nav: programm
 ---
 
@@ -9,7 +10,7 @@ Interessierte Teilnehmende und die Community sind eingeladen die Einreichungen f
 
 Vorgehensweise:
 
-- 1\. Den Link zur Öffentlichen Abstimmung klicken, um sich dafür anzumelden: [Link zum Community Voting.](https://pretalx.com/fossgis2027/p/voting/signup)
+- 1\. Den Link zur Öffentlichen Abstimmung klicken, um sich dafür anzumelden: [Link zum Community Voting.]({{% wert "links.pretalx" %}}p/voting/signup)
 - 2\. Sie erhalten eine E-Mail mit Ihrem persönlichen Zugang zur Öffentlichen Abstimmung in Form eines Links.
 - 3\. Einreichungen anschauen und bewerten - dies kann in Etappen erfolgen.
 
@@ -17,17 +18,17 @@ Das Community-Voting ist bis zum 15.11.2026 möglich.
 
 ## Call for Participation FOSSGIS 2027 zum Nachlesen {#CfP}
 
-Die FOSSGIS-Konferenz ist die größte deutschsprachige Konferenz für Open Source Software für Geoinformationen und OpenStreetMap und wird vom 09.–13. März 2027 im audiMAX Heidelberg stattfinden. Konferenzveranstalter sind der gemeinnützige FOSSGIS e.V. und die OpenStreetMap-Community in Kooperation mit dem Geographischen Institut, Abt. Geoinformatik der Universität Heidelberg und der HeiGIT GmbH.
+Die FOSSGIS-Konferenz ist die größte deutschsprachige Konferenz für Open Source Software für Geoinformationen und OpenStreetMap und wird vom {{% wert "datum" %}} im audiMAX Heidelberg stattfinden. Konferenzveranstalter sind der gemeinnützige FOSSGIS e.V. und die OpenStreetMap-Community in Kooperation mit dem Geographischen Institut, Abt. Geoinformatik der Universität Heidelberg und der HeiGIT GmbH.
 
 Freie quelloffene Software, Open Data und Open Science leisten einen wichtigen Beitrag zur Stärkung der Digitalen Souveränität. Ziel der jährlichen Konferenz ist die Verbreitung von Freier Open Source Software (FOSS) für Geoinformationssysteme (GIS). Hier treffen sich Anwender:innen, Entwickler:innen, Wissenschaftler:innen und Interessierte zum gemeinsamen Austausch über GIS-Software, OpenStreetMap (OSM) und neue Projekte und Themen mit Geodatenbezug. Mit Vorträgen, Workshops, Demo-Sessions, Anwender:innentreffen und Gelegenheiten zum Netzwerken und Austausch wird die Veranstaltung vorwiegend in Präsenz stattfinden. Die gleichzeitig stattfindende Firmen- und Projektausstellung ermöglicht einen direkten Kontakt zu Dienstleistern und Projekten.
 
-Am Samstag, den 13. März werden zwei weitere Events stattfinden:\
+Am Samstag werden zwei weitere Events stattfinden:\
 Der OSM-Samstag und ein Community Sprint, angelehnt an die Code Sprints der internationalen FOSS4G-Konferenzen. Der OSM-Samstag wird im Barcamp-Format von der deutschsprachigen OpenStreetMap-Community gestaltet. Es finden Vorträge und Diskussionsrunden zu aktuellen OSM-Themen statt. Themenvorschläge werden im OSM-/FOSSGIS-Wiki gesammelt und können auch spontan vor Ort erfolgen.\
 Beim Community Sprint haben Interessierte Gelegenheit an ihren eigenen Projekten zu arbeiten und sich mit anderen auszutauschen. Um die Kapazitäten zu planen ist eine Anmeldung zur Teilnahme erforderlich.
 
 Aufgrund des positiven Feedbacks für die 180-minütigen Workshops im letzten Jahr, soll dieses Format beibehalten werden. Dementsprechend ist der Dienstag vor der Konferenz für die langen Worskhops vorgesehen.
 
-**Der [Call for Participation](https://pretalx.com/fossgis2027/cfp) für die FOSSGIS 2027 ist bis zum 01. November 2026 geöffnet (keine Verlängerung).**
+**Der [Call for Participation]({{% wert "links.pretalx" %}}cfp) für die FOSSGIS 2027 ist bis zum 01. November 2026 geöffnet (keine Verlängerung).**
 
 ## Themenbereiche
 
@@ -156,8 +157,8 @@ Um möglichst vielen Personen die Teilnahme zu ermöglichen, hat der FOSSGIS e.V
 - bis 07. Januar 2027: Rückmeldungen zu Academic-Track-Einreichungen durch die Reviewer
 - Anfang Januar 2027: Programmveröffentlichung und Start des Ticketverkaufs
 - bis 02. Februar 2027: Einreichungsfrist für Beitrag im Tagungsband (inkl. verbesserte Academic-Track-Einreichungen, \[Vorlage für Beitrag\](https://www.fossgis.de/wiki/Tagungsband#Dokumentvorlage\_f%C3%BCr\_Autoren).
-- vom 09. bis 13. März 2027: FOSSGIS-Konferenz 2027 (inkl. OSM-Samstag und Community Sprint)
+- {{% wert "datum" %}}: FOSSGIS-Konferenz 2027 (inkl. OSM-Samstag und Community Sprint)
 
 Das FOSSGIS 2027 Programmkomitee freut sich auf Ihre Einreichung und steht für Fragen [per E-Mail](mailto:programm@fossgis.de?subject=Frage_an_das_Programmkomitee) zur Verfügung.
 
-[Hier](https://pretalx.com/fossgis2027/cfp) geht es zur Einreichung zum Call for Participation FOSSGIS 2027. Dieser ist bis zum 01. November 2026 möglich (Achtung: keine Verlängerung): <https://pretalx.com/fossgis2027/cfp>.
+Hier geht es [zur Einreichung zum Call for Participation FOSSGIS 2027]({{% wert "links.pretalx" %}}cfp). Dieser ist bis zum 01. November 2026 möglich (Achtung: keine Verlängerung): <{{% wert "links.pretalx" %}}cfp>.

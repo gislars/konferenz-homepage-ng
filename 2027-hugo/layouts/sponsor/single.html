@@ -1,0 +1,72 @@
+{{- /*
+	Sponsorenseite. Alle Angaben aus dem Seitenkopf von content/sponsor/<name>.md:
+	stufe, logo, weight (Reihenfolge), name (kurzer Anzeigename), kurz, website, links (text, url), email, telefon, adresse (Zeilen), social (name, url),
+	für den Abschnitt „Auf der FOSSGIS“, alles von der Konferenzorga eingetragen bzw. bestätigt:
+	stand (Standnummer), vortraege (pretalx-Code und aktiv: true; Titel, Zeit und Raum aus data/fahrplan.json), jobs (titel, url).
+*/ -}}
+{{ define "main" }}
+{{- $s := partial "sponsor-eintrag.html" . -}}
+{{- $p := .Params -}}
+{{- $k := partialCached "konferenz.html" "k" -}}
+{{- /* leere Platzhalter ("") aus der Datei überspringen */ -}}
+{{- $links := where ($p.links | default slice) "url" "ne" "" -}}
+{{- $social := where ($p.social | default slice) "url" "ne" "" -}}
+{{- $jobs := where ($p.jobs | default slice) "url" "ne" "" -}}
+{{- $adresse := slice }}{{ range $p.adresse }}{{ if . }}{{ $adresse = $adresse | append . }}{{ end }}{{ end -}}
+<header class="profilkopf">
+	{{- with $s.stufe_text }}<p class="label">{{ . }} der FOSSGIS {{ $k.jahr }}</p>{{ end }}
+	<h1 class="seitenkopf">{{ .Title }}</h1>
+	{{- with $p.kurz }}<p class="profilkopf__kurz">{{ . }}</p>{{ end }}
+</header>
+<div class="profil">
+	<div class="inhalt seite-text profil__text">
+		{{ .Content }}
+		{{- /* nur bestätigte Vorträge (aktiv: true), die im Fahrplan stehen */ -}}
+		{{- $fahrplan := (index hugo.Data "fahrplan").vortraege -}}
+		{{- $vortraege := slice -}}
+		{{- range $p.vortraege }}{{ if eq .aktiv true }}{{ with index $fahrplan .code }}{{ $vortraege = $vortraege | append . }}{{ end }}{{ end }}{{ end -}}
+		{{- if or $p.stand $vortraege $jobs }}
+		<h2 id="konferenz">Auf der FOSSGIS {{ $k.jahr }}</h2>
+		<ul class="auftritt">
+			{{- with $p.stand }}<li><span class="label">Firmenausstellung</span><strong>Stand {{ . }}</strong></li>{{ end }}
+			{{- with $vortraege }}
+			<li><span class="label">Im Programm</span>
+				<ul class="auftritt__vortraege">
+					{{- range sort . "beginn" }}
+					<li><span class="zeit">{{ partial "termin.html" .beginn }}</span> · {{ .raum }} · {{ .art }}<br><a href="{{ .url }}" target="_blank" rel="noopener">{{ .titel }}</a></li>
+					{{- end }}
+				</ul>
+			</li>
+			{{- end }}
+			{{- with $jobs }}
+			<li><span class="label">Stellenangebote</span>
+				<ul>{{ range . }}<li><a href="{{ .url }}" target="_blank" rel="noopener">{{ .titel }}</a></li>{{ end }}</ul>
+			</li>
+			{{- end }}
+		</ul>
+		{{- end }}
+	</div>
+	<aside class="steckbrief" aria-label="Auf einen Blick">
+		<div class="steckbrief__logo">{{ with $s.e.logo }}<img src="{{ partial "logo-src.html" . }}" alt="Logo {{ $s.e.name }}">{{ end }}</div>
+		{{- with $p.website }}<a class="knopf" href="{{ . }}" target="_blank" rel="noopener">Zur Website</a>{{ end }}
+		<dl>
+			{{- range $links }}<dt>{{ .text }}</dt><dd><a href="{{ .url }}" target="_blank" rel="noopener">{{ replaceRE `^https?://(www\.)?` "" .url | strings.TrimSuffix "/" }}</a></dd>{{ end }}
+			{{- with $p.email }}<dt>E-Mail</dt><dd><a href="mailto:{{ . }}">{{ . }}</a></dd>{{ end }}
+			{{- with $p.telefon }}<dt>Telefon</dt><dd><a href="tel:{{ replaceRE `[^+\d]` "" (replace . "(0)" "") }}">{{ . }}</a></dd>{{ end }}
+			{{- with $adresse }}<dt>Adresse</dt><dd>{{ delimit . "<br>" | safeHTML }}</dd>{{ end }}
+			{{- with $social }}<dt>Folgen</dt><dd><ul>{{ range . }}<li><a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a></li>{{ end }}</ul></dd>{{ end }}
+		</dl>
+	</aside>
+</div>
+{{- $sp := $s.alle -}}
+{{- $pos := 0 }}{{ range $n, $x := $sp }}{{ if eq $x.url $s.e.url }}{{ $pos = $n }}{{ end }}{{ end -}}
+{{- $n := len $sp -}}
+{{- if gt $n 1 }}
+{{- $vor := index $sp (mod (add $pos (sub $n 1)) $n) -}}{{- $nach := index $sp (mod (add $pos 1) $n) -}}
+<nav class="blaettern" aria-label="Weitere Sponsoren">
+	<a href="{{ strings.TrimPrefix "/" $vor.url | relURL }}"><span class="label">← Vorheriger Sponsor</span>{{ $vor.name }}</a>
+	<a href="{{ (site.GetPage "sponsor").RelPermalink }}" class="blaettern__mitte">Alle Sponsoren</a>
+	<a href="{{ strings.TrimPrefix "/" $nach.url | relURL }}" class="blaettern__nach"><span class="label">Nächster Sponsor →</span>{{ $nach.name }}</a>
+</nav>
+{{- end }}
+{{ end }}

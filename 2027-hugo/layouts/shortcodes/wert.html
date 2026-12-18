@@ -1,0 +1,12 @@
+{{- /*
+	Eine Angabe aus data/konferenz.yaml (oder daraus berechnet) im Text, damit sie nur dort steht.
+	Beispiele: {{% wert "datum" %}}, {{% wert "shop_start_text" %}}, {{% wert "preis_vor_ort" %}},
+	[Ticketshop]({{% wert "links.shop" %}}). Alle Namen: layouts/partials/konferenz.html
+*/ -}}
+{{- $k := partialCached "konferenz.html" "k" -}}
+{{- $teile := split (.Get 0) "." -}}
+{{- $eltern := $k }}{{ with first (sub (len $teile) 1) $teile }}{{ $eltern = index $k . }}{{ end -}}
+{{- $w := index $k $teile -}}
+{{- /* Fehler nur, wenn es den Namen nicht gibt; ein leerer Wert ist erlaubt */ -}}
+{{- if not (and $eltern (isset $eltern (index $teile (sub (len $teile) 1)))) }}{{ errorf "{{%% wert %q %%}} in %s: diesen Namen gibt es nicht in data/konferenz.yaml" (.Get 0) .Position }}{{ end -}}
+{{- $w -}}

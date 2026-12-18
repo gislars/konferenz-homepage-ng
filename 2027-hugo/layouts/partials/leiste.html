@@ -1,4 +1,4 @@
-{{- $k := site.Data.konferenz -}}
+{{- $k := partialCached "konferenz.html" "k" -}}
 {{- $seite := . -}}
 <aside class="leiste">
 	<a class="marke" href="{{ site.Home.RelPermalink }}">
@@ -17,6 +17,7 @@
 			{{- end }}
 		</ul>
 	</nav>
+	{{- partial "hinweise.html" $seite }}
 	{{- with $seite.Params.abschnitte }}
 	<nav class="toc" aria-label="Auf dieser Seite">
 		<p>Auf dieser Seite</p>
@@ -27,7 +28,7 @@
 		</ol>
 	</nav>
 	{{- else }}
-	{{- $nurH3 := and (ne $seite.Layout "faq") (gt (len (findRE `<h3\b` $seite.Content)) 0) -}}
+	{{- $nurH3 := and (ne $seite.Layout "faq") (gt (len (findRE `<h3\b` $seite.Content)) 0) (le (len (findRE `<h2\b` $seite.Content)) 1) -}}
 	{{- with $seite.Fragments.Headings }}
 	<nav class="toc" aria-label="Auf dieser Seite">
 		<p>Auf dieser Seite</p>
@@ -53,7 +54,7 @@
 	</div>
 	<div class="platin">
 		<p>Platinsponsoren</p>
-		{{- range where site.Data.sponsoren "stufe" "Platin" }}
+		{{- range where (partialCached "sponsorenliste.html" "s") "stufe" "Platin" }}
 		<a href="{{ partial "ziel.html" .url }}"><img src="{{ partial "logo-src.html" .logo }}" alt="{{ .name }}"></a>
 		{{- end }}
 	</div>

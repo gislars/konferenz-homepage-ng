@@ -1,0 +1,1712 @@
+{
+ "hinweis": "Automatisch erzeugt mit \"make fahrplan\". Nicht von Hand ändern, beim nächsten Lauf wird die Datei ersetzt.",
+ "quelle": "https://pretalx.com/fossgis2027/schedule/export/schedule.json",
+ "version": "0.3",
+ "abgerufen": "2026-12-18",
+ "vortraege": {
+  "9YZKDK": {
+   "titel": "(Einfach) QField: Die Daten sind draußen und wir suchen danach",
+   "art": "Langer Workshop am Dienstag",
+   "beginn": "2027-03-09 10:00",
+   "dauer": "03:00",
+   "raum": "WS2 (Math. SR B)",
+   "url": "https://pretalx.com/fossgis2027/talk/9YZKDK/"
+  },
+  "HL3ADJ": {
+   "titel": "QGIS-Programmierung ohne Vorkenntnisse in Python",
+   "art": "Langer Workshop am Dienstag",
+   "beginn": "2027-03-09 10:00",
+   "dauer": "03:00",
+   "raum": "WS1 (Math. SR A)",
+   "url": "https://pretalx.com/fossgis2027/talk/HL3ADJ/"
+  },
+  "LS38DY": {
+   "titel": "Einstieg in OpenStreetMap",
+   "art": "Langer Workshop am Dienstag",
+   "beginn": "2027-03-09 14:00",
+   "dauer": "03:00",
+   "raum": "WS1 (Math. SR A)",
+   "url": "https://pretalx.com/fossgis2027/talk/LS38DY/"
+  },
+  "QLWNXZ": {
+   "titel": "Punktlandung mit Open Source – GNSS-Vermessung in der Praxis",
+   "art": "Langer Workshop am Dienstag",
+   "beginn": "2027-03-09 14:00",
+   "dauer": "03:00",
+   "raum": "WS3 (Math. SR C)",
+   "url": "https://pretalx.com/fossgis2027/talk/QLWNXZ/"
+  },
+  "XYJV3R": {
+   "titel": "Von QGIS ins Feld und zurück ins Web – mit Mergin Maps",
+   "art": "Langer Workshop am Dienstag",
+   "beginn": "2027-03-09 14:00",
+   "dauer": "03:00",
+   "raum": "WS2 (Math. SR B)",
+   "url": "https://pretalx.com/fossgis2027/talk/XYJV3R/"
+  },
+  "GC3GNS": {
+   "titel": "Eröffnung",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 10:00",
+   "dauer": "00:30",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/GC3GNS/"
+  },
+  "LR8XKJ": {
+   "titel": "Sicherheit durch Datenzurückhaltung?",
+   "art": "Sonstiges",
+   "beginn": "2027-03-10 10:30",
+   "dauer": "01:00",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/LR8XKJ/"
+  },
+  "CMVGCH": {
+   "titel": "Nutzung von Open Source GIS im Sicherheitskritischen Umfeld",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 11:45",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/CMVGCH/"
+  },
+  "RHKHG3": {
+   "titel": "Das QGIS-Authentifizierungssystem",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 11:45",
+   "dauer": "00:20",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/RHKHG3/"
+  },
+  "WLSYXQ": {
+   "titel": "Digitale Souveränität vom Sensor zum Lagebild: UAV-2D/3D-Datenfusion mit OSS und COTS",
+   "art": "Vortrag mit Paper im Academic Track",
+   "beginn": "2027-03-10 11:45",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/WLSYXQ/"
+  },
+  "ZLEPKD": {
+   "titel": "Das QGIS-Ökosystem für XPlanung, xPlanBox & Co.",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 11:45",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/ZLEPKD/"
+  },
+  "9KZSVL": {
+   "titel": "Vom Geo-Fachberater zum SOST: Warum Bevölkerungsschutz freie GIS-Werkzeuge braucht",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 12:20",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/9KZSVL/"
+  },
+  "ATGJGK": {
+   "titel": "Public Money, Public Code: Wir müssen reden",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 12:20",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/ATGJGK/"
+  },
+  "L7W3X3": {
+   "titel": "Kommunale Kooperation für eine moderne xPlanBox-Weboberfläche",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 12:20",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/L7W3X3/"
+  },
+  "TVGRBX": {
+   "titel": "Sichere Plugin-Repositories für QGIS",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 12:20",
+   "dauer": "00:20",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/TVGRBX/"
+  },
+  "7QSGSW": {
+   "titel": "XPlanung & XWärmeplan mit freier Software: Fragen an XLeitstelle und XMAS-Team",
+   "art": "Expert:innenfragestunde",
+   "beginn": "2027-03-10 14:15",
+   "dauer": "01:00",
+   "raum": "Comm3 (audiMAX SR 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/7QSGSW/"
+  },
+  "9ZYEJX": {
+   "titel": "PostGIS: Ein Elefantengedächtnis, das räumlich denkt",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 14:15",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/9ZYEJX/"
+  },
+  "AMQP33": {
+   "titel": "Masterportal für Einsteiger: In 90 Minuten zum eigenen Geoportal",
+   "art": "Workshop (Präsenz)",
+   "beginn": "2027-03-10 14:15",
+   "dauer": "01:30",
+   "raum": "WS2 (Math. SR B)",
+   "url": "https://pretalx.com/fossgis2027/talk/AMQP33/"
+  },
+  "BTFJXD": {
+   "titel": "basemap.de als P10 Vektor QGIS",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 14:15",
+   "dauer": "00:20",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/BTFJXD/"
+  },
+  "HSAEZY": {
+   "titel": "MapServer Anwendertreffen",
+   "art": "Community-Session",
+   "beginn": "2027-03-10 14:15",
+   "dauer": "01:00",
+   "raum": "Comm2 (audiMAX SR 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/HSAEZY/"
+  },
+  "HZ3HQU": {
+   "titel": "Die Geister, die ich rief – Geo-KI-Agenten zwischen Mythos und Wirklichkeit",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 14:15",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/HZ3HQU/"
+  },
+  "N9TBYE": {
+   "titel": "Digitale Souveränität quo vadis? Open Source als strategischer Anker rund um das BKG",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 14:15",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/N9TBYE/"
+  },
+  "PMWBUA": {
+   "titel": "GRASS GIS für QGIS-Anwender – Von der eigenen Datenbank zur Rasteranalyse",
+   "art": "Workshop (Präsenz)",
+   "beginn": "2027-03-10 14:15",
+   "dauer": "01:30",
+   "raum": "WS3 (Math. SR C)",
+   "url": "https://pretalx.com/fossgis2027/talk/PMWBUA/"
+  },
+  "QNM7DQ": {
+   "titel": "Anwendertreffen QGIS in Forst-, Landwirtschaft und „Grünem“ Bereich",
+   "art": "Community-Session",
+   "beginn": "2027-03-10 14:15",
+   "dauer": "01:00",
+   "raum": "Comm1 (audiMAX SR 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/QNM7DQ/"
+  },
+  "SAZJVJ": {
+   "titel": "Ein Layout, viele Karten: Berichte in QGIS automatisiert erstellen",
+   "art": "Workshop (Präsenz)",
+   "beginn": "2027-03-10 14:15",
+   "dauer": "01:30",
+   "raum": "WS1 (Math. SR A)",
+   "url": "https://pretalx.com/fossgis2027/talk/SAZJVJ/"
+  },
+  "9KP8WX": {
+   "titel": "KI-Agent für Geodaten im Praxistest: Erkenntnisse aus der Hamburger Verwaltung",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 14:50",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/9KP8WX/"
+  },
+  "KZRV87": {
+   "titel": "to geopackage or not to geopackage - GPKG mit SQL auf dem Prüfstand",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 14:50",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/KZRV87/"
+  },
+  "PZVK9H": {
+   "titel": "Public Sector-Shared Future: Öffentliche Institutionen stärken die FOSSGIS-Community",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 14:50",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/PZVK9H/"
+  },
+  "TF7FAD": {
+   "titel": "GéoAdresse RDC: ein freies QGIS-Plugin gibt jedem Gebäude einer Stadt eine Adresse",
+   "art": "Vortrag mit Paper im Academic Track",
+   "beginn": "2027-03-10 14:50",
+   "dauer": "00:20",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/TF7FAD/"
+  },
+  "LQEQPU": {
+   "titel": "Was taugt ein KI-Agent für räumliche Analysen? Ein Praxistest mit Planungsfragen",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 15:25",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/LQEQPU/"
+  },
+  "MJFRHU": {
+   "titel": "Open Source unter dem Cyber Resilience Act",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 15:25",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/MJFRHU/"
+  },
+  "MS8XZ9": {
+   "titel": "QGIS-Plugin und PostGIS-System für Vermessungsdaten von großen Trassenprojekten",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 15:25",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/MS8XZ9/"
+  },
+  "TFJUWB": {
+   "titel": "Barrierefreie Karten mit QGIS",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 15:25",
+   "dauer": "00:20",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/TFJUWB/"
+  },
+  "ETUZRG": {
+   "titel": "Automatisierte Straßenraum- und Gehwegbreitenanalyse aus offenen Geodaten",
+   "art": "Vortrag mit Paper im Academic Track",
+   "beginn": "2027-03-10 16:30",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/ETUZRG/"
+  },
+  "FA7FH8": {
+   "titel": "FOSS4Emergency: Vernetzung zum Thema Blaulicht & Gefahrenabwehr",
+   "art": "Community-Session",
+   "beginn": "2027-03-10 16:30",
+   "dauer": "01:00",
+   "raum": "Comm1 (audiMAX SR 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/FA7FH8/"
+  },
+  "GLGBYB": {
+   "titel": "Erstellen von BI-Dashboards mit Apache Superset",
+   "art": "Workshop (Präsenz)",
+   "beginn": "2027-03-10 16:30",
+   "dauer": "01:30",
+   "raum": "WS3 (Math. SR C)",
+   "url": "https://pretalx.com/fossgis2027/talk/GLGBYB/"
+  },
+  "J8TA9Y": {
+   "titel": "QGIS-Ausdruckseditor und SQL im Gepackage / virtuellen Layer",
+   "art": "Expert:innenfragestunde",
+   "beginn": "2027-03-10 16:30",
+   "dauer": "01:00",
+   "raum": "Comm3 (audiMAX SR 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/J8TA9Y/"
+  },
+  "JZE7C8": {
+   "titel": "Die OGC-API-Standardfamilie - aktueller Stand und Einsatz mit Open Source Software",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 16:30",
+   "dauer": "00:20",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/JZE7C8/"
+  },
+  "L8PVRV": {
+   "titel": "Anwendertreffen Lizmap-Webclient",
+   "art": "Community-Session",
+   "beginn": "2027-03-10 16:30",
+   "dauer": "01:00",
+   "raum": "Comm2 (audiMAX SR 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/L8PVRV/"
+  },
+  "RFULXT": {
+   "titel": "KI in der Software-Entwicklung",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 16:30",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/RFULXT/"
+  },
+  "T9SUXG": {
+   "titel": "Erstellen Sie ganz einfach Ihren eigenen Datenkatalog mit GeoNetwork",
+   "art": "Workshop (Präsenz)",
+   "beginn": "2027-03-10 16:30",
+   "dauer": "01:30",
+   "raum": "WS2 (Math. SR B)",
+   "url": "https://pretalx.com/fossgis2027/talk/T9SUXG/"
+  },
+  "UTNBAK": {
+   "titel": "Einführung in QGIS Server",
+   "art": "Workshop (Präsenz)",
+   "beginn": "2027-03-10 16:30",
+   "dauer": "01:30",
+   "raum": "WS1 (Math. SR A)",
+   "url": "https://pretalx.com/fossgis2027/talk/UTNBAK/"
+  },
+  "HNBY7T": {
+   "titel": "Projekt RoutingPlus: Vom Verwaltungsbedarf zum Open-Source Mehrwert",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 17:05",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/HNBY7T/"
+  },
+  "WRRCRG": {
+   "titel": "\"Die laufen ja alle weg\" - mobile Erfassungen wildlebender Tiere mit QField",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 17:05",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/WRRCRG/"
+  },
+  "XE9JWE": {
+   "titel": "Der neue Standard für Downloaddienste in Deutschland",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 17:05",
+   "dauer": "00:20",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/XE9JWE/"
+  },
+  "YNKFAE": {
+   "titel": "KI lokal betreiben. Was man braucht und was ich dabei gelernt habe",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 17:05",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/YNKFAE/"
+  },
+  "8ME8BH": {
+   "titel": "GetInsights: Mehr aus WMS & WFS herausholen. Von offen zu zugänglich.",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 17:40",
+   "dauer": "00:20",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/8ME8BH/"
+  },
+  "F7ZBUC": {
+   "titel": "QFieldCloud bei ThüringenForst: Von der Idee zur Plattform in einem Jahr",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 17:40",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/F7ZBUC/"
+  },
+  "H8EGQN": {
+   "titel": "Vom Punktlayer zum Report: Large Language Models auf Geodaten loslassen",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 17:40",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/H8EGQN/"
+  },
+  "L8CA3X": {
+   "titel": "Erreichbarkeit statt Navigation: Batch-Routing für viele Nutzende und eigene Netze",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 17:40",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/L8CA3X/"
+  },
+  "JD9KTG": {
+   "titel": "Eine Datenbank für 40 Biologische Stationen – PostGIS und QFieldCloud in NRW",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 18:15",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/JD9KTG/"
+  },
+  "PVUDAF": {
+   "titel": "Cloud-native OGC-Dienste in der Praxis: souverän mit GeoServer Cloud",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 18:15",
+   "dauer": "00:20",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/PVUDAF/"
+  },
+  "X87PW9": {
+   "titel": "DuckDB trifft Raptor: Innovatives ÖPNV-Routing. Skalierbar, intermodal, unkompliziert",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 18:15",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/X87PW9/"
+  },
+  "YYST9C": {
+   "titel": "Geoanalysen per natürlicher Sprache: Erfahrungen aus einem Jahr actinia-copilot",
+   "art": "Vortrag",
+   "beginn": "2027-03-10 18:15",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/YYST9C/"
+  },
+  "7LCYBR": {
+   "titel": "Immer wieder dieselben Probleme: freie Werkzeuge für amtliche Statistik",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 09:00",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/7LCYBR/"
+  },
+  "8XY9SP": {
+   "titel": "Das Vernetzungstreffen des FOSSGIS e.V: Mehrwert durch Austausch",
+   "art": "Lightning-Talk",
+   "beginn": "2027-03-11 09:00",
+   "dauer": "00:05",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/8XY9SP/"
+  },
+  "99X3KB": {
+   "titel": "Geo-Software auf openCode und IT-Sicherheit",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 09:00",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/99X3KB/"
+  },
+  "EEWG3U": {
+   "titel": "OSM im ÖPNV - StatusQuo und mehr",
+   "art": "Community-Session",
+   "beginn": "2027-03-11 09:00",
+   "dauer": "01:00",
+   "raum": "Comm2 (audiMAX SR 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/EEWG3U/"
+  },
+  "EK3BHD": {
+   "titel": "Von GUT (OpenJump) zu QGIS - Eine erfolgreiche Migrationsgeschichte",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 09:00",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/EK3BHD/"
+  },
+  "K397QY": {
+   "titel": "Einführung GeoServer",
+   "art": "Workshop (Präsenz)",
+   "beginn": "2027-03-11 09:00",
+   "dauer": "01:30",
+   "raum": "WS2 (Math. SR B)",
+   "url": "https://pretalx.com/fossgis2027/talk/K397QY/"
+  },
+  "LNDLPP": {
+   "titel": "Spatial Humanities: Open Geodata und Open Source in Kultur- und Geisteswissenschaften",
+   "art": "Community-Session",
+   "beginn": "2027-03-11 09:00",
+   "dauer": "01:00",
+   "raum": "Comm1 (audiMAX SR 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/LNDLPP/"
+  },
+  "NZT8UQ": {
+   "titel": "QGIS 4.x LTR in der Kommune: Der Migrations- und Plugin-Check",
+   "art": "Workshop (Präsenz)",
+   "beginn": "2027-03-11 09:00",
+   "dauer": "01:30",
+   "raum": "WS1 (Math. SR A)",
+   "url": "https://pretalx.com/fossgis2027/talk/NZT8UQ/"
+  },
+  "RKR3BU": {
+   "titel": "OpenStreetMap für und mit öffentlicher Verwaltung und Unternehmen",
+   "art": "Expert:innenfragestunde",
+   "beginn": "2027-03-11 09:00",
+   "dauer": "01:00",
+   "raum": "Comm3 (audiMAX SR 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/RKR3BU/"
+  },
+  "UAELDN": {
+   "titel": "Workshop Einführung Mapbender - WebGIS-Anwendungen einfach erstellen",
+   "art": "Workshop (Präsenz)",
+   "beginn": "2027-03-11 09:00",
+   "dauer": "01:30",
+   "raum": "WS3 (Math. SR C)",
+   "url": "https://pretalx.com/fossgis2027/talk/UAELDN/"
+  },
+  "EP3FC3": {
+   "titel": "gIraffePro: Grüne Infrastruktur in der Projektphase 0 sichtbar machen",
+   "art": "Lightning-Talk",
+   "beginn": "2027-03-11 09:05",
+   "dauer": "00:05",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/EP3FC3/"
+  },
+  "BPRY83": {
+   "titel": "PostgreSQL-Performance-Audit mit pg_stats_statements",
+   "art": "Lightning-Talk",
+   "beginn": "2027-03-11 09:10",
+   "dauer": "00:05",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/BPRY83/"
+  },
+  "UPMHHA": {
+   "titel": "Geoportail.lu: Ein Geoportal im Umbau",
+   "art": "Lightning-Talk",
+   "beginn": "2027-03-11 09:15",
+   "dauer": "00:05",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/UPMHHA/"
+  },
+  "B7MG8X": {
+   "titel": "Geht das nicht auch mit Open Source? FME-Transformer auf dem Prüfstand",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 09:35",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/B7MG8X/"
+  },
+  "HDU3Y3": {
+   "titel": "Demo-Session zur OSM-Qualitätsanalyse mit dem ohsome Dashboard",
+   "art": "Demo-Session",
+   "beginn": "2027-03-11 09:35",
+   "dauer": "00:45",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/HDU3Y3/"
+  },
+  "KU9YZ7": {
+   "titel": "Open Source in der amtlichen Statistik–Von ALKIS Daten zur amtlichen Flächenstatistik",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 09:35",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/KU9YZ7/"
+  },
+  "G39ZW8": {
+   "titel": "FOSSGIS & KI – Deine Punkte, deine Perspektive",
+   "art": "Poster-Session",
+   "beginn": "2027-03-11 10:00",
+   "dauer": "00:10",
+   "raum": "Posterausstellung",
+   "url": "https://pretalx.com/fossgis2027/talk/G39ZW8/"
+  },
+  "K333QZ": {
+   "titel": "QPegel: Hydrologische Echtzeit Sensor Daten via MQTT in QGIS",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 10:10",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/K333QZ/"
+  },
+  "L79TN9": {
+   "titel": "Effiziente Suche und Zugriff auf thematische Daten am Earth Observation Center (EOC)",
+   "art": "Poster-Session",
+   "beginn": "2027-03-11 10:10",
+   "dauer": "00:10",
+   "raum": "Posterausstellung",
+   "url": "https://pretalx.com/fossgis2027/talk/L79TN9/"
+  },
+  "UCLRJJ": {
+   "titel": "Mitmachen statt Mieten: Was sich im GIS-Alltag ändert, wenn Software Community ist",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 10:10",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/UCLRJJ/"
+  },
+  "UQSUGY": {
+   "titel": "ALKIS-Daten in PostgreSQL beauskunften",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 10:10",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/UQSUGY/"
+  },
+  "9F3ESC": {
+   "titel": "actinia-copilot URBAN: Effizientere Stadtanalysen in natürlicher Sprache mit FOSS",
+   "art": "Poster-Session",
+   "beginn": "2027-03-11 10:20",
+   "dauer": "00:10",
+   "raum": "Posterausstellung",
+   "url": "https://pretalx.com/fossgis2027/talk/9F3ESC/"
+  },
+  "KPKGVE": {
+   "titel": "Digital Campus Gummersbach: 3D-Karte aus CityGML, DGM/DOM und OSM auf MapLibre Navara",
+   "art": "Poster-Session",
+   "beginn": "2027-03-11 10:30",
+   "dauer": "00:10",
+   "raum": "Posterausstellung",
+   "url": "https://pretalx.com/fossgis2027/talk/KPKGVE/"
+  },
+  "UKYRSH": {
+   "titel": "DiMAP - Digitalisierete kartenbasierter Kreuzungsinformationen in C-ITS Anwendungen",
+   "art": "Poster-Session",
+   "beginn": "2027-03-11 10:40",
+   "dauer": "00:10",
+   "raum": "Posterausstellung",
+   "url": "https://pretalx.com/fossgis2027/talk/UKYRSH/"
+  },
+  "NCRAYN": {
+   "titel": "Küstenportal: Küstendaten erkunden, analysieren und herunterladen",
+   "art": "Poster-Session",
+   "beginn": "2027-03-11 10:50",
+   "dauer": "00:10",
+   "raum": "Posterausstellung",
+   "url": "https://pretalx.com/fossgis2027/talk/NCRAYN/"
+  },
+  "HLRJJG": {
+   "titel": "Mit dem Maptable Probleme und Ungleichheiten bei Extremereignissen aufdecken",
+   "art": "Poster-Session",
+   "beginn": "2027-03-11 11:00",
+   "dauer": "00:10",
+   "raum": "Posterausstellung",
+   "url": "https://pretalx.com/fossgis2027/talk/HLRJJG/"
+  },
+  "7STU7R": {
+   "titel": "KomMonitor im neuen Glanz: Modernisierung des Web Clients",
+   "art": "Lightning-Talk",
+   "beginn": "2027-03-11 11:10",
+   "dauer": "00:05",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/7STU7R/"
+  },
+  "9HPVYA": {
+   "titel": "GBD WebSuite Anwendertreffen: grafisch konfigurieren, OSM Suche, QField ohne Cloud",
+   "art": "Community-Session",
+   "beginn": "2027-03-11 11:10",
+   "dauer": "01:00",
+   "raum": "Comm2 (audiMAX SR 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/9HPVYA/"
+  },
+  "FKXXG8": {
+   "titel": "Neue Features in Mapnik 4.x",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 11:10",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/FKXXG8/"
+  },
+  "G7U9HZ": {
+   "titel": "Hands on Masterportal: Erweiterte Konfiguration",
+   "art": "Workshop (Präsenz)",
+   "beginn": "2027-03-11 11:10",
+   "dauer": "01:30",
+   "raum": "WS1 (Math. SR A)",
+   "url": "https://pretalx.com/fossgis2027/talk/G7U9HZ/"
+  },
+  "GCWVT9": {
+   "titel": "PostNAS-Suite Anwendertreffen",
+   "art": "Community-Session",
+   "beginn": "2027-03-11 11:10",
+   "dauer": "01:00",
+   "raum": "Comm1 (audiMAX SR 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/GCWVT9/"
+  },
+  "PX8CLY": {
+   "titel": "MMVNet – Architektur einer multimodalen Zukunft in Deutschland",
+   "art": "Poster-Session",
+   "beginn": "2027-03-11 11:10",
+   "dauer": "00:10",
+   "raum": "Posterausstellung",
+   "url": "https://pretalx.com/fossgis2027/talk/PX8CLY/"
+  },
+  "Q7NMP7": {
+   "titel": "Wo werden Baumstandorte in der Stadt am dringendsten benötigt?",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 11:10",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/Q7NMP7/"
+  },
+  "TJYNKL": {
+   "titel": "Stile, Stile, Styles und Karten-Themen - Zurechtfinden im QGIS-Stile-Dschungel",
+   "art": "Workshop (Präsenz)",
+   "beginn": "2027-03-11 11:10",
+   "dauer": "01:30",
+   "raum": "WS2 (Math. SR B)",
+   "url": "https://pretalx.com/fossgis2027/talk/TJYNKL/"
+  },
+  "ZCQCWU": {
+   "titel": "GDAL mit der Kommandozeile nutzen",
+   "art": "Workshop (Präsenz)",
+   "beginn": "2027-03-11 11:10",
+   "dauer": "01:30",
+   "raum": "WS3 (Math. SR C)",
+   "url": "https://pretalx.com/fossgis2027/talk/ZCQCWU/"
+  },
+  "ZKNTTE": {
+   "titel": "Q&A - Geo-Software auf openCode und IT-Sicherheit",
+   "art": "Expert:innenfragestunde",
+   "beginn": "2027-03-11 11:10",
+   "dauer": "01:00",
+   "raum": "Comm3 (audiMAX SR 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/ZKNTTE/"
+  },
+  "HD3H99": {
+   "titel": "Pipeline zur Fusion von heterogenen Gebäudedaten",
+   "art": "Poster-Session",
+   "beginn": "2027-03-11 11:20",
+   "dauer": "00:10",
+   "raum": "Posterausstellung",
+   "url": "https://pretalx.com/fossgis2027/talk/HD3H99/"
+  },
+  "YSKRN3": {
+   "titel": "Würzburg Hitzefrei: Unterstützungs-Tool fürs Abpflastern!",
+   "art": "Lightning-Talk",
+   "beginn": "2027-03-11 11:20",
+   "dauer": "00:05",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/YSKRN3/"
+  },
+  "CBWCYM": {
+   "titel": "\"Flurstückssuche DE\" - ein Update",
+   "art": "Lightning-Talk",
+   "beginn": "2027-03-11 11:25",
+   "dauer": "00:05",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/CBWCYM/"
+  },
+  "HZGV3F": {
+   "titel": "Sampling households without lists: from OSM field mapping to building detection",
+   "art": "Poster-Session",
+   "beginn": "2027-03-11 11:30",
+   "dauer": "00:10",
+   "raum": "Posterausstellung",
+   "url": "https://pretalx.com/fossgis2027/talk/HZGV3F/"
+  },
+  "BWB79W": {
+   "titel": "Automatisierte Detektion von Baumstandorten in urbanen Gebieten",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 11:45",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/BWB79W/"
+  },
+  "DRNVT8": {
+   "titel": "QGIS Web Client - Neues aus dem Projekt",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 11:45",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/DRNVT8/"
+  },
+  "FLZEJE": {
+   "titel": "QGIS kann das?! - Nützliche Funktionen für den GIS-Alltag",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 11:45",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/FLZEJE/"
+  },
+  "GHARRX": {
+   "titel": "JOSM-Tricks – hier staunen auch die alten Hasen",
+   "art": "Demo-Session",
+   "beginn": "2027-03-11 11:45",
+   "dauer": "00:45",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/GHARRX/"
+  },
+  "MZSMCV": {
+   "titel": "Terraink: minimalistische Kartenkunst aus OpenStreetMap-Daten",
+   "art": "Poster-Session",
+   "beginn": "2027-03-11 11:50",
+   "dauer": "00:10",
+   "raum": "Posterausstellung",
+   "url": "https://pretalx.com/fossgis2027/talk/MZSMCV/"
+  },
+  "7PV3BL": {
+   "titel": "The FOSSGIS Working Group on OpenStreetMap Long-Term Preservation as Digital Heritage",
+   "art": "Poster-Session",
+   "beginn": "2027-03-11 12:00",
+   "dauer": "00:10",
+   "raum": "Posterausstellung",
+   "url": "https://pretalx.com/fossgis2027/talk/7PV3BL/"
+  },
+  "BF93FE": {
+   "titel": "Ein weiteres Jahr mit GeoNetwork: gewonnene Erkenntnisse und der Weg nach vorne",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 12:20",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/BF93FE/"
+  },
+  "H93E7S": {
+   "titel": "QGIS 4 kommt und meine Plugins werden nicht mehr funktionieren!",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 12:20",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/H93E7S/"
+  },
+  "VKDZWK": {
+   "titel": "Offene Benchmarkdaten für die KI-Kartierung von FFH-Lebensraumtypen in Deutschland",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 12:20",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/VKDZWK/"
+  },
+  "XHWQQS": {
+   "titel": "Vom Stift zur Geodatei: Sketch Map Tool in humanitärer Hilfe und Stadtplanung",
+   "art": "Poster-Session",
+   "beginn": "2027-03-11 12:20",
+   "dauer": "00:10",
+   "raum": "Posterausstellung",
+   "url": "https://pretalx.com/fossgis2027/talk/XHWQQS/"
+  },
+  "BUEK7Z": {
+   "titel": "Der Geo-Fachberater: Die Brücke zwischen Open Geodata und Stabsarbeit",
+   "art": "Poster-Session",
+   "beginn": "2027-03-11 12:30",
+   "dauer": "00:10",
+   "raum": "Posterausstellung",
+   "url": "https://pretalx.com/fossgis2027/talk/BUEK7Z/"
+  },
+  "SCCHE7": {
+   "titel": "Was erwartest Du von der Kartensammlung einer Bibliothek?",
+   "art": "Poster-Session",
+   "beginn": "2027-03-11 12:40",
+   "dauer": "00:10",
+   "raum": "Posterausstellung",
+   "url": "https://pretalx.com/fossgis2027/talk/SCCHE7/"
+  },
+  "3J7LVB": {
+   "titel": "Effizientere Gutachtenerstellung: Dokumentation und Lageanalyse mit QGIS und Python",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 14:15",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/3J7LVB/"
+  },
+  "9TDWLS": {
+   "titel": "20 Jahre OSGeo",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 14:15",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/9TDWLS/"
+  },
+  "AYVMFV": {
+   "titel": "Das Kommunale Open-Source-Board - Wer sind wir, was machen wir",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 14:15",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/AYVMFV/"
+  },
+  "BKERK8": {
+   "titel": "Archivierung OpenStreetMap",
+   "art": "Community-Session",
+   "beginn": "2027-03-11 14:15",
+   "dauer": "01:00",
+   "raum": "Comm2 (audiMAX SR 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/BKERK8/"
+  },
+  "MEUQSM": {
+   "titel": "Bikeability und Walkability mit NetAScore 2.0: Von OSM in die Netzplanung",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 14:15",
+   "dauer": "00:20",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/MEUQSM/"
+  },
+  "MGWV7A": {
+   "titel": "Grundlagen der OpenStreetMap-Bearbeitung",
+   "art": "Workshop (Präsenz)",
+   "beginn": "2027-03-11 14:15",
+   "dauer": "01:30",
+   "raum": "WS1 (Math. SR A)",
+   "url": "https://pretalx.com/fossgis2027/talk/MGWV7A/"
+  },
+  "VJSUYY": {
+   "titel": "Ask me anything QGIS/QField",
+   "art": "Expert:innenfragestunde",
+   "beginn": "2027-03-11 14:15",
+   "dauer": "01:00",
+   "raum": "Comm3 (audiMAX SR 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/VJSUYY/"
+  },
+  "VLMTPN": {
+   "titel": "3D-Daten auf der Webkarte mit den three.js- und deck.gl-Paketen von MapComponents",
+   "art": "Workshop (Präsenz)",
+   "beginn": "2027-03-11 14:15",
+   "dauer": "01:30",
+   "raum": "WS3 (Math. SR C)",
+   "url": "https://pretalx.com/fossgis2027/talk/VLMTPN/"
+  },
+  "WJGPQA": {
+   "titel": "PostgreSQL / PostGIS Workshop für Einsteiger",
+   "art": "Workshop (Präsenz)",
+   "beginn": "2027-03-11 14:15",
+   "dauer": "01:30",
+   "raum": "WS2 (Math. SR B)",
+   "url": "https://pretalx.com/fossgis2027/talk/WJGPQA/"
+  },
+  "ZQZNNV": {
+   "titel": "FOSSGIS in der öffentlichen Verwaltung - Netzwerktreffen GIS-Behördenaustausch",
+   "art": "Community-Session",
+   "beginn": "2027-03-11 14:15",
+   "dauer": "01:00",
+   "raum": "Comm1 (audiMAX SR 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/ZQZNNV/"
+  },
+  "A7XZKM": {
+   "titel": "OpenLayers im KI-Zeitalter – neue Features und Herausforderungen",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 14:50",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/A7XZKM/"
+  },
+  "E7MQWL": {
+   "titel": "BikeNetKit: FOSS Python Tools zur Radnetzplanung",
+   "art": "Demo-Session",
+   "beginn": "2027-03-11 14:50",
+   "dauer": "00:45",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/E7MQWL/"
+  },
+  "LLVKJN": {
+   "titel": "Standortbewertung mit pgRouting: Ein Praxisbericht aus dem Lebensmittelhandel",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 14:50",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/LLVKJN/"
+  },
+  "AL8YSC": {
+   "titel": "Turn off the Lights: Showtime für den DigiTal Zwilling Wuppertal",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 15:25",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/AL8YSC/"
+  },
+  "C3GNCA": {
+   "titel": "Erreichbarkeitsanalysen in der sozialräumlichen Forschung mit dem Open Route Service",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 15:25",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/C3GNCA/"
+  },
+  "NS7FZB": {
+   "titel": "GeoServer im Maßanzug: Von SSO bis GeoParquet",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 15:25",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/NS7FZB/"
+  },
+  "8TJEWU": {
+   "titel": "QGIS Grundlagen Workshop",
+   "art": "Workshop (Präsenz)",
+   "beginn": "2027-03-11 16:45",
+   "dauer": "01:30",
+   "raum": "WS1 (Math. SR A)",
+   "url": "https://pretalx.com/fossgis2027/talk/8TJEWU/"
+  },
+  "D8TGXH": {
+   "titel": "Digital Campus Gummersbach: 3D-Karte aus CityGML, DGM/DOM und OSM auf MapLibre Navara",
+   "art": "Studi- und Azubi-Session",
+   "beginn": "2027-03-11 16:45",
+   "dauer": "00:20",
+   "raum": "Comm3 (audiMAX SR 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/D8TGXH/"
+  },
+  "DKDHP9": {
+   "titel": "Thematische Kartografie mit deck.gl: Möglichkeiten, Grenzen und Erweiterungen",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 16:45",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/DKDHP9/"
+  },
+  "DYWX9F": {
+   "titel": "Einführung in den QGIS-Ausdruckseditor",
+   "art": "Workshop (Präsenz)",
+   "beginn": "2027-03-11 16:45",
+   "dauer": "01:30",
+   "raum": "WS2 (Math. SR B)",
+   "url": "https://pretalx.com/fossgis2027/talk/DYWX9F/"
+  },
+  "F788VY": {
+   "titel": "SpaceTimeArc: Eine verteilte Dateninfrastruktur für raumzeitliche Mensch-Umwelt Daten",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 16:45",
+   "dauer": "00:20",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/F788VY/"
+  },
+  "JCGHBP": {
+   "titel": "Offene und freie Geodaten für Energieakteure",
+   "art": "Community-Session",
+   "beginn": "2027-03-11 16:45",
+   "dauer": "01:00",
+   "raum": "Comm2 (audiMAX SR 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/JCGHBP/"
+  },
+  "LX3AXS": {
+   "titel": "Vom Forschungsprodukt zur cloud-nativen Bereitstellung von Agrarfernerkundungsdaten",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 16:45",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/LX3AXS/"
+  },
+  "SL8VXG": {
+   "titel": "Mapbender Anwendertreffen",
+   "art": "Community-Session",
+   "beginn": "2027-03-11 16:45",
+   "dauer": "01:00",
+   "raum": "Comm1 (audiMAX SR 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/SL8VXG/"
+  },
+  "Z9DZJB": {
+   "titel": "OSMViews: Wohin schaut die Welt?",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 16:45",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/Z9DZJB/"
+  },
+  "D9SQ3X": {
+   "titel": "3D Tiles aus OSM-Daten mit OSM2World",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 17:20",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/D9SQ3X/"
+  },
+  "KFKSPK": {
+   "titel": "Freedom of Style - Kartenstyling ohne Vendor Lock-in",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 17:20",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/KFKSPK/"
+  },
+  "LXNENH": {
+   "titel": "Cloud-native Geodaten als Ersatz für Geodienste",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 17:20",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/LXNENH/"
+  },
+  "YEYKNF": {
+   "titel": "XMAS 1.0 live: XPlanGML und Co in QGIS erfassen, prüfen und austauschen",
+   "art": "Demo-Session",
+   "beginn": "2027-03-11 17:20",
+   "dauer": "00:45",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/YEYKNF/"
+  },
+  "7PQRJH": {
+   "titel": "Feature-Historisierung für Infrastrukturplanung mit Apache Iceberg, pygeoapi & QGIS",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 17:55",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/7PQRJH/"
+  },
+  "JMLYJG": {
+   "titel": "Komponierbare KI-Pipelines für Straßenbilder in Panoramax",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 17:55",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/JMLYJG/"
+  },
+  "JUP9RQ": {
+   "titel": "Kuriositäten der Kartografiegeschichte",
+   "art": "Vortrag",
+   "beginn": "2027-03-11 17:55",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/JUP9RQ/"
+  },
+  "NQCYUA": {
+   "titel": "Mitgliederversammlung FOSSGIS e.V.",
+   "art": "Sonstiges",
+   "beginn": "2027-03-11 19:00",
+   "dauer": "02:00",
+   "raum": "HS5 (TBA)",
+   "url": "https://pretalx.com/fossgis2027/talk/NQCYUA/"
+  },
+  "EN7VKU": {
+   "titel": "Versiegelungskataster mit Open Data und Open Source: Mehr Digitale Souveränität wagen",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 09:00",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/EN7VKU/"
+  },
+  "HVTQML": {
+   "titel": "Auswertung hyperspektraler Satellitendanken in QGIS mit der EnMAP-Box",
+   "art": "Workshop (Präsenz)",
+   "beginn": "2027-03-12 09:00",
+   "dauer": "01:30",
+   "raum": "WS3 (Math. SR C)",
+   "url": "https://pretalx.com/fossgis2027/talk/HVTQML/"
+  },
+  "K7RC3D": {
+   "titel": "Praxisworkshop Geodaten aggregieren und Aggregate zerlegen mit QGIS und SQL",
+   "art": "Workshop (Präsenz)",
+   "beginn": "2027-03-12 09:00",
+   "dauer": "01:30",
+   "raum": "WS1 (Math. SR A)",
+   "url": "https://pretalx.com/fossgis2027/talk/K7RC3D/"
+  },
+  "MJCCNP": {
+   "titel": "Aufbau eines Schulungsangebots für OpenStreetMap",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 09:00",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/MJCCNP/"
+  },
+  "WHUZBL": {
+   "titel": "Nach 3 folgt 4: Die Neuesten Features von QField und Anwendungsfälle",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 09:00",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/WHUZBL/"
+  },
+  "WRSCCE": {
+   "titel": "Erreichbarkeitsindikatoren für die Planung: von Einzugsbereichen bis zum Huff-Modell",
+   "art": "Workshop (Präsenz)",
+   "beginn": "2027-03-12 09:00",
+   "dauer": "01:30",
+   "raum": "WS2 (Math. SR B)",
+   "url": "https://pretalx.com/fossgis2027/talk/WRSCCE/"
+  },
+  "YDGZCG": {
+   "titel": "Höhenprofile generieren in Mapbender auf Grundlage von öffentlichen WCS-Anfragen",
+   "art": "Lightning-Talk",
+   "beginn": "2027-03-12 09:00",
+   "dauer": "00:05",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/YDGZCG/"
+  },
+  "EWBUJY": {
+   "titel": "GeoTIFF/Raster aus dem 3D-Drucker",
+   "art": "Lightning-Talk",
+   "beginn": "2027-03-12 09:05",
+   "dauer": "00:05",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/EWBUJY/"
+  },
+  "SKA9PC": {
+   "titel": "16 Länder, 16 APIs: LoD2-Gebäudedaten mit einer einheitlichen Python-API beziehen",
+   "art": "Lightning-Talk",
+   "beginn": "2027-03-12 09:10",
+   "dauer": "00:05",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/SKA9PC/"
+  },
+  "CCAAHJ": {
+   "titel": "3 Jahre OpenData - Aus der Sicht eines Datenbereitstellers",
+   "art": "Lightning-Talk",
+   "beginn": "2027-03-12 09:15",
+   "dauer": "00:05",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/CCAAHJ/"
+  },
+  "BHGCVM": {
+   "titel": "Indoor OSM",
+   "art": "Community-Session",
+   "beginn": "2027-03-12 09:35",
+   "dauer": "01:00",
+   "raum": "Comm1 (audiMAX SR 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/BHGCVM/"
+  },
+  "BSKPXW": {
+   "titel": "GIS mit der Kommandozeile für Menschen und Agenten",
+   "art": "Demo-Session",
+   "beginn": "2027-03-12 09:35",
+   "dauer": "00:45",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/BSKPXW/"
+  },
+  "LFSWCK": {
+   "titel": "Nah am (Hoch-)Wasser gebaut? Mit GDA Wasser alles im Blick",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 09:35",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/LFSWCK/"
+  },
+  "PWSXPN": {
+   "titel": "QGIS, QField und Lizmap - das heilige Triumvirat für kommunales GIS?",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 09:35",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/PWSXPN/"
+  },
+  "YDXU9T": {
+   "titel": "Austausch: Praktische QGIS-Plugins",
+   "art": "Community-Session",
+   "beginn": "2027-03-12 09:35",
+   "dauer": "01:00",
+   "raum": "Comm2 (audiMAX SR 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/YDXU9T/"
+  },
+  "YZ9AQV": {
+   "titel": "Unternehmerisches Engagement in OpenStreetMap",
+   "art": "Vortrag mit Paper im Academic Track",
+   "beginn": "2027-03-12 09:35",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/YZ9AQV/"
+  },
+  "8WX8T9": {
+   "titel": "OpenStreetMap 5 Jahre Engineering Working Group",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 10:10",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/8WX8T9/"
+  },
+  "9GRMHS": {
+   "titel": "Papierlos ins Feld mit QGIS und Mergin Maps",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 10:10",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/9GRMHS/"
+  },
+  "WZYTWK": {
+   "titel": "Glückauf, Open Source: das digitale Rissarchiv der Bergbehörde NRW zieht um",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 10:10",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/WZYTWK/"
+  },
+  "9W7DYB": {
+   "titel": "karte.openstreetmap.de",
+   "art": "Lightning-Talk",
+   "beginn": "2027-03-12 11:10",
+   "dauer": "00:05",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/9W7DYB/"
+  },
+  "KQ38VF": {
+   "titel": "Einführung in Geolibre: Schlankes und effizientes Geoprozessing in der Praxis",
+   "art": "Workshop (Präsenz)",
+   "beginn": "2027-03-12 11:10",
+   "dauer": "01:30",
+   "raum": "WS1 (Math. SR A)",
+   "url": "https://pretalx.com/fossgis2027/talk/KQ38VF/"
+  },
+  "LU7EWV": {
+   "titel": "PostNAS Xpress - ALKIS-Tagesaktualität mit PostNAS",
+   "art": "Community-Session",
+   "beginn": "2027-03-12 11:10",
+   "dauer": "00:45",
+   "raum": "Comm3 (audiMAX SR 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/LU7EWV/"
+  },
+  "N78EN3": {
+   "titel": "Viele Fachthemen, ein Zugang: Der Energieatlas NRW als integrierte Geodatenanwendung",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 11:10",
+   "dauer": "00:20",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/N78EN3/"
+  },
+  "N9PQVB": {
+   "titel": "QGIS Web Client Anwendertreffen",
+   "art": "Community-Session",
+   "beginn": "2027-03-12 11:10",
+   "dauer": "01:00",
+   "raum": "Comm1 (audiMAX SR 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/N9PQVB/"
+  },
+  "NZWLGH": {
+   "titel": "Das Radverkehrsinformationssystems Schleswig-Holstein auf dem Weg zu Open Source",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 11:10",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/NZWLGH/"
+  },
+  "P8QXHB": {
+   "titel": "PROJ bietet mehr als nur Projektionen",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 11:10",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/P8QXHB/"
+  },
+  "PKNV9W": {
+   "titel": "GeoDjango Tutorial",
+   "art": "Workshop (Präsenz)",
+   "beginn": "2027-03-12 11:10",
+   "dauer": "01:30",
+   "raum": "WS2 (Math. SR B)",
+   "url": "https://pretalx.com/fossgis2027/talk/PKNV9W/"
+  },
+  "XCX8JZ": {
+   "titel": "OSGeo deegree - Anwendertreffen",
+   "art": "Community-Session",
+   "beginn": "2027-03-12 11:10",
+   "dauer": "01:00",
+   "raum": "Comm2 (audiMAX SR 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/XCX8JZ/"
+  },
+  "YV3UGJ": {
+   "titel": "3D-Visualisierung der Flugbewegungen von Tieren mit QGIS",
+   "art": "Workshop (Präsenz)",
+   "beginn": "2027-03-12 11:10",
+   "dauer": "01:30",
+   "raum": "WS3 (Math. SR C)",
+   "url": "https://pretalx.com/fossgis2027/talk/YV3UGJ/"
+  },
+  "GUW9M8": {
+   "titel": "ÖPNV vom Ziel her denken: Ansätze zur verbesserten Darstellung von Erreichbarkeiten",
+   "art": "Lightning-Talk",
+   "beginn": "2027-03-12 11:15",
+   "dauer": "00:05",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/GUW9M8/"
+  },
+  "HQXKFK": {
+   "titel": "OSM im ÖPNV - StatusQuo und mehr",
+   "art": "Lightning-Talk",
+   "beginn": "2027-03-12 11:20",
+   "dauer": "00:05",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/HQXKFK/"
+  },
+  "RAKPZG": {
+   "titel": "Terraink: Karten aus OpenStreetMap-Daten gestalten ohne Programmierkenntnisse",
+   "art": "Lightning-Talk",
+   "beginn": "2027-03-12 11:25",
+   "dauer": "00:05",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/RAKPZG/"
+  },
+  "8NQMRJ": {
+   "titel": "Was ist erreichbar, wie gut und für wen? Das Python Package accessX",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 11:45",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/8NQMRJ/"
+  },
+  "T97BLL": {
+   "titel": "Homogenisierte OpenData-Beschaffung für ganz Deutschland",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 11:45",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/T97BLL/"
+  },
+  "WTLSLJ": {
+   "titel": "Integration der D-Routen im Radnetz Deutschland in OSM",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 11:45",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/WTLSLJ/"
+  },
+  "X8NDKP": {
+   "titel": "KI-Agent für QGIS mit lokalem Sprachmodell – GBD SpatialAgents live auf dem Notebook",
+   "art": "Demo-Session",
+   "beginn": "2027-03-12 11:45",
+   "dauer": "00:45",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/X8NDKP/"
+  },
+  "97EZXG": {
+   "titel": "Dooring-Gefahr auf Hamburgs Radrouten: Kartierung per Hand vs. OSM-Automatisierung",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 12:20",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/97EZXG/"
+  },
+  "XZSYDG": {
+   "titel": "Vom Datenchaos zur Geodateninfrastruktur – Geodatenmanagement mit Open Source",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 12:20",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/XZSYDG/"
+  },
+  "CS8FHL": {
+   "titel": "BIM auf der Webkarte:  BIM/GIS Integration mit Web-IFC und Maplibre",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 13:45",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/CS8FHL/"
+  },
+  "JDC8UN": {
+   "titel": "Dynamische Updates für OpenStreetMap Daten mit OSM-RT",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 13:45",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/JDC8UN/"
+  },
+  "WZVMVL": {
+   "titel": "Innenstadtmonitor Hamburg: WebGIS (Masterportal) trifft BI-Dashboard(Apache Superset)",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 13:45",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/WZVMVL/"
+  },
+  "ZGQMAH": {
+   "titel": "QGIS, QField und OsmAnd - Ohne Adresse ans Ziel",
+   "art": "Lightning-Talk",
+   "beginn": "2027-03-12 13:45",
+   "dauer": "00:05",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/ZGQMAH/"
+  },
+  "SX7KSR": {
+   "titel": "Benutzerdefinierte Menüs und Werkzeugleisten mit QGIS 4",
+   "art": "Lightning-Talk",
+   "beginn": "2027-03-12 13:50",
+   "dauer": "00:05",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/SX7KSR/"
+  },
+  "EZELWE": {
+   "titel": "Update: Dynamische Kartenerstellung mit PyQGIS",
+   "art": "Lightning-Talk",
+   "beginn": "2027-03-12 13:55",
+   "dauer": "00:05",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/EZELWE/"
+  },
+  "9JTKKW": {
+   "titel": "\"GeoBasis_Loader\" und zehn \"geoObserverTools\": Was gibt’s Neues?",
+   "art": "Lightning-Talk",
+   "beginn": "2027-03-12 14:00",
+   "dauer": "00:05",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/9JTKKW/"
+  },
+  "A8SCHF": {
+   "titel": "3D im Web-GIS mit MapLibre und deck.gl: hoch performant und Community-getrieben",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 14:20",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/A8SCHF/"
+  },
+  "FZVB9H": {
+   "titel": "Masterportal: Die neuesten Features im Praxiseinsatz",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 14:20",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/FZVB9H/"
+  },
+  "SYFTUV": {
+   "titel": "Gesperrte Wege in OpenStreetMap mappen?",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 14:20",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/SYFTUV/"
+  },
+  "THRESC": {
+   "titel": "Bodenbewegungen aus dem All – InSAR-Monitoring mit Open-Source-Software",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 14:20",
+   "dauer": "00:20",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/THRESC/"
+  },
+  "TVTABD": {
+   "titel": "Studio for Masterportal: Grafische Administration für WebGIS",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 14:55",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/TVTABD/"
+  },
+  "Y3779D": {
+   "titel": "Eine länderübergreifende Softwareinitiative zur archäologischen Grabungsdokumentation",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 14:55",
+   "dauer": "00:20",
+   "raum": "HS2 (audiMAX 2)",
+   "url": "https://pretalx.com/fossgis2027/talk/Y3779D/"
+  },
+  "ZPBVZE": {
+   "titel": "Virtual Ocean: eine neue Perspektive auf die Ozeane eröffnen",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 14:55",
+   "dauer": "00:20",
+   "raum": "HS4 (INF 306 HS 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/ZPBVZE/"
+  },
+  "ZY9DH9": {
+   "titel": "Wanderwegenetz Bliesgau komplett gemappt – ein Bericht mit vielen Learnings",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 14:55",
+   "dauer": "00:20",
+   "raum": "HS3 (audiMAX 3)",
+   "url": "https://pretalx.com/fossgis2027/talk/ZY9DH9/"
+  },
+  "WTFU9S": {
+   "titel": "Abschlussveranstaltung",
+   "art": "Vortrag",
+   "beginn": "2027-03-12 15:30",
+   "dauer": "00:20",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/WTFU9S/"
+  },
+  "XEP3E9": {
+   "titel": "Sektempfang im Foyer",
+   "art": "Sonstiges",
+   "beginn": "2027-03-12 16:00",
+   "dauer": "00:45",
+   "raum": "HS1 (audiMAX 1)",
+   "url": "https://pretalx.com/fossgis2027/talk/XEP3E9/"
+  },
+  "QPJZNW": {
+   "titel": "Eröffnung OpenStreetMap Samstag und Community Sprint",
+   "art": "Sonstiges",
+   "beginn": "2027-03-13 09:30",
+   "dauer": "01:00",
+   "raum": "Opening OSM (Math. HS 0.205)",
+   "url": "https://pretalx.com/fossgis2027/talk/QPJZNW/"
+  },
+  "8UZWVP": {
+   "titel": "OpenStreetMap Samstag Session 1-2",
+   "art": "Sonstiges",
+   "beginn": "2027-03-13 10:30",
+   "dauer": "01:00",
+   "raum": "OSM2 (Math. SR B)",
+   "url": "https://pretalx.com/fossgis2027/talk/8UZWVP/"
+  },
+  "ALCTHJ": {
+   "titel": "OpenStreetMap Samstag Session 1-3",
+   "art": "Sonstiges",
+   "beginn": "2027-03-13 10:30",
+   "dauer": "01:00",
+   "raum": "OSM3 (Math. SR C)",
+   "url": "https://pretalx.com/fossgis2027/talk/ALCTHJ/"
+  },
+  "JBNVMA": {
+   "titel": "Community Sprint Vormittag",
+   "art": "Sonstiges",
+   "beginn": "2027-03-13 10:30",
+   "dauer": "02:00",
+   "raum": "Community Sprint",
+   "url": "https://pretalx.com/fossgis2027/talk/JBNVMA/"
+  },
+  "PVCJ3R": {
+   "titel": "OpenStreetMap Samstag Session 1-1",
+   "art": "Sonstiges",
+   "beginn": "2027-03-13 10:30",
+   "dauer": "01:00",
+   "raum": "OSM1 (Math. SR A)",
+   "url": "https://pretalx.com/fossgis2027/talk/PVCJ3R/"
+  },
+  "BSGDYR": {
+   "titel": "OpenStreetMap Samstag Session 2-2",
+   "art": "Sonstiges",
+   "beginn": "2027-03-13 11:30",
+   "dauer": "01:00",
+   "raum": "OSM2 (Math. SR B)",
+   "url": "https://pretalx.com/fossgis2027/talk/BSGDYR/"
+  },
+  "LZUKFQ": {
+   "titel": "OpenStreetMap Samstag Session 2-3",
+   "art": "Sonstiges",
+   "beginn": "2027-03-13 11:30",
+   "dauer": "01:00",
+   "raum": "OSM3 (Math. SR C)",
+   "url": "https://pretalx.com/fossgis2027/talk/LZUKFQ/"
+  },
+  "YVB7BD": {
+   "titel": "OpenStreetMap Samstag Session 2-1",
+   "art": "Sonstiges",
+   "beginn": "2027-03-13 11:30",
+   "dauer": "01:00",
+   "raum": "OSM1 (Math. SR A)",
+   "url": "https://pretalx.com/fossgis2027/talk/YVB7BD/"
+  },
+  "GKJ3C7": {
+   "titel": "Community Sprint Nachmittag",
+   "art": "Sonstiges",
+   "beginn": "2027-03-13 13:30",
+   "dauer": "02:30",
+   "raum": "Community Sprint",
+   "url": "https://pretalx.com/fossgis2027/talk/GKJ3C7/"
+  },
+  "JBZS7K": {
+   "titel": "OpenStreetMap Samstag Session 3-1",
+   "art": "Sonstiges",
+   "beginn": "2027-03-13 13:30",
+   "dauer": "01:00",
+   "raum": "OSM1 (Math. SR A)",
+   "url": "https://pretalx.com/fossgis2027/talk/JBZS7K/"
+  },
+  "QFZV8R": {
+   "titel": "OpenStreetMap Samstag Session 3-2",
+   "art": "Sonstiges",
+   "beginn": "2027-03-13 13:30",
+   "dauer": "01:00",
+   "raum": "OSM2 (Math. SR B)",
+   "url": "https://pretalx.com/fossgis2027/talk/QFZV8R/"
+  },
+  "RTXFZF": {
+   "titel": "OpenStreetMap Samstag Session 3-3",
+   "art": "Sonstiges",
+   "beginn": "2027-03-13 13:30",
+   "dauer": "01:00",
+   "raum": "OSM3 (Math. SR C)",
+   "url": "https://pretalx.com/fossgis2027/talk/RTXFZF/"
+  },
+  "3MWEWE": {
+   "titel": "OpenStreetMap Samstag Session 4-1",
+   "art": "Sonstiges",
+   "beginn": "2027-03-13 14:30",
+   "dauer": "01:00",
+   "raum": "OSM1 (Math. SR A)",
+   "url": "https://pretalx.com/fossgis2027/talk/3MWEWE/"
+  },
+  "CFXKF9": {
+   "titel": "OpenStreetMap Samstag Session 4-2",
+   "art": "Sonstiges",
+   "beginn": "2027-03-13 14:30",
+   "dauer": "01:00",
+   "raum": "OSM2 (Math. SR B)",
+   "url": "https://pretalx.com/fossgis2027/talk/CFXKF9/"
+  },
+  "SAAETS": {
+   "titel": "OpenStreetMap Samstag Session 4-3",
+   "art": "Sonstiges",
+   "beginn": "2027-03-13 14:30",
+   "dauer": "01:00",
+   "raum": "OSM3 (Math. SR C)",
+   "url": "https://pretalx.com/fossgis2027/talk/SAAETS/"
+  },
+  "3WEHDU": {
+   "titel": "OpenStreetMap Samstag Session 5-1 Kurz",
+   "art": "Sonstiges",
+   "beginn": "2027-03-13 15:30",
+   "dauer": "00:30",
+   "raum": "OSM1 (Math. SR A)",
+   "url": "https://pretalx.com/fossgis2027/talk/3WEHDU/"
+  },
+  "RMED9V": {
+   "titel": "OpenStreetMap Samstag Session 5-3 Kurz",
+   "art": "Sonstiges",
+   "beginn": "2027-03-13 15:30",
+   "dauer": "00:30",
+   "raum": "OSM3 (Math. SR C)",
+   "url": "https://pretalx.com/fossgis2027/talk/RMED9V/"
+  },
+  "XWZEMV": {
+   "titel": "OpenStreetMap Samstag Session 5-2 Kurz",
+   "art": "Sonstiges",
+   "beginn": "2027-03-13 15:30",
+   "dauer": "00:30",
+   "raum": "OSM2 (Math. SR B)",
+   "url": "https://pretalx.com/fossgis2027/talk/XWZEMV/"
+  },
+  "P87CZ8": {
+   "titel": "OpenStreetMap Samstag und Community Sprint - Abschluss",
+   "art": "Sonstiges",
+   "beginn": "2027-03-13 16:00",
+   "dauer": "00:30",
+   "raum": "Opening OSM (Math. HS 0.205)",
+   "url": "https://pretalx.com/fossgis2027/talk/P87CZ8/"
+  }
+ }
+}

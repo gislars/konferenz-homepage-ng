@@ -1,4 +1,4 @@
-{{- $k := site.Data.konferenz -}}
+{{- $k := partialCached "konferenz.html" "k" -}}
 <div class="wege">
 	<div>
 		<h3>Teilnehmen</h3>

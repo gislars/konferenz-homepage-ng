@@ -1,38 +1,50 @@
 ---
-title: "Bundesamt für Kartographie und Geodäsie (BKG)"
+title: Bundesamt für Kartographie und Geodäsie (BKG)
+name: Bundesamt für Kartographie und Geodäsie  # kurzer Name unter dem Logo; leer = title
+stufe: Gold  # Platin, Gold, Silber, Bronze, Medienpartner oder Veranstalter
+logo: img/s/104-bkg-logo-rgb.png
+weight: 60  # Reihenfolge, kleinere Zahl weiter vorn
 nav: sponsoren
+kurz: ""  # ein Satz, der groß unter dem Namen steht
+website: https://www.bkg.bund.de/
+links:  # weitere Adressen des Sponsors; keine? dann "" stehen lassen
+- text: Open Data des BKG
+  url: https://gdz.bkg.bund.de/index.php/default/open-data.html
+email: Konstantin.Kroemer@bkg.bund.de  # keine? dann "" stehen lassen
+telefon: +49 (0)69 6333-3680  # keine? dann "" stehen lassen
+adresse:  # eine Zeile je Adresszeile; keine? dann "" stehen lassen
+- Bundesamt für Kartographie und Geodäsie
+- Richard-Strauss-Allee 11
+- 60598 Frankfurt am Main
+- Deutschland
+social:  # Social-Media-Kanäle (z. B. Mastodon, LinkedIn); keine? dann "" stehen lassen
+- name: LinkedIn
+  url: https://www.linkedin.com/company/bkg-bund
+- name: Instagram
+  url: https://www.instagram.com/bkg.bund
+- name: Mastodon
+  url: https://mastodon.online/@BKG@social.bund.de
+- name: YouTube
+  url: https://www.youtube.com/user/pressebkg
+- name: X (Twitter)
+  url: https://twitter.com/BKG_Bund
+stand: "1"  # Standnummer in der Firmenausstellung, z. B. "12"
+jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
+- titel: "Lorem ipsum dolor (m/w/d)"
+  url: "https://www.example.com/jobs/lorem-ipsum-1-1/"
+- titel: "Consectetur adipiscing elit (m/w/d)"
+  url: "https://www.example.com/jobs/lorem-ipsum-1-2/"
+vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
+- code: N9TBYE
+  aktiv: true  # Vorschlag: Digitale Souveränität quo vadis? Open Source als strategischer Anker rund um das BKG
+- code: HNBY7T
+  aktiv: true  # Vorschlag: Projekt RoutingPlus: Vom Verwaltungsbedarf zum Open-Source Mehrwert
+- code: HDU3Y3
+  aktiv: true  # Vorschlag: Demo-Session zur OSM-Qualitätsanalyse mit dem ohsome Dashboard
 ---
-
-[Zurück zu den Sponsoren](/sponsoren/)
-
-![Firmenlogo](/img/s/104_BKG_Logo_RGB.png)
-
-### Bundesamt für Kartographie und Geodäsie (BKG)
 
 Das BKG ist eine Behörde im Geschäftsbereich des Bundesministeriums des Innern (BMI). Es fungiert als zentraler Geodienstleister des Bundes. Zu den Aktivitäten des BKG gehören die Erfassung, Analyse, Kombination und Bereitstellung von Geodaten. Die Entwicklung und Verbreitung von Open Source Software liegt ebenfalls im Aufgabenbereich des BKG.
 
 Die Daten des BKG nutzen insbesondere Bundeseinrichtungen, die öffentliche Verwaltung, Wirtschaft und Wissenschaft. Darüber hinaus profitieren alle Bürgerinnen und Bürger von der Arbeit des BKG. Zusätzlich verwenden Experten aus verschiedenen Bereichen wie Katastrophenvorsorge, Innere Sicherheit oder Umwelt die Daten des BKG für ihre Arbeit.
 
 Das BKG setzt sich für eine offene Datenpolitik über gesetzliche Anforderungen heraus ein, wodurch die Verbreitung von Open Data gefördert wird. Dies schließt die Beratung anderer Bundesbehörden beim Umgang mit OSM-Daten ein. Das BKG ist in Frankfurt a. M. beheimatet und unterhält eine Außenstelle in Leipzig sowie geodätische Observatorien im In- und Ausland.
-
-Kontakt\
-*Webseite:
-* <https://www.bkg.bund.de>\
-*Open Data des BKG:
-* <https://gdz.bkg.bund.de/index.php/default/open-data.html>\
-*E-Mail:*\
-<Konstantin.Kroemer@bkg.bund.de>\
-*Telefon:* +49 (0)69 6333-3680\
-*Kontaktadresse:*\
-Bundesamt für Kartographie und Geodäsie\
-Richard-Strauss-Allee 11\
-60598 Frankfurt am Main\
-Deutschland
-
-Social
-
-- [LinkedIn](https://www.linkedin.com/company/bkg-bund)
-- [Instagram](https://www.instagram.com/bkg.bund)
-- [Mastodon](https://mastodon.online/@BKG@social.bund.de)
-- [YouTube](https://www.youtube.com/user/pressebkg)
-- [X (Twitter)](https://twitter.com/BKG_Bund)

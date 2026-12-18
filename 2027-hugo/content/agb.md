@@ -1,5 +1,6 @@
 ---
 title: "AGB"
+description: "Allgemeine Geschäftsbedingungen für Tickets und Zusatzleistungen der FOSSGIS-Konferenz."
 nav: agb
 ---
 
@@ -51,7 +52,7 @@ Die hier geregelten Haftungsausschlüsse bzw. Haftungsbeschränkungen gelten auc
 
 Auf der FOSSGIS-Konferenz werden üblicherweise Video-, Fernseh- und Fotoaufnahmen angefertigt. Dabei kann es vorkommen, dass Besucher abgelichtet werden. Jede:r Besucher:in erklärt mit der Teilnahme an der FOSSGIS-Konferenz sein/ihr Einverständnis, dass entsprechend Aufnahmen von ihm/ihr als Besucher:in im Rahmen der Konferenz ohne Vergütungsanspruch angefertigt und veröffentlicht werden dürfen.
 
-Ein entsprechender Hinweis ist auch auf den Tickets enthalten. Personenbezogene Daten werden unter Beachtung der geltenden datenschutzrechtlichen Bestimmungen verarbeitet: [siehe Datenschutzerklärung](https://pretix.eu/fossgis/2027/privacy/)
+Ein entsprechender Hinweis ist auch auf den Tickets enthalten. Personenbezogene Daten werden unter Beachtung der geltenden datenschutzrechtlichen Bestimmungen verarbeitet: [siehe Datenschutzerklärung]({{% wert "links.shop" %}}privacy/)
 
 ### Hausordnung
 

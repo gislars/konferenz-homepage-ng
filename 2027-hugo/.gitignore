@@ -3,3 +3,4 @@
 /.hugo-cache/
 /.serve/
 /.hugo_build.lock
+/werkzeug/__pycache__/

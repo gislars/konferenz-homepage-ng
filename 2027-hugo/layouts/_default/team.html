@@ -2,24 +2,15 @@
 <h1 class="seitenkopf">{{ .Title }}</h1>
 <div class="inhalt">
 	{{ .Content }}
-	{{- $csv := resources.Get "team.csv" -}}
-	{{- $zeilen := transform.Unmarshal (dict "delimiter" "|" "comment" "#") $csv.Content -}}
+	{{- /* Liste aus data/team.yaml */}}
 	<ul class="tiles">
-		{{- range $zeilen }}
-		{{- if ge (len .) 4 }}
-		{{- $name := trim (index . 0) " \t\r\n" -}}
-		{{- $url := trim (index . 1) " \t\r\n" -}}
-		{{- $bild := replaceRE "^\\./" "" (trim (index . 2) " \t\r\n") -}}
-		{{- $rolle := trim (index . 3) " \t\r\n" -}}
-		{{- if $name }}
+		{{- range hugo.Data.team }}
 		<li class="tile team">
-			{{- if $url }}<a href="{{ $url }}">{{ end }}
-			<img src="{{ $bild | relURL }}" alt="">
-			<p>{{ $name }}<small>{{ $rolle }}</small></p>
-			{{- if $url }}</a>{{ end }}
+			{{- with .link }}<a href="{{ . }}">{{ end }}
+			<img src="{{ .foto | default (partialCached "konferenz.html" "k").logo | relURL }}" alt="" width="180" height="180" loading="lazy">
+			<p>{{ .name }}<small>{{ .rolle }}</small></p>
+			{{- with .link }}</a>{{ end }}
 		</li>
-		{{- end }}
-		{{- end }}
 		{{- end }}
 	</ul>
 </div>

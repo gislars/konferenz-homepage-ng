@@ -1,12 +1,12 @@
 {{- $name := .File.ContentBaseName -}}
-{{- $a := partial "aufbereiten.html" (dict "html" .Content "suche" (eq $name "faq") "fragen" (in (slice "faq" "helfen" "bildungszeit") $name)) -}}
+{{- /* Seiten mit Suchfeld über den aufklappbaren Einträgen: Beschriftung und Beispiel. Die FAQ hat eine eigene Vorlage (faq.html). */ -}}
+{{- $suchen := dict "helfen" (dict "label" "Aufgaben durchsuchen" "beispiel" "z. B. Video, Catering, Welcome Desk") -}}
+{{- $s := index $suchen $name -}}
+{{- $a := partial "aufbereiten.html" (dict "html" .Content "suche" (ne $s nil) "fragen" (in (slice "faq" "helfen" "bildungszeit") $name)) -}}
 <h1 class="seitenkopf">{{ .Title }}</h1>
 <div class="inhalt {{ $a.typ }}">
 	{{- if eq $a.typ "seite-fragen" }}
-	<div class="fragen-werkzeug">
-		<label>Fragen durchsuchen <input type="search" id="fragensuche" placeholder="z. B. Rechnung, Workshop, Barrierefreiheit"></label>
-		<button type="button" id="alleauf">Alle aufklappen</button>
-	</div>
+	{{ partial "fragen-werkzeug.html" $s }}
 	{{- end }}
 	{{ $a.html }}
 </div>

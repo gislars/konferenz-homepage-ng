@@ -1,34 +1,132 @@
-# Hugo-Ausschnitt der Konferenz-Website
+# Konferenz-Website mit Hugo
 
-Das ist ein Probeaufbau von Layout A, kein Ersatz für die PHP-Seiten. Er zeigt, wie Inhalte und Veröffentlichung ohne PHP aussehen.
+Der Jahrgang 2027 als Hugo-Projekt. Die Gestaltung (Layout A) ist vorerst ein Platzhalter.
+Jeder Jahrgang hat einen eigenen Ordner (`2027-hugo`, `2028-hugo`, …). Ältere Jahrgänge werden nicht mehr verändert.
+Alle Befehle laufen im Ordner des Jahrgangs; `make` ohne Ziel zeigt die Übersicht.
+Was inhaltlich noch geklärt werden muss, steht in `OFFENE-FRAGEN.md`.
+
+## Ablauf einer Änderung
+
+1. Branch anlegen, ändern, `make pruefen`.
+2. Pull Request auf GitHub öffnen. Dort läuft dieselbe Prüfung, und nach 2–3 Minuten erscheint im Pull Request ein Kommentar mit dem Link zur **Vorschau** (`https://<organisation>.github.io/<repository>/pr-<nummer>/`). Wer prüfen will, braucht nur diesen Link, nichts lokal.
+3. Erst wenn die Prüfung grün ist und die Vorschau passt, wird gemergt. Die Vorschau wird danach automatisch entfernt.
+
+Vorschauen gibt es automatisch für Mitglieder des Repositorys; bei Pull Requests von anderen setzt ein Mitglied das Label `vorschau`. Vorschauseiten sind für Suchmaschinen gesperrt.
+
+Außerdem gibt es eine **Beta-Vorschau** mit dem Stand von `main`: Nach jedem Push auf `main` mit bestandener Prüfung liegt sie unter `https://<organisation>.github.io/<repository>/`. Alle Vorschauen zeigen oben auf jeder Seite die Leiste „Beta-Entwicklung – das ist nicht die aktuelle Website der FOSSGIS-Konferenz“ und im Browsertitel „[Beta]“ (`layouts/partials/beta-hinweis.html`, nur beim Bau mit `HUGO_ENVIRONMENT=vorschau`). Die echte Website (`make bauen`) zeigt die Leiste nie.
+
+Die Vorschau muss einmalig eingerichtet werden, siehe „Vorschau einrichten“ am Ende.
+
+## Regel: keine persönlichen Daten in Doku und Code
+
+Namen von Vortragenden, Team und Sponsoren dürfen **auf der Website** stehen (Inhalte unter `content/` und `data/`). In der **Projektdokumentation und im Code** haben persönliche Daten nichts zu suchen: keine echten Namen, E-Mail-Adressen, Telefonnummern, Kontonamen oder Biografie-Auszüge in `LIESMICH.md`, `Makefile`, `werkzeug/`, `layouts/`, `hugo.toml` und den Workflows, auch nicht in Kommentaren oder als Beispiel.
+
+- Beispiele nur mit Platzhaltern: „Vorname Nachname“, „Beispiel GmbH“, `info@beispiel.de`, `+49 30 123456`, pretalx-Code `ABCDEF`.
+- Hilfsskripte schreiben ins Repo nur neutrale Angaben. `make fahrplan` zeigt den Beleg (wer, welche Stelle der Biografie) nur im Terminal an und trägt in die Sponsorenseite nur Code und Titel ein.
+- `make pruefen` meldet E-Mail-Adressen und Telefonnummern in Doku und Code als Fehler (Ausnahmen: Platzhalter und Adressen unter `fossgis.de`).
 
 ## Vorschau
 
 ```bash
-cd 2027-hugo
-hugo server --baseURL http://localhost:1313/2027/ --appendPort=false
+make vorschau
 ```
 
-Die Seiten liegen dann unter http://localhost:1313/2027/. Oben lässt sich der Zeitpunkt umschalten. Ohne `?phase=` gilt das heutige Datum: vor dem 7. Januar 2027, zwischen dem 7. Januar und dem 13. März 2027, oder danach.
+Die Seiten liegen dann unter http://localhost:1313/2027/ und aktualisieren sich beim Speichern. Welche Hinweise erscheinen, hängt vom heutigen Datum ab: vor dem Ticketverkauf (bis 6. Januar 2027), Shop offen (7. Januar bis 13. März 2027) oder nach der Konferenz. Zum Testen lässt sich der Zeitpunkt an die Adresse anhängen: `?phase=vor`, `?phase=shop` oder `?phase=nach`, zum Beispiel http://localhost:1313/2027/anmeldung/?phase=shop.
 
-## Veröffentlichen
+## Prüfen
 
 ```bash
-hugo
+make pruefen          # alles, etwa 5 Sekunden
+make pruefen-schnell  # ohne Browser
 ```
 
-Der Ordner `public/` ist die fertige Website. Seinen Inhalt legt man so auf den Server, wie heute der Ordner `2027/` liegt. PHP wird dafür nicht gebraucht. `public/` wird bei jedem Bau neu erzeugt und nicht eingecheckt.
+Geprüft werden:
 
-## Was man anfasst
+- **Bau:** Hugo baut ohne Warnung.
+- **Regeln:** Dateinamen, Kopfdaten jeder Seite, Menü ↔ Seiten, Sponsoren ↔ Logos und Profilseiten (auch die Angaben im Seitenkopf), Team und Rahmenprogramm (Pflichtfelder, Tippfehler in Feldnamen, Datumsformat), ungenutzte Datenfelder, feste Jahreszahlen in Vorlagen.
+- **Doppelte Angaben:** Werte aus `data/konferenz.yaml` (Daten, Links), die in einem Text noch fest stehen; Konferenzwoche passt zu Beginn und Ende; Jahr in `hugo.toml`, Ordnername und Datumsangaben passen zusammen.
+- **Links:** alle internen Links, Sprungmarken und Bilder.
+- **Barrierefreiheit:** Alternativtexte, Überschriftenebenen, Linktexte, Titel von Einbettungen, Sprache, Farbkontrast (WCAG AA).
+- **Handy:** jede Seite bei 320 und 375 px Breite, nichts darf seitlich überstehen; Tippziele mindestens 24 px.
+- **Suchmaschinen:** jede Seite hat eine eigene Beschreibung.
+- **Hinweise:** wo noch das Vorjahr steht und welche Dateien in `static/` gerade keine Seite benutzt (erlaubt, z. B. eine Bildversion für später).
 
-| Änderung | Datei |
+`FEHLER` müssen behoben werden, `WARNUNG` sollten, `HINWEIS` dient zur Kontrolle. Benötigt werden `hugo` (Version in `.hugo-version`), Python 3.11 mit `pyyaml` und `pillow` und für Handy und Kontrast Chromium oder Chrome.
+
+Auf GitHub läuft dieselbe Prüfung bei jedem Pull Request (`.github/workflows/website-hugo.yml`, immer für den neuesten Jahrgang).
+
+## Was ändere ich wo?
+
+| Ich will … | Datei | Hinweis |
+|---|---|---|
+| Datum, Ort, Preise, Ticketstart, Links ändern | `data/konferenz.yaml` | Kommentare in der Datei erklären die Felder; jede Angabe steht nur dort |
+| ein Datum, einen Preis oder Link aus `konferenz.yaml` im Text nennen | `content/<seite>.md` | `{{% wert "datum" %}}`, siehe unten |
+| einen Text ändern | `content/<seite>.md` | normales Markdown |
+| eine neue Seite anlegen | `content/<name>.md` oder `content/<bereich>/<name>.md` | Kopf mit `title`, `description`, `nav`, siehe unten |
+| einen Menüpunkt hinzufügen oder entfernen | `data/konferenz.yaml`, Liste `menue` | `seite:` ist der Dateiname ohne `.md` |
+| eine Seite entfernen | Datei in `content/` löschen | `make pruefen` meldet Links, die dann ins Leere führen |
+| eine FAQ-Frage ändern | `content/faq.md` | siehe unten |
+| Stand, Vorträge oder Stellenangebote eines Sponsors | `content/sponsor/<name>.md`; Vorträge vorschlagen lassen mit `make fahrplan` | siehe „Sponsoren auf der Konferenz“ |
+| einen Sponsor hinzufügen | `make sponsor NAME=<name>` legt `content/sponsor/<name>.md` mit allen Feldern an | siehe unten |
+| einen Hinweis in der Seitenleiste zeigen (z. B. OpenStreetMap-Schulungen) | `data/hinweise.yaml` | ein Eintrag je Hinweis; mit `ausser`/`nur` die Seiten wählen, mit `ab`/`bis` den Zeitraum; abschalten = Eintrag löschen |
+| die Jobbörse auf der Startseite zeigen | `data/konferenz.yaml`, Feld `jobboerse` | Text in Markdown; leer = kein Abschnitt; eine Vorlage steht als Kommentar darüber |
+| nach der Konferenz Aufzeichnungen und Tagungsband zeigen | `data/konferenz.yaml`, unter `links`: `videos`, `videos_tib`, `videos_youtube`, `tagungsband` | erscheint auf der Programmseite automatisch nach `konferenz_ende`; `tagungsband` leer = ohne Tagungsband |
+| einen Medienpartner aufnehmen | `content/sponsor/<name>.md` mit `stufe: Medienpartner` | für die bisherigen Partner liegen Dateien bereit (osgeolive, c3voc, tib-av-portal, gogeogo, oreilly); dort die Zeile `draft: true` löschen |
+| eine Person im Team | `data/team.yaml`, Foto mit `werkzeug/bild.py` | Felder stehen oben in der Datei |
+| einen Termin im Rahmenprogramm oder eine Exkursion hinzufügen, absagen, entfernen | nur `data/rahmenprogramm.yaml` | siehe unten |
+| das Aussehen ändern | `assets/css/site.css`, `layouts/` | |
+
+### Neue Seite
+
+```markdown
+---
+title: "Barrierefreiheit"
+description: "Wie barrierefrei die Konferenzorte sind und welche Hilfe es gibt."
+nav: standort
+---
+
+Text der Seite.
+```
+
+- `title` ist die Überschrift der Seite und der Titel im Browser.
+- `description` ist der Text, den Suchmaschinen anzeigen: ein Satz, 40 bis 160 Zeichen, auf jeder Seite anders.
+- `nav` sagt, welcher Menüpunkt hervorgehoben wird: der `nav`-Wert der Seite, zu der sie gehört (zum Beispiel `programm`, `rahmenprogramm`, `anmeldung`).
+
+### Abschnitte und Termine
+
+`###` beginnt einen Abschnitt, er erscheint links unter „Auf dieser Seite“. `####` beginnt einen Eintrag darin. Stehen in einem Abschnitt mindestens zwei Einträge, wird daraus eine Liste; eine Uhrzeit im Titel („Geochicas laden zu 17:30 Uhr ein“) steht dann links daneben. Eine Sprungmarke für Links schreibt man hinter die Überschrift: `#### Mapathon {#mapathon}`.
+
+### Rahmenprogramm und Exkursionen
+
+Alles steht in `data/rahmenprogramm.yaml`; daraus entstehen die Übersicht nach Tagen und die Exkursionsseite. Ein Termin:
+
+```yaml
+- titel: "Mapathon"
+  anker: mapathon                  # für Links: /rahmenprogramm/#mapathon
+  termine: ["2027-03-11 17:00"]    # mehrere Termine: ["2027-03-11 09:00", "2027-03-12 17:00"]
+  text: |
+    Beschreibung in Markdown, auch über mehrere Absätze.
+```
+
+- **Exkursion:** zusätzlich `exkursion:` mit `treffpunkt`, `anmeldung` und wahlweise `betreuung`, `dauer`; `kurz:` ist der Text für die Übersicht.
+- **Absagen:** `abgesagt: true` ergänzen. Der Termin bleibt mit dem Hinweis „Abgesagt“ sichtbar.
+- **Entfernen:** den ganzen Block ab `- titel:` löschen.
+- Die Uhrzeit links ersetzt `zeitangabe: "19–22 Uhr"`, wenn sie anders lauten soll.
+
+### Angaben aus konferenz.yaml im Text
+
+Damit ein Datum, ein Preis oder ein Link nur an einer Stelle steht, schreibt man im Text `{{% wert "…" %}}`:
+
+| Schreibweise | ergibt |
 |---|---|
-| Jahr, Ort, Daten, Preise, Woche, Menü, Links | `data/konferenz.yaml` |
-| Sponsor, Logo, Stufe | `data/sponsoren.yaml` und das Logo nach `static/img/s/` |
-| Team | `assets/team.csv`, Fotos nach `static/team/img/` |
-| Begrüßungstext | `content/_index.md` |
-| FAQ und die übrigen Textseiten | `content/*.md` |
-| Aussehen | `layouts/` und `assets/css/site.css` |
+| `{{% wert "datum" %}}` | 9.–13. März 2027 |
+| `{{% wert "beginn_text" %}}`, `{{% wert "ende_text" %}}` | 09.03.2027, 13.03.2027 |
+| `{{% wert "shop_start_text" %}}` | Donnerstag, 07.01.2027 |
+| `{{% wert "preis_vor_ort" %}}` | 385 € |
+| `{{% wert "jahr" %}}` | 2027 |
+| `[Ticketshop]({{% wert "links.shop" %}})` | Link auf den Ticketshop; ebenso `links.pretalx`, `links.fahrplan`, `links.sponsoring_pdf` … |
+
+Ein falscher Name bricht den Bau mit einer Meldung ab. `make pruefen` meldet Stellen, an denen ein solcher Wert noch fest im Text steht.
 
 ### FAQ ändern
 
@@ -50,14 +148,211 @@ Der Text steht in `content/anmeldung/_index.md`. Preise, Leistungen und Extras s
 
 ### Neuer Sponsor
 
-Ein neuer Sponsor ist ein Eintrag in `data/sponsoren.yaml`. Die Profilseite liegt in `content/sponsor/`. Der Sponsor erscheint auf der Startseite, in der Seitenleiste (Platin) und auf der Sponsorenseite.
+Jeder Sponsor, Medienpartner und Veranstalter hat **genau eine Datei**: `content/sponsor/<name>.md`. Darin steht alles, von der Stufe bis zu den Stellenangeboten.
 
-## Seiten aus dem PHP-Jahrgang übernehmen
+In jeder Datei stehen **alle Felder schon da**, auch die leeren (`""`). Die Orga trägt nur Werte zwischen die Anführungszeichen ein. Hinter den Feldern steht als Kommentar, was hineingehört.
 
-`werkzeug/php-uebertragen.py` überträgt die PHP-Seiten von `2027/` nach `content/` (nicht FAQ, Anmeldung, Startseite, Team). Es überschreibt die betroffenen Markdown-Dateien, nur die Kopfdaten bleiben. Vorher committen und danach mit `git diff` prüfen:
+**Wichtig: vorhandene Zeile ausfüllen, keine neue schreiben.** Steht ein Feld zweimal in der Datei (z. B. `stand: "1"` zusätzlich zu `stand: ""`), bricht der Bau ab; `make pruefen` nennt dann beide Zeilen.
 
-```bash
-python3 2027-hugo/werkzeug/php-uebertragen.py "$PWD" upstream/master 2027-hugo/content kopieren
+**Regel für leere Felder:** Gibt es eine Angabe nicht (keine Social-Media-Kanäle, kein Stand, keine Stellen, keine Telefonnummer), bleibt `""` einfach stehen. Nichts löschen: Leere Felder erscheinen nicht auf der Website, und beim nächsten Mal sieht man sofort, was man eintragen kann. Wer doch etwas löscht, macht nichts kaputt; `make pruefen` bleibt dann ruhig. Bei Listen mit zwei Feldern (`links`, `social`, `jobs`) müssen beide ausgefüllt oder beide leer sein; für jeden weiteren Eintrag die zwei Zeilen kopieren. Beispiel ohne Social Media und mit zwei Stellen:
+
+```yaml
+social:
+- name: ""
+  url: ""
+jobs:
+- titel: GIS-Entwickler:in (m/w/d)
+  url: https://www.beispiel.de/jobs/gis/
+- titel: Werkstudent:in GIS (m/w/d)
+  url: https://www.beispiel.de/jobs/werkstudent/
 ```
 
-Benötigt `pandoc` und das Python-Paket `beautifulsoup4` mit `lxml`.
+1. Logo aufnehmen: `python3 werkzeug/bild.py ~/Downloads/Logo.png --nach static/img/s` (verkleinert und benennt es).
+2. Datei anlegen: `make sponsor NAME=beispiel`. Das erzeugt `content/sponsor/beispiel.md` mit allen Feldern; `beispiel` wird die Adresse der Profilseite (`/sponsor/beispiel/`).
+3. Werte eintragen, mindestens `title`, `stufe`, `logo`, `weight` und `website`, darunter den Beschreibungstext. So sieht ein ausgefüllter Seitenkopf aus:
+
+   ```yaml
+   ---
+   title: Beispiel GmbH
+   name: Beispiel  # kurzer Name unter dem Logo; leer = title
+   stufe: Gold  # Platin, Gold, Silber, Bronze, Medienpartner oder Veranstalter
+   logo: img/s/105-beispiel.png
+   weight: 45  # Reihenfolge, kleinere Zahl weiter vorn
+   nav: sponsoren
+   kurz: ""  # ein Satz, der groß unter dem Namen steht
+   website: https://www.beispiel.de/
+   links:
+   - text: Blog
+     url: https://www.beispiel.de/blog/
+   email: info@beispiel.de
+   telefon: +49 30 123456
+   adresse:
+   - Musterstraße 1
+   - 12345 Musterstadt
+   social:
+   - name: Mastodon
+     url: https://mastodon.social/@beispiel
+   stand: "12"  # Standnummer in der Firmenausstellung, z. B. "12"
+   jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
+   - titel: GIS-Entwickler:in (m/w/d)
+     url: https://www.beispiel.de/jobs/gis-entwicklung/
+   - titel: ""
+     url: ""
+   vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
+   - code: ABCDEF
+     aktiv: true
+   ---
+
+   Beschreibung des Unternehmens in Markdown.
+   ```
+
+4. `make pruefen` sagt, was noch fehlt oder falsch ist.
+
+Der Sponsor erscheint auf der Startseite, in der Seitenleiste (Platin) und auf der Sponsorenseite. Seine Profilseite zeigt Logo, Stufe, Kontakt und Social-Links im Kasten „Auf einen Blick“ und unten das Blättern zum vorherigen und nächsten Sponsor (Reihenfolge nach `weight`).
+
+**Ohne eigene Profilseite** (Medienpartner, Partner des Veranstalters): Die Datei enthält nur `title`, `stufe`, `logo`, `weight`, `website` und
+
+```yaml
+build:
+  render: never   # keine eigene Profilseite, das Logo verlinkt direkt auf website
+```
+
+**Vorbereitet, aber noch nicht zeigen:** `draft: true` in den Seitenkopf; zum Aufnehmen die Zeile löschen.
+
+`make pruefen` meldet unbekannte Felder, eine falsche Stufe, ein fehlendes Logo, doppelte `weight`, Links ohne `https://` und falsch geformte Listen.
+
+### Sponsoren auf der Konferenz: Stand, Vorträge, Stellenangebote
+
+Auf jeder Sponsorenseite gibt es den Abschnitt „Auf der FOSSGIS“. Er zeigt nur, was die Konferenzorga eingetragen oder bestätigt hat. Alles steht im Seitenkopf von `content/sponsor/<name>.md`.
+
+- **Stand:** bei `stand: ""` die Nummer zwischen die Anführungszeichen schreiben, sobald der Hallenplan steht.
+- **Stellenangebote:** vom Sponsor geliefert, unter `jobs:` bei `titel` und `url` eintragen; für jede weitere Stelle die zwei Zeilen kopieren. Die Website holt nichts selbst.
+- **Vorträge:** werden über den pretalx-Code zugeordnet (der Teil hinter `/talk/` im Link, z. B. `ABCDEF`). Titel, Tag, Uhrzeit und Raum kommen aus dem Fahrplan.
+
+Vorträge finden, bestätigen, aktuell halten:
+
+1. `make fahrplan` (braucht Internet). Das Skript lädt den öffentlichen Fahrplan aus pretalx nach `data/fahrplan.json` und sucht für jeden Sponsor Vorträge, bei denen der Firmenname in der Biografie einer vortragenden Person steht. Neue Treffer trägt es im Seitenkopf der Sponsorenseite ein, immer **ausgeschaltet**, mit Titel und Beleg als Kommentar:
+
+   ```yaml
+   vortraege:
+   - code: ABCDEF
+     aktiv: false  # Vorschlag: Titel des Vortrags – Vorname Nachname: …arbeitet bei der Beispiel GmbH…
+   ```
+
+2. Jeden Vorschlag prüfen. Passt er, `aktiv: true` setzen; sonst `aktiv: false` stehen lassen. Er wird dann nicht noch einmal vorgeschlagen. Achtung: Der Beleg kann auch einen früheren Arbeitgeber nennen („davor war sie bei …“).
+3. Fehlt ein Vortrag, den Code selbst ergänzen (`- code: …` mit `aktiv: true`).
+4. Vor dem Veröffentlichen und nach Fahrplanänderungen `make fahrplan` erneut laufen lassen. Zeiten und Räume sind dann aktuell. `make pruefen` warnt, wenn ein aktiver Code nicht mehr im Fahrplan steht.
+
+`make fahrplan-ansehen` zeigt die Vorschläge nur an und ändert keine Datei. Der Veranstalter (FOSSGIS e.V.) bekommt keine Vorschläge.
+
+## Einheitliches Schriftbild
+
+Schriftgrößen, Farben und Schnitte sind auf der ganzen Website gleich. Sie stehen nur in `assets/css/site.css`:
+
+| Stufe | Größe | wofür |
+|---|---|---|
+| `--text-xxxl` | 36 px | Seitentitel |
+| `--text-xxl` | 24 px | Abschnitt (`##`), Schrittnummer |
+| `--text-xl` | 20 px | Unterabschnitt (`###`), hervorgehobene Kennzahl |
+| `--text-l` | 18 px | Eintrag (`####`), Preis |
+| `--text-m` | 17 px | Fließtext, Links, Menü, Zeitangaben |
+| `--text-s` | 15 px | grauer Nebentext: Hinweise, Erläuterungen, Fußzeile |
+| `--text-xs` | 13 px | Beschriftungen, Großbuchstaben-Labels |
+
+- Farben: Text dunkelgrau (`--ink`), Nebentext grau (`--stone`), Ankerpunkte orange (`--orange-text`, immer fett): Zeitangaben, aktiver Menüpunkt, Schrittnummern, Häkchen.
+- Im Text nur `**fett**` und `*kursiv*` aus Markdown, keine eigenen Farben, Größen oder `style="…"`.
+- `make pruefen` meldet jeden Wert außerhalb dieser Skala, in `site.css` und auf den fertigen Seiten. Welche Kombinationen gerade vorkommen, zeigt `python3 werkzeug/pruefen.py --stile`.
+
+## Bilder
+
+Bilder liegen in `static/`. Regeln (geprüft von `make pruefen`):
+
+| Ordner | längste Seite | Dateigröße |
+|---|---|---|
+| `static/team/img/` | 600 px | höchstens 300 KB |
+| `static/img/s/` (Sponsorenlogos) | 1200 px | höchstens 300 KB |
+| alles andere | 2000 px | höchstens 300 KB |
+
+Dateinamen: nur Kleinbuchstaben, Ziffern und Bindestriche, zum Beispiel `heigit-schnell-jakob.jpg`. Fotos als JPEG, Logos und Grafiken mit Schrift als PNG.
+
+Niemand muss Bilder von Hand bearbeiten:
+
+```bash
+python3 werkzeug/bild.py ~/Downloads/Foto\ Max.JPG --nach static/team/img   # neues Bild aufnehmen
+make bilder                                                               # alle Bilder in static/ anpassen
+```
+
+Das Skript verkleinert, komprimiert, entfernt Metadaten (Kamera, GPS-Ort), korrigiert die Drehung, benennt nach den Regeln und passt dabei alle Verweise an. `--probe` zeigt nur, was es tun würde.
+
+## Neues Jahr
+
+Der alte Jahrgang bleibt, wie er ist. Der neue entsteht als Kopie:
+
+1. `cp -r 2027-hugo 2028-hugo` (ohne `public/` und `resources/`), danach nur noch in `2028-hugo` arbeiten.
+2. `hugo.toml`: in `baseURL` die Jahreszahl ändern.
+3. `data/konferenz.yaml` von oben nach unten durchgehen: Ort, Adresse, Logo, Foto, Ticketstart, Konferenzbeginn und -ende, Beschreibung, Woche, Preise, Extras, Menü, alle Links (pretix, pretalx, Videos, Sponsoring-PDF), Veranstalter. Jahr und Datumstexte rechnet die Website selbst aus.
+4. `data/rahmenprogramm.yaml` und `data/team.yaml` neu füllen.
+5. `content/sponsor/` und `static/img/s/` leeren und neu befüllen (je Sponsor eine Datei).
+6. Texte in `content/` überarbeiten. `make pruefen` zeigt unter `vorjahr`, in welchen Dateien noch das alte Jahr steht, und meldet, wenn Ordner, `baseURL` und Datumsangaben nicht zusammenpassen.
+7. `make pruefen` ohne Fehler, Pull Request, Vorschau ansehen.
+
+GitHub prüft automatisch immer den neuesten Jahrgangsordner.
+
+## Hugo-Version
+
+Hugo hat keine Langzeitversion (LTS). Das Projekt nutzt die zu Beginn eines Jahrgangs aktuelle Version, festgelegt in `.hugo-version`; GitHub installiert genau diese, und `make pruefen` warnt, wenn lokal eine andere läuft. Während des Jahres wird nur aktualisiert, wenn es nötig ist, und dann als eigener Pull Request: Nummer in `.hugo-version` ändern, `make pruefen`, Vorschau ansehen.
+
+Installation, ohne das Ubuntu-Paket zu ändern:
+
+```bash
+make hugo-installieren   # lädt die Version aus .hugo-version nach ~/.local/bin
+hash -r                  # damit ein schon offenes Terminal das neue Hugo findet
+make hugo-version        # zeigt, ob die richtige Version gefunden wird
+```
+
+`make vorschau` und `make bauen` brechen mit einer Erklärung ab, wenn die falsche Version gefunden wird. Wer `hugo` direkt aufruft, erkennt eine zu alte Version an der Warnung „Module "project" is not compatible with this Hugo version“.
+## Veröffentlichen
+
+```bash
+make bauen
+```
+
+Der Ordner `public/` ist die fertige Website. Seinen Inhalt legt man so auf den Server, wie heute der Ordner `2027/` liegt. PHP wird dafür nicht gebraucht. `public/` wird bei jedem Bau neu erzeugt und nicht eingecheckt.
+
+## Übergangsweise: Änderungen aus den PHP-Seiten übernehmen
+
+Solange `fossgis-konferenz.de/2027/` noch aus den PHP-Dateien in `2027/` kommt, ändern andere dort weiter Inhalte. `werkzeug/php-uebertragen.py` überträgt diese Seiten nach `content/`. Es überschreibt die Markdown-Dateien und damit alles, was seitdem in Hugo daran geändert wurde; vorher committen und danach mit `git diff` nur die gewünschten Änderungen behalten. Benötigt `pandoc` und `beautifulsoup4` mit `lxml`.
+
+**Sobald die Hugo-Seite live ist, wird das Skript gelöscht.**
+
+## Vorschau einrichten
+
+Die Vorschau besteht aus drei Workflows in `.github/workflows/`: `website-hugo.yml` prüft und baut, `website-vorschau.yml` veröffentlicht in den Branch `gh-pages` (Stand von `main` im Wurzelverzeichnis, Pull Requests in `pr-<nummer>/`) und schreibt den Link in den Pull Request, `website-vorschau-aufraeumen.yml` löscht die Vorschau nach dem Schließen. Die beiden letzten startet GitHub nur, wenn sie auf dem **Standard-Branch** des Repositorys liegen.
+
+Einmalig, mit Admin-Rechten im Repository:
+
+1. Die Workflows müssen auf dem Standard-Branch `main` liegen.
+2. Auf `main` pushen oder einen Pull Request öffnen. Beim ersten Lauf legt der Workflow den Branch `gh-pages` selbst an; die Vorschau ist aber erst nach Schritt 3 erreichbar.
+3. Settings → Pages → Build and deployment: Source „Deploy from a branch“, Branch `gh-pages`, Ordner `/ (root)`, Save. Nach 1–2 Minuten ist die Vorschau erreichbar.
+
+### Im eigenen Fork testen
+
+So lässt sich alles ausprobieren, ohne das Hauptrepository anzufassen. Die Vorschau liegt dann unter `https://<github-name>.github.io/<repository>/pr-<nummer>/`.
+
+1. Branch mit den Workflows in den Fork pushen, z. B. `hugo-umstellung`.
+2. Im Fork: Settings → General → Default branch → auf `hugo-umstellung` umstellen (nur für den Test).
+3. Im Fork: Actions-Tab öffnen; falls GitHub fragt, Workflows erlauben.
+4. Einen Test-Branch von `hugo-umstellung` anlegen, eine Kleinigkeit in `2027-hugo/` ändern, pushen und einen Pull Request **im Fork** öffnen: Base-Repository ist der Fork, Base-Branch `hugo-umstellung` (nicht das Hauptrepository).
+5. Warten, bis „Website prüfen“ und „Website-Vorschau veröffentlichen“ durchgelaufen sind (Actions-Tab). Danach gibt es den Branch `gh-pages`.
+6. Pages einschalten wie oben in Schritt 3. Der Kommentar im Pull Request enthält den Link.
+7. Test-Pull-Request schließen: „Website-Vorschau aufräumen“ entfernt den Ordner `pr-<nummer>` aus `gh-pages`.
+8. Default branch wieder auf `main` stellen.
+
+### Merge nur bei bestandener Prüfung (Branch-Schutz)
+
+Settings → Branches → „Add classic branch protection rule“ (oder Settings → Rules → Rulesets → „New branch ruleset“, gleiche Häkchen):
+
+- Branch name pattern: `main`
+- „Require a pull request before merging“
+- „Require status checks to pass before merging“, im Suchfeld `pruefen` wählen. Der Check erscheint dort erst, nachdem „Website prüfen“ einmal im Repository gelaufen ist.
+- Save changes. Danach ist der Merge-Knopf gesperrt, solange die Prüfung rot ist.

@@ -1,8 +1,0 @@
-{{- $phasen := slice (dict "id" "vor" "text" "vor Ticketverkauf") (dict "id" "shop" "text" "Shop offen") (dict "id" "nach" "text" "nach der Konferenz") -}}
-<nav class="wechsel" aria-label="Zeitpunkt der Vorschau">
-	<span>Hugo-Ausschnitt · Layout A</span>
-	<span class="wechsel__trenner">Zeitpunkt:</span>
-	{{- range $phasen }}
-	<a href="?phase={{ .id }}" data-phase-link="{{ .id }}">{{ .text }}</a>
-	{{- end }}
-</nav>

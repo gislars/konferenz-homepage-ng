@@ -156,6 +156,8 @@ def umwandeln(php):
             continue
         for k in ('width', 'height', 'frameborder', 'style') if t.name == 'iframe' else ():
             t.attrs.pop(k, None)
+        if t.name == 'iframe' and not t.get('title'):   # Pflicht für Screenreader
+            t['title'] = 'Karte mit den Konferenzorten' if 'umap' in t.get('src', '') else 'Eingebetteter Inhalt'
         key = f'EINBETTUNG{n}X'
         platzhalter[key] = f'<div class="einbettung">\n{t}\n</div>'
         ersatz = soup.new_tag('div')
@@ -196,6 +198,9 @@ for php, (md, url, zurueck) in SEITEN.items():
     ziel = os.path.join(ZIEL, md)
     os.makedirs(os.path.dirname(ziel), exist_ok=True)
     kopf = kopfdaten(md)
+    titel = re.search(r'^title: "?(.*?)"?$', kopf, re.M).group(1)
+    # Logos mit nichtssagendem Alternativtext bekommen den Namen der Firma
+    text = re.sub(r'!\[(Firmenlogo|Logo|)\]', f'![Logo {titel}]', text)
     open(ziel, 'w').write(kopf + '\n' + text)
 
 # benötigte Bilder und PDFs nach static/ kopieren, sofern sie dort fehlen

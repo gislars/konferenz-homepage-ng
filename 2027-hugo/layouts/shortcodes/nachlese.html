@@ -1,0 +1,18 @@
+{{- /*
+	Aufzeichnungen und Tagungsband, nur nach der Konferenz sichtbar. Aufruf: {{< nachlese >}}
+	Links aus data/konferenz.yaml: videos, videos_tib, videos_youtube, tagungsband (leer = Abschnitt fehlt).
+*/ -}}
+{{- $k := partialCached "konferenz.html" "k" -}}
+<div class="nur-phase" data-phase="nach">
+	<h2 id="aufzeichnungen">Vortragsaufzeichnungen</h2>
+	<p>Die Vorträge der FOSSGIS {{ $k.jahr }} sind aufgezeichnet und veröffentlicht:</p>
+	<ul>
+		{{- with $k.links.videos }}<li><a href="{{ . }}">media.ccc.de</a></li>{{ end }}
+		{{- with $k.links.videos_tib }}<li><a href="{{ . }}">TIB AV-Portal</a></li>{{ end }}
+		{{- with $k.links.videos_youtube }}<li><a href="{{ . }}">YouTube</a></li>{{ end }}
+	</ul>
+	{{- with $k.links.tagungsband }}
+	<h2 id="tagungsband">Tagungsband</h2>
+	<p>Der Tagungsband zur Konferenz steht als <a href="{{ . }}">PDF zum Download</a> zur Verfügung.</p>
+	{{- end }}
+</div>

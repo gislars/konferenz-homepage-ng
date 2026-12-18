@@ -3,6 +3,11 @@
 {{- $idm := findRESubmatch `<h3\b[^>]*\sid="([^"]*)"` $raw 1 -}}
 {{- if $idm }}{{ $id = index (index $idm 0) 1 }}{{ end -}}
 {{- $raw = replaceRE `(<h3\b[^>]*?)\s+id="[^"]*"` `${1}` $raw 1 -}}
+{{- if in (index (findRE `<h3\b[^>]*>` $raw 1) 0) `class="` -}}
+	{{- $raw = replaceRE `<h3([^>]*?) class="` `<h3$1 class="teil__titel ` $raw 1 -}}
+{{- else -}}
+	{{- $raw = replaceRE `<h3\b` `<h3 class="teil__titel"` $raw 1 -}}
+{{- end -}}
 {{- $h3tag := index (findRE `<h3\b[^>]*>` $raw 1) 0 -}}
 {{- $klasse := "teil" -}}
 {{- if in $h3tag "data-schritt" }}{{ $klasse = printf "%s teil--schritt" $klasse }}{{ end -}}

@@ -1,5 +1,6 @@
 ---
 title: "Helfen"
+description: "Bei der FOSSGIS-Konferenz helfen: Aufgaben vor und während der Konferenz, ab 10 Stunden Mithilfe mit kostenfreiem Ticket."
 nav: helfen
 ---
 
@@ -40,8 +41,8 @@ Diese Seite enthält einen Einblick in die Aufgaben, die das Konferenzorganisati
 - **Catering** (freiwillig / bezahlt)\
     Die Pausenversorgung für die Konferenzteilnehmenden ist wichtig und wird von einem Caterer erledigt. Helfer:innen untersützen den Caterer bei diversen Aufgaben während der Veranstaltung.
 - **Auf- und Abbau** (freiwillig / bezahlt)\
-    Am Dienstag, den 09.03.2027 wird ab 12 Uhr aufgebaut, jede Hilfe ist willkommen. Treffpunkt im Foyer des audiMAX.\
-    Der Abbau startet nach dem Sektempfang am Freitag, den 12.03.2027.
+    Am Dienstag, den {{% wert "beginn_text" %}}, wird ab 12 Uhr aufgebaut, jede Hilfe ist willkommen. Treffpunkt im Foyer des audiMAX.\
+    Der Abbau startet nach dem Sektempfang am Freitag.
 
 ### Schritte, die zu tun sind, um Vor-Ort-Helfer:in zu werden
 

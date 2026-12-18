@@ -1,0 +1,760 @@
+#!/usr/bin/env python3
+"""Prüft die Konferenz-Website: Quellen, gebaute Seiten, Handybreite und Kontraste.
+
+Aufruf im Jahrgangsordner:   make pruefen      (oder: python3 werkzeug/pruefen.py)
+Optionen:
+  --schnell   ohne Chromium (keine Handy- und Kontrastprüfung)
+  --streng    Warnungen zählen wie Fehler (für GitHub vor dem Mergen)
+
+Benötigt: hugo, python3 mit PyYAML und Pillow; für Handy und Kontrast Chromium oder Chrome.
+Ergebnis: Liste der Funde; Rückgabewert 1, wenn es Fehler gibt.
+"""
+import argparse, glob, html, http.server, json, os, re, shutil, socketserver, subprocess, sys, tempfile, threading
+import tomllib
+from collections import defaultdict
+from datetime import datetime
+from urllib.parse import unquote, urljoin, urlparse
+
+
+import yaml
+from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bild   # Bildregeln stehen in werkzeug/bild.py
+
+PROJEKT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# ---------------------------------------------------------------- Regeln, an einer Stelle
+DATEINAME = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*\.[a-z0-9]+$')          # klein, Ziffern, Bindestrich
+INHALT_NAME = re.compile(r'^([a-z0-9]+(-[a-z0-9]+)*|_index)\.md$')
+SPONSOR_STUFEN = {'Platin', 'Gold', 'Silber', 'Bronze', 'Medienpartner', 'Veranstalter'}
+NAV_OHNE_MENUE = {'start', 'agb', 'datenschutz'}                         # Seiten, die nicht im Menü stehen
+ALT_OHNE_AUSSAGE = re.compile(r'^(firmenlogo|logo|bild|foto|image|grafik)$', re.I)
+LINKTEXT_OHNE_AUSSAGE = re.compile(r'^(hier|link|mehr|klicken sie hier|here|weiter)$', re.I)
+HANDY_BREITEN = (320, 375)
+KONTRAST_MIN, KONTRAST_GROSS = 4.5, 3.0
+
+funde = []   # (stufe, ort, regel, text)
+
+
+def fund(stufe, ort, regel, text):
+    funde.append((stufe, ort, regel, text))
+
+
+def zeile(pfad, muster):
+    """Erste Zeile in pfad, die muster enthält, als 'pfad:zeile'."""
+    rel = os.path.relpath(pfad, PROJEKT)
+    try:
+        for n, z in enumerate(open(pfad, encoding='utf-8'), 1):
+            if muster in z:
+                return f'{rel}:{n}'
+    except (UnicodeDecodeError, FileNotFoundError):
+        pass
+    return rel
+
+
+def doppelte_felder(text, versatz=0):
+    """Schlüssel, die in einem YAML-Block mehrfach vorkommen: [(schluessel, [zeilen])]. Hugo bricht daran ab,
+    PyYAML nimmt stillschweigend den letzten Wert. Typischer Fall: eine Zeile neu geschrieben statt die vorhandene ausgefüllt."""
+    erg = []
+    def pruefen(knoten):
+        if isinstance(knoten, yaml.MappingNode):
+            gesehen = defaultdict(list)
+            for k, v in knoten.value:
+                gesehen[k.value].append(k.start_mark.line + 1 + versatz)
+                pruefen(v)
+            erg.extend((k, z) for k, z in gesehen.items() if len(z) > 1)
+        elif isinstance(knoten, yaml.SequenceNode):
+            for v in knoten.value:
+                pruefen(v)
+    try:
+        pruefen(yaml.compose(text, Loader=yaml.SafeLoader))
+    except yaml.YAMLError:
+        pass   # Syntaxfehler meldet der Bau
+    return erg
+
+
+def pruefe_doppelte_felder():
+    """Doppelte Felder in Seitenköpfen (content/**/*.md) und Datendateien (data/*.yaml) mit verständlicher Meldung."""
+    dateien = [(p, 1) for p in glob.glob(f'{PROJEKT}/content/**/*.md', recursive=True)]
+    dateien += [(p, 0) for p in glob.glob(f'{PROJEKT}/data/*.yaml')]
+    for p, versatz in sorted(dateien):
+        text = open(p, encoding='utf-8').read()
+        if versatz:
+            m = re.match(r'---\n(.*?\n)---\n', text, re.S)
+            if not m:
+                continue
+            text = m.group(1)
+        for k, zeilen in doppelte_felder(text, versatz):
+            fund('Fehler', f'{os.path.relpath(p, PROJEKT)}:{zeilen[-1]}', 'doppelt-feld',
+                 f'„{k}:“ steht {len(zeilen)}-mal (Zeilen {", ".join(map(str, zeilen))}). Jedes Feld darf nur einmal vorkommen: '
+                 f'den Wert in die vorhandene Zeile schreiben und die zusätzliche löschen. Hugo bricht sonst ab.')
+
+
+def kopfdaten(pfad):
+    s = open(pfad, encoding='utf-8').read()
+    m = re.match(r'---\n(.*?)\n---\n', s, re.S)
+    return (yaml.safe_load(m.group(1)) or {}) if m else None
+
+
+def seitendatei(seite):
+    for p in (f'content/{seite}.md', f'content/{seite}/_index.md'):
+        if os.path.exists(os.path.join(PROJEKT, p)):
+            return os.path.join(PROJEKT, p)
+    return None
+
+
+# ---------------------------------------------------------------- Quellen
+def felder_pruefen(eintrag, ort, regel, pflicht, erlaubt, name='Eintrag'):
+    """Meldet fehlende und unbekannte Felder (Tippfehler). Gibt True zurück, wenn alle Pflichtfelder da sind."""
+    if not isinstance(eintrag, dict):
+        fund('Fehler', ort, regel, f'{name} ist keine Liste von „feld: wert“; Einrückung prüfen')
+        return False
+    for f in sorted(set(eintrag) - erlaubt):
+        fund('Fehler', ort, regel, f'unbekanntes Feld „{f}:“; erlaubt: {", ".join(sorted(erlaubt))}')
+    fehlt = sorted(f for f in pflicht if eintrag.get(f) in (None, ''))
+    if fehlt:
+        fund('Fehler', ort, regel, f'{name}: {", ".join(f + ":" for f in fehlt)} fehlt')
+    return not fehlt
+
+
+# ---------------------------------------------------------------- Einheitliches Schriftbild in den Quellen
+CSS_FREI = re.compile(r'(?<![-\w])(font-size|color|font-weight|font-style|font-family)\s*:\s*([^;}]+)')
+CSS_ERLAUBT = {
+    'font-size': re.compile(r'^var\(--text-(xs|s|m|l|xl|xxl|xxxl)\)$|^inherit$'),
+    'color': re.compile(r'^var\(--(ink|stone|orange-text|surface)\)$|^inherit$'),
+    'font-weight': re.compile(r'^(400|700)$'),
+    'font-style': re.compile(r'^normal$'),
+    'font-family': re.compile(r'^var\(--font-sans\)$|^inherit$'),
+}
+INHALT_STIL = re.compile(r'<(font|b|i|u|big|small)\b|\sstyle="(?![^"]*--pretalx)|\*\*\*[^*\n]+\*\*\*')
+
+
+def pruefe_gestaltung():
+    """Schriftgrößen, -farben und -schnitte nur aus der Skala in site.css; im Inhalt keine eigenen Stile."""
+    p = f'{PROJEKT}/assets/css/site.css'
+    css = re.sub(r'/\*.*?\*/', lambda m: '\n' * m.group(0).count('\n'), open(p, encoding='utf-8').read(), flags=re.S)
+    ohne_root = re.sub(r':root\s*\{[^}]*\}', lambda m: '\n' * m.group(0).count('\n'), css)
+    for n, z in enumerate(ohne_root.split('\n'), 1):
+        for name, wert in CSS_FREI.findall(z):
+            wert = wert.strip()
+            if not CSS_ERLAUBT[name].match(wert):
+                fund('Fehler', f'assets/css/site.css:{n}', 'gestaltung',
+                     f'{name}: {wert} ist kein Wert der Skala; erlaubt: {CSS_ERLAUBT[name].pattern}')
+    for wurzel, _, dateien in os.walk(f'{PROJEKT}/content'):
+        for d in dateien:
+            if d.endswith('.md'):
+                pd = os.path.join(wurzel, d)
+                for n, z in enumerate(open(pd, encoding='utf-8'), 1):
+                    m = INHALT_STIL.search(z)
+                    if m:
+                        fund('Warnung', f'{os.path.relpath(pd, PROJEKT)}:{n}', 'gestaltung',
+                             f'„{m.group(0).strip()}“: eigene Gestaltung im Text; **fett** oder *kursiv* in Markdown verwenden, alles andere regelt site.css')
+
+
+def inhaltspfade():
+    """Pfade aller Seiten so, wie Hugo sie in .Path nennt: content/sponsor/bkg.md -> /sponsor/bkg, _index.md -> Ordner."""
+    pfade = set()
+    for wurzel, _, dateien in os.walk(f'{PROJEKT}/content'):
+        for d in dateien:
+            if d.endswith('.md'):
+                rel = os.path.relpath(os.path.join(wurzel, d), f'{PROJEKT}/content')[:-3]
+                rel = '/' + (rel[:-len('_index')] if rel.endswith('_index') else rel).rstrip('/')
+                pfade.add(rel if rel != '' else '/')
+    return pfade
+
+
+def pruefe_entwuerfe():
+    """Vorbereitete, noch unsichtbare Texte ({{< entwurf >}} … {{< /entwurf >}}) als Hinweis auflisten, damit sie nicht vergessen werden."""
+    for p in sorted(glob.glob(f'{PROJEKT}/content/**/*.md', recursive=True)):
+        text = open(p, encoding='utf-8').read()
+        auf, zu = text.count('{{< entwurf >}}'), text.count('{{< /entwurf >}}')
+        if auf != zu:
+            fund('Fehler', os.path.relpath(p, PROJEKT), 'entwurf', f'{auf}× {{{{< entwurf >}}}}, aber {zu}× {{{{< /entwurf >}}}}; beide Zeilen gehören zusammen')
+            continue
+        for m in re.finditer(r'\{\{< entwurf >\}\}(.*?)\{\{< /entwurf >\}\}', text, re.S):
+            fragen = [f.rstrip('.') for f in re.findall(r'^#+ (.+)$', m.group(1), re.M)]
+            zeilennr = text[:m.start()].count('\n') + 1
+            fund('Hinweis', f'{os.path.relpath(p, PROJEKT)}:{zeilennr}', 'entwurf',
+                 f'noch nicht veröffentlicht: {"; ".join(fragen) or "Text"}. Zum Veröffentlichen ausfüllen und die Zeilen {{{{< entwurf >}}}} / {{{{< /entwurf >}}}} löschen')
+
+
+def pruefe_hinweise(hinweise):
+    ort = 'data/hinweise.yaml'
+    if not isinstance(hinweise, list):
+        fund('Fehler', ort, 'hinweise', 'muss eine Liste von Einträgen sein (jeder beginnt mit „- titel:“)')
+        return
+    pfade = inhaltspfade()
+    for i, h in enumerate(hinweise, 1):
+        wo = zeile(f'{PROJEKT}/{ort}', f'titel: "{h.get("titel", "")}"') if isinstance(h, dict) else ort
+        if not isinstance(h, dict):
+            fund('Fehler', ort, 'hinweise', f'Eintrag {i} ist kein Eintrag mit Feldern')
+            continue
+        felder_pruefen(h, wo, 'hinweise', {'titel', 'link'},
+                       {'titel', 'link', 'absender', 'text', 'linktext', 'bild', 'ab', 'bis', 'ausser', 'nur'}, 'Hinweis')
+        if h.get('link') and not re.match(r'^(https?://|/)', str(h['link'])):
+            fund('Fehler', wo, 'hinweise', f'link „{h["link"]}“ muss mit https:// oder / beginnen')
+        for f in ('ab', 'bis'):
+            if f in h and not re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(h[f])):
+                fund('Fehler', wo, 'hinweise', f'{f}: „{h[f]}“ ist kein Datum der Form JJJJ-MM-TT')
+        if 'ab' in h and 'bis' in h and str(h['ab']) > str(h['bis']):
+            fund('Fehler', wo, 'hinweise', 'ab liegt nach bis')
+        if 'bis' in h and str(h['bis']) < datetime.now().strftime('%Y-%m-%d'):
+            fund('Hinweis', wo, 'hinweise', f'„{h.get("titel")}“ ist seit {h["bis"]} abgelaufen und wird nicht mehr gezeigt; Eintrag löschen?')
+        if h.get('bild') and not os.path.exists(f'{PROJEKT}/static/{h["bild"]}'):
+            fund('Fehler', wo, 'hinweise', f'bild „{h["bild"]}“ gibt es nicht unter static/')
+        for f in ('ausser', 'nur'):
+            muster = h.get(f) or []
+            if not isinstance(muster, list):
+                fund('Fehler', wo, 'hinweise', f'{f} muss eine Liste sein, z. B. {f}: ["/sponsor/*"]')
+                continue
+            for m in muster:
+                rx = re.compile('^' + re.escape(str(m)).replace(r'\*', '[^/]*') + '$')
+                if not str(m).startswith('/'):
+                    fund('Fehler', wo, 'hinweise', f'{f}: „{m}“ muss mit / beginnen, z. B. "/sponsor/*" oder "/faq"')
+                elif not any(rx.match(p) for p in pfade):
+                    fund('Warnung', wo, 'hinweise', f'{f}: „{m}“ passt auf keine Seite; Schreibweise wie unter content/ ohne .md, z. B. "/sponsor/*"')
+
+
+SPONSOR_FELDER = {'title', 'name', 'stufe', 'logo', 'weight', 'draft', 'build', 'nav', 'description', 'kurz', 'website', 'links', 'email', 'telefon', 'adresse', 'social',
+                  'stand', 'vortraege', 'jobs'}
+URL = re.compile(r'^https?://\S+$')
+
+
+def pruefe_sponsorseiten():
+    """Sponsoren, Medienpartner, Veranstalter: je eine Datei content/sponsor/<name>.md mit allen Angaben."""
+    gewichte = defaultdict(list)
+    fp = f'{PROJEKT}/data/fahrplan.json'
+    fahrplan = json.load(open(fp, encoding='utf-8')).get('vortraege', {}) if os.path.exists(fp) else None
+    for d in sorted(os.listdir(f'{PROJEKT}/content/sponsor')):
+        if not d.endswith('.md') or d == '_index.md':
+            continue
+        pd = f'{PROJEKT}/content/sponsor/{d}'
+        ort = os.path.relpath(pd, PROJEKT)
+        k = kopfdaten(pd) or {}
+        felder_pruefen(k, ort, 'sponsor', {'title', 'stufe', 'logo', 'weight', 'website'}, SPONSOR_FELDER, 'Seitenkopf')
+        if k.get('stufe') and k['stufe'] not in SPONSOR_STUFEN:
+            fund('Fehler', zeile(pd, 'stufe:'), 'sponsor', f"stufe „{k['stufe']}“ unbekannt; erlaubt: {', '.join(sorted(SPONSOR_STUFEN))}")
+        if k.get('logo') and not os.path.isfile(f"{PROJEKT}/static/{k['logo']}"):
+            fund('Fehler', zeile(pd, 'logo:'), 'sponsor', f"Logo static/{k['logo']} fehlt")
+        if 'weight' in k:
+            if not isinstance(k['weight'], int) or isinstance(k['weight'], bool):
+                fund('Fehler', zeile(pd, 'weight:'), 'sponsor', 'weight: eine ganze Zahl (Reihenfolge, kleinere Zahl steht weiter vorn)')
+            elif not k.get('draft'):
+                gewichte[k['weight']].append(d)
+        if 'draft' in k and k['draft'] is not True:
+            fund('Fehler', zeile(pd, 'draft:'), 'sponsor', 'draft: nur „draft: true“ (noch nicht zeigen); zum Aufnehmen die Zeile löschen')
+        if 'build' in k and k['build'] != {'render': 'never'}:
+            fund('Fehler', zeile(pd, 'build:'), 'sponsor', 'build: nur in der Form „build:“ / „  render: never“ (keine eigene Profilseite)')
+        ohne_profil = k.get('build') == {'render': 'never'}
+        if ohne_profil and set(k) & {'kurz', 'links', 'email', 'telefon', 'adresse', 'social', 'stand', 'vortraege', 'jobs'}:
+            fund('Warnung', ort, 'sponsor', 'ohne eigene Profilseite (render: never) werden Kontakt, Stand, Vorträge und Jobs nirgends gezeigt')
+        if ohne_profil and open(pd, encoding='utf-8').read().split('---', 2)[-1].strip():
+            fund('Warnung', ort, 'sponsor', 'ohne eigene Profilseite (render: never) wird der Text unter dem Seitenkopf nirgends gezeigt')
+        for f in ('website',):
+            if k.get(f) and not URL.match(str(k[f])):
+                fund('Fehler', zeile(pd, f'{f}:'), 'sponsor', f'{f}: „{k[f]}“ muss mit https:// beginnen')
+        if k.get('email') and not re.fullmatch(r'[^@\s<>]+@[^@\s<>]+\.[a-z]{2,}', str(k['email']), re.I):
+            fund('Fehler', zeile(pd, 'email:'), 'sponsor', f'email: „{k["email"]}“ ist keine E-Mail-Adresse (ohne <>, ohne mailto:)')
+        if k.get('adresse') is not None and not (isinstance(k['adresse'], list) and all(isinstance(z, str) for z in k['adresse'])):
+            fund('Fehler', zeile(pd, 'adresse:'), 'sponsor', 'adresse: eine Liste von Zeilen, z. B. - "Musterstraße 1"')
+        if k.get('stand') is not None and not isinstance(k['stand'], (str, int)):
+            fund('Fehler', zeile(pd, 'stand:'), 'sponsor', 'stand: die Standnummer, z. B. stand: "12"')
+        codes = set()
+        for e in k.get('vortraege') or []:
+            if not isinstance(e, dict) or set(e) != {'code', 'aktiv'}:
+                fund('Fehler', zeile(pd, 'vortraege:'), 'sponsor', f'vortraege: jeder Eintrag braucht genau code und aktiv, gefunden: {e}')
+                continue
+            wo = zeile(pd, f'code: {e["code"]}')
+            if not isinstance(e['aktiv'], bool):
+                fund('Fehler', wo, 'sponsor', f'vortraege: aktiv bei {e["code"]} muss true oder false sein')
+            if e['code'] in codes:
+                fund('Fehler', wo, 'sponsor', f'vortraege: {e["code"]} steht doppelt')
+            codes.add(e['code'])
+            if fahrplan is not None and e['aktiv'] is True and str(e['code']) not in fahrplan:
+                fund('Warnung', wo, 'sponsor', f'vortraege: {e["code"]} ist aktiv, steht aber nicht in data/fahrplan.json (abgesagt? Tippfehler? make fahrplan); erscheint nicht')
+        for f, teile in (('links', ('text', 'url')), ('social', ('name', 'url')), ('jobs', ('titel', 'url'))):
+            if k.get(f) is None:   # Feld gelöscht oder leer gelassen: erscheint einfach nicht
+                continue
+            if not isinstance(k[f], list):
+                fund('Fehler', zeile(pd, f'{f}:'), 'sponsor', f'{f}: muss eine Liste sein (jeder Eintrag beginnt mit „- {teile[0]}:“)')
+                continue
+            for e in k[f]:
+                if not isinstance(e, dict) or set(e) != set(teile):
+                    fund('Fehler', zeile(pd, f'{f}:'), 'sponsor', f'{f}: jeder Eintrag braucht genau {teile[0]} und {teile[1]}, gefunden: {e}')
+                elif not any(e.values()):
+                    continue   # leerer Platzhalter aus der Vorlage
+                elif not all(e.values()):
+                    fund('Fehler', zeile(pd, f'{f}:'), 'sponsor', f'{f}: {teile[0]} und {teile[1]} ausfüllen (oder beide leer lassen), gefunden: {e}')
+                elif not URL.match(str(e['url'])):
+                    fund('Fehler', zeile(pd, str(e['url'])), 'sponsor', f'{f}: url „{e["url"]}“ muss mit https:// beginnen')
+        if str(k.get('website', '')).startswith('http://'):
+            fund('Hinweis', zeile(pd, 'website:'), 'sponsor', f'website „{k["website"]}“ nutzt http://; gibt es die Seite auch mit https://?')
+    for w, liste in sorted(gewichte.items()):
+        if len(liste) > 1:
+            fund('Warnung', f'content/sponsor/{liste[0]}', 'sponsor', f'weight: {w} haben mehrere: {", ".join(liste)}; Reihenfolge ist dann zufällig')
+
+
+PERSON_EMAIL = re.compile(r'[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+\.)+[A-Za-z]{2,}')
+PERSON_TELEFON = re.compile(r'(?<![\w/.-])(\+\d{2}[\s\d()/-]{6,}\d|0\d{2,5}[\s/-]\d{3,}[\s\d-]*\d)(?![\w/.-])')
+PLATZHALTER = re.compile(r'@(beispiel\.de|example\.(org|com)|(\w+\.)?fossgis\.de)$|^\+49 30 123456$|^noreply@', re.I)
+
+
+def pruefe_personendaten():
+    """Projektregel: keine persönlichen Daten in Doku und Code (siehe LIESMICH.md)."""
+    dateien = [f'{PROJEKT}/LIESMICH.md', f'{PROJEKT}/Makefile', f'{PROJEKT}/hugo.toml']
+    dateien += glob.glob(f'{PROJEKT}/werkzeug/*.py') + glob.glob(f'{PROJEKT}/layouts/**/*.html', recursive=True)
+    dateien += glob.glob(f'{os.path.dirname(PROJEKT)}/.github/workflows/website-*.yml')
+    for pd in dateien:
+        if not os.path.isfile(pd):
+            continue
+        for n, z in enumerate(open(pd, encoding='utf-8'), 1):
+            for m in list(PERSON_EMAIL.finditer(z)) + list(PERSON_TELEFON.finditer(z)):
+                wert = m.group(0).strip()
+                if not PLATZHALTER.search(wert):
+                    fund('Fehler', f'{os.path.relpath(pd, os.path.dirname(PROJEKT))}:{n}', 'personendaten',
+                         f'„{wert}“ sieht nach persönlichen Daten aus; in Doku und Code nur Platzhalter (info@beispiel.de, +49 30 123456)')
+
+
+def pruefe_quellen(daten):
+    k = daten['konferenz']
+    # Dateinamen
+    for p in glob.glob(f'{PROJEKT}/content/**/*', recursive=True):
+        if os.path.isfile(p) and not INHALT_NAME.match(os.path.basename(p)):
+            fund('Warnung', os.path.relpath(p, PROJEKT), 'dateiname', 'nur Kleinbuchstaben, Ziffern und Bindestrich, Endung .md')
+    for p in glob.glob(f'{PROJEKT}/static/**/*', recursive=True):
+        if os.path.isfile(p) and not DATEINAME.match(os.path.basename(p)):
+            fund('Warnung', os.path.relpath(p, PROJEKT), 'dateiname', 'nur Kleinbuchstaben, Ziffern und Bindestrich (werkzeug/bild.py benennt beim Verkleinern um)')
+
+    # Kopfdaten aller Seiten
+    navs = {}
+    for p in sorted(glob.glob(f'{PROJEKT}/content/**/*.md', recursive=True)):
+        kd = kopfdaten(p)
+        if kd is None:
+            fund('Fehler', os.path.relpath(p, PROJEKT), 'kopfdaten', 'Datei beginnt nicht mit --- … ---')
+            continue
+        # Einträge ohne eigene Seite (build: render: never) erscheinen in keinem Menü und brauchen kein nav
+        for feld in ('title',) if kd.get('build') == {'render': 'never'} else ('title', 'nav'):
+            if not kd.get(feld):
+                fund('Fehler', os.path.relpath(p, PROJEKT), 'kopfdaten', f'Feld „{feld}:“ fehlt')
+        navs[p] = kd.get('nav')
+
+    # Menü
+    menue_navs = set()
+    for e in k.get('menue', []):
+        p = seitendatei(e.get('seite', ''))
+        if not p:
+            fund('Fehler', zeile(f'{PROJEKT}/data/konferenz.yaml', f"seite: {e.get('seite')}"), 'menue', f"Seite „{e.get('seite')}“ gibt es nicht in content/")
+        else:
+            menue_navs.add(navs.get(p))
+    for p, nav in navs.items():
+        if nav and nav not in menue_navs | NAV_OHNE_MENUE:
+            fund('Warnung', zeile(p, 'nav:'), 'kopfdaten', f'nav: {nav} passt zu keinem Menüpunkt; erlaubt: {", ".join(sorted(menue_navs | NAV_OHNE_MENUE))}')
+
+    # Team (data/team.yaml)
+    datei = f'{PROJEKT}/data/team.yaml'
+    for t in daten['team']:
+        ort = zeile(datei, f"name: \"{t.get('name')}\"") if isinstance(t, dict) else 'data/team.yaml'
+        felder_pruefen(t, ort, 'team', pflicht={'name', 'rolle'}, erlaubt={'name', 'rolle', 'foto', 'link'})
+        if isinstance(t, dict) and t.get('foto') and not os.path.isfile(f"{PROJEKT}/static/{t['foto']}"):
+            fund('Fehler', ort, 'team', f"Foto static/{t['foto']} fehlt")
+
+    # Rahmenprogramm und Exkursionen (data/rahmenprogramm.yaml)
+    datei = f'{PROJEKT}/data/rahmenprogramm.yaml'
+    anker = set()
+    for e in daten['rahmenprogramm']:
+        ort = zeile(datei, f"titel: \"{e.get('titel')}\"") if isinstance(e, dict) else 'data/rahmenprogramm.yaml'
+        if not felder_pruefen(e, ort, 'rahmenprogramm', pflicht={'titel', 'anker', 'termine', 'text'},
+                              erlaubt={'titel', 'anker', 'termine', 'zeitangabe', 'kurz', 'text', 'exkursion', 'abgesagt'}):
+            continue
+        a = str(e['anker'])
+        if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', a):
+            fund('Fehler', ort, 'rahmenprogramm', f'anker „{a}“: nur Kleinbuchstaben, Ziffern und Bindestriche')
+        if a in anker:
+            fund('Fehler', ort, 'rahmenprogramm', f'anker „{a}“ gibt es zweimal')
+        anker.add(a)
+        termine = e['termine'] if isinstance(e['termine'], list) else [e['termine']]
+        for t in termine:
+            try:
+                datetime.strptime(str(t), '%Y-%m-%d %H:%M' if len(str(t)) > 10 else '%Y-%m-%d')
+            except ValueError:
+                fund('Fehler', ort, 'rahmenprogramm', f'Termin „{t}“: Form "JJJJ-MM-TT SS:MM" in Anführungszeichen, z. B. "2027-03-10 15:30"')
+                continue
+            if not str(k['konferenz_beginn']) <= str(t)[:10] <= str(k['konferenz_ende']):
+                fund('Warnung', ort, 'rahmenprogramm', f'Termin {t} liegt außerhalb der Konferenz ({k["konferenz_beginn"]} bis {k["konferenz_ende"]})')
+        if 'abgesagt' in e and not isinstance(e['abgesagt'], bool):
+            fund('Fehler', ort, 'rahmenprogramm', 'abgesagt: nur true oder false')
+        if 'exkursion' in e:
+            felder_pruefen(e['exkursion'], ort, 'rahmenprogramm', pflicht={'treffpunkt', 'anmeldung'},
+                           erlaubt={'treffpunkt', 'betreuung', 'dauer', 'anmeldung'}, name='exkursion')
+
+    # Bilder im Markdown: Alternativtext
+    for p in glob.glob(f'{PROJEKT}/content/**/*.md', recursive=True):
+        for n, z in enumerate(open(p, encoding='utf-8'), 1):
+            for alt in re.findall(r'!\[([^\]]*)\]\(', z):
+                if not alt.strip() or ALT_OHNE_AUSSAGE.match(alt.strip()):
+                    fund('Warnung', f'{os.path.relpath(p, PROJEKT)}:{n}', 'alt-text', f'Bild braucht einen beschreibenden Text in ![…], nicht „{alt}“')
+
+    # Bildgrößen
+    for p in glob.glob(f'{PROJEKT}/static/**/*', recursive=True):
+        if not re.search(r'\.(jpe?g|png|webp|gif)$', p, re.I):
+            continue
+        kb = os.path.getsize(p) // 1024
+        try:
+            b, h = Image.open(p).size
+        except Exception:
+            fund('Fehler', os.path.relpath(p, PROJEKT), 'bild', 'Bild lässt sich nicht öffnen')
+            continue
+        px, art = bild.regel(os.path.relpath(p, f'{PROJEKT}/static'))
+        if kb > bild.KB_GRENZE or max(b, h) > px * 2:
+            fund('Fehler', os.path.relpath(p, PROJEKT), 'bild', f'{kb} KB, {b}×{h} px; „make bilder“ verkleinert es')
+        elif kb > bild.KB_ZIEL or max(b, h) > px:
+            fund('Warnung', os.path.relpath(p, PROJEKT), 'bild', f'{kb} KB, {b}×{h} px; Ziel für {art}: höchstens {bild.KB_ZIEL} KB und {px} px; „make bilder“')
+
+    # Dateien in static/, auf die nichts verweist: nur ein Hinweis, Ersatzversionen dürfen im Repository liegen
+    texte = ''
+    for ordner in bild.VERWEIS_ORDNER:
+        for p in glob.glob(f'{PROJEKT}/{ordner}/**/*', recursive=True):
+            if os.path.isfile(p) and p.endswith(('.md', '.yaml', '.csv', '.html', '.css', '.toml')):
+                texte += open(p, encoding='utf-8').read()
+    for p in glob.glob(f'{PROJEKT}/static/**/*', recursive=True):
+        rel = os.path.relpath(p, f'{PROJEKT}/static')
+        if os.path.isfile(p) and rel not in texte:
+            fund('Hinweis', f'static/{rel}', 'unbenutzt', 'wird derzeit auf keiner Seite verwendet (erlaubt, z. B. für einen späteren Austausch)')
+
+    # Datenfelder, die keine Vorlage benutzt
+    vorlagen = ''.join(open(p, encoding='utf-8').read() for p in glob.glob(f'{PROJEKT}/layouts/**/*.html', recursive=True))
+    texte = ''.join(open(p, encoding='utf-8').read() for p in glob.glob(f'{PROJEKT}/content/**/*.md', recursive=True))
+    schluessel = list(k.keys()) + list((k.get('links') or {}).keys())
+    for s in schluessel:
+        if not re.search(rf'\.{re.escape(s)}\b', vorlagen) and not re.search(rf'wert "(links\.)?{re.escape(s)}"', texte):
+            fund('Warnung', zeile(f'{PROJEKT}/data/konferenz.yaml', f'{s}:'), 'daten', f'„{s}“ wird nirgends verwendet; entfernen oder verwenden')
+
+    # Datumsangaben und Konferenzwoche
+    try:
+        start, beginn, ende = (datetime.strptime(str(k[f]), '%Y-%m-%d') for f in ('shop_start', 'konferenz_beginn', 'konferenz_ende'))
+    except (KeyError, ValueError) as fehler:
+        fund('Fehler', 'data/konferenz.yaml', 'daten', f'shop_start, konferenz_beginn, konferenz_ende als "JJJJ-MM-TT" angeben ({fehler})')
+    else:
+        if not start < beginn <= ende:
+            fund('Fehler', zeile(f'{PROJEKT}/data/konferenz.yaml', 'shop_start:'), 'daten', 'Reihenfolge stimmt nicht: shop_start < konferenz_beginn <= konferenz_ende')
+        basis = tomllib.load(open(f'{PROJEKT}/hugo.toml', 'rb')).get('baseURL', '')
+        ordner = os.path.basename(PROJEKT)
+        if f'/{beginn.year}/' not in basis:
+            fund('Fehler', zeile(f'{PROJEKT}/hugo.toml', 'baseURL'), 'jahr', f'baseURL {basis} passt nicht zu konferenz_beginn {beginn.year}')
+        if re.fullmatch(r'\d{4}-hugo', ordner) and not ordner.startswith(str(beginn.year)):
+            fund('Fehler', 'data/konferenz.yaml', 'jahr', f'Ordner {ordner} passt nicht zu konferenz_beginn {beginn.year}')
+        tage = (ende - beginn).days + 1
+        if len(k.get('woche') or []) != tage:
+            fund('Fehler', zeile(f'{PROJEKT}/data/konferenz.yaml', 'woche:'), 'daten', f'woche hat {len(k.get("woche") or [])} Einträge, die Konferenz dauert {tage} Tage (ein Eintrag pro Tag)')
+
+        # Werte aus data/konferenz.yaml, die in Texten noch fest stehen
+        fest = {f'{d:%d.%m.%Y}': n for d, n in ((start, 'shop_start_text'), (beginn, 'beginn_text'), (ende, 'ende_text'))}
+        # nur Links, die sich jedes Jahr ändern (mit Jahreszahl); Vereinskanäle u. Ä. dürfen auch im Text stehen
+        fest.update({w: f'links.{n}' for n, w in (k.get('links') or {}).items()
+                     if isinstance(w, str) and w.startswith('http') and str(beginn.year) in w})
+        for p in glob.glob(f'{PROJEKT}/content/**/*.md', recursive=True):
+            for n, z in enumerate(open(p, encoding='utf-8'), 1):
+                for wert, name in fest.items():
+                    if wert in z:
+                        fund('Warnung', f'{os.path.relpath(p, PROJEKT)}:{n}', 'doppelt', f'„{wert}“ steht schon in data/konferenz.yaml; {{{{% wert "{name}" %}}}} schreiben')
+
+    # Feste Jahreszahlen in Vorlagen (gehören nach data/konferenz.yaml)
+    for p in glob.glob(f'{PROJEKT}/layouts/**/*.html', recursive=True):
+        for n, z in enumerate(open(p, encoding='utf-8'), 1):
+            for j in re.findall(r'(?<![\d.])20[1-3]\d(?!\d)', z):
+                fund('Warnung', f'{os.path.relpath(p, PROJEKT)}:{n}', 'jahr', f'Jahreszahl {j} fest in der Vorlage; aus data/konferenz.yaml nehmen')
+
+    # Vorjahr in Inhalten und Daten (Hinweis für den Jahreswechsel)
+    alt = str(int(str(k['konferenz_beginn'])[:4]) - 1)
+    zaehler = defaultdict(int)
+    for p in glob.glob(f'{PROJEKT}/content/**/*.md', recursive=True) + glob.glob(f'{PROJEKT}/data/*.yaml'):
+        for z in open(p, encoding='utf-8'):
+            zaehler[os.path.relpath(p, PROJEKT)] += len(re.findall(rf'(?<!\d){alt}(?!\d)', z))
+    for p, n in sorted(zaehler.items()):
+        if n:
+            fund('Hinweis', p, 'vorjahr', f'{n}× „{alt}“; beim Jahreswechsel prüfen, ob das noch stimmt')
+
+
+# ---------------------------------------------------------------- Bauen
+def bauen(ziel, port, pfad):
+    cmd = ['hugo', '--source', PROJEKT, '--destination', os.path.join(ziel, pfad.strip('/')),
+           '--baseURL', f'http://127.0.0.1:{port}{pfad}', '--noBuildLock', '--cleanDestinationDir',
+           '--printPathWarnings', '--panicOnWarning', '--cacheDir', os.path.join(ziel, '.cache')]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    for z in (r.stdout + r.stderr).splitlines():
+        if re.search(r'\b(WARN|ERROR)\b', z):
+            fund('Fehler', 'hugo', 'bauen', z.strip()[:300])
+    if r.returncode:
+        fund('Fehler', 'hugo', 'bauen', f'Bau abgebrochen (Rückgabewert {r.returncode})')
+        return False
+    return True
+
+
+# ---------------------------------------------------------------- Gebaute Seiten
+def pruefe_html(ziel, port, pfad):
+    basis = f'http://127.0.0.1:{port}'
+    seiten = {}
+    for f in glob.glob(f'{ziel}/**/*.html', recursive=True):
+        u = '/' + os.path.relpath(f, ziel).replace('index.html', '')
+        s = open(f, encoding='utf-8').read()
+        seiten[u] = (s, set(re.findall(r'\sid="([^"]+)"', s)))
+    beschreibungen = defaultdict(list)
+    for u, (s, ids) in sorted(seiten.items()):
+        haupt = s[s.find('<main'):s.rfind('</main>')] if '<main' in s else s
+        for h in re.findall(r'(?:href|src)="([^"]*)"', s):
+            h = html.unescape(h)
+            if h.startswith(('mailto:', 'data:', 'tel:', '?')):
+                continue
+            x = urlparse(urljoin(basis + u, h))
+            if x.netloc != f'127.0.0.1:{port}':
+                continue
+            p = unquote(x.path)
+            if p not in seiten and not os.path.isfile(ziel + p):
+                fund('Fehler', u, 'link', f'Ziel fehlt: {h}')
+            elif x.fragment and p in seiten and unquote(x.fragment) not in seiten[p][1]:
+                fund('Fehler', u, 'link', f'Sprungmarke fehlt: {h}')
+        if not re.search(r'<html[^>]*\blang="', s):
+            fund('Fehler', u, 'html', 'Sprache fehlt (<html lang>)')
+        beschr = re.search(r'<meta name="description" content="([^"]*)"', s)
+        if not beschr or len(beschr.group(1)) < 40:
+            fund('Warnung', u, 'suchmaschine', 'Seitenbeschreibung fehlt oder ist kürzer als 40 Zeichen; „description:“ in den Seitenkopf schreiben')
+        elif len(html.unescape(beschr.group(1))) > 170:
+            fund('Warnung', u, 'suchmaschine', 'Seitenbeschreibung länger als 170 Zeichen; Suchmaschinen kürzen sie')
+        elif u != pfad:
+            beschreibungen[beschr.group(1)].append(u)
+        doppelt = sorted({i for i in re.findall(r'\sid="([^"]+)"', s) if len(re.findall(rf'\sid="{re.escape(i)}"', s)) > 1})
+        if doppelt:
+            fund('Fehler', u, 'html', f'id mehrfach: {", ".join(doppelt)}')
+        for m in re.findall(r'<img\b[^>]*>', haupt):
+            alt = re.search(r'\balt="([^"]*)"', m)
+            if not alt:
+                fund('Fehler', u, 'alt-text', f'Bild ohne alt: {m[:80]}')
+            elif ALT_OHNE_AUSSAGE.match(alt.group(1).strip()):
+                fund('Warnung', u, 'alt-text', f'alt="{alt.group(1)}" sagt nichts über das Bild')
+        for m in re.findall(r'<iframe\b[^>]*>', s):
+            if 'title=' not in m:
+                fund('Fehler', u, 'einbettung', f'iframe ohne title: {m[:80]}')
+        for m in re.findall(r'<a\b[^>]*>([^<]*)</a>', haupt):
+            if LINKTEXT_OHNE_AUSSAGE.match(html.unescape(m).strip()):
+                fund('Warnung', u, 'linktext', f'Linktext „{m.strip()}“ sagt nicht, wohin er führt')
+        ebenen = [int(e) for e in re.findall(r'<h([1-6])\b', haupt)]
+        for a, b in zip(ebenen, ebenen[1:]):
+            if b > a + 1:
+                fund('Warnung', u, 'ueberschrift', f'Überschrift springt von h{a} auf h{b}')
+                break
+    for text, orte in beschreibungen.items():
+        if len(orte) > 1:
+            fund('Warnung', orte[0], 'suchmaschine', f'gleiche Seitenbeschreibung auf {len(orte)} Seiten: {", ".join(orte[1:4])}; jede Seite braucht ihre eigene')
+    return sorted(seiten)
+
+
+# ---------------------------------------------------------------- Handy und Kontrast mit Chromium
+MESSUNG = r"""
+<!doctype html><meta charset="utf-8"><pre id="ergebnis">läuft</pre>
+<script>
+const SEITEN = __SEITEN__, BREITEN = __BREITEN__, MIN = __MIN__, GROSS = __GROSS__;
+function lum(c){const v=c.match(/[\d.]+/g).slice(0,3).map(x=>{x/=255;return x<=0.03928?x/12.92:Math.pow((x+0.055)/1.055,2.4)});return 0.2126*v[0]+0.7152*v[1]+0.0722*v[2];}
+function farbe(c){const a=c.match(/[\d.]+/g).map(Number);return [a[0],a[1],a[2],a.length>3?a[3]:1];}
+function hintergrund(el){ // halbtransparente Flächen auf den Untergrund rechnen
+  const schichten=[];
+  for(let e=el;e;e=e.parentElement){const cs=getComputedStyle(e);const f=farbe(cs.backgroundColor);
+    if(f[3]>0) schichten.push(f); if(f[3]>=0.99) break;
+    if(cs.backgroundImage!=='none' && !schichten.length) return null;}
+  let [r,g,b]=[255,255,255];
+  for(const [r2,g2,b2,a] of schichten.reverse()){r=r2*a+r*(1-a);g=g2*a+g*(1-a);b=b2*a+b*(1-a);}
+  return `rgb(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)})`;}
+async function messen(seite, breite){
+  const f=document.createElement('iframe'); f.style.cssText=`width:${breite}px;height:800px;border:0`;
+  f.src=seite; document.body.appendChild(f); await new Promise(r=>{f.onload=r; setTimeout(r,8000)});
+  await new Promise(r=>setTimeout(r,200));
+  const d=f.contentDocument, erg={zuBreit:null, kontrast:[], klein:[], stile:[]};
+  if(d.documentElement.scrollWidth>breite+1){
+    const grund=[];
+    for(const e of d.querySelectorAll('img, table, iframe, video, pre, svg, pretalx-schedule'))
+      if(e.getBoundingClientRect().width>breite) grund.push(e.tagName.toLowerCase()+' '+(e.getAttribute('src')||'').split('/').pop()+' '+Math.round(e.getBoundingClientRect().width)+' px');
+    const w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT); let lang='';
+    while(w.nextNode()){ if(/^(SCRIPT|STYLE|NOSCRIPT)$/.test(w.currentNode.parentElement.tagName)) continue;
+      for(const t of w.currentNode.textContent.split(/\s+/)) if(t.length>lang.length) lang=t; }
+    if(lang.length>22) grund.push('langes Wort „'+lang.slice(0,60)+'“');
+    erg.zuBreit={breite:d.documentElement.scrollWidth, elemente:grund.slice(0,3)};
+  }
+  if(breite===BREITEN[BREITEN.length-1]){
+    const gesehen=new Set();
+    for(const e of d.querySelectorAll('body *')){
+      if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;
+      const r=e.getBoundingClientRect(); if(!r.width||!r.height)continue;
+      const cs=getComputedStyle(e); if(cs.visibility==='hidden'||+cs.opacity===0)continue;
+      const bg=hintergrund(e); if(!bg)continue;
+      const l1=lum(cs.color),l2=lum(bg),k=(Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);
+      const px=parseFloat(cs.fontSize),gross=px>=24||(px>=18.66&&+cs.fontWeight>=700);
+      if(k<(gross?GROSS:MIN)){const key=cs.color+bg+gross;if(gesehen.has(key))continue;gesehen.add(key);
+        erg.kontrast.push(`${k.toFixed(2)}:1 bei ${e.tagName.toLowerCase()}${e.className?'.'+String(e.className).split(' ')[0]:''} „${e.textContent.trim().slice(0,30)}“ (${cs.color} auf ${bg})`);}
+    }
+    // Schriftbild: Größe, Schnitt, Farbe jedes sichtbaren Textes (ohne fremde Widgets)
+    const rs=getComputedStyle(d.documentElement), skala={}, farben={};
+    for(const n of ['xs','s','m','l','xl','xxl','xxxl']){const v=rs.getPropertyValue('--text-'+n).trim(); if(v) skala[parseFloat(v)]=n;}
+    for(const n of ['ink','stone','orange-text','surface']){const v=rs.getPropertyValue('--'+n).trim(); if(v){const t=d.createElement('i');t.style.color=v;d.body.appendChild(t);farben[getComputedStyle(t).color]=n;t.remove();}}
+    erg.skala=Object.keys(skala); erg.farben=Object.values(farben);
+    for(const e of d.querySelectorAll('body *')){
+      if(e.closest('pretalx-schedule, pretix-widget, iframe, noscript, script, style, .foto-nachweis'))continue;
+      if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;
+      const r=e.getBoundingClientRect(); if(!r.width||!r.height)continue;
+      const cs=getComputedStyle(e); if(cs.visibility==='hidden')continue;
+      const px=Math.round(parseFloat(cs.fontSize)*10)/10;
+      erg.stile.push({px, w:+cs.fontWeight>=600?'fett':'normal', st:cs.fontStyle==='italic'?'kursiv':'', farbe:farben[cs.color]||cs.color,
+        ok_px: px in skala, ok_farbe: cs.color in farben,
+        wo: e.tagName.toLowerCase()+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/)[0]:''), text:e.textContent.trim().replace(/\s+/g,' ').slice(0,30)});
+    }
+    for(const e of d.querySelectorAll('a, button, input, summary')){
+      const r=e.getBoundingClientRect(); if(!r.width||getComputedStyle(e).display==='inline')continue;
+      if(r.height<24||r.width<24) erg.klein.push(`${e.tagName.toLowerCase()} „${e.textContent.trim().slice(0,30)}“ ${Math.round(r.width)}×${Math.round(r.height)} px`);
+    }
+  }
+  f.remove(); return erg;
+}
+(async()=>{const alle={};for(const s of SEITEN){for(const b of BREITEN){alle[s+'@'+b]=await messen(s,b);}}
+document.getElementById('ergebnis').textContent=JSON.stringify(alle);})();
+</script>
+"""
+
+
+def chromium():
+    for n in ('chromium', 'chromium-browser', 'google-chrome', 'google-chrome-stable', 'chrome'):
+        if shutil.which(n):
+            return shutil.which(n)
+    return None
+
+
+def pruefe_browser(ziel, port, seiten):
+    prog = chromium()
+    if not prog:
+        fund('Hinweis', 'chromium', 'handy', 'Chromium/Chrome nicht gefunden, Handy- und Kontrastprüfung übersprungen')
+        return
+    seiten = [s for s in seiten if not s.endswith(('404.html',))]
+    harness = MESSUNG.replace('__SEITEN__', json.dumps(seiten)).replace('__BREITEN__', json.dumps(HANDY_BREITEN)) \
+        .replace('__MIN__', str(KONTRAST_MIN)).replace('__GROSS__', str(KONTRAST_GROSS))
+    open(os.path.join(ziel, '_messung.html'), 'w', encoding='utf-8').write(harness)
+    profil = tempfile.mkdtemp(prefix='pruefen-chromium-')
+    cmd = [prog, '--headless', '--disable-gpu', f'--user-data-dir={profil}', '--window-size=1200,900',
+           '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',   # fremde Dienste nicht laden
+           '--virtual-time-budget=600000', '--dump-dom', f'http://127.0.0.1:{port}/_messung.html']
+    if os.environ.get('CI'):
+        cmd.insert(1, '--no-sandbox')
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+    finally:
+        shutil.rmtree(profil, ignore_errors=True)
+    m = re.search(r'<pre id="ergebnis">(.*?)</pre>', r.stdout, re.S)
+    if not m or m.group(1).strip() == 'läuft':
+        fund('Fehler', 'chromium', 'handy', 'Messung lieferte kein Ergebnis')
+        return
+    breit = defaultdict(list)
+    for schluessel, e in json.loads(html.unescape(m.group(1))).items():
+        seite, breite = schluessel.rsplit('@', 1)
+        if e['zuBreit']:
+            breit[seite].append((breite, e['zuBreit']))
+    for seite, liste in breit.items():
+        b, z = liste[0]
+        fund('Fehler', seite, 'handy', f"auf {' und '.join(x for x, _ in liste)} px breitem Bildschirm seitlich verschiebbar ({z['breite']} px); Ursache: {'; '.join(z['elemente'])}")
+    for schluessel, e in json.loads(html.unescape(m.group(1))).items():
+        seite, breite = schluessel.rsplit('@', 1)
+        for k in e['kontrast']:
+            fund('Fehler', seite, 'kontrast', f'Kontrast {k}; nötig {KONTRAST_MIN}:1, große Schrift {KONTRAST_GROSS}:1')
+        for k in e['klein'][:3]:
+            fund('Warnung', seite, 'tippziel', f'Tippziel kleiner als 24 px: {k}')
+    schriftbild([e for e in json.loads(html.unescape(m.group(1))).items() if e[1].get('stile')])
+
+
+STILE_ZEIGEN = False
+
+
+def schriftbild(messungen):
+    """Einheitliche Gestaltung: jede Schriftgröße aus --text-*, jede Schriftfarbe aus der Palette in site.css."""
+    kombis = defaultdict(lambda: [0, set()])
+    abweichung = defaultdict(set)
+    for schluessel, e in messungen:
+        seite = schluessel.rsplit('@', 1)[0]
+        for st in e['stile']:
+            k = (st['px'], st['w'], st['st'], st['farbe'])
+            kombis[k][0] += 1
+            kombis[k][1].add(f"{st['wo']} „{st['text']}“")
+            if e['skala'] and not st['ok_px']:
+                abweichung[(st['wo'], f"Schriftgröße {st['px']} px")].add(seite)
+            if e['farben'] and not st['ok_farbe']:
+                abweichung[(st['wo'], f"Schriftfarbe {st['farbe']}")].add(seite)
+    for (wo, was), seiten in sorted(abweichung.items()):
+        fund('Fehler', sorted(seiten)[0] + (f' (+{len(seiten) - 1} Seiten)' if len(seiten) > 1 else ''), 'gestaltung',
+             f'{wo}: {was} gehört nicht zur Skala in assets/css/site.css (--text-*, Farben --ink, --stone, --orange-text)')
+    if STILE_ZEIGEN:
+        print('Schriftbild aller Seiten (Größe, Schnitt, Farbe: Anzahl, Beispiele)')
+        for (px, w, st, farbe), (n, bsp) in sorted(kombis.items(), key=lambda x: (-x[0][0], x[0][1:])):
+            print(f'  {px:>5} px {w:6} {st:6} {farbe:22} {n:5}×  ' + '; '.join(sorted(bsp)[:3]))
+
+
+# ---------------------------------------------------------------- Ausgabe
+class StillerHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+def ausgabe(streng):
+    reihenfolge = {'Fehler': 0, 'Warnung': 1, 'Hinweis': 2}
+    # gleiche Meldung auf vielen Seiten zusammenfassen
+    gruppen = defaultdict(list)
+    for st, ort, regel, text in funde:
+        gruppen[(st, regel, text)].append(ort)
+    zeilen = sorted(gruppen.items(), key=lambda g: (reihenfolge[g[0][0]], g[0][1], g[1][0]))
+    for (st, regel, text), orte in zeilen:
+        ort = orte[0] if len(orte) == 1 else f'{orte[0]} und {len(orte) - 1} weitere'
+        print(f'{st.upper():8} {regel:13} {ort}: {text}')
+    zahl = {s: sum(len(o) for (st, _, _), o in gruppen.items() if st == s) for s in reihenfolge}
+    print(f"\n{zahl['Fehler']} Fehler, {zahl['Warnung']} Warnungen, {zahl['Hinweis']} Hinweise")
+    return 1 if zahl['Fehler'] or (streng and zahl['Warnung']) else 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument('--schnell', action='store_true', help='ohne Chromium')
+    ap.add_argument('--streng', action='store_true', help='Warnungen zählen als Fehler')
+    ap.add_argument('--stile', action='store_true', help='alle verwendeten Kombinationen aus Schriftgröße, Schnitt und Farbe auflisten')
+    a = ap.parse_args()
+    global STILE_ZEIGEN
+    STILE_ZEIGEN = a.stile
+
+    soll = open(os.path.join(PROJEKT, '.hugo-version')).read().strip()
+    ist = re.search(r'v(\d+\.\d+\.\d+)', subprocess.run(['hugo', 'version'], capture_output=True, text=True).stdout)
+    if not ist or ist.group(1) != soll:
+        fund('Warnung', '.hugo-version', 'hugo', f"Hugo {ist.group(1) if ist else '?'} installiert, das Projekt nutzt {soll}")
+
+    daten = {'konferenz': yaml.safe_load(open(f'{PROJEKT}/data/konferenz.yaml', encoding='utf-8')),
+             'team': yaml.safe_load(open(f'{PROJEKT}/data/team.yaml', encoding='utf-8')),
+             'rahmenprogramm': yaml.safe_load(open(f'{PROJEKT}/data/rahmenprogramm.yaml', encoding='utf-8')),
+             'hinweise': yaml.safe_load(open(f'{PROJEKT}/data/hinweise.yaml', encoding='utf-8')) or []}
+    pruefe_quellen(daten)
+    pruefe_hinweise(daten['hinweise'])
+    pruefe_sponsorseiten()
+    pruefe_doppelte_felder()
+    pruefe_entwuerfe()
+    pruefe_personendaten()
+    pruefe_gestaltung()
+
+    pfad = urlparse(tomllib.load(open(f'{PROJEKT}/hugo.toml', 'rb'))['baseURL']).path or '/'
+    ziel = tempfile.mkdtemp(prefix='pruefen-')
+    try:
+        handler = lambda *x, **kw: StillerHandler(*x, directory=ziel, **kw)
+        with socketserver.TCPServer(('127.0.0.1', 0), handler) as server:
+            port = server.server_address[1]
+            threading.Thread(target=server.serve_forever, daemon=True).start()
+            if bauen(ziel, port, pfad):
+                seiten = pruefe_html(ziel, port, pfad)
+                if not a.schnell:
+                    pruefe_browser(ziel, port, seiten)
+            server.shutdown()
+    finally:
+        shutil.rmtree(ziel, ignore_errors=True)
+    sys.exit(ausgabe(a.streng))
+
+
+if __name__ == '__main__':
+    main()

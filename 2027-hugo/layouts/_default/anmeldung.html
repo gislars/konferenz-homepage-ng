@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{- /* Kopf mit Eckdaten aus data/konferenz.yaml. Der Text darunter steht in content/anmeldung/_index.md. */ -}}
-{{- $k := site.Data.konferenz -}}
+{{- $k := partialCached "konferenz.html" "k" -}}
 {{- $regulaer := index $k.tickets 0 -}}
 {{- $ermaessigt := index $k.tickets 1 -}}
 <h1 class="seitenkopf">{{ .Title }}</h1>

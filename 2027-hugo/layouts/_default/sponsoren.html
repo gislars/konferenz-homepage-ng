@@ -1,12 +1,12 @@
 {{ define "main" }}
-{{- $k := site.Data.konferenz -}}
+{{- $k := partialCached "konferenz.html" "k" -}}
 <h1 class="seitenkopf">Sponsoren</h1>
 <div class="inhalt">
 	<p>{{ $k.dank }}</p>
-	{{ partial "verzeichnis.html" (dict "stufen" (slice "Platin" "Gold" "Silber" "Bronze") "eintraege" site.Data.sponsoren "gross" true) }}
+	{{ partial "verzeichnis.html" (dict "stufen" (slice "Platin" "Gold" "Silber" "Bronze" "Medienpartner") "eintraege" (partialCached "sponsorenliste.html" "s") "gross" true) }}
 	<section class="abschnitt">
 		<h2>Veranstalter</h2>
-		{{ partial "verzeichnis.html" (dict "stufen" (slice "Veranstalter") "eintraege" site.Data.sponsoren "gross" false) }}
+		{{ partial "verzeichnis.html" (dict "stufen" (slice "Veranstalter") "eintraege" (partialCached "sponsorenliste.html" "s") "gross" false) }}
 	</section>
 	<section class="abschnitt">
 		<h2>Sponsor werden</h2>

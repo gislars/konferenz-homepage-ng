@@ -1,12 +1,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}FOSSGIS-Konferenz {{ site.Data.konferenz.jahr }}{{ else }}{{ .Title }} · FOSSGIS {{ site.Data.konferenz.jahr }}{{ end }}</title>
-{{- $css := resources.Get "css/site.css" | minify -}}
-<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+<title>{{ if eq hugo.Environment "vorschau" }}[Beta] {{ end }}{{ if .IsHome }}FOSSGIS-Konferenz {{ (partialCached "konferenz.html" "k").jahr }}{{ else }}{{ .Title }} · FOSSGIS {{ (partialCached "konferenz.html" "k").jahr }}{{ end }}</title>
+{{- $css := resources.Get "css/site.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 <script>
 (function () {
-	var start = {{ site.Data.konferenz.shop_start | jsonify | safeJS }};
-	var ende = {{ site.Data.konferenz.konferenz_ende | jsonify | safeJS }};
+	var start = {{ (partialCached "konferenz.html" "k").shop_start | jsonify | safeJS }};
+	var ende = {{ (partialCached "konferenz.html" "k").konferenz_ende | jsonify | safeJS }};
 	var q = new URLSearchParams(location.search).get("phase");
 	var phase = (q === "vor" || q === "shop" || q === "nach") ? q : "";
 	if (!phase) {
@@ -17,3 +17,47 @@
 	document.documentElement.dataset.phase = phase;
 })();
 </script>
+{{- /* Suchmaschinen und Vorschau beim Teilen. Beschreibung: description: im Seitenkopf, bei Sponsoren automatisch, sonst beschreibung aus data/konferenz.yaml */ -}}
+{{- $k := partialCached "konferenz.html" "k" -}}
+{{- $beschreibung := .Description -}}
+{{- if and (not $beschreibung) (eq .Section "sponsor") (not .IsSection) -}}
+	{{- $stufe := .Params.stufe | default "" -}}
+	{{- if eq $stufe "Veranstalter" -}}
+		{{- $beschreibung = printf "%s veranstaltet die FOSSGIS-Konferenz %v." .Title $k.jahr -}}
+	{{- else -}}
+		{{- $beschreibung = printf "%s unterstützt die FOSSGIS-Konferenz %v%s." .Title $k.jahr (cond (ne $stufe "") (printf " als %s-Sponsor" $stufe) "") -}}
+	{{- end -}}
+{{- end -}}
+{{- if not $beschreibung }}{{ $beschreibung = $k.beschreibung }}{{ end -}}
+<meta name="description" content="{{ $beschreibung }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{- if ne hugo.Environment "production" }}
+<meta name="robots" content="noindex">{{/* Vorschau und lokale Entwicklung nicht in Suchmaschinen */}}
+{{- end }}
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="FOSSGIS-Konferenz {{ $k.jahr }}">
+<meta property="og:title" content="{{ if .IsHome }}FOSSGIS-Konferenz {{ $k.jahr }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:description" content="{{ $beschreibung }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ strings.TrimPrefix "/" $k.foto | absURL }}">
+<meta name="twitter:card" content="summary_large_image">
+{{- if .IsHome }}
+<script type="application/ld+json">
+{{ dict
+	"@context" "https://schema.org"
+	"@type" "Event"
+	"name" (printf "FOSSGIS-Konferenz %v" $k.jahr)
+	"description" $k.beschreibung
+	"startDate" $k.konferenz_beginn
+	"endDate" $k.konferenz_ende
+	"eventAttendanceMode" "https://schema.org/MixedEventAttendanceMode"
+	"eventStatus" "https://schema.org/EventScheduled"
+	"location" (slice (dict "@type" "Place" "name" $k.ort "address" $k.ort_lang) (dict "@type" "VirtualLocation" "url" .Permalink))
+	"image" (slice (strings.TrimPrefix "/" $k.foto | absURL))
+	"organizer" (dict "@type" "Organization" "name" "FOSSGIS e.V." "url" "https://www.fossgis.de/")
+	"offers" (dict "@type" "Offer" "url" (absURL "anmeldung/") "price" (replaceRE `[^0-9,]` "" (index $k.tickets 0).vor_ort) "priceCurrency" "EUR" "validFrom" $k.shop_start)
+	"url" .Permalink
+	| jsonify (dict "indent" "  ") | safeJS }}
+</script>
+{{- end }}

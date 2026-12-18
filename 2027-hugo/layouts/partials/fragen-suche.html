@@ -1,32 +1,112 @@
 <script>
+/*
+	Suche über aufklappbare Einträge (FAQ, Helfen), auf beiden Seiten gleich:
+	- ab 2 Zeichen: nur Einträge mit dem Suchwort (in Frage oder Antwort) bleiben sichtbar, sind aufgeklappt, das Wort ist markiert
+	- Abschnitte ohne Treffer und die Einleitung werden ausgeblendet, darüber steht die Zahl der Treffer
+	- Suche leeren (mit dem × im Feld oder Esc): alles wie vor der Suche, auch was vorher auf- oder zugeklappt war
+	- „Alle aufklappen“ wirkt auf die gerade sichtbaren Einträge
+*/
 (function () {
-	var s = document.getElementById("fragensuche");
-	var b = document.getElementById("alleauf");
-	if (!s || !b) return;
+	var feld = document.getElementById("fragensuche");
+	var knopf = document.getElementById("alleauf");
+	var status = document.getElementById("fragenstatus");
+	var leeren = document.getElementById("suchleeren");
+	if (!feld || !knopf) return;
+	var eintraege = Array.prototype.slice.call(document.querySelectorAll("li.frage-eintrag"));
+	var abschnitte = Array.prototype.slice.call(document.querySelectorAll("section.teil"));
+	var einleitung = document.querySelector(".inhalt .einleitung");
+	var vorher = null;   // Auf-/Zu-Zustand vor der Suche
+
+	function sichtbar(el) { return el.style.display !== "none"; }
+	function zeige(el, ja) { el.style.display = ja ? "" : "none"; }
+
+	function markierungWeg() {
+		document.querySelectorAll("mark.treffer").forEach(function (m) {
+			var eltern = m.parentNode;
+			eltern.replaceChild(document.createTextNode(m.textContent), m);
+			eltern.normalize();
+		});
+	}
+	function markiere(wurzel, q) {
+		var walker = document.createTreeWalker(wurzel, NodeFilter.SHOW_TEXT);
+		var knoten = [];
+		while (walker.nextNode()) knoten.push(walker.currentNode);
+		knoten.forEach(function (t) {
+			var text = t.nodeValue, klein = text.toLowerCase(), i = klein.indexOf(q);
+			if (i === -1) return;
+			var stueck = document.createDocumentFragment(), ab = 0;
+			while (i !== -1) {
+				stueck.appendChild(document.createTextNode(text.slice(ab, i)));
+				var m = document.createElement("mark");
+				m.className = "treffer";
+				m.textContent = text.slice(i, i + q.length);
+				stueck.appendChild(m);
+				ab = i + q.length;
+				i = klein.indexOf(q, ab);
+			}
+			stueck.appendChild(document.createTextNode(text.slice(ab)));
+			t.parentNode.replaceChild(stueck, t);
+		});
+	}
+	function knopfText() {
+		var offen = eintraege.filter(sichtbar).every(function (li) { return li.querySelector("details").open; });
+		knopf.textContent = offen ? "Alle zuklappen" : "Alle aufklappen";
+	}
+
+	function suchen() {
+		var q = feld.value.trim().toLowerCase();
+		if (leeren) leeren.hidden = !feld.value;
+		markierungWeg();
+		if (q.length < 2) {
+			eintraege.forEach(function (li) { zeige(li, true); });
+			abschnitte.forEach(function (s) { zeige(s, true); });
+			if (einleitung) zeige(einleitung, true);
+			if (vorher) { eintraege.forEach(function (li, n) { li.querySelector("details").open = vorher[n]; }); vorher = null; }
+			status.textContent = q.length === 1 ? "Bitte mindestens 2 Zeichen eingeben." : "";
+			knopfText();
+			return;
+		}
+		if (!vorher) vorher = eintraege.map(function (li) { return li.querySelector("details").open; });
+		var treffer = 0;
+		eintraege.forEach(function (li) {
+			var d = li.querySelector("details");
+			var hit = d.textContent.toLowerCase().indexOf(q) !== -1;
+			zeige(li, hit);
+			d.open = hit;
+			if (hit) { treffer++; markiere(d, q); }
+		});
+		abschnitte.forEach(function (s) {
+			if (s.querySelector("li.frage-eintrag")) {
+				zeige(s, eintraege.some(function (li) { return s.contains(li) && sichtbar(li); }));
+			} else {
+				var hit = s.textContent.toLowerCase().indexOf(q) !== -1;
+				zeige(s, hit);
+				if (hit) { treffer++; markiere(s, q); }
+			}
+		});
+		if (einleitung) zeige(einleitung, false);
+		status.textContent = treffer === 0 ? "Keine Treffer für „" + feld.value.trim() + "“. Ein anderes Wort probieren?"
+			: treffer === 1 ? "1 Treffer" : treffer + " Treffer";
+		knopfText();
+	}
+
+	feld.addEventListener("input", suchen);
+	if (leeren) leeren.addEventListener("click", function () { feld.value = ""; suchen(); feld.focus(); });
+	feld.addEventListener("keydown", function (e) {
+		if (e.key === "Escape" && feld.value) { feld.value = ""; suchen(); }
+	});
+	knopf.addEventListener("click", function () {
+		var auf = knopf.textContent === "Alle aufklappen";
+		eintraege.filter(sichtbar).forEach(function (li) { li.querySelector("details").open = auf; });
+		knopfText();
+	});
+	document.querySelectorAll("details.frage").forEach(function (d) { d.addEventListener("toggle", knopfText); });
+
 	function zeigeZiel() {
 		var ziel = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
 		if (ziel && ziel.matches("details.frage")) { ziel.open = true; ziel.scrollIntoView(); }
 	}
 	zeigeZiel();
 	window.addEventListener("hashchange", zeigeZiel);
-	s.addEventListener("input", function () {
-		var q = s.value.toLowerCase();
-		document.querySelectorAll("details.frage").forEach(function (d) {
-			var hit = !q || d.textContent.toLowerCase().indexOf(q) !== -1;
-			d.parentNode.style.display = hit ? "" : "none";
-			if (q && hit) d.open = true;
-		});
-		document.querySelectorAll("section.teil").forEach(function (sec) {
-			var liste = sec.querySelector("li.frage-eintrag");
-			if (!liste) return;
-			var hat = sec.querySelector("li.frage-eintrag:not([style*='display: none'])");
-			sec.style.display = (!q || hat) ? "" : "none";
-		});
-	});
-	b.addEventListener("click", function () {
-		var auf = b.textContent === "Alle aufklappen";
-		document.querySelectorAll("details.frage").forEach(function (d) { d.open = auf; });
-		b.textContent = auf ? "Alle zuklappen" : "Alle aufklappen";
-	});
 })();
 </script>

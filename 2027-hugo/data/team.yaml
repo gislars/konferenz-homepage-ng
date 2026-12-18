@@ -1,0 +1,145 @@
+# Team: erscheint in dieser Reihenfolge auf /team/.
+# name:  wie er auf der Seite steht
+# rolle: kurz, mehrere mit Komma
+# foto:  Pfad unter static/; neues Foto mit
+#          python3 werkzeug/bild.py ~/Downloads/foto.jpg --nach static/team/img
+#        ohne "foto:" erscheint das Konferenzlogo
+# link:  (optional) Website oder Profil
+
+- name: "Jakob Schnell"
+  rolle: "LOC Heidelberg"
+  foto: "team/img/heigit-schnell-jakob.jpg"
+
+- name: "Johannes Visintini"
+  rolle: "LOC Heidelberg"
+  foto: "team/img/heigit-visintini-johannes.jpg"
+
+- name: "Levi Szamek"
+  rolle: "LOC Heidelberg"
+  foto: "team/img/heigit-szamek-levi.jpg"
+
+- name: "Elena Mercantini"
+  rolle: "LOC Heidelberg"
+  foto: "team/img/heigit-mercantini-elena.jpg"
+
+- name: "Lisa Shkredova"
+  rolle: "LOC Heidelberg, Artwork"
+  foto: "team/img/heigit-shkredova-lisa.jpg"
+
+- name: "Benjamin Herfort"
+  rolle: "LOC Heidelberg"
+  foto: "team/img/heigit-herfort-benjamin.jpg"
+
+- name: "Michael Auer"
+  rolle: "LOC Heidelberg"
+
+- name: "Astrid Emde"
+  rolle: "Programm-Komitee, Geochicas"
+  foto: "team/img/aemde.jpg"
+  link: "https://www.osgeo.org/member/astrid-emde/"
+
+- name: "Berit Mohr"
+  rolle: "Programm-Komitee, Konferenzorgateam"
+  foto: "team/img/berit.jpg"
+
+- name: "Björn Hinkeldey"
+  rolle: "Programmkomitee"
+
+- name: "Christian Strobl"
+  rolle: "Programm-Komitee, Academic Track Team"
+  foto: "team/img/christian-strobl.jpg"
+
+- name: "Christopher Lorenz"
+  rolle: "FOSSGIS Core Team, Programm-Komitee, Technik, OSM-Samstag"
+  foto: "team/img/christopher.jpg"
+
+- name: "Helga Tauscher"
+  rolle: "Academic Track"
+
+- name: "Jannik Schilling"
+  rolle: "Programmkomitee"
+  foto: "team/img/jannikschilling.jpg"
+
+- name: "Jan Schmalfuß-Schwarz"
+  rolle: "Programm-Komitee, Academic Track"
+
+- name: "Maik S."
+  rolle: "FOSSGIS Core Team, Programm-Komitee"
+
+- name: "Moritz Fiedler"
+  rolle: "Programm-Komitee"
+
+- name: "Pirmin Kalberer"
+  rolle: "Programm-Komitee"
+  foto: "team/img/pirmin-gravatar.jpg"
+
+- name: "Torsten Wiebke"
+  rolle: "Programm-Komitee, Academic Track, Panel"
+  foto: "team/img/torst-wie.jpg"
+
+- name: "Ulrike Assmann"
+  rolle: "Programm-Komitee"
+  foto: "team/img/uassmann.jpg"
+
+- name: "Katja Haferkorn"
+  rolle: "FOSSGIS Core Team, Koordination Konferenzorganisation"
+  foto: "team/img/hafi.jpg"
+
+- name: "Janine Raatz"
+  rolle: "FOSSGIS Core Team, Welcome Desk"
+  foto: "img/fossgis-logo-2027.png"
+
+- name: "Volker Grescho"
+  rolle: "FOSSGIS Core Team, Helfeorga"
+  foto: "team/img/volker-grescho.jpg"
+
+- name: "Marc Gehling"
+  rolle: "FOSSGIS Core Team, Anmeldesystem"
+  foto: "team/img/marc.jpg"
+
+- name: "Lars Lingner"
+  rolle: "FOSSGIS Core Team, Workshoporganisation"
+  foto: "team/img/lars.jpg"
+
+- name: "Anja Eisert"
+  rolle: "Konferenzorgateam, Workshoporganisation, Helferorga"
+
+- name: "Florian Katerndahl"
+  rolle: "Konferenzorgateam, Anmeldesystem"
+
+- name: "Benjamin Jakimow"
+  rolle: "Namenschilder"
+  foto: "team/img/bjak.jpg"
+  link: "https://www.geographie.hu-berlin.de/en/professorships/eol/people/labmembers/benjamin_jakimow"
+
+- name: "Marc Rappe"
+  rolle: "Technische Umsetzung"
+  foto: "team/img/marcr.jpg"
+  link: "https://www.kalkriese-varusschlacht.de/ueber-uns/team.html"
+
+- name: "Niklas Alt"
+  rolle: "Academic Track, Umfrage"
+  foto: "team/img/nalt.jpg"
+  link: "https://hlgl.hessen.de/ueber-uns/mitarbeiterinnen/niklas-alt"
+
+- name: "Falk Zscheile"
+  rolle: "Rechtliches, Finanzen"
+  foto: "team/img/falcius-tux.jpg"
+
+- name: "Oliver Rudzick"
+  rolle: "Programmheft"
+  foto: "team/img/rudzick.jpg"
+
+- name: "Jörg Thomsen"
+  rolle: "Tagungsband"
+  foto: "team/img/thomsenj.jpg"
+  link: "https://www.osgeo.org/member/thomsen/"
+
+- name: "Jakob Miksch"
+  rolle: "Community Sprint"
+  foto: "team/img/jakobmiksch.jpg"
+
+- name: "C3VOC"
+  rolle: "Videoaufzeichnung durch das großartige Team vom C3VOC"
+  foto: "team/img/voc-square.png"
+  link: "https://c3voc.de/"

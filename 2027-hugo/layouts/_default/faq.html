@@ -3,14 +3,11 @@
 {{- $bereiche := split .Content "<h2" -}}
 <h1 class="seitenkopf">{{ .Title }}</h1>
 <div class="inhalt seite-fragen">
-	<div class="fragen-werkzeug">
-		<label>Fragen durchsuchen <input type="search" id="fragensuche" placeholder="z. B. Rechnung, Workshop, Barrierefreiheit"></label>
-		<button type="button" id="alleauf">Alle aufklappen</button>
-	</div>
+	{{ partial "fragen-werkzeug.html" (dict "label" "Fragen durchsuchen" "beispiel" "z. B. Rechnung, Workshop, Barrierefreiheit") }}
 	<div class="einleitung">{{ index $bereiche 0 | safeHTML }}</div>
 	{{- range after 1 $bereiche }}
 	{{- $teile := split . "<h3" }}
-	{{- $bereich := index $teile 0 | replaceRE `(?s)^( id="[^"]*")?[^>]*>(.*?)</h2>` `<section class="teil teil--fragen"$1><h3>$2</h3>` }}
+	{{- $bereich := index $teile 0 | replaceRE `(?s)^( id="[^"]*")?[^>]*>(.*?)</h2>` `<section class="teil teil--fragen"$1><h2 class="teil__titel">$2</h2>` }}
 	{{ $bereich | safeHTML }}
 	{{- if gt (len $teile) 1 }}
 	<ul>

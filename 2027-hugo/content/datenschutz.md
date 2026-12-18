@@ -1,5 +1,6 @@
 ---
 title: "Datenschutzerklärung"
+description: "Datenschutzerklärung der FOSSGIS-Konferenz: welche Daten bei Anmeldung und Teilnahme verarbeitet werden."
 nav: datenschutz
 ---
 

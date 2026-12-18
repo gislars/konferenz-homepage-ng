@@ -1,10 +1,47 @@
 ---
 title: "FAQ"
+description: "Häufige Fragen zur FOSSGIS-Konferenz: Tickets, Rechnung, Workshops, Barrierefreiheit, Sponsoring, Helfen und Kontakt."
 nav: faq
 layout: faq
 ---
 
 Sollte ihre Frage in diesem Text nicht beantwortet werden, senden Sie bitte eine E-Mail an [konferenz-orga@fossgis.de](mailto:konferenz-orga@fossgis.de?subject=Fragen_zur_FOSSGIS-Konferenz).
+
+## Allgemeines
+
+### Für wen ist die FOSSGIS-Konferenz?
+
+Für alle, die mit freier und Open-Source-Software für Geoinformation arbeiten oder sich dafür interessieren, und für die OpenStreetMap-Community: Anwender:innen aus Verwaltung, Wirtschaft, Wissenschaft und Ehrenamt ebenso wie Entwickler:innen. Programmierkenntnisse sind nicht nötig. Neben Fachvorträgen gibt es Workshops für Einsteiger:innen und Anwendertreffen zum Austausch.
+
+### In welcher Sprache finden die Vorträge statt?
+
+Die Konferenzsprache ist Deutsch. In Ausnahmefällen gibt es Beiträge auf Englisch.
+
+### Wie bekomme ich den Fahrplan in meinen Kalender oder aufs Handy?
+
+Den ganzen Fahrplan gibt es als [Kalenderdatei (iCal)]({{% wert "links.pretalx" %}}schedule/export/schedule.ics) zum Abonnieren in jedem Kalenderprogramm. Für unterwegs gibt es [Fahrplan-Apps](/programm/apps/).
+
+### Gibt es Unterstützung bei den Reisekosten?
+
+Ja. Um möglichst vielen Menschen die Teilnahme zu ermöglichen, kann der FOSSGIS e.V. auf Antrag Teile der Anreise und/oder Übernachtung bezahlen. Alles Weitere steht bei der [Reisekostenbeihilfe des FOSSGIS e.V.](https://fossgis.de/f%c3%b6rderungen/reisekostenbeihilfe-beantragen/).
+
+### Bekomme ich eine Teilnahmebescheinigung?
+
+Ja, auf Anfrage. Die Bescheinigung wird am Ende bzw. nach der Konferenz ausgestellt. Sie können sie dann über den persönlichen Link zu Ihrer Bestellung herunterladen, dort, wo auch Ihre Rechnung liegt. Den Link finden Sie in jeder Mail, die Ihnen vom Bestellsystem gesendet wird.
+
+### Welche Verpflegung ist im Ticket enthalten?
+
+Im Ticket enthalten sind Getränke und Snacks in den Pausen. Mittagessen gibt es nur in der Mensa, und nur, wenn Sie es bei der [Anmeldung](/anmeldung/#Extras) zum Ticket dazugebucht haben. Es gibt vegane und vegetarische Gerichte sowie Gerichte mit Fleisch.
+
+{{< entwurf >}}
+### Kann ich mein Kind mitbringen?
+
+TODO Orga: Dürfen Kinder mit? Gibt es einen Eltern-Kind-Raum, Wickelmöglichkeiten oder eine Betreuung? Auch „derzeit nicht“ ist eine hilfreiche Antwort.
+
+### Wird auf der Konferenz fotografiert oder gefilmt?
+
+TODO Orga: Wer fotografiert, wofür werden die Fotos genutzt, und wie kann man zeigen, dass man nicht fotografiert werden möchte (z. B. farbiges Band am Namensschild)? Vorträge werden aufgezeichnet, siehe oben.
+{{< /entwurf >}}
 
 ## Ticket
 
@@ -109,6 +146,10 @@ Nein.
 - Wenn Ihre Bestellung noch nicht bezahlt ist, können Sie unter *Bestellung stornieren oder umbuchen* die entsprechende Änderung vornehmen und Workshops hinzubuchen. Eine neue Rechnung wird erstellt.
 - Wenn Ihre Bestellung schon bezahlt ist, schreiben Sie, um einen Workshop nachzubuchen, eine [E-Mail](mailto:konferenz-orga@fossgis.de?subject=Workshop_nachbuchen) mit folgenden Angaben: Bestellnummer Ticketbuchung; Name Teilnehmer:in; E-Mail-Adresse Teilnehmer:in; welcher Workshop. Eine Gebühr von 130 bzw. 180 EUR wird pro Workshop in Rechnung gestellt.
 
+### Bekomme ich eine Bestätigung für meinen Workshop?
+
+Ja, wenn Sie am Workshop teilgenommen haben; die Anwesenheit wird vor Ort kontrolliert. Beantragen müssen Sie die Bestätigung nicht. Sie finden die Teilnahmebestätigung für den Workshop über den persönlichen Link zu Ihrer Bestellung, dort, wo auch Ihre Rechnung und die [Teilnahmebescheinigung](#bekomme-ich-eine-teilnahmebescheinigung) liegen.
+
 ## Zugang
 
 ### Sind die Zugänge zur Veranstaltung barrierefrei?
@@ -121,7 +162,7 @@ Ja die Hausordnung ist [hier als PDF](https://backend.uni-heidelberg.de/de/dokum
 
 ### Wie komme ich auf die Online-Veranstaltung?
 
-Kurz vor Beginn der Konferenz, spätestens am 09.03.2027 wird der Zugang zur Online-Plattform in Ihrer Bestellung auftauchen. Den Link zu Ihrer Bestellung finden Sie in der Fußzeile jeder E-Mail, die Ihnen aus dem Buchungssystem zugestellt wird.
+Kurz vor Beginn der Konferenz, spätestens am {{% wert "beginn_text" %}} wird der Zugang zur Online-Plattform in Ihrer Bestellung auftauchen. Den Link zu Ihrer Bestellung finden Sie in der Fußzeile jeder E-Mail, die Ihnen aus dem Buchungssystem zugestellt wird.
 
 ### Welche Technik kommt bei der Konferenz zum Einsatz?
 
@@ -135,11 +176,27 @@ Nein. Sie brauchen einen aktuellen Browser sowie Zugang zum Internet. Die Vortr�
 
 comming soon
 
+### Gibt es eine Garderobe?
+
+Ja. Kleidungsstücke können Sie am Welcome Desk abgeben. Die Garderobe ist von 9 bis 18 Uhr geöffnet.
+
+### Wo bekomme ich vor Ort Hilfe?
+
+- **Welcome Desk:** Hier checken Sie in die Konferenz ein, holen am ersten Tag Ihr Badge ab und geben Ihre Kleidung an der Garderobe ab.
+- **Help Desk:** Hier sind Mitglieder aus Verein und Community jederzeit für alle Fragen rund um die Konferenz für Sie da.
+- **In den Hörsälen:** die Saalhelfer:innen.
+- **Als Vortragende:r:** die Sessionleitung.
+- **In den Workshops:** die Workshop-Helfer:innen.
+
+### Ich habe etwas verloren oder gefunden.
+
+Fundsachen können Sie am Help Desk abgeben. Wenn Sie etwas verloren haben, fragen Sie dort bitte nach.
+
 ## Sponsor
 
 ### Ich möchte Sponsor werden.
 
-Hier finden Sie die [Sponsoringbroschüre](https://files.fossgis.de/Konferenz/2027/Informationen_finanzielle_Unterstuetzung_FOSSGIS2027.pdf).
+Hier finden Sie die [Sponsoringbroschüre]({{% wert "links.sponsoring_pdf" %}}).
 
 ### Wie werde ich Sponsor?
 
@@ -155,7 +212,7 @@ Nein.
 
 ### Wo finde ich weitere Informationen?
 
-In der [Sponsoringbroschüre 2027](https://files.fossgis.de/Konferenz/2027/Informationen_finanzielle_Unterstuetzung_FOSSGIS2027.pdf) sowie auf der [Konferenzhomepage](/sponsoren/).
+In der [Sponsoringbroschüre 2027]({{% wert "links.sponsoring_pdf" %}}) sowie auf der [Konferenzhomepage](/sponsoren/).
 
 ## Aussteller
 
@@ -173,7 +230,7 @@ Im Ausstellerpaket sind zwei Konferenz-Tickets enthalten. Diese werden rechtzeit
 
 ### Wo finde ich weitere Informationen?
 
-In der [Sponsoringbroschüre 2027](https://files.fossgis.de/Konferenz/2027/Informationen_finanzielle_Unterstuetzung_FOSSGIS2027.pdf) sowie auf der [Konferenzhomepage](/sponsoren/).
+In der [Sponsoringbroschüre 2027]({{% wert "links.sponsoring_pdf" %}}) sowie auf der [Konferenzhomepage](/sponsoren/).
 
 ## Medienpartnerschaft
 

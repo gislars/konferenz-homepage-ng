@@ -1,0 +1,31 @@
+{{- /* Hinweise aus data/hinweise.yaml; Seitenauswahl über ausser/nur, Zeitraum über ab/bis (beim Bauen und im Browser) */ -}}
+{{- $seite := . -}}
+{{- $heute := now.Format "2006-01-02" -}}
+{{- $liste := slice -}}
+{{- range hugo.Data.hinweise -}}
+	{{- $zeigen := true -}}
+	{{- range .ausser }}{{ if findRE (printf "^%s$" (replace (replace . "." `\.`) "*" "[^/]*")) $seite.Path }}{{ $zeigen = false }}{{ end }}{{ end -}}
+	{{- with .nur }}{{ $treffer := false }}{{ range . }}{{ if findRE (printf "^%s$" (replace (replace . "." `\.`) "*" "[^/]*")) $seite.Path }}{{ $treffer = true }}{{ end }}{{ end }}{{ if not $treffer }}{{ $zeigen = false }}{{ end }}{{ end -}}
+	{{- with .bis }}{{ if lt (string .) $heute }}{{ $zeigen = false }}{{ end }}{{ end -}}
+	{{- if $zeigen }}{{ $liste = $liste | append . }}{{ end -}}
+{{- end -}}
+{{- with $liste }}
+<div class="hinweise">
+	{{- range . }}
+	<a class="hinweis-box" href="{{ .link }}"{{ if hasPrefix .link "http" }} target="_blank" rel="noopener"{{ end }}{{ with .ab }} data-ab="{{ . }}"{{ end }}{{ with .bis }} data-bis="{{ . }}"{{ end }}>
+		{{- with .absender }}<span class="label">{{ . }}</span>{{ end }}
+		<span class="hinweis-box__titel">{{ with .bild }}<img src="{{ (printf "%s" .) | relURL }}" width="22" height="22" alt="">{{ end }}{{ .titel }}</span>
+		{{- with .text }}<span class="hinweis-box__text">{{ . }}</span>{{ end }}
+		<span class="hinweis-box__link">{{ or .linktext (replaceRE `^https?://(www\.)?([^/]+).*$` "$2" .link) }}</span>
+	</a>
+	{{- end }}
+</div>
+<script>
+(function () {
+	var d = new Date(), heute = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+	document.querySelectorAll(".hinweis-box").forEach(function (h) {
+		if ((h.dataset.ab && heute < h.dataset.ab) || (h.dataset.bis && heute > h.dataset.bis)) h.hidden = true;
+	});
+})();
+</script>
+{{- end -}}

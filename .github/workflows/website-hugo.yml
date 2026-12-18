@@ -1,0 +1,73 @@
+# Prüft die Hugo-Website bei jedem Pull Request und jedem Push auf main und baut eine Vorschau.
+# Die Vorschau veröffentlicht website-vorschau.yml: Pull Requests unter https://<organisation>.github.io/<repository>/pr-<nummer>/,
+# der Stand von main (Beta-Vorschau) direkt unter https://<organisation>.github.io/<repository>/.
+# Geprüft wird der neueste Jahrgang (der Ordner JJJJ-hugo mit der höchsten Jahreszahl).
+# Lokal läuft dieselbe Prüfung mit: make -C 2027-hugo pruefen
+name: Website prüfen
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+    paths: ["*-hugo/**", ".github/workflows/website-*.yml"]
+  push:
+    branches: [main]
+    paths: ["*-hugo/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-pruefen-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Neuesten Jahrgang finden
+        id: jahrgang
+        run: |
+          ORDNER=$(ls -d [0-9][0-9][0-9][0-9]-hugo | sort | tail -1)
+          echo "Jahrgang: $ORDNER"
+          echo "ordner=$ORDNER" >> "$GITHUB_OUTPUT"
+
+      - name: Hugo in der Version aus .hugo-version installieren
+        working-directory: ${{ steps.jahrgang.outputs.ordner }}
+        run: |
+          V=$(cat .hugo-version)
+          curl -sSfL -o /tmp/hugo.deb "https://github.com/gohugoio/hugo/releases/download/v${V}/hugo_extended_${V}_linux-amd64.deb"
+          sudo dpkg -i /tmp/hugo.deb
+          hugo version
+
+      - name: Python-Pakete für die Prüfung
+        run: pip install pyyaml pillow
+
+      - name: Prüfen (Regeln, Links, Handy, Kontrast)
+        working-directory: ${{ steps.jahrgang.outputs.ordner }}
+        run: python3 werkzeug/pruefen.py
+
+      # Pull Requests bekommen ihre Vorschau auch bei Fehlern, main nur bei bestandener Prüfung.
+      # HUGO_ENVIRONMENT=vorschau zeigt auf jeder Seite die Leiste „Beta-Entwicklung“ und sperrt Suchmaschinen aus.
+      - name: Vorschau bauen
+        if: (always() && github.event_name == 'pull_request') || (success() && github.event_name == 'push')
+        working-directory: ${{ steps.jahrgang.outputs.ordner }}
+        env:
+          PR: ${{ github.event.pull_request.number || 'main' }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          HUGO_ENVIRONMENT: vorschau
+        run: |
+          BASIS="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/"
+          [ "$PR" = "main" ] || BASIS="${BASIS}pr-${PR}/"
+          hugo --minify --noBuildLock --baseURL "$BASIS" --destination "$RUNNER_TEMP/vorschau/site"
+          echo "$PR" > "$RUNNER_TEMP/vorschau/pr-nummer"
+          echo "$SHA" > "$RUNNER_TEMP/vorschau/sha"
+
+      - name: Vorschau für die Veröffentlichung bereitstellen
+        if: (always() && github.event_name == 'pull_request') || (success() && github.event_name == 'push')
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-vorschau
+          path: ${{ runner.temp }}/vorschau
+          retention-days: 14

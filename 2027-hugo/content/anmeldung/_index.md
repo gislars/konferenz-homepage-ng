@@ -1,17 +1,18 @@
 ---
 title: Tickets und Anmeldung
+description: "Tickets für die FOSSGIS-Konferenz: Preise vor Ort und online, kostenfreie Tickets für Beitragende, Workshops und Extras buchen."
 nav: anmeldung
 layout: anmeldung
 ---
 
-### Ticket aussuchen {#Tickets data-schritt="1"}
+## Ticket aussuchen {#Tickets data-schritt="1"}
 
 {{< preise >}}
 
 Für die Konferenz von Mittwoch bis Freitag gibt es keine Tagestickets. Tickets sind personengebunden und nicht übertragbar. Bei ermäßigten Tickets zeigen Sie den Nachweis beim Check-in vor Ort vor.
 {.hinweis}
 
-#### Kostenfreies Ticket für Beitragende {#Kostenfrei}
+### Kostenfreies Ticket für Beitragende {#Kostenfrei}
 
 Wer zur Konferenz beiträgt, kann kostenfrei vor Ort teilnehmen. Ein kostenfreies Onlineticket gibt es nur als Community-Ticket.
 
@@ -19,9 +20,9 @@ Wer zur Konferenz beiträgt, kann kostenfrei vor Ort teilnehmen. Ein kostenfreie
 - **Mindestens 10 Stunden Helfen:** ab Anfang Januar im Helfer:innensystem registrieren (siehe [Helfen](/helfen/)) und den Gutscheincode per [E-Mail an das Helfer:innenteam](mailto:helfen@fossgis.de?subject=Anfrage_Gutscheincode_Helferticket) anfordern.
 - **Anderer Beitrag zur Community**, zum Beispiel aktives Mapping bei OpenStreetMap ([mindestens 42 Mappingtage in den letzten 365 Tagen](https://blog.openstreetmap.org/2020/08/20/active-osm-contributor-membership-program/)) oder Entwicklung freier GIS-Software: im Ticketshop das Community-Ticket bestellen und Ihren Beitrag in der Begründung beschreiben. Das Orgateam prüft die Bestellung und gibt das Ticket erst danach frei. Sie erhalten eine Zusage oder Absage.
 
-Beim Einlösen eines Gutscheincodes zeigt der Ticketshop zunächst den normalen Preis an. Sie entscheiden selbst, wie viel Sie zahlen, von 0 bis 385 €.
+Beim Einlösen eines Gutscheincodes zeigt der Ticketshop zunächst den normalen Preis an. Sie entscheiden selbst, wie viel Sie zahlen, von 0 bis {{% wert "preis_vor_ort" %}}.
 
-### Extras wählen {#Extras data-schritt="2"}
+## Extras wählen {#Extras data-schritt="2"}
 
 Nachdem Sie im Ticketshop Ihr Ticket ausgewählt haben, können Sie im nächsten Schritt Folgendes hinzubuchen:
 
@@ -29,9 +30,9 @@ Nachdem Sie im Ticketshop Ihr Ticket ausgewählt haben, können Sie im nächsten
 
 Die Workshops sind interaktiv und finden in einem Raum mit Laptops im [Mathematikon](/standort/) statt, meist mit [OSGeoLive](https://live.osgeo.org/de/index.html). Welche es gibt, steht im [Programm](/programm/).
 
-Die Konferenz geht bis Freitag. Am Samstag, 13.03., folgen im Mathematikon der **OSM-Samstag und der Community Sprint**. Beide sind kostenfrei, bitte buchen Sie dafür im Ticketshop das Samstagticket.
+Die Konferenz geht bis Freitag. Am Samstag, {{% wert "ende_kurz" %}}, folgen im Mathematikon der **OSM-Samstag und der Community Sprint**. Beide sind kostenfrei, bitte buchen Sie dafür im Ticketshop das Samstagticket.
 
-### Bestellen und bezahlen {#Anmeldeformular data-schritt="3"}
+## Bestellen und bezahlen {#Anmeldeformular data-schritt="3"}
 
 - Zahlung per Überweisung oder PayPal
 - kostenfrei stornierbar bis 14 Tage vor der Konferenz
@@ -44,12 +45,12 @@ Die Konferenz vor Ort ist ausgebucht. Onlinetickets sind weiterhin erhältlich. 
 {{% /ausgebucht %}}
 
 {{% phase "vor" %}}
-Der Ticketshop wird am Donnerstag, 07.01.2027, hier freigeschaltet.
+Der Ticketshop wird am {{% wert "shop_start_text" %}} hier freigeschaltet.
 {.kasten}
 {{% /phase %}}
 
 {{% phase "shop" %}}
-Haben Sie einen Gutscheincode? Den lösen Sie unten im Ticketshop ein. Falls der Ticketshop nicht angezeigt wird, öffnen Sie ihn [direkt bei pretix](https://pretix.eu/fossgis/2027/).
+Haben Sie einen Gutscheincode? Den lösen Sie unten im Ticketshop ein. Falls der Ticketshop nicht angezeigt wird, öffnen Sie ihn [direkt bei pretix]({{% wert "links.shop" %}}).
 
 {{< ticketshop >}}
 {{% /phase %}}
@@ -59,13 +60,13 @@ Der Ticketshop ist geschlossen. Rechnung und Bestellung finden Sie weiterhin üb
 {.kasten}
 {{% /phase %}}
 
-### Nach der Bestellung {#Danach}
+## Nach der Bestellung {#Danach}
 
 - Per E-Mail erhalten Sie einen Link zu Ihrer Bestellung. Dort finden Sie sofort die Rechnung und nach Zahlungseingang das Ticket. Über den Link können Sie die Bestellung auch ändern oder bis 14 Tage vor der Konferenz kostenfrei stornieren.
 - Am 04.03.2027 schicken wir Ihnen alle Infos zur Teilnahme.
 - Workshops nachbuchen: siehe [FAQ](/faq/).
 
-### Noch Fragen?
+## Noch Fragen?
 
 Sie möchten Bildungszeit (Bildungsurlaub) für die Konferenz nehmen? Alles dazu steht auf der Seite [Bildungszeit](/anmeldung/bildungszeit/).
 {#Bildungszeit}

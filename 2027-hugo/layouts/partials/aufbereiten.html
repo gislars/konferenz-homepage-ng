@@ -17,6 +17,16 @@
 	{{- $out = printf "%s%s" $out $teil.html -}}
 	{{- if $teil.eintraege }}{{ $nEintrag = add $nEintrag 1 }}{{ end -}}
 {{- end -}}
+{{- /* Auf h1 (Seitentitel) folgt h2: kleinste Ebene im Text auf h2 schieben. Gestaltet wird über Klassen. */ -}}
+{{- $min := 6 -}}
+{{- range findRESubmatch `<h([2-6])\b` $out -1 }}{{ $min = math.Min $min (int (index . 1)) }}{{ end -}}
+{{- $diff := sub (int $min) 2 -}}
+{{- if gt $diff 0 -}}
+	{{- range $ebene := seq 3 6 -}}
+		{{- $neu := sub $ebene $diff -}}
+		{{- $out = replaceRE (printf `<(/?)h%d\b` $ebene) (printf `<${1}h%d` $neu) $out -}}
+	{{- end -}}
+{{- end -}}
 {{- $typ := "seite-text" -}}
 {{- if .suche -}}
 	{{- $typ = "seite-fragen" -}}

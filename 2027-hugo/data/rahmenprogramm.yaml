@@ -1,0 +1,157 @@
+# Rahmenprogramm: alle Termine neben Vorträgen und Workshops, auch die Exkursionen.
+# Nur diese Datei ändern. Daraus entstehen /rahmenprogramm/ (nach Tag und Uhrzeit sortiert)
+# und /rahmenprogramm/exkursionen/ (alle Einträge mit "exkursion:", ausführlich).
+#
+# Felder eines Eintrags:
+#   titel:      Überschrift
+#   anker:      Kurzname für Links, z. B. /rahmenprogramm/#mapathon (klein, Bindestriche, nicht mehr ändern)
+#   termine:    Liste mit "JJJJ-MM-TT SS:MM" oder nur "JJJJ-MM-TT"; mehrere Termine = erscheint an jedem Tag
+#   zeitangabe: (optional) Text statt der Uhrzeit, z. B. "19–22 Uhr" oder "Nachmittagspause"
+#   kurz:       (optional) kurzer Text für die Übersicht; fehlt er, steht dort "text"
+#   text:       Beschreibung in Markdown; mehrzeilig nach "|"
+#   exkursion:  (optional) macht den Eintrag zur Exkursion, mit treffpunkt, betreuung, dauer, anmeldung
+#   abgesagt:   true = bleibt sichtbar, mit dem Hinweis „Abgesagt“
+# Eintrag entfernen: den ganzen Block ab "- titel:" löschen.
+
+- titel: "Geochicas-Treffen"
+  anker: geochicas
+  termine: ["2027-03-09 17:30"]
+  text: |
+    Das Treffen ist mittlerweile Tradition und richtet sich an Teilnehmerinnen der FOSSGIS - ist also nur für Frauen (jede, die sich als Frau versteht) und bietet einen Raum für Kennenlernen und Austausch.
+    Der Ort wird noch bekannt gegeben.
+
+- titel: "Inoffizieller Start"
+  anker: inoffizieller-start
+  termine: ["2027-03-09 18:30"]
+  zeitangabe: "ab 18:30 Uhr"
+  text: |
+    Am Abend vor der FOSSGIS-Konferenz besteht die Möglichkeit bei einem gemeinsamen Abendessen alte Gesichter wiederzusehen und neue Bekanntschaften zu machen. Alle schon angereisten Konferenzteilnehmenden sind willkommen im [Café Extrablatt Heidelberg](https://www.openstreetmap.org/node/1537481833), Hauptstraße 53, 69117 Heidelberg-Altstadt. Jeder bezahlt seine Rechnung selbst.\
+    Speisekarte: [https://cafe-extrablatt.de/Speisekarte](https://cafe-extrablatt.de/fileadmin/pdf/Speisekarten/Cafe-Extrablatt-Heidelberg-Speisekarte-Web.pdf?1780560283)
+
+- titel: "Exkursion – Karten, Menschen und Wandel in Heidelberg"
+  anker: karten-menschen-wandel
+  termine: ["2027-03-10 15:30"]
+  exkursion:
+    treffpunkt: "Brückenstraße 26, 69120 Heidelberg"
+    betreuung: "Lisa"
+    dauer: "xx Minuten"
+    anmeldung: "Anmeldung erforderlich, Schutzgebühr: 5 EUR"
+  kurz: "Die Tour folgt der Geschichte der Heidelberger Mapping-Community und ihrer Rolle in der OSM-Forschung …"
+  text: |
+    Diese Tour folgt der Geschichte der Heidelberger Mapping-Community und ihrer Rolle in der OSM-Forschung. Außerdem schauen wir uns an, wie sich Heidelberg als eine der jüngsten Städte Deutschlands verändert. Studierende und Forschung prägen die Stadt, und auf ehemaligen US-Militärflächen entstehen neue Stadtquartiere. Unterwegs sprechen wir darüber, wie die Menschen diese Veränderungen erleben und was Karten über eine Stadt zeigen können und wo ihre Grenzen liegen.
+
+- titel: "Geographische Stadtführung durch Heidelberg"
+  anker: geographische-stadtfuehrung
+  termine: ["2027-03-10 15:30"]
+  exkursion:
+    treffpunkt: "Bismarckplatz [an der Spaghettisäule](https://www.openstreetmap.org/node/1712794581)"
+    betreuung: "Dr. Richard Leiner"
+    dauer: "90 Minuten"
+    anmeldung: "Anmeldung erforderlich, Schutzgebühr: 5 EUR"
+  kurz: "Auf der geographischen Stadtexkursion werfen wir einen Blick auf Geschichte, Stadtentwicklung, Übertourismus …"
+  text: |
+    Heidelberg ist Schloss und Romantik - und noch mehr: Auf der geographischen Stadtexkursion werfen wir einen Blick auf Geschichte, Stadtentwicklung, Übertourismus in der Altstadt, den Wissenschaftsstandort, die Hochwassersituation und die lokalen Nachhaltigkeitsdebatten … und was der Raum sonst noch zu bieten hat.
+
+- titel: "Abendveranstaltung"
+  anker: abendveranstaltung
+  termine: ["2027-03-10 19:00"]
+  zeitangabe: "19–22 Uhr"
+  text: |
+    Traditionell findet am ersten Abend der FOSSGIS-Konferenz die Abendveranstaltung statt, auch Social Event genannt. Der Eintritt ist im FOSSGIS-Konferenz-Ticket enthalten. Eine Anmeldung ist erforderlich sowie eine finanzielle Beteiligung an den Kosten erwünscht ist.
+
+    - Ort: Karlstorbahnhof
+    - Adresse: Marlene-Dietrich-Platz 3, 69126 Heidelberg
+    - Angebot: Buffet und Getränke
+
+- titel: "Besuch der Kartensammlung"
+  anker: kartensammlung
+  termine: ["2027-03-11 09:00", "2027-03-12 17:00"]
+  exkursion:
+    treffpunkt: "[Südausgang audiMAX](https://www.openstreetmap.org/?mlat=49.416722&mlon=8.671657#map=19/49.416722/8.671657)"
+    betreuung: "Livi Szamek"
+    anmeldung: "Anmeldung erforderlich, Schutzgebühr: 5 EUR"
+  text: |
+    Beschreibung für TN folgt.
+
+- titel: "Gruppenfoto"
+  anker: gruppenfoto
+  termine: ["2027-03-11 15:30"]
+  zeitangabe: "Nachmittagspause"
+  text: |
+    Auch in diesem Jahr wollen wir uns das Gruppenfoto nicht entgehen lassen. Wir laden Sie in der Nachmittagspause zum gemeinsamen Gruppenfoto ein. Achten Sie auf die Durchsage.
+
+- titel: "Mapathon"
+  anker: mapathon
+  termine: ["2027-03-11 17:00"]
+  exkursion:
+    treffpunkt: "TBD"
+    betreuung: "Livi Szamek"
+    anmeldung: "keine Anmeldung erforderlich"
+  kurz: "OpenStreetMap-Daten sind die Grundlage vieler Anwendungen …"
+  text: |
+    Bitte eigenen Rechner mitbringen.
+
+    OpenStreetMap-Daten sind die Grundlage vieler Anwendungen, die wir alltäglich verwenden und wir auf dieser Konferenz bereits gesehen haben. In diesem Mapathon wollen wir die offene Geodatenbank erweitern. Hierfür werden wir vermutlich mit Partnern von Ärzte ohne Grenzen oder dem Roten Kreuz/Halbmond eine bisher nicht gemappte Region auf die Karte bringen.
+
+- titel: "FOSSGIS e.V. Mitgliederversammlung"
+  anker: mitgliederversammlung
+  termine: ["2027-03-11 19:00"]
+  zeitangabe: "ab 19:00 Uhr"
+  text: |
+    Alle Mitglieder und Gäste sind herzlich eingeladen, an der Mitgliederversammlung teilzunehmen und sich zu beteiligen. Der FOSSGIS-Verein lädt ein zum Diskutieren, Kennenlernen, Abstimmen & Wählen. Es gibt Getränke und es wird Pizza für alle bestellt. Der Verein freut sich über zahlreiches Erscheinen.
+
+- titel: "Schlossführung Heidelberg"
+  anker: schlossfuehrung
+  termine: ["2027-03-12 09:30"]
+  exkursion:
+    treffpunkt: "[Kornmarkt Heidelberg](https://www.openstreetmap.org/?mlat=49.411726&mlon=8.711726#map=19/49.411726/8.711726)"
+    betreuung: "Jakob Schnell"
+    anmeldung: "Anmeldung erforderlich, Gebühr: 17,40 EUR"
+  kurz: "Inbegriff deutscher Romantik: Wer diese Führung durch die Innenräume des Heidelberger Schlosses miterlebt …"
+  text: |
+    Inbegriff deutscher Romantik: Wer diese Führung durch die Innenräume des Heidelberger Schlosses miterlebt hat, weiß, warum die beeindruckende Ruine so viele Besucher begeistert. Erleben Sie die ehemalige Residenz der Kurfürsten von der Pfalz – im 16. und 17. Jahrhundert eines der prächtigsten Schlösser Europas, Anfang des 19. Jahrhundert weltberühmt als Ruine und Sehnsuchtsort der romantischen Dichter.
+
+    Hinweis: Die Exkursion kommt nur ab 20 Anmeldungen zustande. Dies wird am 22.02.2027 kommuniziert.
+
+- titel: "Sektempfang am FOSSGIS-Stand"
+  anker: sektempfang
+  termine: ["2027-03-12 16:00"]
+  zeitangabe: "ab 16:00 Uhr"
+  text: |
+    Alle FOSSGIS-Mitglieder, Freunde und Interessierte sind herzlich zum Sektempfang zum Ausklang der FOSSGIS-Konferenz am Vereins-Stand eingeladen.
+
+- titel: "Wanderung zum Schriesheimer Steinbruch"
+  anker: wanderung
+  termine: ["2027-03-12 16:45"]
+  exkursion:
+    treffpunkt: "[audiMAX Treppe Südausgang](https://www.openstreetmap.org/?mlat=49.416722&mlon=8.671657#map=19/49.416722/8.671657)"
+    betreuung: "Till Frankenbach"
+    dauer: "ca. 120 Minuten"
+    anmeldung: "Anmeldung erforderlich, Schutzgebühr: 5 EUR"
+  kurz: "Die Wanderung führt über die Dossenheimer Schauenburg auf die Oberkante des Schriesheimer Steinbruchs …"
+  text: |
+    Eine Strecke bis zum Start der Wanderung wird mit ÖPNV zurückgelegt. Die Wanderung führt über die Dossenheimer Schauenburg auf die Oberkante des Schriesheimer Steinbruchs. Am exponierten Aussichtspunkt genießen wir den Sonnenuntergang und machen ein Gruppenfoto. Danach geht es mit einem genussvollen Ausblick auf den Oberrheingraben an den kurzen Abstieg nach Schriesheim. Da es auf dem Rückweg dunkel wird, bitte eine Kopflampe mitbringen.
+
+    [![Eindruck von der Wanderung: Ausblick vom Steinbruch](/rahmenprogramm/img/foto-wanderung-img-1242.jpg)](https://files.fossgis.de/Konferenz/2027/Wanderung.mp4)\
+    *Eindruck zur Wanderung (Klick auf das Bild zeigt einen Kurzfilm)*
+
+- titel: "OSM-Event am Freitagabend"
+  anker: osm-freitag
+  termine: ["2027-03-12 18:30"]
+  zeitangabe: "ab 18:30 Uhr"
+  text: |
+    Für alle, die am Freitagabend Lust auf Geselligkeit haben, sind Plätze im [Urban Kitchen](https://www.urban-kitchen-heidelberg.com/) reserviert. Jede:r bezahlt seine Rechnung selbst.\
+    Um der Lokation eine verbindliche Rückmeldung zur voraussichtlichen Anzahl der Gäste geben zu können, bitte bei der Ticketbuchung angeben.
+
+- titel: "OSM-Samstag"
+  anker: osm-samstag
+  termine: ["2027-03-13 09:00"]
+  zeitangabe: "9–17:30 Uhr"
+  text: |
+    Die beliebte OSM-Unconference: Interessierte sind eingeladen, daran teilzunehmen und sich zu beteiligen. Die Themensammlung erfolgt im [OSM-Wiki](https://wiki.openstreetmap.org/wiki/FOSSGIS_2027/OSM-Samstag). Die Veranstaltung ist kostenfrei. Um eine Anmeldung über das FOSSGIS-Konferenz-Anmeldesystem (ab Januar 2027) wird gebeten.
+
+- titel: "Community Sprint"
+  anker: community-sprint
+  termine: ["2027-03-13 09:00"]
+  text: |
+    Beim Community Sprint wird gemeinsam an OpenSource Projekten gearbeitet. Die Veranstaltung startet mit einem kurzen Vortrag, der für Einsteiger:innen und Interessierte erklärt, wie OpenSource funktioniert und wie man beitragen kann. Im Anschluss wird gemeinsam oder individuell an Projekten gearbeitet. Themen können in der [Wikiseite](https://www.fossgis.de/wiki/Konferenz_2027/Community-Sprint) eingetragen werden. Um eine Anmeldung über das FOSSGIS-Konferenz-Anmeldesystem wird gebeten.

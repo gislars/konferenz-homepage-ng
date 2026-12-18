@@ -1,0 +1,7 @@
+{{- /* Hinweisleiste nur in der Vorschau auf GitHub Pages (HUGO_ENVIRONMENT=vorschau), nie auf der echten Website. */ -}}
+{{- if eq hugo.Environment "vorschau" }}
+<div class="beta-hinweis" role="note">
+	<strong>Beta-Entwicklung – das ist nicht die aktuelle Website der FOSSGIS-Konferenz.</strong>
+	Inhalte können veraltet, unvollständig oder Testdaten sein. Die gültigen Angaben stehen auf <a href="https://fossgis-konferenz.de/">fossgis-konferenz.de</a>.
+</div>
+{{- end }}

@@ -1,7 +1,8 @@
 ---
 title: Team
+description: "Das ehrenamtliche Team, das die FOSSGIS-Konferenz organisiert."
 nav: team
 layout: team
 ---
 
-Das Konferenzteam. Die Liste steht in `assets/team.csv`.
+Diese Menschen organisieren die FOSSGIS-Konferenz ehrenamtlich.

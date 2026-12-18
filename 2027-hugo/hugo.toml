@@ -1,12 +1,16 @@
-# Ausschnitt zum Prüfen: fertiges HTML, das später als Ordner /2027/ auf dem Webserver liegt.
-# baseURL ist die Adresse dieses Jahrgangs. Links werden daraus /2027/….
+# Konferenz-Website eines Jahrgangs. Hugo baut daraus fertiges HTML für den Ordner /<jahr>/ auf dem Webserver.
+# baseURL ist die Adresse dieses Jahrgangs; beim neuen Jahr hier die Jahreszahl ändern.
 baseURL = "https://fossgis-konferenz.de/2027/"
-languageCode = "de-de"
-title = "FOSSGIS-Konferenz 2027"
-disableKinds = ["taxonomy", "term"]
+locale = "de-DE"
+disableKinds = ["taxonomy", "term", "rss"]
 
 [markup.goldmark.renderer]
 unsafe = true
 
 [markup.goldmark.parser.attribute]
 block = true
+
+# Hugo-Version: genau die in .hugo-version (GitHub nutzt dieselbe). Ältere Versionen brechen ab.
+[module.hugoVersion]
+extended = true
+min = "0.156.0"

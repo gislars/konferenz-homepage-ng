@@ -1,0 +1,126 @@
+# Veröffentlicht die Vorschau aus „Website prüfen“ im Branch gh-pages:
+# - Pull Request: unter https://<organisation>.github.io/<repository>/pr-<nummer>/, Link als Kommentar im Pull Request
+# - Push auf main (Beta-Vorschau): direkt unter https://<organisation>.github.io/<repository>/; die Ordner pr-* bleiben erhalten
+#
+# Einmalig einrichten (Admin): Settings → Pages → Source „Deploy from a branch“, Branch „gh-pages“, Ordner „/ (root)“.
+# Den Branch gh-pages legt dieser Workflow beim ersten Lauf selbst an.
+#
+# Sicherheit: Dieser Workflow läuft mit Schreibrechten, führt aber keinen Code aus dem Pull Request aus,
+# er kopiert nur die fertig gebauten Dateien. Vorschauen gibt es automatisch für Mitglieder und
+# Mitarbeitende des Repositorys; bei anderen erst, wenn ein Mitglied das Label „vorschau“ setzt.
+name: Website-Vorschau veröffentlichen
+
+on:
+  workflow_run:
+    workflows: ["Website prüfen"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: read
+
+concurrency:
+  group: website-vorschau
+  cancel-in-progress: false
+
+jobs:
+  veroeffentlichen:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' ||
+      (github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      ERGEBNIS: ${{ github.event.workflow_run.conclusion }}
+    steps:
+      - name: Vorschau herunterladen
+        uses: actions/download-artifact@v4
+        with:
+          name: website-vorschau
+          path: vorschau
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Pull Request prüfen
+        id: pr
+        run: |
+          PR=$(cat vorschau/pr-nummer)
+          if [ "${{ github.event.workflow_run.event }}" = "push" ]; then
+            [ "$PR" = "main" ] || { echo "Unerwartete Kennung für main"; exit 1; }
+            echo "erlaubt=ja" >> "$GITHUB_OUTPUT"
+            echo "nummer=main" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          [[ "$PR" =~ ^[0-9]+$ ]] || { echo "Ungültige Pull-Request-Nummer"; exit 1; }
+          INFO=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR")
+          SHA=$(jq -r .head.sha <<< "$INFO")
+          ROLLE=$(jq -r .author_association <<< "$INFO")
+          LABEL=$(jq -r '[.labels[].name] | index("vorschau") != null' <<< "$INFO")
+          if [ "$SHA" != "$HEAD_SHA" ]; then
+            echo "Der Pull Request hat inzwischen neuere Commits, diese Vorschau wird übersprungen."
+            echo "erlaubt=nein" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          case "$ROLLE" in
+            OWNER|MEMBER|COLLABORATOR) ;;
+            *) if [ "$LABEL" != "true" ]; then
+                 echo "Keine Vorschau: $ROLLE braucht das Label „vorschau“."
+                 echo "erlaubt=nein" >> "$GITHUB_OUTPUT"; exit 0
+               fi ;;
+          esac
+          echo "erlaubt=ja" >> "$GITHUB_OUTPUT"
+          echo "nummer=$PR" >> "$GITHUB_OUTPUT"
+
+      - name: In den Branch gh-pages legen
+        if: steps.pr.outputs.erlaubt == 'ja'
+        env:
+          PR: ${{ steps.pr.outputs.nummer }}
+        run: |
+          gh auth setup-git
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          REPO="https://github.com/$GITHUB_REPOSITORY.git"
+          if git ls-remote --exit-code --heads "$REPO" gh-pages > /dev/null; then
+            git clone --depth 1 --branch gh-pages "$REPO" seiten
+          else
+            git init -b gh-pages seiten
+            git -C seiten remote add origin "$REPO"
+            touch seiten/.nojekyll
+            echo "Beta-Vorschau der Konferenz-Website (Stand main) und ein Ordner pro Pull Request. Wird automatisch gepflegt." > seiten/README.md
+          fi
+          if [ "$PR" = "main" ]; then
+            # Beta-Vorschau ins Wurzelverzeichnis; Vorschauen der Pull Requests und Verwaltungsdateien bleiben
+            find seiten -mindepth 1 -maxdepth 1 ! -name .git ! -name 'pr-*' ! -name .nojekyll ! -name README.md -exec rm -rf {} +
+            cp -r vorschau/site/. seiten/
+            NACHRICHT="Beta-Vorschau von main ($HEAD_SHA)"
+          else
+            rm -rf "seiten/pr-$PR"
+            cp -r vorschau/site "seiten/pr-$PR"
+            NACHRICHT="Vorschau für Pull Request #$PR ($HEAD_SHA)"
+          fi
+          cd seiten
+          git add -A
+          git commit -q -m "$NACHRICHT" || { echo "Keine Änderung"; exit 0; }
+          git push origin gh-pages
+
+      - name: Link in den Pull Request schreiben
+        if: steps.pr.outputs.erlaubt == 'ja' && steps.pr.outputs.nummer != 'main'
+        env:
+          PR: ${{ steps.pr.outputs.nummer }}
+        run: |
+          URL="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/pr-$PR/"
+          if [ "$ERGEBNIS" = "success" ]; then PRUEFUNG="bestanden ✅"; else PRUEFUNG="mit Fehlern ❌ (Details im Lauf „Website prüfen“)"; fi
+          BODY="<!-- website-vorschau -->
+          **Vorschau der Website:** $URL
+
+          Zeitpunkte testen: [vor dem Ticketverkauf](${URL}?phase=vor) · [Shop offen](${URL}anmeldung/?phase=shop) · [nach der Konferenz](${URL}?phase=nach)
+
+          Stand ${HEAD_SHA:0:7}, Prüfung $PRUEFUNG. Nach einem neuen Commit dauert es 1–2 Minuten, bis die Vorschau aktuell ist."
+          BODY=$(sed 's/^          //' <<< "$BODY")
+          ID=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate --jq '.[] | select(.body | startswith("<!-- website-vorschau -->")) | .id' | head -1)
+          if [ -n "$ID" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$ID" -f body="$BODY" > /dev/null
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -f body="$BODY" > /dev/null
+          fi

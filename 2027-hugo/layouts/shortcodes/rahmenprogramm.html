@@ -1,0 +1,28 @@
+{{- /* Rahmenprogramm nach Tagen und Uhrzeit, aus data/rahmenprogramm.yaml. Aufruf: {{% rahmenprogramm %}} */ -}}
+{{- $tage := dict -}}
+{{- range $e := hugo.Data.rahmenprogramm -}}
+	{{- range $i, $t := $e.termine -}}
+		{{- $tag := substr $t 0 10 -}}
+		{{- $zeit := cond (gt (len $t) 10) (substr $t 11 5) "" -}}{{/* "09:00" sortiert richtig, angezeigt wird "9:00" */}}
+		{{- $anker := cond (eq $i 0) $e.anker (printf "%s-%d" $e.anker (add $i 1)) -}}
+		{{- $liste := index $tage $tag | default slice -}}
+		{{- $tage = merge $tage (dict $tag ($liste | append (dict "e" $e "zeit" $zeit "anker" $anker))) -}}
+	{{- end -}}
+{{- end -}}
+{{- $md := "" -}}
+{{- range $tag, $liste := $tage -}}
+	{{- $md = printf "%s\n### %s\n" $md (time.AsTime $tag | time.Format "Monday, 2. January 2006") -}}
+	{{- range sort $liste "zeit" -}}
+		{{- $e := .e -}}
+		{{- $zeit := $e.zeitangabe | default (cond (ne .zeit "") (printf "%s Uhr" (replaceRE `^0` "" .zeit)) "") -}}
+		{{- $md = printf "%s\n#### %s%s {#%s data-zeit=\"%s\"}\n\n" $md $e.titel (cond (eq $e.abgesagt true) " – abgesagt" "") .anker $zeit -}}
+		{{- if eq $e.abgesagt true }}{{ $md = printf "%s**Abgesagt:** Dieser Termin findet nicht statt.\n\n" $md }}{{ end -}}
+		{{- if $e.exkursion -}}
+			{{- $kurz := $e.kurz | default ($e.text | markdownify | plainify | truncate 160) -}}
+			{{- $md = printf "%s%s [Details zur Exkursion](/rahmenprogramm/exkursionen/#%s)\n" $md (strings.TrimSpace $kurz) $e.anker -}}
+		{{- else -}}
+			{{- $md = printf "%s%s\n" $md $e.text -}}
+		{{- end -}}
+	{{- end -}}
+{{- end -}}
+{{- $md | safeHTML -}}

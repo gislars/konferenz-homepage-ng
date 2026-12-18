@@ -1,0 +1,4 @@
+{{- /* "JJJJ-MM-TT SS:MM" wird zu "Mittwoch, TT.MM.JJJJ, 15:30 Uhr" */ -}}
+{{- $tag := time.AsTime (substr . 0 10) | time.Format "Monday, 02.01.2006" -}}
+{{- if gt (len .) 10 }}{{ $tag = printf "%s, %s Uhr" $tag (substr . 11 5 | replaceRE `^0` "") }}{{ end -}}
+{{- return $tag -}}
