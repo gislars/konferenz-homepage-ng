@@ -1,4 +1,6 @@
-{{- /* Rahmenprogramm nach Tagen und Uhrzeit, aus data/rahmenprogramm.yaml. Aufruf: {{% rahmenprogramm %}} */ -}}
+{{- /* Rahmenprogramm nach Tagen und Uhrzeit, aus data/rahmenprogramm.yaml. Aufruf: {{% rahmenprogramm %}}
+	Jeder Tag wird eine Überschrift ### (Abschnitt, „Auf dieser Seite“), darunter die Termine mit Uhrzeit links. */ -}}
+{{- $seite := .Page -}}
 {{- $tage := dict -}}
 {{- range $e := hugo.Data.rahmenprogramm -}}
 	{{- range $i, $t := $e.termine -}}
@@ -11,18 +13,25 @@
 {{- end -}}
 {{- $md := "" -}}
 {{- range $tag, $liste := $tage -}}
-	{{- $md = printf "%s\n### %s\n" $md (time.AsTime $tag | time.Format "Monday, 2. January 2006") -}}
+	{{- $md = printf "%s\n### %s\n\n" $md (time.AsTime $tag | time.Format "Monday, 2. January 2006") -}}
+	{{- $html := "" -}}
 	{{- range sort $liste "zeit" -}}
 		{{- $e := .e -}}
 		{{- $zeit := $e.zeitangabe | default (cond (ne .zeit "") (printf "%s Uhr" (replaceRE `^0` "" .zeit)) "") -}}
-		{{- $md = printf "%s\n#### %s%s {#%s data-zeit=\"%s\"}\n\n" $md $e.titel (cond (eq $e.abgesagt true) " – abgesagt" "") .anker $zeit -}}
-		{{- if eq $e.abgesagt true }}{{ $md = printf "%s**Abgesagt:** Dieser Termin findet nicht statt.\n\n" $md }}{{ end -}}
+		{{- $text := "" -}}
+		{{- if eq $e.abgesagt true }}{{ $text = "**Abgesagt:** Dieser Termin findet nicht statt.\n\n" }}{{ end -}}
 		{{- if $e.exkursion -}}
 			{{- $kurz := $e.kurz | default ($e.text | markdownify | plainify | truncate 160) -}}
-			{{- $md = printf "%s%s [Details zur Exkursion](/rahmenprogramm/exkursionen/#%s)\n" $md (strings.TrimSpace $kurz) $e.anker -}}
+			{{- $text = printf "%s%s [Details zur Exkursion](/rahmenprogramm/exkursionen/#%s)" $text (strings.TrimSpace $kurz) $e.anker -}}
 		{{- else -}}
-			{{- $md = printf "%s%s\n" $md $e.text -}}
+			{{- $text = printf "%s%s" $text $e.text -}}
 		{{- end -}}
+		{{- $html = printf "%s<article class=\"eintrag\" id=\"%s\">%s<h4 class=\"eintrag__titel\">%s%s</h4>\n%s</article>\n" $html .anker
+			(cond (ne $zeit "") (printf `<span class="zeit">%s</span>` $zeit) "")
+			($e.titel | $seite.RenderString) (cond (eq $e.abgesagt true) " – abgesagt" "")
+			($text | $seite.RenderString (dict "display" "block")) -}}
 	{{- end -}}
+	{{- /* Als ein HTML-Block ohne Leerzeilen, sonst liest Markdown den Rest wieder als Text */ -}}
+	{{- $md = printf "%s<div class=\"eintraege\">%s</div>\n" $md (replaceRE `\n\s*\n` "\n" $html) -}}
 {{- end -}}
 {{- $md | safeHTML -}}

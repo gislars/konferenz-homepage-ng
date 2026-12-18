@@ -111,9 +111,9 @@ Text der Seite.
 - `description` ist der Text, den Suchmaschinen anzeigen: ein Satz, 40 bis 160 Zeichen, auf jeder Seite anders.
 - `nav` sagt, welcher Menüpunkt hervorgehoben wird: der `nav`-Wert der Seite, zu der sie gehört (zum Beispiel `programm`, `rahmenprogramm`, `anmeldung`).
 
-### Abschnitte und Termine
+### Abschnitte
 
-`###` beginnt einen Abschnitt, er erscheint links unter „Auf dieser Seite“. `####` beginnt einen Eintrag darin. Stehen in einem Abschnitt mindestens zwei Einträge, wird daraus eine Liste; eine Uhrzeit im Titel („Geochicas laden zu 17:30 Uhr ein“) steht dann links daneben. Eine Sprungmarke für Links schreibt man hinter die Überschrift: `#### Mapathon {#mapathon}`.
+`###` beginnt einen Abschnitt, er erscheint links unter „Auf dieser Seite“. `####` ist eine Zwischenüberschrift darin. Eine Sprungmarke für Links schreibt man hinter die Überschrift: `#### Mit dem Auto {#anreise-auto}`. Termine mit Uhrzeit gibt es nur im Rahmenprogramm; sie kommen aus `data/rahmenprogramm.yaml` (siehe unten).
 
 ### Rahmenprogramm und Exkursionen
 
@@ -302,7 +302,7 @@ Schriftgrößen, Farben und Schnitte sind auf der ganzen Website gleich. Sie ste
 | `--text-xxxl` | 36 px | Seitentitel |
 | `--text-xxl` | 24 px | Abschnitt (`##`), Schrittnummer |
 | `--text-xl` | 20 px | Unterabschnitt (`###`), hervorgehobene Kennzahl |
-| `--text-l` | 18 px | Eintrag (`####`), Preis |
+| `--text-l` | 18 px | Termin im Rahmenprogramm, Preis |
 | `--text-m` | 17 px | Fließtext, Links, Menü, Zeitangaben |
 | `--text-s` | 15 px | grauer Nebentext: Hinweise, Erläuterungen, Fußzeile |
 | `--text-xs` | 13 px | Beschriftungen, Großbuchstaben-Labels |

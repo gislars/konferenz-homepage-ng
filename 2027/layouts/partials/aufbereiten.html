@@ -1,6 +1,5 @@
-{{- /* Gleiche Gliederung wie in der PHP-Vorlage: h3 wird ein Abschnitt, ab zwei h4 ein Termin-Eintrag. */ -}}
+{{- /* Jede Überschrift ### wird ein Abschnitt; was davor steht, die Einleitung. */ -}}
 {{- $html := .html -}}
-{{- $fragen := len (findRE `frage-eintrag` $html) -}}
 {{- if findRE `<h3\b` $html -}}
 	{{- $html = replaceRE `(?s)^\s*<h2\b[^>]*>.*?</h2>\s*` "" $html 1 -}}
 {{- end -}}
@@ -10,11 +9,8 @@
 {{- if $einleitung -}}
 	{{- $out = printf `<div class="einleitung">%s</div>` $einleitung -}}
 {{- end -}}
-{{- $nEintrag := 0 -}}
 {{- range $block := after 1 $bloecke -}}
-	{{- $teil := partial "teil.html" (dict "html" (printf "<h3%s" $block) "fragen" $fragen) -}}
-	{{- $out = printf "%s%s" $out $teil.html -}}
-	{{- if $teil.eintraege }}{{ $nEintrag = add $nEintrag 1 }}{{ end -}}
+	{{- $out = printf "%s%s" $out (partial "teil.html" (printf "<h3%s" $block)) -}}
 {{- end -}}
 {{- /* Auf h1 (Seitentitel) folgt h2: kleinste Ebene im Text auf h2 schieben. Gestaltet wird über Klassen. */ -}}
 {{- $min := 6 -}}
@@ -27,9 +23,5 @@
 	{{- end -}}
 {{- end -}}
 {{- $typ := "seite-text" -}}
-{{- if .suche -}}
-	{{- $typ = "seite-fragen" -}}
-{{- else if ge $nEintrag 3 -}}
-	{{- $typ = "seite-termine" -}}
-{{- end -}}
+{{- if .suche }}{{ $typ = "seite-fragen" }}{{ end -}}
 {{- return (dict "html" ($out | safeHTML) "typ" $typ) -}}

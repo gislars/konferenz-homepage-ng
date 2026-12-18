@@ -6,7 +6,7 @@ Die Entscheidungen gelten für alle Jahrgänge (`2027`, `2028`, …), solange ke
 
 ## Eine Entscheidung festhalten
 
-1. `0000-vorlage.md` kopieren, nächste freie Nummer vergeben, Titel klein mit Bindestrichen: `0018-titel-der-entscheidung.md`.
+1. `0000-vorlage.md` kopieren, nächste freie Nummer vergeben, Titel klein mit Bindestrichen: `0019-titel-der-entscheidung.md`.
 2. Kontext, Möglichkeiten, Entscheidung und Folgen kurz ausfüllen. Ist noch nichts entschieden, Status `vorgeschlagen`.
 3. In die Liste unten eintragen.
 
@@ -33,3 +33,4 @@ Eine angenommene Entscheidung wird nicht umgeschrieben. Ändert sich etwas, ents
 | [0015](0015-veroeffentlichen-von-hand.md) | Veröffentlichen von Hand, ohne Zeitsteuerung | angenommen |
 | [0016](0016-konferenzdaten-ohne-darstellung.md) | Konferenzdaten beschreiben Inhalt, nicht Darstellung | angenommen |
 | [0017](0017-aufklappbare-eintraege-per-shortcode.md) | Aufklappbare Einträge per Shortcode `frage` | angenommen |
+| [0018](0018-keine-gliederung-nach-vermutung.md) | Keine Gliederung nach Vermutung: Termine nur aus dem Rahmenprogramm | angenommen |
