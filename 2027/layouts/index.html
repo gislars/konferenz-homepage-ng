@@ -1,8 +1,8 @@
 {{ define "main" }}
 {{- $k := partialCached "konferenz.html" "k" -}}
 <figure class="foto">
-	<img src="{{ partial "logo-src.html" $k.foto }}" alt="{{ $k.foto_alt }}">
-	<figcaption class="foto-nachweis">{{ $k.foto_nachweis }}</figcaption>
+	<img src="{{ partial "logo-src.html" $k.foto.datei }}" alt="{{ $k.foto.alt }}">
+	<figcaption class="foto-nachweis">{{ $k.foto.nachweis }}</figcaption>
 </figure>
 <h1>{{ .Title }}</h1>
 <div class="einleitung">{{ .Content }}</div>
@@ -59,10 +59,10 @@
 	{{ partial "verzeichnis.html" (dict "stufen" (slice "Platin" "Gold" "Silber" "Bronze" "Medienpartner") "eintraege" (partialCached "sponsorenliste.html" "s") "gross" false) }}
 	<p><a href="{{ (site.GetPage "sponsor").RelPermalink }}">Sponsor werden</a></p>
 </section>
-{{- with $k.jobboerse }}{{/* erscheint nur, wenn jobboerse in data/konferenz.yaml gefüllt ist */}}
+{{- with site.GetPage "jobboerse" }}{{/* content/jobboerse.md; erscheint nur ohne draft: true */}}
 <section class="abschnitt" id="jobboerse">
-	<h2>Jobbörse</h2>
-	{{ $.RenderString (dict "display" "block") . }}
+	<h2>{{ .Title }}</h2>
+	{{ .Content }}
 </section>
 {{- end }}
 {{ end }}

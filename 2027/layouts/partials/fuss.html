@@ -1,9 +1,9 @@
 <footer class="fuss">
 	<ul>
-		<li><a href="{{ (partialCached "konferenz.html" "k").links.impressum }}">Impressum</a></li>
+		<li><a href="{{ site.Params.impressum }}">Impressum</a></li>
 		<li><a href="{{ (site.GetPage "agb").RelPermalink }}">AGB</a></li>
 		<li><a href="{{ (site.GetPage "faq").RelPermalink }}">FAQ</a></li>
 		<li><a href="{{ (site.GetPage "datenschutz").RelPermalink }}">Datenschutzerklärung</a></li>
-		<li><a href="{{ (partialCached "konferenz.html" "k").links.alle_konferenzen }}">Alle FOSSGIS-Konferenzen</a></li>
+		<li><a href="{{ site.Params.alle_konferenzen }}">Alle FOSSGIS-Konferenzen</a></li>
 	</ul>
 </footer>

@@ -8,7 +8,7 @@
 	<section class="eckdaten" aria-label="Auf einen Blick">
 		<dl>
 			<div><dt>Wann</dt><dd class="kern">{{ $k.datum }}</dd><dd>{{ $k.woche_text | markdownify }}</dd></div>
-			<div><dt>Wo</dt><dd class="kern">{{ $k.ort }} oder online</dd><dd>{{ with $k.ort_detail }}{{ . | markdownify }} {{ end }}(<a href="{{ (site.GetPage "standort").RelPermalink }}">Anfahrt</a>)</dd></div>
+			<div><dt>Wo</dt><dd class="kern">{{ $k.ort.name }} oder online</dd><dd>{{ with $k.ort.detail }}{{ . | markdownify }} {{ end }}(<a href="{{ (site.GetPage "standort").RelPermalink }}">Anfahrt</a>)</dd></div>
 			<div><dt>Preise</dt><dd class="kern">{{ if $k.vor_ort_ausgebucht }}vor Ort ausgebucht{{ else }}{{ $regulaer.vor_ort }} vor Ort{{ end }}, {{ $regulaer.online }} online</dd><dd>{{ with $ermaessigt.name }}ermäßigt {{ $ermaessigt.vor_ort }} bzw. {{ $ermaessigt.online }}, {{ end }}<a href="#Kostenfrei">kostenfrei für Beitragende</a></dd></div>
 		</dl>
 		<div class="nur-phase" data-phase="vor"><p class="eckdaten__status">Der Ticketverkauf startet am <b>{{ $k.shop_start_text }}</b>.</p></div>

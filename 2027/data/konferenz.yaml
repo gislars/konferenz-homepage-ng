@@ -1,13 +1,17 @@
+# yaml-language-server: $schema=../werkzeug/konferenz.schema.json
+# (Zeile oben: Editoren wie VS Code zeigen damit erlaubte Felder und Tippfehler an; nicht löschen.)
 # Jährliche Eckdaten. Texte der einzelnen Seiten stehen in content/*.md.
 # Jede Angabe steht nur hier. Jahr, „9.–13. März 2027“, Wochentage und der Ticketstart als Text
 # werden aus den Datumsangaben berechnet. In Texten: {{% wert "datum" %}}, siehe LIESMICH.md.
-ort: Heidelberg
-ort_lang: "audiMAX der Universität Heidelberg, Im Neuenheimer Feld 289, 69120 Heidelberg"
-ort_detail: "Universität, audiMAX und Mathematikon"  # kurz, welche Gebäude; steht oben auf der Anmeldeseite unter dem Ort
+ort:
+  name: Heidelberg                     # Stadt; steht in der Seitenleiste, der Preistabelle und für Suchmaschinen
+  adresse: "audiMAX der Universität Heidelberg, Im Neuenheimer Feld 289, 69120 Heidelberg"  # für Suchmaschinen
+  detail: "Universität, audiMAX und Mathematikon"  # kurz, welche Gebäude; steht oben auf der Anmeldeseite unter dem Ort
 logo: img/fossgis-logo-2027.png
-foto: img/heigit-audimax-201-1-hp.jpg
-foto_alt: "Das audiMAX der Universität Heidelberg"
-foto_nachweis: "Foto: HeiGIT"
+foto:
+  datei: img/heigit-audimax-201-1-hp.jpg   # großes Bild oben auf der Startseite, Pfad in static/
+  alt: "Das audiMAX der Universität Heidelberg"  # was auf dem Bild zu sehen ist (für Screenreader), ohne Formatierung
+  nachweis: "Foto: HeiGIT"
 
 # Datumsangaben immer als "JJJJ-MM-TT" in Anführungszeichen.
 # shop_start und konferenz_ende schalten die Hinweise um (vor dem Verkauf, Shop offen, nach der Konferenz).
@@ -20,7 +24,7 @@ helfen_start_text: "Anfang Januar"
 # Zusammen höchstens etwa 160 Zeichen. Einzelne Seiten haben im Kopf eine eigene „description:“.
 beschreibung: "Freie Software für Geoinformationssysteme, Open Data und OpenStreetMap, vor Ort und online."
 
-# Texte in woche, tickets, leistungen und extras (und dank, veranstalter, jobboerse) dürfen Markdown enthalten:
+# Texte in woche, tickets, leistungen und extras (und dank, veranstalter) dürfen Markdown enthalten:
 # **fett**, *kursiv*, [Link](https://…). Ausnahme: Texte, die selbst ein Link werden (mit seite:), und menue: dort keine Links.
 
 # Ein Eintrag pro Tag, der erste ist konferenz_beginn. Wochentag und Datum werden berechnet.
@@ -149,7 +153,6 @@ menue:
 # In Texten: [Ticketshop]({{% wert "links.shop" %}})
 links:
   shop: "https://pretix.eu/fossgis/2027/"
-  pretix_js: "https://pretix.eu/widget/v2.de.js"
   pretalx: "https://pretalx.com/fossgis2027/"
   # Nach der Konferenz: Aufzeichnungen und Tagungsband erscheinen auf der Programmseite.
   videos: "https://media.ccc.de/c/fossgis2027"
@@ -159,13 +162,6 @@ links:
   tagungsband: ""
   sponsoring_pdf: "https://files.fossgis.de/Konferenz/2027/Informationen_finanzielle_Unterstuetzung_FOSSGIS2027.pdf"
   mail: "konferenz-orga@fossgis.de"
-  impressum: "https://www.fossgis.de/impressum/"
-  alle_konferenzen: "https://fossgis-konferenz.de/liste.html"
-
-# Jobbörse auf der Startseite, Text in Markdown. Leer = kein Abschnitt.
-# Vorlage (Zeitraum und Auftragsnummer anpassen, dann die # entfernen und die leere Zeile darunter löschen):
-# jobboerse: "Es gibt wieder eine Jobbörse im Rahmen der Konferenz. Dafür stellen wir eine Pinnwand ins Foyer, dort können Stellenanzeigen angebracht werden. In Kooperation mit GoGeoGo gibt es vom TT.MM. bis TT.MM. eine digitale Jobbörse. Beim Eintragen bitte die Auftragsnummer *FOSSGIS2027* angeben, dann erscheint die Stellenanzeige in der [FOSSGIS-2027-Jobbörse](https://www.gogeogo.com/de/company/fossgis-2027)."
-jobboerse: ""
 
 dank: "Die FOSSGIS-Konferenz wird durch die freundliche Unterstützung dieser Sponsoren möglich."
 veranstalter: "Die FOSSGIS-Konferenz 2027 wird vom gemeinnützigen [FOSSGIS e.V.](https://www.fossgis.de/) und der [OpenStreetMap-Community](https://www.openstreetmap.de/) in Kooperation mit dem [Geographischen Institut, Abt. Geoinformatik](https://www.geog.uni-heidelberg.de/de) der Universität Heidelberg und der [HeiGIT gGmbH](https://heigit.org/de/) organisiert."

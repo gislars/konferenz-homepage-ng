@@ -3,7 +3,7 @@
 <div class="tabelle-rahmen">
 	<table class="vergleich">
 		<caption>Preise und Leistungen <small>(alle Preise inkl. MwSt.)</small></caption>
-		<thead><tr><td></td><th scope="col">Vor Ort in {{ $k.ort }}</th><th scope="col">Online</th></tr></thead>
+		<thead><tr><td></td><th scope="col">Vor Ort in {{ $k.ort.name }}</th><th scope="col">Online</th></tr></thead>
 		<tbody>
 			{{- range $k.tickets }}
 			{{- $ziel := partial "seite-anker.html" . }}

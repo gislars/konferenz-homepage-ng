@@ -2,6 +2,8 @@
 # baseURL ist die Adresse dieses Jahrgangs; beim neuen Jahr hier die Jahreszahl ändern.
 baseURL = "https://fossgis-konferenz.de/2027/"
 locale = "de-DE"
+# Datumsangaben ohne Uhrzeit (z. B. in data/konferenz.yaml) gelten in deutscher Zeit, auch beim Bau auf GitHub (UTC)
+timeZone = "Europe/Berlin"
 disableKinds = ["taxonomy", "term", "rss"]
 
 # Veröffentlicht wird von Hand (doku/entscheidungen/0015): Entwürfe (draft: true) baut Hugo nie mit,
@@ -9,6 +11,13 @@ disableKinds = ["taxonomy", "term", "rss"]
 buildDrafts = false
 buildFuture = true
 buildExpired = true
+
+# Feste Adressen, die sich nicht jedes Jahr ändern und keine Entscheidung des Orgateams sind.
+# Was die Orga jährlich anpasst, steht in data/konferenz.yaml.
+[params]
+pretix_js = "https://pretix.eu/widget/v2.de.js"      # Skript des Ticketshop-Widgets
+impressum = "https://www.fossgis.de/impressum/"
+alle_konferenzen = "https://fossgis-konferenz.de/liste.html"
 
 [markup.goldmark.renderer]
 unsafe = true

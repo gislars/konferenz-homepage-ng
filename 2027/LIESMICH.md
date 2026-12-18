@@ -44,13 +44,15 @@ make pruefen-schnell  # ohne Browser
 Geprüft werden:
 
 - **Bau:** Hugo baut ohne Warnung.
-- **Regeln:** Dateinamen, Kopfdaten jeder Seite, Menü ↔ Seiten, Sponsoren ↔ Logos und Profilseiten (auch die Angaben im Seitenkopf), Team und Rahmenprogramm (Pflichtfelder, Tippfehler in Feldnamen, Datumsformat), ungenutzte Datenfelder, feste Jahreszahlen in Vorlagen.
+- **Regeln:** alle Felder in `data/konferenz.yaml` (erlaubte Felder und Pflichtfelder aus `werkzeug/konferenz.schema.json`), Dateinamen, Kopfdaten jeder Seite, Menü ↔ Seiten, Sponsoren ↔ Logos und Profilseiten (auch die Angaben im Seitenkopf), Team und Rahmenprogramm (Pflichtfelder, Tippfehler in Feldnamen, Datumsformat), ungenutzte Datenfelder, feste Jahreszahlen in Vorlagen.
 - **Doppelte Angaben:** Werte aus `data/konferenz.yaml` (Daten, Links), die in einem Text noch fest stehen; Konferenzwoche passt zu Beginn und Ende; Jahr in `hugo.toml`, Ordnername und Datumsangaben passen zusammen.
 - **Links:** alle internen Links, Sprungmarken und Bilder.
 - **Barrierefreiheit:** Alternativtexte, Überschriftenebenen, Linktexte, Titel von Einbettungen, Sprache, Farbkontrast (WCAG AA).
 - **Handy:** jede Seite bei 320 und 375 px Breite, nichts darf seitlich überstehen; Tippziele mindestens 24 px.
 - **Suchmaschinen:** jede Seite hat eine eigene Beschreibung.
 - **Hinweise:** wo noch das Vorjahr steht und welche Dateien in `static/` gerade keine Seite benutzt (erlaubt, z. B. eine Bildversion für später).
+
+**Tipp für den Editor:** Die erste Zeile von `data/konferenz.yaml` verweist auf `werkzeug/konferenz.schema.json`. VS Code (mit der Erweiterung „YAML“ von Red Hat) und andere Editoren, die YAML-Schemas kennen, zeigen damit schon beim Schreiben erlaubte Felder, kurze Erklärungen und Tippfehler an. Neue Felder werden dort eingetragen; `make pruefen` liest die erlaubten Felder aus derselben Datei.
 
 `FEHLER` müssen behoben werden, `WARNUNG` sollten, `HINWEIS` dient zur Kontrolle. Benötigt werden `hugo` (Version in `.hugo-version`), Python 3.11 mit `pyyaml` und `pillow` und für Handy und Kontrast Chromium oder Chrome.
 
@@ -72,7 +74,7 @@ Auf GitHub läuft dieselbe Prüfung bei jedem Pull Request (`.github/workflows/w
 | Stand, Vorträge oder Stellenangebote eines Sponsors | `content/sponsor/<name>.md`; Vorträge vorschlagen lassen mit `make fahrplan` | siehe „Sponsoren auf der Konferenz“ |
 | einen Sponsor hinzufügen | `make sponsor NAME=<name>` legt `content/sponsor/<name>.md` mit allen Feldern an | siehe unten |
 | einen Hinweis in der Seitenleiste zeigen (z. B. OpenStreetMap-Schulungen) | `data/hinweise.yaml` | ein Eintrag je Hinweis; mit `ausser`/`nur` die Seiten wählen, mit `ab`/`bis` den Zeitraum; abschalten = Eintrag löschen |
-| die Jobbörse auf der Startseite zeigen | `data/konferenz.yaml`, Feld `jobboerse` | Text in Markdown; leer = kein Abschnitt; eine Vorlage steht als Kommentar darüber |
+| die Jobbörse auf der Startseite zeigen | `content/jobboerse.md` | Zeitraum eintragen und die Zeile `draft: true` löschen; ausblenden: wieder einfügen. `make pruefen` meldet, wenn noch „TT.MM.“ drinsteht |
 | nach der Konferenz Aufzeichnungen und Tagungsband zeigen | `data/konferenz.yaml`, unter `links`: `videos`, `videos_tib`, `videos_youtube`, `tagungsband` | erscheint auf der Programmseite automatisch nach `konferenz_ende`; `tagungsband` leer = ohne Tagungsband |
 | einen Medienpartner aufnehmen | `content/sponsor/<name>.md` mit `stufe: Medienpartner` | für die bisherigen Partner liegen Dateien bereit (osgeolive, c3voc, tib-av-portal, gogeogo, oreilly); dort die Zeile `draft: true` löschen |
 | eine Person im Team | `data/team.yaml`, Foto mit `werkzeug/bild.py` | Felder stehen oben in der Datei |
@@ -338,7 +340,7 @@ Der alte Jahrgang bleibt, wie er ist. Der neue entsteht als Kopie:
 
 1. `cp -r 2027 2028` (ohne `public/` und `resources/`), danach nur noch in `2028` arbeiten.
 2. `hugo.toml`: in `baseURL` die Jahreszahl ändern.
-3. `data/konferenz.yaml` von oben nach unten durchgehen: Ort, Adresse, Logo, Foto, Ticketstart, Konferenzbeginn und -ende, Beschreibung, Woche, Preise, Extras, Menü, alle Links (pretix, pretalx, Videos, Sponsoring-PDF), Veranstalter. Jahr und Datumstexte rechnet die Website selbst aus.
+3. `data/konferenz.yaml` von oben nach unten durchgehen: Ort, Adresse, Logo, Foto, Ticketstart, Konferenzbeginn und -ende, Beschreibung, Woche, Preise, Extras, Menü, alle Links (pretix, pretalx, Videos, Sponsoring-PDF), Veranstalter. Jahr und Datumstexte rechnet die Website selbst aus. Feste Adressen, die sich selten ändern (Impressum, Liste aller Konferenzen, Skript des Ticketshops), stehen unter `[params]` in `hugo.toml`.
 4. `data/rahmenprogramm.yaml` und `data/team.yaml` neu füllen.
 5. `content/sponsor/` und `static/img/s/` leeren und neu befüllen (je Sponsor eine Datei).
 6. Texte in `content/` überarbeiten. `make pruefen` zeigt unter `vorjahr`, in welchen Dateien noch das alte Jahr steht, und meldet, wenn Ordner, `baseURL` und Datumsangaben nicht zusammenpassen.

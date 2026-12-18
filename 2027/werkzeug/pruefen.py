@@ -370,14 +370,31 @@ def pruefe_personendaten():
                          f'„{wert}“ sieht nach persönlichen Daten aus; in Doku und Code nur Platzhalter (info@beispiel.de, +49 30 123456)')
 
 
-KONFERENZ_LISTEN = {   # Liste in data/konferenz.yaml: (Pflichtfelder, erlaubte Felder)
-    'woche': ({'was'}, {'was', 'detail', 'haupt'}),
-    'tickets': ({'name'}, {'name', 'art', 'hinweis', 'vor_ort', 'online', 'vor_ort_hinweis', 'online_hinweis',
-                           'vor_ort_frei_waehlbar', 'seite', 'anker'}),
-    'leistungen': ({'text'}, {'text', 'vor_ort', 'online', 'seite', 'anker'}),
-    'extras': ({'name', 'preis'}, {'name', 'wann', 'preis', 'hinweis', 'seite', 'anker'}),
-    'menue': ({'seite', 'text'}, {'seite', 'text'}),
-}
+# Erlaubte Felder und Pflichtfelder von data/konferenz.yaml stehen nur im Schema (auch für Editoren wie VS Code).
+KONFERENZ_SCHEMA = json.load(open(f'{PROJEKT}/werkzeug/konferenz.schema.json', encoding='utf-8'))
+
+
+def schema_felder(teil):
+    """(Pflichtfelder, erlaubte Felder) eines Objekts im Schema."""
+    return set(teil.get('required', [])), set(teil.get('properties', {}))
+
+
+KONFERENZ_LISTEN = {n: schema_felder(t['items']) for n, t in KONFERENZ_SCHEMA['properties'].items() if t.get('type') == 'array'}
+KONFERENZ_BLOECKE = {n: schema_felder(t) for n, t in KONFERENZ_SCHEMA['properties'].items() if t.get('type') == 'object'}
+
+
+def pruefe_konferenz_felder(k):
+    """Oberste Felder und Blöcke (ort, foto, links) von data/konferenz.yaml gegen das Schema: Tippfehler, Pflichtfelder."""
+    pd = f'{PROJEKT}/data/konferenz.yaml'
+    pflicht, erlaubt = schema_felder(KONFERENZ_SCHEMA)
+    for f in sorted(set(k) - erlaubt):
+        fund('Fehler', zeile(pd, f'{f}:'), 'daten', f'unbekanntes Feld „{f}:“; erlaubt: {", ".join(sorted(erlaubt))}')
+    fehlt = sorted(f for f in pflicht if k.get(f) in (None, ''))
+    if fehlt:
+        fund('Fehler', 'data/konferenz.yaml', 'daten', f'{", ".join(f + ":" for f in fehlt)} fehlt')
+    for block, (pflicht, erlaubt) in KONFERENZ_BLOECKE.items():
+        if block in k:
+            felder_pruefen(k[block], zeile(pd, f'{block}:'), 'daten', pflicht, erlaubt, name=block)
 LINK_IM_TEXT = re.compile(r'\]\(|<a\s', re.I)
 WOCHENTAGE = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag']
 
@@ -458,9 +475,9 @@ def pruefe_konferenz_listen(k, beginn=None, ende=None):
         fund('Fehler', ort, 'tickets', 'höchstens ein Ticket darf „art: ermaessigt“ haben')
     if k.get('woche') and not any(isinstance(w, dict) and w.get('haupt') for w in k['woche']):
         fund('Warnung', zeile(f'{PROJEKT}/data/konferenz.yaml', 'woche:'), 'woche', 'kein Tag mit „haupt: true“; der Text „Mittwoch bis Freitag“ (haupttage_text) bleibt dann leer')
-    for feld in ('beschreibung', 'foto_alt'):
-        if LINK_IM_TEXT.search(str(k.get(feld) or '')) or re.search(r'\*\*|__', str(k.get(feld) or '')):
-            fund('Warnung', zeile(f'{PROJEKT}/data/konferenz.yaml', f'{feld}:'), 'daten', f'{feld}: wird nicht als Markdown angezeigt (Suchmaschinen bzw. Alternativtext); bitte ohne Links und Formatierung')
+    for feld, wert in (('beschreibung', k.get('beschreibung')), ('alt', (k.get('foto') or {}).get('alt') if isinstance(k.get('foto'), dict) else None)):
+        if LINK_IM_TEXT.search(str(wert or '')) or re.search(r'\*\*|__', str(wert or '')):
+            fund('Warnung', zeile(f'{PROJEKT}/data/konferenz.yaml', f'{feld}:'), 'daten', f'{"foto.alt" if feld == "alt" else feld}: wird nicht als Markdown angezeigt (Suchmaschinen bzw. Alternativtext); bitte ohne Links und Formatierung')
 
 
 def pruefe_quellen(daten):
@@ -481,7 +498,7 @@ def pruefe_quellen(daten):
             fund('Fehler', os.path.relpath(p, PROJEKT), 'kopfdaten', 'Datei beginnt nicht mit --- … ---')
             continue
         # Einträge ohne eigene Seite (build: render: never) erscheinen in keinem Menü und brauchen kein nav
-        for feld in ('title',) if kd.get('build') == {'render': 'never'} else ('title', 'nav'):
+        for feld in ('title',) if (kd.get('build') or {}).get('render') == 'never' else ('title', 'nav'):
             if not kd.get(feld):
                 fund('Fehler', os.path.relpath(p, PROJEKT), 'kopfdaten', f'Feld „{feld}:“ fehlt')
         navs[p] = kd.get('nav')
@@ -568,6 +585,13 @@ def pruefe_quellen(daten):
         rel = os.path.relpath(p, f'{PROJEKT}/static')
         if os.path.isfile(p) and rel not in texte:
             fund('Hinweis', f'static/{rel}', 'unbenutzt', 'wird derzeit auf keiner Seite verwendet (erlaubt, z. B. für einen späteren Austausch)')
+
+    pruefe_konferenz_felder(k)
+
+    # Jobbörse: Platzhalter der Vorlage dürfen nicht veröffentlicht werden
+    pj = f'{PROJEKT}/content/jobboerse.md'
+    if os.path.exists(pj) and not (kopfdaten(pj) or {}).get('draft') and 'TT.MM' in open(pj, encoding='utf-8').read():
+        fund('Fehler', zeile(pj, 'TT.MM'), 'jobboerse', 'die Jobbörse ist sichtbar, aber der Zeitraum ist noch „TT.MM.“; Daten eintragen oder wieder draft: true setzen')
 
     # Datenfelder, die keine Vorlage benutzt
     vorlagen = ''.join(open(p, encoding='utf-8').read() for p in glob.glob(f'{PROJEKT}/layouts/**/*.html', recursive=True))

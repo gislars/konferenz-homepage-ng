@@ -1,0 +1,330 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "konferenz.schema.json",
+  "title": "data/konferenz.yaml",
+  "description": "Jährliche Eckdaten der FOSSGIS-Konferenz. Erlaubte Felder für den Editor und für make pruefen (werkzeug/pruefen.py liest sie von hier). Erklärungen stehen auch als Kommentare in data/konferenz.yaml.",
+  "type": "object",
+  "properties": {
+    "ort": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Stadt; steht in der Seitenleiste, der Preistabelle und für Suchmaschinen."
+        },
+        "adresse": {
+          "type": "string",
+          "description": "Vollständige Adresse für Suchmaschinen."
+        },
+        "detail": {
+          "type": "string",
+          "description": "Kurz, welche Gebäude; steht oben auf der Anmeldeseite. Markdown erlaubt."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "description": "Veranstaltungsort."
+    },
+    "logo": {
+      "type": "string",
+      "description": "Logo des Jahrgangs, Pfad in static/, z. B. img/fossgis-logo-2027.png."
+    },
+    "foto": {
+      "type": "object",
+      "properties": {
+        "datei": {
+          "type": "string",
+          "description": "Großes Bild oben auf der Startseite, Pfad in static/."
+        },
+        "alt": {
+          "type": "string",
+          "description": "Was auf dem Bild zu sehen ist (für Screenreader), ohne Formatierung."
+        },
+        "nachweis": {
+          "type": "string",
+          "description": "Bildnachweis unter dem Foto, z. B. „Foto: Beispiel GmbH“."
+        }
+      },
+      "required": [
+        "datei",
+        "alt"
+      ],
+      "additionalProperties": false,
+      "description": "Foto auf der Startseite."
+    },
+    "shop_start": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Beginn des Ticketverkaufs; schaltet die Hinweise um. Als \"JJJJ-MM-TT\" in Anführungszeichen."
+    },
+    "konferenz_beginn": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Erster Konferenztag. Als \"JJJJ-MM-TT\" in Anführungszeichen."
+    },
+    "konferenz_ende": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Letzter Konferenztag. Als \"JJJJ-MM-TT\" in Anführungszeichen."
+    },
+    "helfen_start_text": {
+      "type": "string",
+      "description": "Ab wann man sich als Helfer:in melden kann, z. B. „Anfang Januar“."
+    },
+    "beschreibung": {
+      "type": "string",
+      "description": "Für Suchmaschinen, ohne Formatierung; Datum und Ort stehen automatisch davor."
+    },
+    "woche": {
+      "type": "array",
+      "description": "Ein Eintrag pro Konferenztag, der erste ist konferenz_beginn.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "was": {
+            "type": "string",
+            "description": "Art des Tages; gleiche Tage hintereinander werden zusammengefasst."
+          },
+          "detail": {
+            "type": "string",
+            "description": "Kurze Zeile dazu. Markdown erlaubt."
+          },
+          "haupt": {
+            "type": "boolean",
+            "description": "true = Haupttag (Vorträge)."
+          }
+        },
+        "required": [
+          "was"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "vor_ort_ausgebucht": {
+      "type": "boolean",
+      "description": "true zeigt auf der Anmeldeseite den Hinweis auf Onlinetickets und Warteliste."
+    },
+    "tickets": {
+      "type": "array",
+      "description": "Eine Zeile der Preistabelle je Ticket, in dieser Reihenfolge.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name des Tickets."
+          },
+          "art": {
+            "type": "string",
+            "enum": [
+              "regulaer",
+              "ermaessigt"
+            ],
+            "description": "regulaer: genau ein Ticket (Preis oben auf der Anmeldeseite); ermaessigt: höchstens eines. Sonst weglassen."
+          },
+          "hinweis": {
+            "type": "string",
+            "description": "Kleine Zeile unter dem Namen. Markdown erlaubt, außer mit seite."
+          },
+          "vor_ort": {
+            "type": "string",
+            "description": "Preis vor Ort. Als Text in Anführungszeichen, z. B. \"385 €\"; leer = „–“."
+          },
+          "online": {
+            "type": "string",
+            "description": "Preis online. Als Text in Anführungszeichen, z. B. \"385 €\"; leer = „–“."
+          },
+          "vor_ort_hinweis": {
+            "type": "string",
+            "description": "Kleine Zeile unter dem Preis vor Ort."
+          },
+          "online_hinweis": {
+            "type": "string",
+            "description": "Kleine Zeile unter dem Preis online."
+          },
+          "vor_ort_frei_waehlbar": {
+            "type": "boolean",
+            "description": "true = Betrag vor Ort frei wählbar von 0 bis zum regulären Preis (statt vor_ort)."
+          },
+          "seite": {
+            "type": "string",
+            "description": "Seite, auf die verlinkt wird: Dateiname in content/ ohne .md, z. B. anmeldung oder rahmenprogramm/exkursionen."
+          },
+          "anker": {
+            "type": "string",
+            "description": "Sprungmarke auf dieser Seite (ohne #); braucht seite."
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "leistungen": {
+      "type": "array",
+      "description": "Was im Ticket enthalten ist.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Leistung. Markdown erlaubt, außer mit seite."
+          },
+          "vor_ort": {
+            "type": [
+              "boolean",
+              "string"
+            ],
+            "description": "true = enthalten (✓), false = nicht enthalten (–), Text = steht so in der Zelle."
+          },
+          "online": {
+            "type": [
+              "boolean",
+              "string"
+            ],
+            "description": "true = enthalten (✓), false = nicht enthalten (–), Text = steht so in der Zelle."
+          },
+          "seite": {
+            "type": "string",
+            "description": "Seite, auf die verlinkt wird: Dateiname in content/ ohne .md, z. B. anmeldung oder rahmenprogramm/exkursionen."
+          },
+          "anker": {
+            "type": "string",
+            "description": "Sprungmarke auf dieser Seite (ohne #); braucht seite."
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "extras": {
+      "type": "array",
+      "description": "Hinzubuchbare Extras, in dieser Reihenfolge.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name des Extras. Markdown erlaubt, außer mit seite."
+          },
+          "wann": {
+            "type": "string",
+            "description": "Z. B. „Dienstag, 09.03.“; make pruefen prüft Wochentag und Konferenzwoche."
+          },
+          "preis": {
+            "type": "string",
+            "description": "Preis. Als Text in Anführungszeichen, z. B. \"385 €\"; leer = „–“."
+          },
+          "hinweis": {
+            "type": "string",
+            "description": "Kleine Zeile darunter. Markdown erlaubt."
+          },
+          "seite": {
+            "type": "string",
+            "description": "Seite, auf die verlinkt wird: Dateiname in content/ ohne .md, z. B. anmeldung oder rahmenprogramm/exkursionen."
+          },
+          "anker": {
+            "type": "string",
+            "description": "Sprungmarke auf dieser Seite (ohne #); braucht seite."
+          }
+        },
+        "required": [
+          "name",
+          "preis"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "menue": {
+      "type": "array",
+      "description": "Menüpunkte in dieser Reihenfolge; noch nicht veröffentlichte Seiten erscheinen nicht.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "seite": {
+            "type": "string",
+            "description": "Seite, auf die verlinkt wird: Dateiname in content/ ohne .md, z. B. anmeldung oder rahmenprogramm/exkursionen."
+          },
+          "text": {
+            "type": "string",
+            "description": "Beschriftung im Menü, ohne Links."
+          }
+        },
+        "required": [
+          "seite",
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "links": {
+      "type": "object",
+      "properties": {
+        "shop": {
+          "type": "string",
+          "description": "Ticketshop (pretix), endet mit /."
+        },
+        "pretalx": {
+          "type": "string",
+          "description": "Programm bei pretalx, endet mit /."
+        },
+        "videos": {
+          "type": "string",
+          "description": "Aufzeichnungen bei media.ccc.de; erscheinen nach der Konferenz auf der Programmseite."
+        },
+        "videos_tib": {
+          "type": "string",
+          "description": "Aufzeichnungen im TIB AV-Portal."
+        },
+        "videos_youtube": {
+          "type": "string",
+          "description": "Aufzeichnungen bei YouTube."
+        },
+        "tagungsband": {
+          "type": "string",
+          "description": "Tagungsband als PDF; leer lassen, bis er veröffentlicht ist."
+        },
+        "sponsoring_pdf": {
+          "type": "string",
+          "description": "Informationen für Sponsoren als PDF."
+        },
+        "mail": {
+          "type": "string",
+          "description": "E-Mail-Adresse des Orgateams."
+        }
+      },
+      "required": [
+        "shop",
+        "pretalx",
+        "mail"
+      ],
+      "additionalProperties": false,
+      "description": "Adressen, die sich jedes Jahr ändern. Im Text: {{% wert \"links.shop\" %}}."
+    },
+    "dank": {
+      "type": "string",
+      "description": "Satz über den Sponsoren auf der Startseite. Markdown erlaubt."
+    },
+    "veranstalter": {
+      "type": "string",
+      "description": "Wer die Konferenz veranstaltet. Markdown erlaubt."
+    }
+  },
+  "required": [
+    "ort",
+    "foto",
+    "shop_start",
+    "konferenz_beginn",
+    "konferenz_ende",
+    "woche",
+    "tickets",
+    "menue",
+    "links"
+  ],
+  "additionalProperties": false
+}
