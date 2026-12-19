@@ -42,8 +42,9 @@
 	<p>Sie sehen gleich das Menü einer Konferenz-Website als einfache Liste, ohne Gestaltung. Zu jeder Aufgabe klicken Sie sich durch das Menü bis zu der Stelle, an der Sie die Antwort erwarten, und bestätigen mit „Hier würde ich suchen“.</p>
 	<p>Es gibt kein Richtig oder Falsch für Sie – getestet wird das Menü, nicht Sie. Wenn Sie keine Idee haben, wählen Sie „Weiß nicht“.</p>
 	<div class="leiste" id="losgehen" hidden><button class="knopf knopf--haupt" id="los" type="button">Test starten</button></div>
+	<p class="aufgabe" id="schonfertig" hidden>Sie haben den Test in diesem Browser schon gemacht – vielen Dank! Ein zweiter Durchlauf würde das Ergebnis verfälschen.</p>
 	<div id="testleitung">
-		<p class="hinweis">Für die Testleitung: Jede Person testet nur eine Variante. Variante wählen oder zufällig ziehen lassen. Feste Links je Variante: Adresse dieser Seite mit <code>?variante=A</code>, <code>?variante=B</code> oder <code>?variante=C</code>.</p>
+		<p class="hinweis">Für die Testleitung: Jede Person testet nur eine Variante. Variante wählen oder zufällig ziehen lassen. Feste Links je Variante: Adresse dieser Seite mit <code>?variante=A</code>, <code>?variante=B</code> oder <code>?variante=C</code>; ein Link für alle mit <code>?variante=zufall</code>. Für eigene Probeläufe <code>&amp;neu</code> anhängen.</p>
 		<div class="leiste" id="variantenwahl"></div>
 	</div>
 </section>
@@ -192,6 +193,7 @@ function ende() {
 	for (const e of ergebnisse) zeilen.push(`${e.aufgabe}. ${e.richtig ? "richtig" : "falsch"} | erster Klick ${e.ersterRichtig ? "richtig" : "falsch"} | ${e.sekunden} s | Antwort: ${e.antwort} | Weg: ${e.weg}`);
 	$("ergebnis").value = zeilen.join("\n");
 	const zeit = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "");
+	merken(SPEICHER.fertig, "1");
 	dateiname = `tree-test-${variante}-${zeit}-${Math.random().toString(36).slice(2, 6)}.txt`;
 }
 let dateiname = "tree-test.txt";
@@ -209,11 +211,25 @@ for (const v of Object.keys(VARIANTEN)) {
 const z = document.createElement("button"); z.className = "knopf knopf--haupt"; z.type = "button"; z.textContent = "Zufällig";
 z.addEventListener("click", () => { const k = Object.keys(VARIANTEN); starten(k[Math.floor(Math.random() * k.length)]); });
 $("variantenwahl").appendChild(z);
-// Fester Link je Variante (?variante=B): Testperson sieht keine Variantenwahl, nur „Test starten“.
-const vorgabe = (new URLSearchParams(location.search).get("variante") || "").toUpperCase();
+// Fester Link je Variante (?variante=B) oder ein Link für alle (?variante=zufall): Testperson sieht keine
+// Variantenwahl, nur „Test starten“. Bei „zufall“ bleibt die gezogene Variante im Browser gespeichert (auch beim
+// Neuladen dieselbe); nach dem Abschluss zeigt der Link nur noch einen Hinweis statt eines zweiten Durchlaufs.
+const SPEICHER = { variante: "fossgis-treetest-variante", fertig: "fossgis-treetest-fertig" };
+const merken = (k, w) => { try { localStorage.setItem(k, w); } catch (e) {} };
+const lesen = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const parameter = new URLSearchParams(location.search);
+// Für Probeläufe der Testleitung: &neu vergisst gezogene Variante und Abschluss in diesem Browser.
+if (parameter.has("neu")) { try { localStorage.removeItem(SPEICHER.variante); localStorage.removeItem(SPEICHER.fertig); } catch (e) {} }
+let vorgabe = (parameter.get("variante") || "").toUpperCase();
+if (vorgabe === "ZUFALL") {
+	const k = Object.keys(VARIANTEN);
+	vorgabe = lesen(SPEICHER.variante) || k[Math.floor(Math.random() * k.length)];
+	merken(SPEICHER.variante, vorgabe);
+}
 if (VARIANTEN[vorgabe]) {
-	$("testleitung").hidden = true; $("losgehen").hidden = false;
-	$("los").addEventListener("click", () => starten(vorgabe));
+	$("testleitung").hidden = true;
+	if (lesen(SPEICHER.fertig)) $("schonfertig").hidden = false;
+	else { $("losgehen").hidden = false; $("los").addEventListener("click", () => starten(vorgabe)); }
 }
 $("bestaetigen").addEventListener("click", () => weiter(wahl));
 $("weissnicht").addEventListener("click", () => weiter(null));
