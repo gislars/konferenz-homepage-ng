@@ -1,6 +1,6 @@
 # Entscheidungen
 
-Hier steht, **was** für die Konferenz-Website entschieden wurde und **warum**. Jede Entscheidung ist eine kurze Datei (ein „Architecture Decision Record“, kurz ADR). Die Anleitung für die tägliche Pflege bleibt `2027/LIESMICH.md`; hier steht der Hintergrund dazu.
+Hier steht, **was** für die Konferenz-Website entschieden wurde und **warum**. Jede Entscheidung ist eine kurze Datei (ein „Architecture Decision Record“, kurz ADR). Die Anleitung für die tägliche Pflege ist `2027/LIESMICH.md` (Nachschlagen: `2027/REFERENZ.md`, Betrieb: `doku/betrieb.md`, Entwicklung: `CONTRIBUTING.md`); hier steht der Hintergrund dazu.
 
 Die Entscheidungen gelten für alle Jahrgänge (`2027`, `2028`, …), solange keine neuere sie ablöst.
 
@@ -55,7 +55,8 @@ Was erst mit dem Redesign entschieden wird, steht in [`doku/redesign.md`](../red
 | [0029](0029-handy-kopfzeile-und-menue.md) | Auf dem Handy schmale Kopfzeile mit Knopf „Menü“, Seitenleiste nach dem Inhalt | angenommen, ergänzt durch 0036 |
 | [0030](0030-seitenleiste-desktop.md) | Seitenleiste am Desktop: Abschnitte im Menü, Ticketstatus darunter, Werbezone unten | angenommen |
 | 0031–0032 | Handy-Kopfzeile und Handy-Schriftskala | reserviert (Entwurf zum Redesign, offen) |
-| 0033–0034 | Doku nach Zielgruppe; Open-Source-Engagement der Sponsoren | reserviert (Branch `liesmich-ueberarbeitung`) |
+| [0033](0033-anleitung-in-drei-dateien.md) | Doku nach Zielgruppe: README, LIESMICH, Aufgaben, Referenz, Betrieb, CONTRIBUTING | angenommen |
+| [0034](0034-open-source-engagement-aus-dienstleisterliste.md) | Open-Source-Engagement der Sponsoren per Abgleich mit der Dienstleisterliste | angenommen |
 | [0035](0035-regeln-fuer-entscheidungen.md) | Regeln für Status, Änderungen und Umfang der Entscheidungen | angenommen |
 | [0036](0036-kein-ticketknopf-in-der-handy-kopfzeile.md) | Kein Ticketknopf in der Kopfzeile auf dem Handy | angenommen |
 | [0037](0037-stornofrist-berechnet.md) | Stornofrist wird berechnet und ist als Frist nutzbar | angenommen |

@@ -22,6 +22,9 @@ jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen k
 - titel: ""
   url: ""
 vortraege: []  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
+dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; make dienstleister schlägt vor, aktiv: true zeigt das Open-Source-Engagement
+  name: ""
+  aktiv: false
 ---
 
 Beschreibung des Unternehmens in Markdown.

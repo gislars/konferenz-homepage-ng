@@ -24,6 +24,9 @@ jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen k
 - titel: "Consectetur adipiscing elit (m/w/d)"
   url: "https://www.example.com/jobs/lorem-ipsum-9-2/"
 vortraege: []  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
+dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; aktiv: true zeigt das Open-Source-Engagement
+  name: norbit
+  aktiv: false  # Vorschlag von make dienstleister: norBIT GmbH
 ---
 
 norBIT entwickelt GIS-Lösungen und Dienstleistungen für Ver- und Entsorgungsunternehmen und Kommunen zur Bestandsdokumentation und Digitalisierung von Arbeitsprozessen. Neben Eigenentwicklungen setzten wir auf Open-Source-Software, um flexible, nachhaltige und wirtschaftliche Lösungen zu bieten.

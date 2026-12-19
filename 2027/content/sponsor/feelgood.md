@@ -30,6 +30,9 @@ jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen k
 vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
 - code: QLWNXZ
   aktiv: true  # Vorschlag: Punktlandung mit Open Source – GNSS-Vermessung in der Praxis
+dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; aktiv: true zeigt das Open-Source-Engagement
+  name: feelgoodgeosolutions
+  aktiv: false  # Vorschlag von make dienstleister: FeelGood GeoSolutions GmbH
 ---
 
 Die FeelGood GeoSolutions GmbH steht für praxisnahe Open-Source-Lösungen rund um QGIS und QField. Wir begleiten Organisationen von der ersten Idee bis zum produktiven Einsatz – mit Schulungen, Support und individueller Beratung.

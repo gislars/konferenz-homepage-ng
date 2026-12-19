@@ -3,6 +3,7 @@
 	stufe, logo, weight (Reihenfolge), name (kurzer Anzeigename), kurz, website, links (text, url), email, telefon, adresse (Zeilen), social (name, url),
 	für den Abschnitt „Auf der FOSSGIS“, alles von der Konferenzorga eingetragen bzw. bestätigt:
 	stand (Standnummer), vortraege (pretalx-Code und aktiv: true; Titel, Zeit und Raum aus data/fahrplan.json), jobs (titel, url).
+	Abschnitt „Open Source“: dienstleister (name und aktiv: true; Projekte aus data/dienstleister.json, make dienstleister).
 */ -}}
 {{ define "main" }}
 {{- $s := partial "sponsor-eintrag.html" . -}}
@@ -45,6 +46,26 @@
 			{{- end }}
 		</ul>
 		{{- end }}
+		{{- /* Open-Source-Engagement aus dem Dienstleisterverzeichnis, nur wenn die Orga es bestätigt hat (aktiv: true) */ -}}
+		{{- with $p.dienstleister }}{{ if and .name (eq .aktiv true) }}{{ with index ((index hugo.Data "dienstleister").firmen | default dict) .name }}
+		{{- $betreut := where .projekte "rolle" "betreut" }}{{ $unterstuetzt := where .projekte "rolle" "unterstuetzt" -}}
+		{{- if or $betreut $unterstuetzt }}
+		<h2 id="open-source">Open Source</h2>
+		<ul class="auftritt">
+			{{- with $betreut }}
+			<li><span class="label">Betreut (Maintainer)</span>
+				<ul>{{ range . }}<li>{{ with .url }}<a href="{{ . }}">{{ end }}{{ .titel }}{{ with .url }}</a>{{ end }}</li>{{ end }}</ul>
+			</li>
+			{{- end }}
+			{{- with $unterstuetzt }}
+			<li><span class="label">Arbeitet mit an</span>
+				<ul>{{ range . }}<li>{{ with .url }}<a href="{{ . }}">{{ end }}{{ .titel }}{{ with .url }}</a>{{ end }}</li>{{ end }}</ul>
+			</li>
+			{{- end }}
+		</ul>
+		<p class="quelle">Angaben der Firma im <a href="{{ .url }}">Dienstleisterverzeichnis des FOSSGIS e.V.</a></p>
+		{{- end }}
+		{{- end }}{{ end }}{{ end }}
 	</div>
 	<aside class="steckbrief" aria-label="Auf einen Blick">
 		<div class="steckbrief__logo">{{ with $s.e.logo }}<img src="{{ partial "logo-src.html" . }}" alt="Logo {{ $s.e.name }}"{{ partial "bildmasse.html" . | safeHTMLAttr }}>{{ end }}</div>

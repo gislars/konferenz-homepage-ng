@@ -42,6 +42,9 @@ vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den V
   aktiv: true  # Vorschlag: Homogenisierte OpenData-Beschaffung für ganz Deutschland
 - code: THRESC
   aktiv: true  # Vorschlag: Bodenbewegungen aus dem All – InSAR-Monitoring mit Open-Source-Software
+dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; aktiv: true zeigt das Open-Source-Engagement
+  name: mundialis
+  aktiv: false  # Vorschlag von make dienstleister: mundialis GmbH & Co. KG
 ---
 
 mundialis ist ein 2015 gegründetes Geoinformatik-Unternehmen mit Sitz in Bonn. Wir verbinden Geoinformatik, Fernerkundung und Datenanalyse und entwickeln cloudbasierte Prozessierungs- und Analyseketten für Geodaten, insbesondere für Copernicus-Satellitendaten und Luftbildarchive. Die Ergebnisse stellen wir als Karten, Datenpakete und Webdienste bereit. Auf Basis Freier und Open-Source-Software wie GRASS GIS, actinia und QGIS entwickeln wir maßgeschneiderte Geodatenlösungen für unsere Kunden. Damit analysieren und beobachten wir städtische und ökologische Veränderungen, etwa Bodenversiegelung, Baumbestand und Waldgesundheit. Unsere transparenten und nachvollziehbaren Methoden schaffen belastbare Entscheidungsgrundlagen und stärken die digitale Souveränität. Als Mitglied der Open Source Business Alliance (OSBA) und des FOSSGIS e.V. bringen wir unsere Weiterentwicklungen in die GIS-Community ein und unser Qualitäts- und Umweltmanagement ist nach ISO 9001 und ISO 14001 zertifiziert.

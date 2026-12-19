@@ -1,0 +1,56 @@
+# Mitarbeiten am Code
+
+Für alle, die Aussehen, Vorlagen, Werkzeuge oder Workflows ändern. Wer nur Inhalte pflegt (Texte, Termine, Sponsoren), braucht die [LIESMICH](2027/LIESMICH.md); Einrichtung, Ablauf mit Pull Request und Glossar stehen dort und gelten hier genauso.
+
+## Aufbau
+
+| Ordner | Inhalt |
+|---|---|
+| `2027/content/` | Texte der Seiten (Markdown) |
+| `2027/data/` | Eckdaten, Fristen, Menü, Team, Rahmenprogramm, Hinweise (YAML) |
+| `2027/layouts/` | Vorlagen: `_default/` Seitengerüst, `partials/` Bausteine der Seiten, `shortcodes/` Bausteine im Text, `sponsor/` Profilseite |
+| `2027/assets/css/site.css` | das gesamte CSS |
+| `2027/static/` | Bilder und PDFs, unverändert ausgeliefert |
+| `2027/archetypes/` | Vorlagen für neue Dateien (`make sponsor`) |
+| `2027/werkzeug/` | Python-Skripte: Prüfung, Bilder, Fahrplan, Schema für `konferenz.yaml` |
+| `.github/workflows/` | Prüfung und Beta-Vorschau auf GitHub ([Betrieb](doku/betrieb.md#beta-vorschau-auf-github)) |
+| `doku/` | Betrieb, Entscheidungen (ADRs), Reviews |
+
+Berechnete Werte (Datumstexte, Wochentage, Preise) entstehen in `layouts/partials/konferenz.html`; Shortcodes und Vorlagen lesen sie von dort.
+
+Vorlagen unterscheiden drei Hugo-Umgebungen über `hugo.Environment`: `production` (`make bauen`, die echte Website), `vorschau` (Beta-Vorschau auf GitHub, Leiste „Beta-Entwicklung“) und `entwuerfe` (`make vorschau-entwuerfe`, zeigt `draft: true` und `{{< entwurf >}}` markiert; Markierungen in `layouts/partials/beta-hinweis.html` und `layouts/shortcodes/entwurf.html`). `make vorschau` läuft als `development` und zeigt wie die echte Website nichts Verborgenes.
+
+## Grundsätze
+
+Die Website wird von einem ehrenamtlichen Orgateam gepflegt. Jede Änderung muss das Pflegen einfacher machen, nicht schwerer. Die Begründungen stehen in den [Entscheidungen](doku/entscheidungen/README.md).
+
+- **Jede Angabe an einer Stelle** (ADR 0004): Werte kommen aus `data/`, nie fest in Vorlage oder Text.
+- **Eine Datei pro Sache, Felder vorausgefüllt** (ADR 0005): Neue Felder bekommen einen Kommentar und in Vorlagen den Wert `""`.
+- **Automatik schlägt vor, Menschen schalten frei** (ADR 0008).
+- **Jede Regel ist eine Prüfung** (ADR 0009): Neue Regeln bekommen in `werkzeug/pruefen.py` eine Prüfung mit einer Meldung, die sagt, was zu tun ist.
+- **Inhalt statt Darstellung in `data/`** (ADR 0016).
+- **Barrierefrei** (Ziel WCAG 2.2 AA) und auf dem Handy bedienbar; `make pruefen` misst beides mit Chromium.
+
+## Gestaltung
+
+Schriftgrößen, Farben und Schnitte stehen nur in `assets/css/site.css`; die Skala (`--text-xs` bis `--text-xxxl`), die Farben und die Schnitte 400/700 sind oben in der Datei erklärt.
+
+- Neue Regeln nutzen nur diese Variablen, keine festen Werte.
+- `make pruefen` meldet Werte außerhalb der Skala, in `site.css` und auf den fertigen Seiten. Welche Kombinationen vorkommen: `python3 werkzeug/pruefen.py --stile`.
+
+## Neues Feld in `konferenz.yaml`
+
+1. Feld mit Kommentar in `data/konferenz.yaml` eintragen.
+2. In `werkzeug/konferenz.schema.json` aufnehmen; daraus liest `make pruefen` die erlaubten Felder, und Editoren zeigen es beim Schreiben an.
+3. Berechnete Werte in `layouts/partials/konferenz.html` ergänzen, für den Text in der [Referenz](2027/REFERENZ.md#werte-im-text).
+
+## Keine persönlichen Daten in Doku und Code
+
+Namen von Vortragenden, Team und Sponsoren dürfen auf der Website stehen (`content/`, `data/`). In der Doku (`README.md`, diese Datei, `LIESMICH.md`, `REFERENZ.md`, `doku/`), in `Makefile`, `werkzeug/`, `layouts/`, `hugo.toml` und den Workflows stehen keine echten Namen, E-Mail-Adressen oder Telefonnummern, auch nicht als Beispiel oder Kommentar. Platzhalter: „Vorname Nachname“, „Beispiel GmbH“, `info@beispiel.de`, `+49 30 123456`, pretalx-Code `ABCDEF`. `make pruefen` meldet E-Mail-Adressen und Telefonnummern als Fehler (ADR 0010).
+
+## Commits, Pull Requests, Entscheidungen
+
+- Commit-Nachricht: eine kurze deutsche Betreffzeile, die sagt, was sich ändert.
+- Vor dem Pull Request `make pruefen` ohne Fehler; Änderungen am Aussehen auch in der Vorschau auf dem Handy ansehen.
+- Ändert sich Aufbau, Vorlage oder Werkzeug grundsätzlich, eine Entscheidung festhalten ([so geht's](doku/entscheidungen/README.md)). Angenommene Entscheidungen nicht umschreiben, sondern durch eine neue ablösen.
+- Doku mitändern: Überblick und Einstieg in die LIESMICH, Anleitungen je Aufgabe nach `AUFGABEN.md`, Nachschlagewissen in die Referenz, Betrieb nach `doku/betrieb.md`, Entwicklung hierher. Jede Angabe nur an einer Stelle.

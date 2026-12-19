@@ -16,7 +16,7 @@ Nicht festgehalten (nachgetragene Entscheidung, siehe [0035](0035-regeln-fuer-en
 - Die Website wird mit Hugo als **statische Seite** gebaut: Texte als Markdown in `content/`, Eckdaten in `data/`, Gestaltung in `layouts/` und `assets/`. `make bauen` erzeugt fertiges HTML in `public/`, das ohne PHP auf dem Server liegt.
 - Die neue Website wird in einem **eigenen Repository** entwickelt (am 2026-12-18 aus dem alten Repository ausgekoppelt). So stört die Entwicklung das bisherige Setup nicht, und das alte Repository bleibt frei von Entwicklungswerkzeugen, Prüfskripten und Zwischenständen. Die PHP-Jahrgänge bleiben im alten Repository.
 - **Live geht Hugo erst mit dem Jahrgang 2028.** Die Seite 2027 kommt weiter aus den PHP-Dateien; der Hugo-Jahrgang 2027 dient zum Aufbau und Test.
-- Die jetzige Gestaltung („Layout A“) ist ein Platzhalter; das Design wird vor 2028 festgelegt.
+- Die jetzige Gestaltung ist ein Platzhalter; das Design wird vor 2028 festgelegt.
 
 ## Folgen
 

@@ -40,6 +40,9 @@ vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den V
   aktiv: true  # Vorschlag: Ask me anything QGIS/QField
 - code: WHUZBL
   aktiv: true  # Vorschlag: Nach 3 folgt 4: Die Neuesten Features von QField und Anwendungsfälle
+dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; aktiv: true zeigt das Open-Source-Engagement
+  name: opengis
+  aktiv: false  # Vorschlag von make dienstleister: OPENGIS.ch
 ---
 
 Wir sind Software-Entwickler, Architekten mit Full-Stack-Erfahrung und Geodaten-Ninjas! Als Kernentwickler von QField und QFieldCloud bringen wir GIS-Daten direkt ins Feld: präzise mobile Erfassung, auch offline, Echtzeit-Synchronisation und klares Nutzer- und Rollenmanagement.

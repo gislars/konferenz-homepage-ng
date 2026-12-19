@@ -34,6 +34,9 @@ vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den V
   aktiv: true  # Vorschlag: Glückauf, Open Source: das digitale Rissarchiv der Bergbehörde NRW zieht um
 - code: X8NDKP
   aktiv: true  # Vorschlag: KI-Agent für QGIS mit lokalem Sprachmodell – GBD SpatialAgents live auf dem Notebook
+dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; aktiv: true zeigt das Open-Source-Engagement
+  name: gbd
+  aktiv: false  # Vorschlag von make dienstleister: Geoinformatikbüro Dassau GmbH
 ---
 
 Seit 2006 bieten wir Expertise für GIS, WebGIS und GDI-Lösungen auf Open-Source-Basis. Von Düsseldorf aus leisten wir umfassende Beratung, Konzeption und Programmierung für Software wie QGIS, PostgreSQL/PostGIS, QField, GBD WebSuite und GRASS GIS.

@@ -1,0 +1,321 @@
+{
+ "hinweis": "Automatisch erzeugt mit \"make dienstleister\". Nicht von Hand ändern, beim nächsten Lauf wird die Datei ersetzt.",
+ "quelle": "https://dienstleister.fossgis.de/api/companies.json",
+ "abgerufen": "2026-12-19",
+ "firmen": {
+  "camptocamp": {
+   "titel": "Camptocamp",
+   "url": "https://dienstleister.fossgis.de/firma/camptocamp",
+   "projekte": [
+    {
+     "titel": "GeoMapFish",
+     "url": "https://geomapfish.org/",
+     "rolle": "betreut"
+    },
+    {
+     "titel": "GeoNetwork UI",
+     "url": "https://github.com/geonetwork/geonetwork-ui",
+     "rolle": "betreut"
+    },
+    {
+     "titel": "geOrchestra",
+     "url": "https://www.georchestra.org/",
+     "rolle": "betreut"
+    },
+    {
+     "titel": "GeoServer Cloud",
+     "url": "https://github.com/geoserver/geoserver-cloud",
+     "rolle": "betreut"
+    },
+    {
+     "titel": "MapFishPrint",
+     "url": "https://mapfish.github.io/mapfish-print-doc/index.html",
+     "rolle": "betreut"
+    },
+    {
+     "titel": "CesiumJS",
+     "url": "https://cesium.com/platform/cesiumjs/",
+     "rolle": "unterstuetzt"
+    },
+    {
+     "titel": "GeoNetwork",
+     "url": "https://geonetwork-opensource.org/",
+     "rolle": "unterstuetzt"
+    },
+    {
+     "titel": "GeoServer",
+     "url": "https://geoserver.org/",
+     "rolle": "unterstuetzt"
+    },
+    {
+     "titel": "MapServer",
+     "url": "https://mapserver.org/",
+     "rolle": "unterstuetzt"
+    },
+    {
+     "titel": "OpenLayers",
+     "url": "https://openlayers.org/",
+     "rolle": "unterstuetzt"
+    },
+    {
+     "titel": "pgRouting",
+     "url": "https://pgrouting.org/",
+     "rolle": "unterstuetzt"
+    },
+    {
+     "titel": "QGIS",
+     "url": "https://qgis.org/",
+     "rolle": "unterstuetzt"
+    },
+    {
+     "titel": "QGIS Server",
+     "url": "https://qgis.org/",
+     "rolle": "unterstuetzt"
+    },
+    {
+     "titel": "Valhalla",
+     "url": "https://github.com/valhalla/valhalla",
+     "rolle": "unterstuetzt"
+    }
+   ]
+  },
+  "feelgoodgeosolutions": {
+   "titel": "FeelGood GeoSolutions GmbH",
+   "url": "https://dienstleister.fossgis.de/firma/feelgoodgeosolutions",
+   "projekte": [
+    {
+     "titel": "QField & QFieldCloud",
+     "url": "https://qfield.org/",
+     "rolle": "unterstuetzt"
+    }
+   ]
+  },
+  "gbd": {
+   "titel": "Geoinformatikbüro Dassau GmbH",
+   "url": "https://dienstleister.fossgis.de/firma/gbd",
+   "projekte": [
+    {
+     "titel": "GBD WebSuite",
+     "url": "https://gbd-websuite.de/",
+     "rolle": "betreut"
+    },
+    {
+     "titel": "GRASS",
+     "url": "https://grass.osgeo.org/",
+     "rolle": "unterstuetzt"
+    },
+    {
+     "titel": "QGIS",
+     "url": "https://qgis.org/",
+     "rolle": "unterstuetzt"
+    }
+   ]
+  },
+  "mundialis": {
+   "titel": "mundialis GmbH & Co. KG",
+   "url": "https://dienstleister.fossgis.de/firma/mundialis",
+   "projekte": [
+    {
+     "titel": "actinia",
+     "url": "https://actinia.mundialis.de/",
+     "rolle": "betreut"
+    },
+    {
+     "titel": "SADASADAM",
+     "url": "https://www.mundialis.de/software/sadasadam/",
+     "rolle": "betreut"
+    },
+    {
+     "titel": "GRASS",
+     "url": "https://grass.osgeo.org/",
+     "rolle": "unterstuetzt"
+    }
+   ]
+  },
+  "norbit": {
+   "titel": "norBIT GmbH",
+   "url": "https://dienstleister.fossgis.de/firma/norbit",
+   "projekte": [
+    {
+     "titel": "GDAL/OGR",
+     "url": "https://gdal.org/",
+     "rolle": "unterstuetzt"
+    },
+    {
+     "titel": "QGIS",
+     "url": "https://qgis.org/",
+     "rolle": "unterstuetzt"
+    }
+   ]
+  },
+  "opengis": {
+   "titel": "OPENGIS.ch",
+   "url": "https://dienstleister.fossgis.de/firma/opengis",
+   "projekte": [
+    {
+     "titel": "QField",
+     "url": "https://qfield.org/",
+     "rolle": "betreut"
+    },
+    {
+     "titel": "QFieldCloud",
+     "url": "https://qfield.cloud/",
+     "rolle": "betreut"
+    },
+    {
+     "titel": "QGIS",
+     "url": "https://qgis.org/",
+     "rolle": "betreut"
+    },
+    {
+     "titel": "QGIS ModelBaker",
+     "url": "https://opengisch.github.io/QgisModelBaker/docs/en/index.html",
+     "rolle": "betreut"
+    },
+    {
+     "titel": "Geogirafe",
+     "url": "https://gitlab.com/geogirafe/gg-viewer",
+     "rolle": "unterstuetzt"
+    }
+   ]
+  },
+  "sourcepole": {
+   "titel": "Sourcepole AG",
+   "url": "https://dienstleister.fossgis.de/firma/sourcepole",
+   "projekte": [
+    {
+     "titel": "GDAL/OGR",
+     "url": "https://gdal.org/",
+     "rolle": "unterstuetzt"
+    },
+    {
+     "titel": "MapFishPrint",
+     "url": "https://mapfish.github.io/mapfish-print-doc/index.html",
+     "rolle": "unterstuetzt"
+    },
+    {
+     "titel": "MapServer",
+     "url": "https://mapserver.org/",
+     "rolle": "unterstuetzt"
+    },
+    {
+     "titel": "OpenLayers",
+     "url": "https://openlayers.org/",
+     "rolle": "unterstuetzt"
+    },
+    {
+     "titel": "QGIS",
+     "url": "https://qgis.org/",
+     "rolle": "unterstuetzt"
+    },
+    {
+     "titel": "QGIS Server",
+     "url": "https://qgis.org/",
+     "rolle": "unterstuetzt"
+    },
+    {
+     "titel": "QGIS Web Client",
+     "url": "https://github.com/qgis/qwc2",
+     "rolle": "unterstuetzt"
+    },
+    {
+     "titel": "Tiny OWS",
+     "url": "https://mapserver.org/tinyows/",
+     "rolle": "unterstuetzt"
+    }
+   ]
+  },
+  "terrestris": {
+   "titel": "terrestris GmbH & Co. KG",
+   "url": "https://dienstleister.fossgis.de/firma/terrestris",
+   "projekte": [
+    {
+     "titel": "GeoStyler",
+     "url": "https://geostyler.org/",
+     "rolle": "betreut"
+    },
+    {
+     "titel": "MapProxy",
+     "url": "https://mapproxy.org/",
+     "rolle": "betreut"
+    },
+    {
+     "titel": "react-geo",
+     "url": "https://terrestris.github.io/react-geo/",
+     "rolle": "betreut"
+    },
+    {
+     "titel": "SHOGun",
+     "url": "https://terrestris.github.io/shogun/",
+     "rolle": "betreut"
+    },
+    {
+     "titel": "Apache Superset",
+     "url": "https://superset.apache.org/",
+     "rolle": "unterstuetzt"
+    },
+    {
+     "titel": "GeoServer",
+     "url": "https://geoserver.org/",
+     "rolle": "unterstuetzt"
+    },
+    {
+     "titel": "GeoServer Cloud",
+     "url": "https://geoserver.org/geoserver-cloud/",
+     "rolle": "unterstuetzt"
+    },
+    {
+     "titel": "Masterportal",
+     "url": "https://www.masterportal.org/",
+     "rolle": "unterstuetzt"
+    },
+    {
+     "titel": "OpenLayers",
+     "url": "https://openlayers.org/",
+     "rolle": "unterstuetzt"
+    },
+    {
+     "titel": "QGIS",
+     "url": "https://qgis.org/",
+     "rolle": "unterstuetzt"
+    }
+   ]
+  },
+  "wheregroup": {
+   "titel": "WhereGroup GmbH",
+   "url": "https://dienstleister.fossgis.de/firma/wheregroup",
+   "projekte": [
+    {
+     "titel": "Mapbender",
+     "url": "https://mapbender.org/",
+     "rolle": "betreut"
+    },
+    {
+     "titel": "MapComponents",
+     "url": "https://mapcomponents.org",
+     "rolle": "betreut"
+    },
+    {
+     "titel": "MapServer",
+     "url": "https://mapserver.org/",
+     "rolle": "unterstuetzt"
+    },
+    {
+     "titel": "OpenStreetMap",
+     "url": "https://www.openstreetmap.org/",
+     "rolle": "unterstuetzt"
+    },
+    {
+     "titel": "PostNAS",
+     "url": "https://postnas-suite.github.io/postnas-suite/",
+     "rolle": "unterstuetzt"
+    },
+    {
+     "titel": "QGIS",
+     "url": "https://qgis.org/",
+     "rolle": "unterstuetzt"
+    }
+   ]
+  }
+ }
+}
