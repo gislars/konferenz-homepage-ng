@@ -49,11 +49,10 @@ make hugo-version        # zeigt, ob die richtige Version gefunden wird
 
 ## Beta-Vorschau auf GitHub
 
-Drei Workflows in `.github/workflows/`:
+Zwei Workflows in `.github/workflows/`:
 
-- `website-hugo.yml` prüft bei jedem Pull Request und bei jedem Push auf `main` und baut die Vorschau,
-- `website-vorschau.yml` veröffentlicht in den Branch `gh-pages` (Stand von `main` im Wurzelverzeichnis, Pull Requests in `pr-NUMMER/`) und schreibt den Link in den Pull Request,
-- `website-vorschau-aufraeumen.yml` löscht die Vorschau nach dem Schließen.
+- `website-hugo.yml` prüft bei jedem Pull Request und bei jedem Push auf `main` und baut die Vorschau.
+- `website-vorschau.yml` veröffentlicht in den Branch `gh-pages` (Stand von `main` im Wurzelverzeichnis, Pull Requests in `pr-NUMMER/`) und schreibt den Link in den Pull Request. Bei jedem Push auf `main` löscht er die Vorschauen von Pull Requests, die gemergt oder geschlossen sind.
 
 Vorschauen entstehen automatisch für Mitglieder des Repositorys. Bei Pull Requests von anderen (aus einem Fork) entsteht sie erst, wenn ein Mitglied die Änderung angesehen und das Label `vorschau` gesetzt hat; so kann niemand ungeprüft Inhalte unter der Adresse des Projekts veröffentlichen. Gebaut wird mit `HUGO_ENVIRONMENT=vorschau`: Das zeigt auf jeder Seite die Leiste „Beta-Entwicklung“ (`layouts/partials/beta-hinweis.html`), „[Beta]“ im Titel und sperrt Suchmaschinen aus. `make bauen` zeigt die Leiste nie.
 
@@ -81,7 +80,7 @@ Settings → Collaborators and teams: Mitglieder des Orgateams mit Rolle „Writ
 1. `main` in den eigenen Fork pushen; im Fork den Actions-Tab öffnen und Workflows erlauben.
 2. Einen Test-Branch anlegen, eine Kleinigkeit im Jahrgangsordner ändern, pushen und einen Pull Request **im Fork** öffnen (Base-Repository ist der Fork, Base-Branch `main`).
 3. Warten, bis „Website prüfen“ und „Website-Vorschau veröffentlichen“ durchgelaufen sind; dann Pages einschalten wie oben. Der Link steht im Pull Request.
-4. Test-Pull-Request schließen; „Website-Vorschau aufräumen“ entfernt den Ordner wieder.
+4. Test-Pull-Request schließen; beim nächsten Push auf `main` entfernt „Website-Vorschau veröffentlichen“ den Ordner wieder.
 
 ## Übergangsweise: Änderungen aus den PHP-Seiten übernehmen
 
