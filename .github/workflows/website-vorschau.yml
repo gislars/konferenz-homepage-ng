@@ -1,6 +1,7 @@
 # Veröffentlicht die Vorschau aus „Website prüfen“ im Branch gh-pages:
 # - Pull Request: unter https://<organisation>.github.io/<repository>/pr-<nummer>/, Link als Kommentar im Pull Request
-# - Push auf main (Beta-Vorschau): direkt unter https://<organisation>.github.io/<repository>/; die Ordner pr-* bleiben erhalten
+# - Push auf main (Beta-Vorschau): direkt unter https://<organisation>.github.io/<repository>/; dabei werden die Ordner pr-*
+#   von Pull Requests gelöscht, die nicht mehr offen sind (gemergt oder geschlossen)
 #
 # Einmalig einrichten (Admin): Settings → Pages → Source „Deploy from a branch“, Branch „gh-pages“, Ordner „/ (root)“.
 # Den Branch gh-pages legt dieser Workflow beim ersten Lauf selbst an.
@@ -93,6 +94,13 @@ jobs:
             # Beta-Vorschau ins Wurzelverzeichnis; Vorschauen der Pull Requests und Verwaltungsdateien bleiben
             find seiten -mindepth 1 -maxdepth 1 ! -name .git ! -name 'pr-*' ! -name .nojekyll ! -name README.md -exec rm -rf {} +
             cp -r vorschau/site/. seiten/
+            # Vorschauen von Pull Requests entfernen, die nicht mehr offen sind
+            OFFEN=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --paginate --jq '.[].number')
+            for ORDNER in seiten/pr-*; do
+              [ -d "$ORDNER" ] || continue
+              NUMMER=${ORDNER#seiten/pr-}
+              grep -qx "$NUMMER" <<< "$OFFEN" || { echo "Vorschau für #$NUMMER entfernt"; rm -rf "$ORDNER"; }
+            done
             NACHRICHT="Beta-Vorschau von main ($HEAD_SHA)"
           else
             rm -rf "seiten/pr-$PR"
