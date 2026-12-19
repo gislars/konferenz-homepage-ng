@@ -1,6 +1,6 @@
 # Für das Redesign vorgemerkt
 
-Änderungen, die erst mit dem neuen Design umgesetzt werden, damit Daten und Vorlagen nicht zweimal umgebaut werden. Ist ein Punkt erledigt, hier löschen und, wenn nötig, eine Entscheidung in `entscheidungen/` festhalten.
+Änderungen, die erst mit dem neuen Design umgesetzt werden, damit Daten und Vorlagen nicht zweimal umgebaut werden. Ziel, Leitregeln und Vorbilder stehen in [`redesign-grundlagen.md`](redesign-grundlagen.md), Hauptaufgaben, Menü-Varianten und Tree Test in [`informationsarchitektur.md`](informationsarchitektur.md). Ist ein Punkt erledigt, hier löschen und, wenn nötig, eine Entscheidung in `entscheidungen/` festhalten.
 
 Befunde und Empfehlungen zum Platzhalter-Layout stehen im [Layout-Review vom 2026-12-18](reviews/2026-12-18-layout-review.md), zu Aufbau, Auffindbarkeit und Inhalten im [UX-Review vom 2026-12-18](reviews/2026-12-18-ux-review.md), zur Handy-Ansicht im [Mobil-Review vom 2026-12-18](reviews/2026-12-18-mobil-review.md). Vorbilder aus anderen Hugo-Themes für das Handy (Menü nach Ananke, Startseite und Programm nach dem Event-Theme) stehen in der [Recherche vom 2026-12-19](reviews/2026-12-19-hugo-vorlagen-mobil.md).
 
@@ -12,7 +12,6 @@ Befunde und Empfehlungen zum Platzhalter-Layout stehen im [Layout-Review vom 202
 Aus dem [Layout-Review](reviews/2026-12-18-layout-review.md) (Kennungen wie dort):
 
 - **Suchfeld erst nach der Einleitung** auf Helfen und FAQ (K-9). Das übrige Seitengerüst für das Handy (Kopfzeile mit Menüknopf, `<header>`, „Auf dieser Seite“ vor dem Inhalt, Seitenleiste danach) ist mit [0029](entscheidungen/0029-handy-kopfzeile-und-menue.md) umgesetzt.
-- **Preistabelle auf dem Handy als Karten** je Ticket („Vor Ort: 385 €“, „Online: 100 €“). Bis dahin passt sie ab etwa 400 px; darunter scrollt sie waagerecht (mit Schatten am Rand), weil lange Wörter wie „Freiwilligendienstleistende“ die erste Spalte breit halten (K2).
 - **Sponsorenstufen:** stehen schon als echte Überschriften (`h3`); Logogröße je Stufe auf der Startseite vorläufig nach der Broschüre umgesetzt ([0027](entscheidungen/0027-sponsorenlogos-nach-stufe.md)), auf der Sponsorenseite ebenso ([0028](entscheidungen/0028-sponsorenseite-fuer-firmen.md)); endgültig nach der Antwort der Orga in `OFFENE-FRAGEN.md` (K-6).
 - **Eigene Programm-Übersicht?** Klären, ob die Programmseite zusätzlich eine schlanke Übersicht (Tage, Tracks, Highlights) aus `data/fahrplan.json` bekommt, die ohne JavaScript und auf dem Handy funktioniert; das pretalx-Widget bliebe darunter unverändert (0013). Wäre eine neue Entscheidung (Review, Abschnitt 4, Punkt 6). Weil nur von Hand gebaut wird (0015), veraltet sie bei jeder Programmänderung; daher nur grob, ohne Uhrzeiten und Räume je Vortrag (Vorbild: Event-Theme, siehe [Recherche](reviews/2026-12-19-hugo-vorlagen-mobil.md)).
 - **Zweiter Knopf auf der Startseite** für die jeweils zweite Zielgruppe, abhängig von der Phase: z. B. „Vortrag einreichen“ während des Call for Papers (Fristen `cfp_start`/`cfp_ende`), sonst „Sponsor werden“. Datum, Ort und Hauptknopf stehen auf dem Handy schon oben (0029) ([Recherche](reviews/2026-12-19-hugo-vorlagen-mobil.md), Abschnitt 4).
