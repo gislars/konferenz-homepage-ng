@@ -1,0 +1,17 @@
+{{- /* Startseite: Sponsorenlogos ohne Namen, je Stufe eine Gruppe mit Überschrift. Die Logogröße folgt der Stufe
+	(Sponsoringbroschüre: Platin prominent, Gold groß, Silber mittelgroß, Bronze klein; ADR 0027).
+	Der Name steht im Alternativtext, weil das Logo allein den Link bildet. */ -}}
+{{- $eintraege := .eintraege -}}
+{{- range .stufen }}
+{{- $stufe := . }}
+{{- with where $eintraege "stufe" $stufe }}
+<div class="sponsorlogos">
+	<h3 class="label">{{ $stufe }}</h3>
+	<div class="sponsorlogos__reihe sponsorlogos--{{ lower $stufe }}">
+		{{- range . }}
+		<a href="{{ partial "ziel.html" .url }}"><img src="{{ partial "logo-src.html" .logo }}" alt="{{ .name }}"{{ partial "bildmasse.html" .logo | safeHTMLAttr }} loading="lazy"></a>
+		{{- end }}
+	</div>
+</div>
+{{- end }}
+{{- end }}

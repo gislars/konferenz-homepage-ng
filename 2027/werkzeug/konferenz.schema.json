@@ -80,9 +80,10 @@
       },
       "description": "Fristen und Termine, je Zeile Name: \"JJJJ-MM-TT\" oder \"JJJJ-MM\". Im Text: {{% frist \"name\" %}}."
     },
-    "helfen_start_text": {
-      "type": "string",
-      "description": "Ab wann man sich als Helfer:in melden kann, z. B. „Anfang Januar“."
+    "storno_tage": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Tickets sind bis so viele Tage vor konferenz_beginn kostenlos stornierbar. Im Text {{% frist \"storno_ende\" %}} (berechnetes Datum)."
     },
     "beschreibung": {
       "type": "string",
@@ -323,7 +324,11 @@
     },
     "veranstalter": {
       "type": "string",
-      "description": "Wer die Konferenz veranstaltet. Markdown erlaubt."
+      "description": "Wer die Konferenz veranstaltet; steht über den Logos der Veranstalter und Kooperationspartner. Markdown erlaubt."
+    },
+    "veranstalter_kurz": {
+      "type": "string",
+      "description": "Fußzeile jeder Seite unter „Eine Konferenz des“: wer hinter der Konferenz steht, z. B. der Verein mit Link. Kooperationspartner hängt die Website selbst an. Markdown erlaubt."
     }
   },
   "required": [
@@ -332,6 +337,7 @@
     "shop_start",
     "konferenz_beginn",
     "konferenz_ende",
+    "storno_tage",
     "woche",
     "tickets",
     "menue",

@@ -48,7 +48,7 @@ Geprüft werden:
 - **Doppelte Angaben:** Werte aus `data/konferenz.yaml` (Daten, Links), die in einem Text noch fest stehen; Konferenzwoche passt zu Beginn und Ende; Jahr in `hugo.toml`, Ordnername und Datumsangaben passen zusammen.
 - **Links:** alle internen Links, Sprungmarken und Bilder.
 - **Barrierefreiheit:** Alternativtexte, Überschriftenebenen und leere Überschriften, Linktexte, Link „Zum Inhalt“, Titel von Einbettungen, Sprache, Farbkontrast (WCAG AA). Links öffnen keinen neuen Tab; ein `target="_blank"` im Text meldet die Prüfung als Fehler.
-- **Handy:** jede Seite bei 320 und 375 px Breite, nichts darf seitlich überstehen; Tippziele mindestens 24 px.
+- **Handy:** jede Seite bei 320 und 375 px Breite und im Querformat (915 × 412 px), nichts darf seitlich überstehen; der Inhalt muss in der oberen Bildschirmhälfte beginnen; Tippziele mindestens 24 px. Fremde Widgets, Karten und Videos (`<iframe>`, `<video>`, pretalx) stehen in `<div class="einbettung"> … </div>`.
 - **Suchmaschinen:** jede Seite hat eine eigene Beschreibung.
 - **Hinweise:** wo noch das Vorjahr steht und welche Dateien in `static/` gerade keine Seite benutzt (erlaubt, z. B. eine Bildversion für später).
 
@@ -74,7 +74,7 @@ Auf GitHub läuft dieselbe Prüfung bei jedem Pull Request (`.github/workflows/w
 | einen aufklappbaren Eintrag auf einer anderen Seite (z. B. eine Aufgabe auf der Helfen-Seite) | `content/<seite>.md` | `{{< frage "Titel" >}}` … `{{< /frage >}}`, siehe „Aufklappbare Einträge“ |
 | Stand, Vorträge oder Stellenangebote eines Sponsors | `content/sponsor/<name>.md`; Vorträge vorschlagen lassen mit `make fahrplan` | siehe „Sponsoren auf der Konferenz“ |
 | einen Sponsor hinzufügen | `make sponsor NAME=<name>` legt `content/sponsor/<name>.md` mit allen Feldern an | siehe unten |
-| einen Hinweis in der Seitenleiste zeigen (z. B. OpenStreetMap-Schulungen) | `data/hinweise.yaml` | ein Eintrag je Hinweis; mit `ausser`/`nur` die Seiten wählen, mit `ab`/`bis` den Zeitraum; abschalten = Eintrag löschen |
+| einen Hinweis in der Seitenleiste zeigen (z. B. OpenStreetMap-Schulungen; unten in der Leiste, auf dem Handy nach dem Inhalt) | `data/hinweise.yaml` | ein Eintrag je Hinweis; mit `ausser`/`nur` die Seiten wählen, mit `ab`/`bis` den Zeitraum; abschalten = Eintrag löschen |
 | die Jobbörse auf der Startseite zeigen | `content/jobboerse.md` | Zeitraum eintragen und die Zeile `draft: true` löschen; ausblenden: wieder einfügen. `make pruefen` meldet, wenn noch „TT.MM.“ drinsteht |
 | nach der Konferenz Aufzeichnungen und Tagungsband zeigen | `data/konferenz.yaml`, unter `links`: `videos`, `videos_tib`, `videos_youtube`, `tagungsband` | erscheint auf der Programmseite automatisch nach `konferenz_ende`; `tagungsband` leer = ohne Tagungsband |
 | einen Medienpartner aufnehmen | `content/sponsor/<name>.md` mit `stufe: Medienpartner` | für die bisherigen Partner liegen Dateien bereit (osgeolive, c3voc, tib-av-portal, gogeogo, oreilly); dort die Zeile `draft: true` löschen |
@@ -147,7 +147,7 @@ Damit ein Datum, ein Preis oder ein Link nur an einer Stelle steht, schreibt man
 | `{{% wert "haupttage_text" %}}` | Mittwoch bis Freitag (die Tage mit `haupt: true` in `woche`) |
 | `{{% wert "ende_wochentag" %}}`, `{{% wert "ende_kurz" %}}` | Samstag, 13.03. |
 | `{{% wert "woche_text" %}}` | Di Workshops, Mi–Fr Konferenz, Sa OSM-Samstag |
-| `{{% wert "helfen_start_text" %}}` | Anfang Januar |
+| `{{% wert "storno_tage" %}}` | 14 (kostenlos stornieren bis so viele Tage vor Konferenzbeginn) |
 | `{{% wert "preis_vor_ort" %}}` | 385 € |
 | `{{% wert "jahr" %}}` | 2027 |
 | `[Ticketshop]({{% wert "links.shop" %}})` | Link auf den Ticketshop; ebenso `links.pretalx`, `links.fahrplan`, `links.sponsoring_pdf` … |
@@ -170,16 +170,18 @@ Im Text schreibt man `{{% frist "cfp_ende" %}}`, das ergibt „1. November 2026�
 
 | im Text | nur Monat | mit Tag |
 |---|---|---|
-| `ab {{% frist "helfen_infos" %}}` | ab Januar 2027 | ab 12. Januar 2027 |
+| `ab {{% frist "helfen_einfuehrungen" %}}` | ab Januar 2027 | ab 12. Januar 2027 |
 | `bis {{% frist "cfp_ende" %}}` | bis November 2026 | bis 1. November 2026 |
 | `{{% frist "infos_teilnehmende" "am" %}}` | im März 2027 | am 4. März 2027 |
 | `{{% frist "infos_teilnehmende" "Am" %}}` (Satzanfang) | Im März 2027 | Am 4. März 2027 |
 
-Nicht passend sind feste Wörter wie „Anfang“ oder „Ende“ vor der Frist, weil sie mit einem Tag falsch klingen.
+Nicht passend sind feste Wörter wie „Anfang“, „Ende“ oder „bis zum“ vor der Frist, weil sie mit einem Tag oder nur einem Monat falsch klingen.
 
 - **Ticketstart:** `shop_start` darf anfangs auch nur der Monat sein. Die Website zeigt dann „Ticketverkauf ab Januar 2027“ und schaltet den Ticketshop erst ein, wenn der Tag eingetragen ist. `make pruefen` warnt, wenn der Monat begonnen hat und der Tag noch fehlt.
 - **Frist ändern:** nur das Datum in `data/konferenz.yaml`. Alle Stellen im Text ändern sich mit.
-- **Neue Frist:** eine Zeile mit eigenem Namen ergänzen (Kleinbuchstaben und `_`) und im Text verwenden.
+- **Neue Frist:** eine Zeile mit eigenem Namen ergänzen (Kleinbuchstaben und `_`) unter dem passenden Thema und im Text verwenden. Die Fristen sind nach Thema geordnet (Programmkomitee, Call for Participation, Academic Track, Sponsoren, Helfende, Teilnehmende); der Name beginnt mit dem Thema, z. B. `academic_…`, `sponsoren_…`, `helfen_…`.
+- **Vergangene Fristen** dürfen stehen bleiben; die Planung beginnt lange vor der Konferenz.
+- **Stornofrist:** `storno_tage` (oben in `data/konferenz.yaml`) gibt an, bis wie viele Tage vor Konferenzbeginn Tickets kostenlos stornierbar sind. Das Datum rechnet die Website aus: `{{% frist "storno_ende" %}}` ergibt „23. Februar 2027“.
 - `make pruefen` meldet ein falsches Datumsformat, ein Datum, das noch fest im Text steht, und Fristen, die kein Text verwendet.
 
 ### FAQ ändern
@@ -227,7 +229,7 @@ Worauf man in `data/konferenz.yaml` achten muss (die Kommentare in der Datei erk
 - **`extras.wann`** mit Datum („Dienstag, 09.03.“): `make pruefen` meldet, wenn Wochentag oder Konferenzwoche nicht passen.
 ### Neuer Sponsor
 
-Jeder Sponsor, Medienpartner und Veranstalter hat **genau eine Datei**: `content/sponsor/<name>.md`. Darin steht alles, von der Stufe bis zu den Stellenangeboten.
+Jeder Sponsor, Medienpartner, Veranstalter und Kooperationspartner hat **genau eine Datei**: `content/sponsor/<name>.md`. Darin steht alles, von der Stufe bis zu den Stellenangeboten.
 
 In jeder Datei stehen **alle Felder schon da**, auch die leeren (`""`). Die Orga trägt nur Werte zwischen die Anführungszeichen ein. Hinter den Feldern steht als Kommentar, was hineingehört.
 
@@ -254,7 +256,7 @@ jobs:
    ---
    title: Beispiel GmbH
    name: Beispiel  # kurzer Name unter dem Logo; leer = title
-   stufe: Gold  # Platin, Gold, Silber, Bronze, Medienpartner oder Veranstalter
+   stufe: Gold  # Platin, Gold, Silber, Bronze, Medienpartner, Veranstalter oder Kooperation
    logo: img/s/105-beispiel.png
    weight: 45  # Reihenfolge, kleinere Zahl weiter vorn
    nav: sponsoren
@@ -287,9 +289,19 @@ jobs:
 
 4. `make pruefen` sagt, was noch fehlt oder falsch ist.
 
-Der Sponsor erscheint auf der Startseite, in der Seitenleiste (Platin) und auf der Sponsorenseite. Seine Profilseite zeigt Logo, Stufe, Kontakt und Social-Links im Kasten „Auf einen Blick“ und unten das Blättern zum vorherigen und nächsten Sponsor (Reihenfolge nach `weight`).
+Der Sponsor erscheint auf der Startseite (nur das Logo, Größe nach Stufe), in der Seitenleiste (Platin) und auf der Sponsorenseite (Logo, Größe nach Stufe; in der Tabelle „Sponsoren und Aussteller“ mit Standnummer, falls eingetragen). Seine Profilseite zeigt Logo, Stufe, Kontakt und Social-Links im Kasten „Auf einen Blick“ und unten das Blättern zum vorherigen und nächsten Sponsor (Reihenfolge nach `weight`).
 
-**Ohne eigene Profilseite** (Medienpartner, Partner des Veranstalters): Die Datei enthält nur `title`, `stufe`, `logo`, `weight`, `website` und
+**Veranstalter und Kooperationspartner** stehen auf der Startseite direkt nach der Einleitung im Abschnitt „Wer die Konferenz ausrichtet“ als große Logos in zwei Reihen: `stufe: Veranstalter` (FOSSGIS e.V., OpenStreetMap, OSGeo) und `stufe: Kooperation` (Universität, Institute und Partner vor Ort, die die Konferenz mit ausrichten). Der Satz darüber ist `veranstalter` in `data/konferenz.yaml`, die zweite Zeile der Fußzeile jeder Seite `veranstalter_kurz` (die erste Zeile „Eine Konferenz des“ setzt die Website). An diese Zeile hängt die Website die Kooperationspartner selbst an („…, in Kooperation mit Name A und Name B“, Reihenfolge nach `weight`, verlinkt auf `website`); sie stehen also nicht in `veranstalter_kurz`.
+
+**Die Sponsorenseite** (`content/sponsor/_index.md`) richtet sich an Firmen. Sie ist eine normale Textseite. Pakete und Preise stehen nur in der Sponsoringbroschüre (`links.sponsoring_pdf`), nicht auf der Website. Zwei Bausteine:
+
+- `{{< ausstellung >}}`: alle Sponsoren von Platin bis Bronze (Medienpartner, Veranstalter und Kooperationspartner nur mit `stand:`), nach Stufe sortiert (Platin zuerst, innerhalb der Stufe nach Namen), mit Standnummer (falls eingetragen, sonst ein Strich) und Link zur Profilseite.
+- `{{< stellen >}}`: alle Stellenangebote (`jobs:`), nach Firmennamen sortiert, nicht nach Stufe. Wer keine Stellen eingetragen hat, erscheint dort nicht; so fällt niemand durch eine leere Zelle auf. Laut Broschüre gibt es einen Stand nur ab Silber; `make pruefen` warnt bei einem Bronze-Sponsor mit Standnummer.
+- `{{< sponsorlogos >}}`: die Logos nach Stufe, wie auf der Startseite.
+
+Die Frist für die Standanmeldung ist `stand_anmeldung` unter `fristen:`.
+
+**Ohne eigene Profilseite** (Medienpartner, Veranstalter, Kooperationspartner): Die Datei enthält nur `title`, `stufe`, `logo`, `weight`, `website` und
 
 ```yaml
 build:
@@ -322,7 +334,7 @@ Vorträge finden, bestätigen, aktuell halten:
 3. Fehlt ein Vortrag, den Code selbst ergänzen (`- code: …` mit `aktiv: true`).
 4. Vor dem Veröffentlichen und nach Fahrplanänderungen `make fahrplan` erneut laufen lassen. Zeiten und Räume sind dann aktuell. `make pruefen` warnt, wenn ein aktiver Code nicht mehr im Fahrplan steht.
 
-`make fahrplan-ansehen` zeigt die Vorschläge nur an und ändert keine Datei. Der Veranstalter (FOSSGIS e.V.) bekommt keine Vorschläge.
+`make fahrplan-ansehen` zeigt die Vorschläge nur an und ändert keine Datei. Veranstalter und Kooperationspartner bekommen keine Vorschläge.
 
 ## Einheitliches Schriftbild
 
@@ -338,7 +350,7 @@ Schriftgrößen, Farben und Schnitte sind auf der ganzen Website gleich. Sie ste
 | `--text-s` | 15 px | grauer Nebentext: Hinweise, Erläuterungen, Fußzeile |
 | `--text-xs` | 13 px | Beschriftungen, Großbuchstaben-Labels |
 
-- Farben: Text dunkelgrau (`--ink`), Nebentext grau (`--stone`), Ankerpunkte orange (`--orange-text`, immer fett): Zeitangaben, aktiver Menüpunkt, Schrittnummern, Häkchen.
+- Farben: Text dunkelgrau (`--ink`), Nebentext grau (`--stone`), Ankerpunkte orange (`--orange-text`, immer fett): Zeitangaben, aktiver Menüpunkt, Schrittnummern, Häkchen. Hinweis-Boxen aus `data/hinweise.yaml` sind grün (`--hinweis-flaeche`, `--hinweis-text`); diese Farben nur dort verwenden.
 - Im Text nur `**fett**` und `*kursiv*` aus Markdown, keine eigenen Farben, Größen oder `style="…"`.
 - `make pruefen` meldet jeden Wert außerhalb dieser Skala, in `site.css` und auf den fertigen Seiten. Welche Kombinationen gerade vorkommen, zeigt `python3 werkzeug/pruefen.py --stile`.
 
@@ -352,7 +364,9 @@ Bilder liegen in `static/`. Regeln (geprüft von `make pruefen`):
 | `static/img/s/` (Sponsorenlogos) | 1200 px | höchstens 300 KB |
 | alles andere | 2000 px | höchstens 300 KB |
 
-Dateinamen: nur Kleinbuchstaben, Ziffern und Bindestriche, zum Beispiel `heigit-schnell-jakob.jpg`. Fotos als JPEG, Logos und Grafiken mit Schrift als PNG.
+Breite und Höhe trägt die Website selbst ins HTML ein (`layouts/partials/bildmasse.html`), damit die Seite beim Laden nicht springt; Bilder weiter unten laden erst beim Hinscrollen.
+
+Dateinamen: nur Kleinbuchstaben, Ziffern und Bindestriche, zum Beispiel `vorname-nachname.jpg`. Fotos als JPEG, Logos und Grafiken mit Schrift als PNG.
 
 Niemand muss Bilder von Hand bearbeiten:
 
@@ -369,7 +383,7 @@ Der alte Jahrgang bleibt, wie er ist. Der neue entsteht als Kopie:
 
 1. `cp -r 2027 2028` (ohne `public/` und `resources/`), danach nur noch in `2028` arbeiten.
 2. `hugo.toml`: in `baseURL` die Jahreszahl ändern.
-3. `data/konferenz.yaml` von oben nach unten durchgehen: Ort, Adresse, Logo, Foto, Ticketstart, Konferenzbeginn und -ende, Fristen, Beschreibung, Woche, Preise, Extras, Menü, alle Links (pretix, pretalx, Videos, Sponsoring-PDF), Veranstalter. Jahr und Datumstexte rechnet die Website selbst aus. Feste Adressen, die sich selten ändern (Impressum, Liste aller Konferenzen, Skript des Ticketshops), stehen unter `[params]` in `hugo.toml`.
+3. `data/konferenz.yaml` von oben nach unten durchgehen: Ort, Adresse, Logo, Foto, Ticketstart, Konferenzbeginn und -ende, Fristen, Beschreibung, Woche, Preise, Extras, Menü, Veranstalter und Kooperationspartner (Dateien in `content/sponsor/`, Satz `veranstalter`), alle Links (pretix, pretalx, Videos, Sponsoring-PDF), Veranstalter. Jahr und Datumstexte rechnet die Website selbst aus. Feste Adressen, die sich selten ändern (Impressum, Liste aller Konferenzen, Skript des Ticketshops), stehen unter `[params]` in `hugo.toml`.
 4. `data/rahmenprogramm.yaml` und `data/team.yaml` neu füllen.
 5. `content/sponsor/` und `static/img/s/` leeren und neu befüllen (je Sponsor eine Datei).
 6. Texte in `content/` überarbeiten. `make pruefen` zeigt unter `vorjahr`, in welchen Dateien noch das alte Jahr steht, und meldet, wenn Ordner, `baseURL` und Datumsangaben nicht zusammenpassen.

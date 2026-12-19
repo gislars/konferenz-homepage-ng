@@ -1,0 +1,9 @@
+{{- /* Platinsponsoren: am Desktop unten in der Seitenleiste, auf dem Handy nach dem Inhalt */ -}}
+{{- with where (partialCached "sponsorenliste.html" "s") "stufe" "Platin" }}
+<div class="platin">
+	<p>Platinsponsoren</p>
+	{{- range . }}
+	<a href="{{ partial "ziel.html" .url }}"><img src="{{ partial "logo-src.html" .logo }}" alt="{{ .name }}"{{ partial "bildmasse.html" .logo | safeHTMLAttr }} loading="lazy"></a>
+	{{- end }}
+</div>
+{{- end }}

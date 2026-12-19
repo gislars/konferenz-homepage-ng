@@ -47,7 +47,7 @@
 		{{- end }}
 	</div>
 	<aside class="steckbrief" aria-label="Auf einen Blick">
-		<div class="steckbrief__logo">{{ with $s.e.logo }}<img src="{{ partial "logo-src.html" . }}" alt="Logo {{ $s.e.name }}">{{ end }}</div>
+		<div class="steckbrief__logo">{{ with $s.e.logo }}<img src="{{ partial "logo-src.html" . }}" alt="Logo {{ $s.e.name }}"{{ partial "bildmasse.html" . | safeHTMLAttr }}>{{ end }}</div>
 		{{- with $p.website }}<a class="knopf" href="{{ . }}">Zur Website</a>{{ end }}
 		<dl>
 			{{- range $links }}<dt>{{ .text }}</dt><dd><a href="{{ .url }}">{{ replaceRE `^https?://(www\.)?` "" .url | strings.TrimSuffix "/" }}</a></dd>{{ end }}

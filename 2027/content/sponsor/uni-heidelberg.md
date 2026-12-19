@@ -1,6 +1,6 @@
 ---
 title: Universität Heidelberg
-stufe: Veranstalter
+stufe: Kooperation  # arbeitet eng mit dem FOSSGIS e.V. an der Konferenz; steht oben auf der Startseite
 logo: img/heidelberg-university-logo.png
 weight: 190
 build:

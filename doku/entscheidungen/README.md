@@ -6,7 +6,7 @@ Die Entscheidungen gelten für alle Jahrgänge (`2027`, `2028`, …), solange ke
 
 ## Eine Entscheidung festhalten
 
-1. `0000-vorlage.md` kopieren, nächste freie Nummer vergeben, Titel klein mit Bindestrichen: `0026-titel-der-entscheidung.md`.
+1. `0000-vorlage.md` kopieren, nächste freie Nummer vergeben, Titel klein mit Bindestrichen: `0029-titel-der-entscheidung.md`.
 2. Kontext, Möglichkeiten, Entscheidung und Folgen kurz ausfüllen. Ist noch nichts entschieden, Status `vorgeschlagen`.
 3. In die Liste unten eintragen.
 
@@ -41,3 +41,8 @@ Eine angenommene Entscheidung wird nicht umgeschrieben. Ändert sich etwas, ents
 | [0023](0023-phase-konferenzwoche.md) | Eigene Phase für die Konferenzwoche | angenommen |
 | [0024](0024-fristen-als-daten.md) | Fristen als Daten in konferenz.yaml | angenommen |
 | [0025](0025-menue-und-raeume-bleiben.md) | Menübenennung bleibt, Räume vorerst nicht als Daten | angenommen |
+| [0026](0026-veranstalter-prominent.md) | Veranstalter und Kooperationspartner oben auf der Startseite | angenommen |
+| [0027](0027-sponsorenlogos-nach-stufe.md) | Sponsorenlogos auf der Startseite ohne Namen, Größe nach Stufe | angenommen |
+| [0028](0028-sponsorenseite-fuer-firmen.md) | Sponsorenseite für Firmen: Sponsor werden, Ausstellung, Logos | angenommen |
+| [0029](0029-handy-kopfzeile-und-menue.md) | Auf dem Handy schmale Kopfzeile mit Knopf „Menü“, Seitenleiste nach dem Inhalt | angenommen |
+| [0030](0030-seitenleiste-desktop.md) | Seitenleiste am Desktop: Abschnitte im Menü, Ticketstatus darunter, Werbezone unten | angenommen |

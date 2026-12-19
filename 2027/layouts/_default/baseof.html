@@ -17,9 +17,19 @@
 	<div class="app">
 		{{ partial "leiste.html" . }}
 		<div class="inhalt-rahmen">
+			{{- /* Nur auf dem Handy: Ticketstatus auf der Startseite oben, „Auf dieser Seite“ aufklappbar (ADR 0029) */}}
+			{{- if .IsHome }}<div class="nur-handy status--handy">{{ partial "status.html" . }}</div>{{ end }}
+			{{- partial "toc.html" (dict "seite" . "art" "handy") }}
 			<main id="inhalt" tabindex="-1">
 				{{ block "main" . }}{{ end }}
 			</main>
+			{{- /* Nur auf dem Handy: was am Desktop in der Seitenleiste steht, folgt hier nach dem Inhalt */}}
+			<aside class="nur-handy nach-inhalt" aria-label="Hinweise und Sponsoren">
+				{{- partial "hinweise.html" . }}
+				{{- if not .IsHome }}{{ partial "status.html" . }}{{ end }}
+				{{- if not (or .IsHome (eq .RelPermalink (site.GetPage "sponsor").RelPermalink)) }}{{ partial "platin.html" . }}{{ end }}{{/* Startseite und Sponsorenseite zeigen die Logos schon */}}
+				<p class="nach-oben"><a href="#kopf">Nach oben zum Menü</a></p>
+			</aside>
 			{{ partial "fuss.html" . }}
 		</div>
 	</div>

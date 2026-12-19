@@ -27,11 +27,12 @@ PROJEKT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # ---------------------------------------------------------------- Regeln, an einer Stelle
 DATEINAME = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*\.[a-z0-9]+$')          # klein, Ziffern, Bindestrich
 INHALT_NAME = re.compile(r'^([a-z0-9]+(-[a-z0-9]+)*|_index)\.md$')
-SPONSOR_STUFEN = {'Platin', 'Gold', 'Silber', 'Bronze', 'Medienpartner', 'Veranstalter'}
+SPONSOR_STUFEN = {'Platin', 'Gold', 'Silber', 'Bronze', 'Medienpartner', 'Veranstalter', 'Kooperation'}
 NAV_OHNE_MENUE = {'start', 'agb', 'datenschutz'}                         # Seiten, die nicht im Menü stehen
 ALT_OHNE_AUSSAGE = re.compile(r'^(firmenlogo|logo|bild|foto|image|grafik)$', re.I)
 LINKTEXT_OHNE_AUSSAGE = re.compile(r'^(hier|link|mehr|klicken sie hier|here|weiter)$', re.I)
-HANDY_BREITEN = (320, 375)
+HANDY_GROESSEN = ((320, 800), (375, 800), (915, 412))   # Breite × Höhe in px; die letzte ist ein Handy im Querformat
+HANDY_DETAIL = 375   # bei dieser Breite auch Kontrast, Tippziele und Schriftbild
 KONTRAST_MIN, KONTRAST_GROSS = 4.5, 3.0
 
 funde = []   # (stufe, ort, regel, text)
@@ -122,7 +123,7 @@ def felder_pruefen(eintrag, ort, regel, pflicht, erlaubt, name='Eintrag'):
 CSS_FREI = re.compile(r'(?<![-\w])(font-size|color|font-weight|font-style|font-family)\s*:\s*([^;}]+)')
 CSS_ERLAUBT = {
     'font-size': re.compile(r'^var\(--text-(xs|s|m|l|xl|xxl|xxxl)\)$|^inherit$'),
-    'color': re.compile(r'^var\(--(ink|stone|orange-text|surface)\)$|^inherit$'),
+    'color': re.compile(r'^var\(--(ink|stone|orange-text|surface|hinweis-text)\)$|^inherit$'),
     'font-weight': re.compile(r'^(400|700)$'),
     'font-style': re.compile(r'^normal$'),
     'font-family': re.compile(r'^var\(--font-sans\)$|^inherit$'),
@@ -218,6 +219,20 @@ def pruefe_freischaltung():
                  'Für den ganzen Bereich stattdessen schreiben: „cascade:“ und darunter eingerückt „  draft: true“')
 
 
+def pruefe_einbettungen():
+    """Fremde Widgets, Karten und Videos müssen in <div class="einbettung"> stehen, sonst verbreitern sie die Seite
+    (z. B. der pretalx-Fahrplan). Beim Prüfen werden fremde Dienste nicht geladen, deshalb hier im Quelltext."""
+    for pd in sorted(glob.glob(f'{PROJEKT}/content/**/*.md', recursive=True)):
+        text = open(pd, encoding='utf-8').read()
+        for m in re.finditer(r'<(pretalx-schedule|iframe|video)\b', text):
+            davor = text[:m.start()]
+            auf = davor.rfind('<div class="einbettung">')
+            if auf < 0 or '</div>' in davor[auf:]:
+                n = davor.count('\n') + 1
+                fund('Warnung', f'{os.path.relpath(pd, PROJEKT)}:{n}', 'einbettung',
+                     f'<{m.group(1)}> steht nicht in <div class="einbettung"> … </div>; auf dem Handy kann es dann die ganze Seite seitlich verbreitern')
+
+
 def pruefe_fragen():
     """Shortcode {{< frage "Titel" >}} … {{< /frage >}}: vollständig, mit Titel, jede Adresse nur einmal pro Seite."""
     for p in sorted(glob.glob(f'{PROJEKT}/content/**/*.md', recursive=True)):
@@ -284,7 +299,7 @@ URL = re.compile(r'^https?://\S+$')
 
 
 def pruefe_sponsorseiten():
-    """Sponsoren, Medienpartner, Veranstalter: je eine Datei content/sponsor/<name>.md mit allen Angaben."""
+    """Sponsoren, Medienpartner, Veranstalter, Kooperationspartner: je eine Datei content/sponsor/<name>.md mit allen Angaben."""
     gewichte = defaultdict(list)
     fp = f'{PROJEKT}/data/fahrplan.json'
     fahrplan = json.load(open(fp, encoding='utf-8')).get('vortraege', {}) if os.path.exists(fp) else None
@@ -322,6 +337,10 @@ def pruefe_sponsorseiten():
             fund('Fehler', zeile(pd, 'adresse:'), 'sponsor', 'adresse: eine Liste von Zeilen, z. B. - "Musterstraße 1"')
         if k.get('stand') is not None and not isinstance(k['stand'], (str, int)):
             fund('Fehler', zeile(pd, 'stand:'), 'sponsor', 'stand: die Standnummer, z. B. stand: "12"')
+        if k.get('stufe') == 'Bronze' and k.get('stand'):
+            fund('Warnung', zeile(pd, 'stand:'), 'sponsor',
+                 'Bronze-Sponsor mit Standnummer: laut Sponsoringbroschüre ist im Bronzepaket kein Ausstellerstand buchbar. '
+                 'Stufe oder Standnummer prüfen (stand: "" lässt den Stand weg).')
         codes = set()
         for e in k.get('vortraege') or []:
             if not isinstance(e, dict) or set(e) != {'code', 'aktiv'}:
@@ -799,7 +818,7 @@ def pruefe_html(ziel, port, pfad):
 MESSUNG = r"""
 <!doctype html><meta charset="utf-8"><pre id="ergebnis">läuft</pre>
 <script>
-const SEITEN = __SEITEN__, BREITEN = __BREITEN__, MIN = __MIN__, GROSS = __GROSS__;
+const SEITEN = __SEITEN__, GROESSEN = __GROESSEN__, DETAIL = __DETAIL__, MIN = __MIN__, GROSS = __GROSS__;
 function lum(c){const v=c.match(/[\d.]+/g).slice(0,3).map(x=>{x/=255;return x<=0.03928?x/12.92:Math.pow((x+0.055)/1.055,2.4)});return 0.2126*v[0]+0.7152*v[1]+0.0722*v[2];}
 function farbe(c){const a=c.match(/[\d.]+/g).map(Number);return [a[0],a[1],a[2],a.length>3?a[3]:1];}
 function hintergrund(el){ // halbtransparente Flächen auf den Untergrund rechnen
@@ -810,11 +829,13 @@ function hintergrund(el){ // halbtransparente Flächen auf den Untergrund rechne
   let [r,g,b]=[255,255,255];
   for(const [r2,g2,b2,a] of schichten.reverse()){r=r2*a+r*(1-a);g=g2*a+g*(1-a);b=b2*a+b*(1-a);}
   return `rgb(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)})`;}
-async function messen(seite, breite){
-  const f=document.createElement('iframe'); f.style.cssText=`width:${breite}px;height:800px;border:0`;
+async function messen(seite, breite, hoehe){
+  const f=document.createElement('iframe'); f.style.cssText=`width:${breite}px;height:${hoehe}px;border:0`;
   f.src=seite; document.body.appendChild(f); await new Promise(r=>{f.onload=r; setTimeout(r,8000)});
   await new Promise(r=>setTimeout(r,200));
-  const d=f.contentDocument, erg={zuBreit:null, kontrast:[], klein:[], stile:[]};
+  const d=f.contentDocument, erg={zuBreit:null, kontrast:[], klein:[], stile:[], hoehe:hoehe};
+  // Wo beginnt der Inhalt? Steht davor zu viel (Kopf, Menü), sieht man nach dem Seitenwechsel nur das Menü
+  const m=d.querySelector('main'); erg.inhaltOben=m?Math.round(m.getBoundingClientRect().top):null;
   if(d.documentElement.scrollWidth>breite+1){
     const grund=[];
     for(const e of d.querySelectorAll('img, table, iframe, video, pre, svg, pretalx-schedule'))
@@ -825,7 +846,7 @@ async function messen(seite, breite){
     if(lang.length>22) grund.push('langes Wort „'+lang.slice(0,60)+'“');
     erg.zuBreit={breite:d.documentElement.scrollWidth, elemente:grund.slice(0,3)};
   }
-  if(breite===BREITEN[BREITEN.length-1]){
+  if(breite===DETAIL){
     const gesehen=new Set();
     for(const e of d.querySelectorAll('body *')){
       if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;
@@ -840,7 +861,7 @@ async function messen(seite, breite){
     // Schriftbild: Größe, Schnitt, Farbe jedes sichtbaren Textes (ohne fremde Widgets)
     const rs=getComputedStyle(d.documentElement), skala={}, farben={};
     for(const n of ['xs','s','m','l','xl','xxl','xxxl']){const v=rs.getPropertyValue('--text-'+n).trim(); if(v) skala[parseFloat(v)]=n;}
-    for(const n of ['ink','stone','orange-text','surface']){const v=rs.getPropertyValue('--'+n).trim(); if(v){const t=d.createElement('i');t.style.color=v;d.body.appendChild(t);farben[getComputedStyle(t).color]=n;t.remove();}}
+    for(const n of ['ink','stone','orange-text','surface','hinweis-text']){const v=rs.getPropertyValue('--'+n).trim(); if(v){const t=d.createElement('i');t.style.color=v;d.body.appendChild(t);farben[getComputedStyle(t).color]=n;t.remove();}}
     erg.skala=Object.keys(skala); erg.farben=Object.values(farben);
     for(const e of d.querySelectorAll('body *')){
       if(e.closest('pretalx-schedule, pretix-widget, iframe, noscript, script, style, .foto-nachweis'))continue;
@@ -859,7 +880,7 @@ async function messen(seite, breite){
   }
   f.remove(); return erg;
 }
-(async()=>{const alle={};for(const s of SEITEN){for(const b of BREITEN){alle[s+'@'+b]=await messen(s,b);}}
+(async()=>{const alle={};for(const s of SEITEN){for(const [b,h] of GROESSEN){alle[s+'@'+b]=await messen(s,b,h);}}
 document.getElementById('ergebnis').textContent=JSON.stringify(alle);})();
 </script>
 """
@@ -878,7 +899,7 @@ def pruefe_browser(ziel, port, seiten):
         fund('Hinweis', 'chromium', 'handy', 'Chromium/Chrome nicht gefunden, Handy- und Kontrastprüfung übersprungen')
         return
     seiten = [s for s in seiten if not s.endswith(('404.html',))]
-    harness = MESSUNG.replace('__SEITEN__', json.dumps(seiten)).replace('__BREITEN__', json.dumps(HANDY_BREITEN)) \
+    harness = MESSUNG.replace('__SEITEN__', json.dumps(seiten)).replace('__GROESSEN__', json.dumps(HANDY_GROESSEN)).replace('__DETAIL__', str(HANDY_DETAIL)) \
         .replace('__MIN__', str(KONTRAST_MIN)).replace('__GROSS__', str(KONTRAST_GROSS))
     open(os.path.join(ziel, '_messung.html'), 'w', encoding='utf-8').write(harness)
     profil = tempfile.mkdtemp(prefix='pruefen-chromium-')
@@ -905,6 +926,10 @@ def pruefe_browser(ziel, port, seiten):
         fund('Fehler', seite, 'handy', f"auf {' und '.join(x for x, _ in liste)} px breitem Bildschirm seitlich verschiebbar ({z['breite']} px); Ursache: {'; '.join(z['elemente'])}")
     for schluessel, e in json.loads(html.unescape(m.group(1))).items():
         seite, breite = schluessel.rsplit('@', 1)
+        oben, hoehe = e.get('inhaltOben'), e.get('hoehe')
+        if oben is not None and hoehe and oben > hoehe / 2:
+            fund('Warnung', seite, 'handy', f'auf {breite}×{hoehe} px beginnt der Inhalt erst bei {oben} px (unter der Bildschirmmitte); '
+                 'vor <main> steht zu viel, z. B. Menü, Hinweise oder Status (layouts/partials/leiste.html, baseof.html)')
         for k in e['kontrast']:
             fund('Fehler', seite, 'kontrast', f'Kontrast {k}; nötig {KONTRAST_MIN}:1, große Schrift {KONTRAST_GROSS}:1')
         for k in e['klein'][:3]:
@@ -931,7 +956,7 @@ def schriftbild(messungen):
                 abweichung[(st['wo'], f"Schriftfarbe {st['farbe']}")].add(seite)
     for (wo, was), seiten in sorted(abweichung.items()):
         fund('Fehler', sorted(seiten)[0] + (f' (+{len(seiten) - 1} Seiten)' if len(seiten) > 1 else ''), 'gestaltung',
-             f'{wo}: {was} gehört nicht zur Skala in assets/css/site.css (--text-*, Farben --ink, --stone, --orange-text)')
+             f'{wo}: {was} gehört nicht zur Skala in assets/css/site.css (--text-*, Farben --ink, --stone, --orange-text, in Hinweis-Boxen --hinweis-text)')
     if STILE_ZEIGEN:
         print('Schriftbild aller Seiten (Größe, Schnitt, Farbe: Anzahl, Beispiele)')
         for (px, w, st, farbe), (n, bsp) in sorted(kombis.items(), key=lambda x: (-x[0][0], x[0][1:])):
@@ -984,6 +1009,7 @@ def main():
     pruefe_entwuerfe()
     pruefe_freischaltung()
     pruefe_fragen()
+    pruefe_einbettungen()
     pruefe_personendaten()
     pruefe_gestaltung()
 

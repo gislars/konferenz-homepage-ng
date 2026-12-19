@@ -14,7 +14,7 @@ Vorgehensweise:
 - 2\. Sie erhalten eine E-Mail mit Ihrem persönlichen Zugang zur Öffentlichen Abstimmung in Form eines Links.
 - 3\. Einreichungen anschauen und bewerten - dies kann in Etappen erfolgen.
 
-Das Community-Voting ist bis zum {{% frist "voting_ende" %}} möglich.
+Das Community-Voting ist bis {{% frist "voting_ende" %}} möglich.
 
 ## Call for Participation FOSSGIS 2027 zum Nachlesen {#CfP}
 
@@ -28,7 +28,7 @@ Beim Community Sprint haben Interessierte Gelegenheit an ihren eigenen Projekten
 
 Aufgrund des positiven Feedbacks für die 180-minütigen Workshops im letzten Jahr, soll dieses Format beibehalten werden. Dementsprechend ist der Dienstag vor der Konferenz für die langen Worskhops vorgesehen.
 
-**Der [Call for Participation]({{% wert "links.pretalx" %}}cfp) für die FOSSGIS 2027 ist bis zum {{% frist "cfp_ende" %}} geöffnet (keine Verlängerung).**
+**Der [Call for Participation]({{% wert "links.pretalx" %}}cfp) für die FOSSGIS 2027 ist bis {{% frist "cfp_ende" %}} geöffnet (keine Verlängerung).**
 
 ## Themenbereiche
 
@@ -152,14 +152,14 @@ Um möglichst vielen Personen die Teilnahme zu ermöglichen, hat der FOSSGIS e.V
 
 - vom {{% frist "cfp_start" %}} bis {{% frist "cfp_ende" %}}: Call for Participation für alle Einreichungstypen, Einreichung Abstract (Achtung: keine Verlängerung)
 - vom {{% frist "voting_start" %}} bis {{% frist "voting_ende" %}}: Community-Voting
-- bis {{% frist "zusagen" %}}: Benachrichtigung der Vortragenden (Zusagen/Absagen)
-- bis {{% frist "fullpaper" %}}: Einreichung Full-Paper (6–8 Seiten) für zugelassene Academic-Track-Beiträge
-- bis {{% frist "review" %}}: Rückmeldungen zu Academic-Track-Einreichungen durch die Reviewer
-- ab {{% frist "programm" %}}: Programmveröffentlichung
+- bis {{% frist "cfp_benachrichtigung" %}}: Benachrichtigung der Vortragenden (Zusagen/Absagen)
+- bis {{% frist "academic_fullpaper" %}}: Einreichung Full-Paper (6–8 Seiten) für zugelassene Academic-Track-Beiträge
+- bis {{% frist "academic_rueckmeldung" %}}: Rückmeldungen zu Academic-Track-Einreichungen durch die Reviewer
+- ab {{% frist "programm_veroeffentlichung" %}}: Programmveröffentlichung
 - ab {{% frist "shop_start" %}}: Ticketverkauf
-- bis {{% frist "tagungsband" %}}: Einreichungsfrist für Beitrag im Tagungsband (inkl. verbesserte Academic-Track-Einreichungen), [Vorlage für den Beitrag im Tagungsband](https://www.fossgis.de/wiki/Tagungsband#Dokumentvorlage_f%C3%BCr_Autoren).
+- bis {{% frist "tagungsband_einreichen" %}}: Einreichungsfrist für Beitrag im Tagungsband (inkl. verbesserte Academic-Track-Einreichungen), [Vorlage für den Beitrag im Tagungsband](https://www.fossgis.de/wiki/Tagungsband#Dokumentvorlage_f%C3%BCr_Autoren).
 - {{% wert "datum" %}}: FOSSGIS-Konferenz 2027 (inkl. OSM-Samstag und Community Sprint)
 
 Das FOSSGIS 2027 Programmkomitee freut sich auf Ihre Einreichung und steht für Fragen [per E-Mail](mailto:programm@fossgis.de?subject=Frage_an_das_Programmkomitee) zur Verfügung.
 
-Hier geht es [zur Einreichung zum Call for Participation FOSSGIS 2027]({{% wert "links.pretalx" %}}cfp). Dieser ist bis zum {{% frist "cfp_ende" %}} möglich (Achtung: keine Verlängerung).
+Hier geht es [zur Einreichung zum Call for Participation FOSSGIS 2027]({{% wert "links.pretalx" %}}cfp). Dieser ist bis {{% frist "cfp_ende" %}} möglich (Achtung: keine Verlängerung).

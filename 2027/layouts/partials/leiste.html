@@ -1,66 +1,56 @@
+{{- /* Kopf mit Marke und Hauptmenü, dazu (nur Desktop) Ticketstatus und unten Hinweise und Platinsponsoren.
+	Desktop: alles zusammen als Seitenleiste links; die Abschnitte der Seite („Auf dieser Seite“) hängen unter dem
+	aktuellen Menüpunkt (ADR 0030). Handy (schmal oder niedrig): nur eine schmale Kopfzeile mit Knopf „Menü“;
+	Hinweise, Status und Platin stehen dann nach dem Inhalt (baseof.html). ADR 0029. */ -}}
 {{- $k := partialCached "konferenz.html" "k" -}}
 {{- $seite := . -}}
-<aside class="leiste">
-	<a class="marke" href="{{ site.Home.RelPermalink }}">
-		<img src="{{ partial "logo-src.html" $k.logo }}" alt="">
-		<span class="name">FOSSGIS-Konferenz</span>
-		<span class="ort">{{ $k.ort.name }}</span>
-		<span class="datum">{{ $k.datum }}</span>
-	</a>
-	<nav class="menue" aria-label="Hauptmenü">
-		<ul>
-			{{- range $k.menue }}
-			{{- $eintrag := . }}
-			{{- /* Noch nicht veröffentlichte Bereiche (draft) haben keine Adresse und erscheinen nicht im Menü */ -}}
-			{{- with site.GetPage $eintrag.seite }}{{ if .RelPermalink }}
-			<li><a href="{{ .RelPermalink }}"{{ if eq .Params.nav $seite.Params.nav }} aria-current="page"{{ end }}>{{ $eintrag.text }}</a></li>
-			{{- end }}{{ end }}
-			{{- end }}
-		</ul>
-	</nav>
-	{{- partial "hinweise.html" $seite }}
-	{{- with $seite.Params.abschnitte }}
-	<nav class="toc" aria-label="Auf dieser Seite">
-		<p>Auf dieser Seite</p>
-		<ol>
-			{{- range . }}
-			<li><a href="#{{ .id }}">{{ .text }}</a></li>
-			{{- end }}
-		</ol>
-	</nav>
-	{{- else }}
-	{{- $nurH3 := and (ne $seite.Layout "faq") (gt (len (findRE `<h3\b` $seite.Content)) 0) (le (len (findRE `<h2\b` $seite.Content)) 1) -}}
-	{{- with $seite.Fragments.Headings }}
-	<nav class="toc" aria-label="Auf dieser Seite">
-		<p>Auf dieser Seite</p>
-		<ol>
-			{{- partial "toc-eintraege.html" (dict "headings" . "nurH3" $nurH3) -}}
-		</ol>
-	</nav>
-	{{- end }}
-	{{- end }}
-	<div class="status">
-		<div class="nur-phase" data-phase="vor">
-			<p class="status__kopf">Ticketverkauf ab {{ $k.shop_start_text }}</p>
-			<a class="knopf" href="{{ (site.GetPage "anmeldung").RelPermalink }}">Preise und Bedingungen</a>
-		</div>
-		<div class="nur-phase" data-phase="shop">
-			<p class="status__kopf">Ticketshop offen</p>
-			<a class="knopf" href="{{ (site.GetPage "anmeldung").RelPermalink }}#Anmeldeformular">Jetzt anmelden</a>
-		</div>
-		<div class="nur-phase" data-phase="woche">
-			<p class="status__kopf">Die Konferenz läuft</p>
-			<a class="knopf" href="{{ $k.links.fahrplan }}">Zum Fahrplan</a>
-		</div>
-		<div class="nur-phase" data-phase="nach">
-			<p class="status__kopf">Die Konferenz hat stattgefunden</p>
-			<a class="knopf" href="{{ $k.links.videos }}">Vorträge ansehen</a>
-		</div>
-	</div>
-	<div class="platin">
-		<p>Platinsponsoren</p>
-		{{- range where (partialCached "sponsorenliste.html" "s") "stufe" "Platin" }}
-		<a href="{{ partial "ziel.html" .url }}"><img src="{{ partial "logo-src.html" .logo }}" alt="{{ .name }}"></a>
-		{{- end }}
-	</div>
-</aside>
+{{- $imMenue := false -}}
+{{- range $k.menue }}{{ with site.GetPage .seite }}{{ if and .RelPermalink (eq .Params.nav $seite.Params.nav) }}{{ $imMenue = true }}{{ end }}{{ end }}{{ end -}}
+<div class="leiste">
+	<header class="kopf" id="kopf">
+		<a class="marke" href="{{ site.Home.RelPermalink }}">
+			<img src="{{ partial "logo-src.html" $k.logo }}" alt="" width="120" height="120">
+			<span class="marke__text">
+				<span class="name">FOSSGIS-Konferenz</span>
+				<span class="ort">{{ $k.ort.name }}</span>
+				<span class="datum">{{ $k.datum }}</span>
+			</span>
+		</a>
+		<nav class="menue" aria-label="Hauptmenü">
+			{{- /* Der Knopf erscheint nur mit JavaScript und nur auf schmalen Bildschirmen; ohne JavaScript bleibt das Menü offen */}}
+			<button class="menue__knopf" type="button" aria-expanded="false" aria-controls="hauptmenue" hidden>Menü</button>
+			<ul id="hauptmenue">
+				{{- range $k.menue }}
+				{{- $eintrag := . }}
+				{{- /* Noch nicht veröffentlichte Bereiche (draft) haben keine Adresse und erscheinen nicht im Menü */ -}}
+				{{- with site.GetPage $eintrag.seite }}{{ if .RelPermalink }}
+				{{- $aktuell := "" }}{{ if eq .Params.nav $seite.Params.nav }}{{ $aktuell = cond (eq .RelPermalink $seite.RelPermalink) "page" "true" }}{{ end }}
+				<li><a href="{{ .RelPermalink }}"{{ with $aktuell }} aria-current="{{ . }}"{{ end }}>{{ $eintrag.text }}</a>
+					{{- if $aktuell }}{{ partial "toc.html" (dict "seite" $seite "art" "menue") }}{{ end -}}
+				</li>
+				{{- end }}{{ end }}
+				{{- end }}
+			</ul>
+		</nav>
+		<script>
+		(function () {
+			var nav = document.querySelector(".menue"), knopf = nav && nav.querySelector(".menue__knopf");
+			if (!knopf) return;
+			function setze(offen) { knopf.setAttribute("aria-expanded", String(offen)); nav.classList.toggle("menue--offen", offen); }
+			knopf.addEventListener("click", function () { setze(knopf.getAttribute("aria-expanded") !== "true"); });
+			document.addEventListener("keydown", function (e) {
+				if (e.key === "Escape" && knopf.getAttribute("aria-expanded") === "true") { setze(false); knopf.focus(); }
+			});
+		})();
+		</script>
+	</header>
+	{{- /* Seiten ohne eigenen Menüpunkt (z. B. AGB): Abschnitte als eigener Block unter dem Menü */}}
+	{{- if not $imMenue }}{{ partial "toc.html" (dict "seite" $seite "art" "leiste") }}{{ end }}
+	{{- /* Ticketstatus direkt unter dem Menü (direktes Kind der Leiste, damit er unten mitlaufen kann) */}}
+	<div class="leiste__status">{{ partial "status.html" $seite }}</div>
+	{{- /* Werbezone: Hinweise aus data/hinweise.yaml und Platinsponsoren, unten abgesetzt */}}
+	<aside class="leiste__extra werbezone" aria-label="Hinweise und Sponsoren">
+		{{- partial "hinweise.html" $seite }}
+		{{- partial "platin.html" $seite }}
+	</aside>
+</div>

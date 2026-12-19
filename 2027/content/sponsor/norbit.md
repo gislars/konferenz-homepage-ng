@@ -17,7 +17,7 @@ adresse:  # eine Zeile je Adresszeile; keine? dann "" stehen lassen
 social:  # Social-Media-Kanäle (z. B. Mastodon, LinkedIn); keine? dann "" stehen lassen
 - name: ""
   url: ""
-stand: "9"  # Standnummer in der Firmenausstellung, z. B. "12"
+stand: ""  # Standnummer in der Firmenausstellung, z. B. "12"
 jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
 - titel: "Lorem ipsum dolor (m/w/d)"
   url: "https://www.example.com/jobs/lorem-ipsum-9-1/"

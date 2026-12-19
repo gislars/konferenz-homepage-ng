@@ -1,7 +1,7 @@
 ---
 title: "{{ replace .File.ContentBaseName "-" " " | title }}"  # vollständiger Name, z. B. "Beispiel GmbH"
 name: ""  # kurzer Name unter dem Logo; leer = title
-stufe: ""  # Platin, Gold, Silber, Bronze, Medienpartner oder Veranstalter
+stufe: ""  # Platin, Gold, Silber, Bronze, Medienpartner, Veranstalter oder Kooperation
 logo: ""  # Pfad unter static/, z. B. "img/s/105-beispiel.png" (Logo aufnehmen: python3 werkzeug/bild.py Datei --nach static/img/s)
 weight: 0  # Reihenfolge, kleinere Zahl weiter vorn; in Zehnerschritten
 nav: sponsoren

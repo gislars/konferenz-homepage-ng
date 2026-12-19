@@ -1,0 +1,18 @@
+{{- /* Offene Stellen: alle Einträge in content/sponsor/*.md mit jobs: (titel, url), nach Namen sortiert, nicht nach Stufe.
+	Wer keine Stellen eingetragen hat, erscheint hier nicht. Aufruf auf der Sponsorenseite: {{< stellen >}} */ -}}
+{{- $liste := slice -}}
+{{- range $e := partialCached "sponsorenliste.html" "s" -}}
+	{{- $jobs := where ($e.seite.Params.jobs | default slice) "url" "ne" "" -}}
+	{{- if $jobs }}{{ $liste = $liste | append (dict "name" $e.name "url" $e.url "profil" $e.profil "jobs" $jobs) }}{{ end -}}
+{{- end -}}
+{{- with $liste }}
+<ul class="stellen">
+	{{- range sort . "name" }}
+	<li>{{ if .profil }}<a href="{{ partial "ziel.html" .url }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}
+		<ul>{{ range .jobs }}<li><a href="{{ .url }}">{{ .titel }}</a></li>{{ end }}</ul>
+	</li>
+	{{- end }}
+</ul>
+{{- else }}
+<p>Zurzeit sind keine Stellenangebote eingetragen.</p>
+{{- end }}

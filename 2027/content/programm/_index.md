@@ -12,10 +12,12 @@ nav: programm
 - **Anmeldung Teilnahme** ab {{% frist "shop_start" %}}
 - **[Call for Participation](/callforpapers/#CfP)** FOSSGIS 2027 zum Nachlesen
 
-## Konferenz-Programm auf einem Blick {#programmquer}
+## Programm im Überblick {#ueberblick}
+
+![Programm im Überblick: Montag Aufbau. Dienstag bis Freitag Workshops im Mathematikon. Mittwoch bis Freitag im audiMAX Konferenzvorträge, Demosessions, Lightning Talks, Anwendertreffen, Expert:innenfragestunde und Community-Sessions. Abends Meet GeoChicas und Inoffizieller Start (Dienstag), Abendveranstaltung (Mittwoch), Mitgliederversammlung (Donnerstag), Exkursionen und OSM-Event (Freitag). Samstag OpenStreetMap-Samstag und Community Sprint im Mathematikon, danach Abbau.](/programm/img/zeitplan-fossgis-konferenz-2027-wh-ohnelogo.png)
+
+## Fahrplan im Detail {#programmquer}
 
 <div class="einbettung">
 <pretalx-schedule alt="Widget" event-url="{{% wert "links.pretalx" %}}" format="grid" locale="de-formal" style="--pretalx-clr-primary: #EE7F00"></pretalx-schedule>
 </div>
-
-![Programm im Überblick: Montag Aufbau. Dienstag bis Freitag Workshops im Mathematikon. Mittwoch bis Freitag im audiMAX Konferenzvorträge, Demosessions, Lightning Talks, Anwendertreffen, Expert:innenfragestunde und Community-Sessions. Abends Meet GeoChicas und Inoffizieller Start (Dienstag), Abendveranstaltung (Mittwoch), Mitgliederversammlung (Donnerstag), Exkursionen und OSM-Event (Freitag). Samstag OpenStreetMap-Samstag und Community Sprint im Mathematikon, danach Abbau.](/programm/img/zeitplan-fossgis-konferenz-2027-wh-ohnelogo.png)

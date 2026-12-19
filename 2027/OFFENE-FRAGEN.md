@@ -26,6 +26,7 @@ Keine persönlichen Daten eintragen (siehe Regel in `LIESMICH.md`).
 
 ## Fragen zu vorhandenen Texten
 
+- [ ] **Veranstalter und Kooperationspartner:** Der Satz `veranstalter` in `data/konferenz.yaml` nennt FOSSGIS e.V. und OpenStreetMap-Community, aber nicht OSGeo, obwohl das Logo in der Reihe „Veranstalter“ steht. Ergänzen? Außerdem nennt er das Geographische Institut, das kein eigenes Logo hat (2026 stand das Logo der Abteilung dort). Gibt es eines?
 - [ ] **Matrix-Raum:** In der FAQ („Kontakt zum Konferenzorgateam“) lautet der Linktext `#FOSSGIS2027:matrix.org`, der Link zeigt aber auf `#fossgis_helfen:matrix.org`. Welcher Raum gilt?
 - [ ] **Teilnahmebescheinigung:** Die FAQ sagt „auf Anfrage“. Wo bzw. wie wird sie angefragt (z. B. per E-Mail an die Orga)?
 - [ ] **Öffnungszeit 9–18 Uhr:** Gilt sie nur für die Garderobe oder für den ganzen Welcome Desk?
@@ -48,8 +49,17 @@ Keine persönlichen Daten eintragen (siehe Regel in `LIESMICH.md`).
 
 ## Gestaltung und Sponsoren (aus dem Layout-Review)
 
-- [ ] **Sichtbarkeit der Sponsorenstufen:** Platin und Bronze haben heute gleich große Logos, die Stufe steht nur als kleine Beschriftung. Welche Stufe bekommt welche Logogröße und Platzierung? Sollen Platin-Logos auf dem Handy auch auf Unterseiten erscheinen (heute ausgeblendet)? Das ist eine Frage der Sponsoring-Gegenleistung.
+- [ ] **Stornofrist für Tickets:** Die Website nennt „kostenfrei stornierbar bis 14 Tage vor der Konferenz“ (`storno_tage`, Datum berechnet: 23. Februar 2027). Die FAQ sagt zusätzlich: „Ab dem Zeitpunkt des Versandes der Informationen für Teilnehmende ist keine kostenfreie Stornierung mehr möglich.“ Dieser Versand ist am 4. März 2027 (`infos_teilnehmende`), also später. Was gilt verbindlich: 14 Tage vor Konferenzbeginn oder der Versand der Teilnehmerinfos? Die AGB nennen für Teilnehmende keine Frist.
+- [ ] **Jobbörse 2027:** Noch nicht klar, ob es wieder eine Jobbörse gibt (Pinnwand im Foyer, digitale Jobbörse). Der Abschnitt auf der Startseite (`content/jobboerse.md`) ist ausgeblendet; freischalten, sobald sie feststeht. Unabhängig davon zeigt die Sponsorenseite die Stellenangebote der Sponsoren (`jobs:`).
+- [ ] **Sponsorenseite für Firmen (ADR 0028):** Die Standanmeldung bis 16.02.2027 (`stand_anmeldung`) ist aus der Broschüre 2027 übernommen. Stimmt die Frist, und ist die Seite so gewollt? Die Tabelle „Sponsoren und Aussteller“ listet alle Sponsoren, mit Standnummer, falls vorhanden; das könnte künftig in der Broschüre als Leistung genannt werden. Kann man einen Stand auch ohne Sponsoringpaket buchen? Die Broschüre nennt den Stand nur als Option im Platin-, Gold- und Silberpaket (Bronze: kein Stand), die AGB sprechen aber auch von „Ausstellerpaketen“.
+- [ ] **Sichtbarkeit der Sponsorenstufen:** Die Startseite staffelt die Logos jetzt vorläufig nach der Sponsoringbroschüre und den Maßen der bisherigen Website (Platin am größten, Bronze am kleinsten; ADR 0027). Die Sponsorenseite zeigt dieselbe Staffelung. Passt das? Sollen Platin-Logos auf dem Handy auch auf Unterseiten erscheinen (heute ausgeblendet)? Das ist eine Frage der Sponsoring-Gegenleistung.
+- [ ] **Platinsponsoren in der Seitenleiste (vereinsintern klären):** Heute stehen die Platinsponsoren am Desktop auf jeder Seite unten in der Seitenleiste (Werbezone, ADR 0030); auf langen Seiten sieht man sie erst beim Scrollen der Leiste. Soll das dauerhaft eine exklusive Leistung des Platinpakets sein (dann auch in der Broschüre nennen)?
 - [ ] **Kacheln ohne Profilseite:** Veranstalter und Medienpartner führen direkt auf fremde Websites, die übrigen auf eine Profilseite, bei gleicher Optik. Externe Ziele kennzeichnen oder für alle eine kurze Profilseite?
+
+## Handy und Barrierefreiheit (aus dem Mobil-Review)
+
+- [ ] **Test auf echten Geräten:** Die Handy-Ansicht (ADR 0029) ist nur im Browser nachgestellt. Bitte auf einem Android-Handy und einem iPhone ansehen: Knopf „Menü“, „Auf dieser Seite“, Querformat, Programmseite. Mit Screenreader (TalkBack, VoiceOver) ist noch nichts geprüft.
+- [ ] **Gilt das Barrierefreiheitsstärkungsgesetz (BFSG) für den Ticketverkauf des Vereins?** Das Gesetz verweist auf WCAG 2.1 AA und nimmt Kleinstunternehmen aus. Die Website zielt ohnehin auf WCAG 2.2 AA; zu klären ist, ob daraus Pflichten folgen (z. B. Erklärung zur Barrierefreiheit). Keine Rechtsberatung, vereinsintern klären.
 
 ## Vor dem Veröffentlichen
 

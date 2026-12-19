@@ -1,11 +1,17 @@
 {{ define "main" }}
 {{- $k := partialCached "konferenz.html" "k" -}}
 <figure class="foto">
-	<img src="{{ partial "logo-src.html" $k.foto.datei }}" alt="{{ $k.foto.alt }}">
+	<img src="{{ partial "logo-src.html" $k.foto.datei }}" alt="{{ $k.foto.alt }}"{{ partial "bildmasse.html" $k.foto.datei | safeHTMLAttr }}>
 	<figcaption class="foto-nachweis">{{ $k.foto.nachweis }}</figcaption>
 </figure>
 <h1>{{ .Title }}</h1>
 <div class="einleitung">{{ .Content }}</div>
+{{- /* Veranstalter und Kooperationspartner direkt nach der Einleitung: sie richten die Konferenz aus (ADR 0026) */}}
+<section class="abschnitt">
+	<h2>Wer die Konferenz ausrichtet</h2>
+	<p>{{ $k.veranstalter | markdownify }}</p>
+	{{ partial "logoband.html" (dict "stufen" (slice "Veranstalter" "Kooperation") "eintraege" (partialCached "sponsorenliste.html" "s")) }}
+</section>
 <section class="abschnitt">
 	<h2>
 		<span class="nur-phase" data-phase="vor shop woche">Die Konferenzwoche</span>
@@ -13,7 +19,7 @@
 	</h2>
 	<ul class="woche">
 		{{- range $k.woche }}
-		<li{{ if .haupt }} class="haupt"{{ end }}><b class="zeit">{{ .tag }} {{ .datum }}</b><b>{{ .was | markdownify }}</b><span>{{ .detail | markdownify }}</span></li>
+		<li{{ if .haupt }} class="haupt"{{ end }}><b class="zeit">{{ .tag }} {{ .datum }}</b><b>{{ .was | markdownify }}</b><span>{{/* an den Kommas aufgeteilt; jede Angabe bricht nicht in sich um */}}{{ $teile := split .detail ", " }}{{ range $i, $t := $teile }}{{ if $i }} {{ end }}<span class="woche__teil">{{ $t | markdownify }}{{ if lt (add $i 1) (len $teile) }},{{ end }}</span>{{ end }}</span></li>
 		{{- end }}
 	</ul>
 </section>
@@ -73,15 +79,10 @@
 	</div>
 </section>
 <section class="abschnitt">
-	<h2>Veranstalter</h2>
-	<p>{{ $k.veranstalter | markdownify }}</p>
-	{{ partial "verzeichnis.html" (dict "stufen" (slice "Veranstalter") "eintraege" (partialCached "sponsorenliste.html" "s") "gross" false) }}
-</section>
-<section class="abschnitt">
 	<h2>Sponsoren</h2>
 	<p>{{ $k.dank | markdownify }}</p>
-	{{ partial "verzeichnis.html" (dict "stufen" (slice "Platin" "Gold" "Silber" "Bronze" "Medienpartner") "eintraege" (partialCached "sponsorenliste.html" "s") "gross" false) }}
-	<p><a href="{{ (site.GetPage "sponsor").RelPermalink }}">Sponsor werden</a></p>
+	{{ partial "sponsorlogos.html" (dict "stufen" (slice "Platin" "Gold" "Silber" "Bronze" "Medienpartner") "eintraege" (partialCached "sponsorenliste.html" "s")) }}
+	<p><a href="{{ (site.GetPage "sponsor").RelPermalink }}#sponsor-werden">Sponsor werden</a></p>
 </section>
 {{- with site.GetPage "jobboerse" }}{{/* content/jobboerse.md; erscheint nur ohne draft: true */}}
 <section class="abschnitt" id="jobboerse">

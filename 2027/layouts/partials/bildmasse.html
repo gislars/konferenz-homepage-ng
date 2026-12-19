@@ -1,0 +1,6 @@
+{{- /* Breite und Höhe eines Bildes unter static/ als HTML-Attribute, damit die Seite beim Laden nicht springt.
+	Aufruf: <img src="…" {{ partial "bildmasse.html" "img/s/logo.png" }}>. Fremde Adressen und SVG bleiben ohne Angabe. */ -}}
+{{- $pfad := strings.TrimPrefix "/" (string .) -}}
+{{- if and $pfad (not (hasPrefix $pfad "http")) (not (strings.HasSuffix (lower $pfad) ".svg")) (fileExists (printf "static/%s" $pfad)) -}}
+	{{- with images.Config (printf "static/%s" $pfad) }} width="{{ .Width }}" height="{{ .Height }}"{{ end -}}
+{{- end -}}

@@ -16,6 +16,7 @@
 		phase = (start.length === 7 || heute < start) ? "vor" : (heute < beginn ? "shop" : (heute <= ende ? "woche" : "nach"));  // nur Monat bekannt: noch kein Verkauf
 	}
 	document.documentElement.dataset.phase = phase;
+	document.documentElement.classList.add("js");  // Handy-Menü: erst mit JavaScript zuklappen (leiste.html)
 })();
 </script>
 {{- /* Suchmaschinen und Vorschau beim Teilen. Beschreibung: description: im Seitenkopf, bei Sponsoren automatisch, sonst beschreibung aus data/konferenz.yaml */ -}}
@@ -25,6 +26,10 @@
 	{{- $stufe := .Params.stufe | default "" -}}
 	{{- if eq $stufe "Veranstalter" -}}
 		{{- $beschreibung = printf "%s veranstaltet die FOSSGIS-Konferenz %v." .Title $k.jahr -}}
+	{{- else if eq $stufe "Kooperation" -}}
+		{{- $beschreibung = printf "%s richtet die FOSSGIS-Konferenz %v in Kooperation mit den Veranstaltern aus." .Title $k.jahr -}}
+	{{- else if eq $stufe "Medienpartner" -}}
+		{{- $beschreibung = printf "%s unterstützt die FOSSGIS-Konferenz %v als Medienpartner." .Title $k.jahr -}}
 	{{- else -}}
 		{{- $beschreibung = printf "%s unterstützt die FOSSGIS-Konferenz %v%s." .Title $k.jahr (cond (ne $stufe "") (printf " als %s-Sponsor" $stufe) "") -}}
 	{{- end -}}

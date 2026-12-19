@@ -1,16 +1,8 @@
 {{ define "main" }}
 {{- $k := partialCached "konferenz.html" "k" -}}
-<h1 class="seitenkopf">Sponsoren</h1>
+<h1 class="seitenkopf">{{ .Title }}</h1>
 <div class="inhalt">
 	<p>{{ $k.dank | markdownify }}</p>
-	{{ partial "verzeichnis.html" (dict "stufen" (slice "Platin" "Gold" "Silber" "Bronze" "Medienpartner") "eintraege" (partialCached "sponsorenliste.html" "s") "gross" true) }}
-	<section class="abschnitt">
-		<h2>Veranstalter</h2>
-		{{ partial "verzeichnis.html" (dict "stufen" (slice "Veranstalter") "eintraege" (partialCached "sponsorenliste.html" "s") "gross" false) }}
-	</section>
-	<section class="abschnitt">
-		<h2>Sponsor werden</h2>
-		<p>Sie möchten die FOSSGIS-Konferenz mit einem Sponsoring unterstützen? Informationen zu Sponsoring und Firmenausstellung stehen in der <a href="{{ $k.links.sponsoring_pdf }}">Sponsoringbroschüre</a>. Für eine Vereinbarung oder Fragen schreiben Sie an <a href="mailto:{{ $k.links.mail }}?subject=Konferenz_Sponsoring_vereinbaren">{{ $k.links.mail }}</a>.</p>
-	</section>
+	{{ .Content }}{{/* Text und Abschnitte: content/sponsor/_index.md */}}
 </div>
 {{ end }}

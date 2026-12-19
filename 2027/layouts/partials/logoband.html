@@ -1,0 +1,15 @@
+{{- /* Große Logos ohne Beschriftung, eine Reihe je Stufe (Startseite: Veranstalter, darunter Kooperationspartner; ADR 0026).
+	Der Name steht im Alternativtext, weil das Logo allein den Link bildet.
+	Aufruf: partial "logoband.html" (dict "stufen" (slice "Veranstalter" "Kooperation") "eintraege" …) */ -}}
+{{- $eintraege := .eintraege -}}
+<div class="logoband">
+	{{- range .stufen }}
+	{{- with where $eintraege "stufe" . }}
+	<div class="logoband__reihe{{ if le (len .) 2 }} logoband__reihe--wenige{{ end }}">{{/* bis zu zwei Logos: je die halbe Breite */}}
+		{{- range . }}
+		<a href="{{ partial "ziel.html" .url }}"><img src="{{ partial "logo-src.html" .logo }}" alt="{{ .name }}"{{ partial "bildmasse.html" .logo | safeHTMLAttr }} loading="lazy"></a>
+		{{- end }}
+	</div>
+	{{- end }}
+	{{- end }}
+</div>

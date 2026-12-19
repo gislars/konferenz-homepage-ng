@@ -17,7 +17,7 @@ Für die Konferenz von {{% wert "haupttage_text" %}} gibt es keine Tagestickets.
 Wer zur Konferenz beiträgt, kann kostenfrei vor Ort teilnehmen. Ein kostenfreies Onlineticket gibt es nur als Community-Ticket.
 
 - **Vortrag oder Workshop** (keine Lightning Talks, keine Poster): Sie bekommen automatisch einen Gutscheincode per E-Mail, einen pro Einreichung.
-- **Mindestens 10 Stunden Helfen:** ab {{% wert "helfen_start_text" %}} im Helfer:innensystem registrieren (siehe [Helfen](/helfen/)) und den Gutscheincode per [E-Mail an das Helfer:innenteam](mailto:helfen@fossgis.de?subject=Anfrage_Gutscheincode_Helferticket) anfordern.
+- **Mindestens 10 Stunden Helfen:** ab {{% frist "helfen_registrierung" %}} im Helfer:innensystem registrieren (siehe [Helfen](/helfen/)) und den Gutscheincode per [E-Mail an das Helfer:innenteam](mailto:helfen@fossgis.de?subject=Anfrage_Gutscheincode_Helferticket) anfordern.
 - **Anderer Beitrag zur Community**, zum Beispiel aktives Mapping bei OpenStreetMap ([mindestens 42 Mappingtage in den letzten 365 Tagen](https://blog.openstreetmap.org/2020/08/20/active-osm-contributor-membership-program/)) oder Entwicklung freier GIS-Software: im Ticketshop das Community-Ticket bestellen und Ihren Beitrag in der Begründung beschreiben. Das Orgateam prüft die Bestellung und gibt das Ticket erst danach frei. Sie erhalten eine Zusage oder Absage.
 
 Beim Einlösen eines Gutscheincodes zeigt der Ticketshop zunächst den normalen Preis an. Sie entscheiden selbst, wie viel Sie zahlen, von 0 bis {{% wert "preis_vor_ort" %}}.
@@ -35,7 +35,7 @@ Im Anschluss an die Konferenz folgen am {{% wert "ende_wochentag" %}}, {{% wert 
 ## Bestellen und bezahlen {#Anmeldeformular data-schritt="3"}
 
 - Zahlung per Überweisung oder PayPal
-- kostenfrei stornierbar bis 14 Tage vor der Konferenz
+- kostenfrei stornierbar bis {{% frist "storno_ende" %}} ({{% wert "storno_tage" %}} Tage vor der Konferenz)
 - Rechnung zum Download
 {.haken}
 
@@ -62,7 +62,7 @@ Der Ticketshop ist geschlossen. Rechnung und Bestellung finden Sie weiterhin üb
 
 ## Nach der Bestellung {#Danach}
 
-- Per E-Mail erhalten Sie einen Link zu Ihrer Bestellung. Dort finden Sie sofort die Rechnung und nach Zahlungseingang das Ticket. Über den Link können Sie die Bestellung auch ändern oder bis 14 Tage vor der Konferenz kostenfrei stornieren.
+- Per E-Mail erhalten Sie einen Link zu Ihrer Bestellung. Dort finden Sie sofort die Rechnung und nach Zahlungseingang das Ticket. Über den Link können Sie die Bestellung auch ändern oder bis {{% frist "storno_ende" %}} ({{% wert "storno_tage" %}} Tage vor der Konferenz) kostenfrei stornieren.
 - {{% frist "infos_teilnehmende" "Am" %}} schicken wir Ihnen alle Infos zur Teilnahme.
 - Workshops nachbuchen: siehe [FAQ](/faq/).
 

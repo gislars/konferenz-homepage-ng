@@ -1,0 +1,2 @@
+{{- /* Logos aller Sponsoren und Medienpartner, Größe nach Stufe (ADR 0027). Aufruf: {{< sponsorlogos >}} */ -}}
+{{ partial "sponsorlogos.html" (dict "stufen" (slice "Platin" "Gold" "Silber" "Bronze" "Medienpartner") "eintraege" (partialCached "sponsorenliste.html" "s")) }}

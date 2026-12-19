@@ -118,8 +118,8 @@ def main():
             continue
         pfad = f'{PROJEKT}/content/sponsor/{d}'
         text, m, sk = seitenkopf(pfad)
-        # nur Sponsoren mit eigener Profilseite, nicht der Veranstalter, keine Entwürfe
-        if sk.get('stufe') == 'Veranstalter' or sk.get('draft') or (sk.get('build') or {}).get('render') == 'never':
+        # nur Sponsoren mit eigener Profilseite, nicht Veranstalter und Kooperationspartner, keine Entwürfe
+        if sk.get('stufe') in ('Veranstalter', 'Kooperation') or sk.get('draft') or (sk.get('build') or {}).get('render') == 'never':
             continue
         bekannt = {str(e.get('code')) for e in sk.get('vortraege') or [] if isinstance(e, dict)}
         rx = re.compile(r'(?<!\w)(' + '|'.join(map(re.escape, namen(sk))) + r')(?!\w)', re.I)

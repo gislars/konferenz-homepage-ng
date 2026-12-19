@@ -13,8 +13,10 @@
 <div class="hinweise">
 	{{- range . }}
 	<a class="hinweis-box" href="{{ .link }}"{{ with .ab }} data-ab="{{ . }}"{{ end }}{{ with .bis }} data-bis="{{ . }}"{{ end }}>
-		{{- with .absender }}<span class="label">{{ . }}</span>{{ end }}
-		<span class="hinweis-box__titel">{{ with .bild }}<img src="{{ (printf "%s" .) | relURL }}" width="22" height="22" alt="">{{ end }}{{ .titel }}</span>
+		{{- /* Bild in der ersten Zeile: neben dem Absender, ohne Absender neben dem Titel */}}
+		{{- $bild := "" }}{{ with .bild }}{{ $bild = printf "<img src=\"%s\" width=\"22\" height=\"22\" alt=\"\">" ((printf "%s" .) | relURL) }}{{ end }}
+		{{- with .absender }}<span class="label hinweis-box__kopf">{{ $bild | safeHTML }}{{ . }}</span>{{ $bild = "" }}{{ end }}
+		<span class="hinweis-box__titel">{{ $bild | safeHTML }}{{ .titel }}</span>
 		{{- with .text }}<span class="hinweis-box__text">{{ . }}</span>{{ end }}
 		<span class="hinweis-box__link">{{ or .linktext (replaceRE `^https?://(www\.)?([^/]+).*$` "$2" .link) }}</span>
 	</a>

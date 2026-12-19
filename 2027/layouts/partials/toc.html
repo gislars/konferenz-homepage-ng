@@ -1,0 +1,27 @@
+{{- /* „Auf dieser Seite“: aus abschnitte: im Seitenkopf oder aus den Überschriften (ADR 0030).
+	partial "toc.html" (dict "seite" . "art" "menue")  → Liste unter dem aktuellen Menüpunkt (Desktop)
+	partial "toc.html" (dict "seite" . "art" "leiste") → eigener Block unter dem Menü, für Seiten ohne Menüpunkt (Desktop)
+	partial "toc.html" (dict "seite" . "art" "handy")  → aufklappbar über dem Inhalt (Handy) */ -}}
+{{- $seite := .seite -}}
+{{- $eintraege := "" -}}
+{{- with $seite.Params.abschnitte -}}
+	{{- range . }}{{ $eintraege = printf "%s<li><a href=\"#%s\">%s</a></li>" $eintraege (htmlEscape .id) (htmlEscape .text) }}{{ end -}}
+{{- else -}}
+	{{- $nurH3 := and (ne $seite.Layout "faq") (gt (len (findRE `<h3\b` $seite.Content)) 0) (le (len (findRE `<h2\b` $seite.Content)) 1) -}}
+	{{- with $seite.Fragments.Headings }}{{ $eintraege = partial "toc-eintraege.html" (dict "headings" . "nurH3" $nurH3) }}{{ end -}}
+{{- end -}}
+{{- with strings.TrimSpace (string $eintraege) }}
+{{- if eq $.art "menue" }}
+<ol class="menue__abschnitte" aria-label="Auf dieser Seite">{{ . | safeHTML }}</ol>
+{{- else if eq $.art "handy" }}
+<details class="toc toc--handy nur-handy">
+	<summary>Auf dieser Seite</summary>
+	<nav aria-label="Auf dieser Seite"><ol>{{ . | safeHTML }}</ol></nav>
+</details>
+{{- else }}
+<nav class="toc" aria-label="Auf dieser Seite">
+	<p>Auf dieser Seite</p>
+	<ol>{{ . | safeHTML }}</ol>
+</nav>
+{{- end }}
+{{- end }}

@@ -7,7 +7,7 @@
 #   absender  kleine Zeile darüber, z. B. "Neu vom FOSSGIS e.V."
 #   text      kurze Zeile darunter
 #   linktext  sichtbare Adresse; fehlt sie, wird sie aus link gebildet
-#   bild      Symbol aus static/, wird 22 px groß gezeigt
+#   bild      Symbol aus static/, wird 22 px groß in der ersten Zeile gezeigt (vor absender, sonst vor titel)
 #   ab, bis   "JJJJ-MM-TT": Hinweis nur in diesem Zeitraum (beide Tage eingeschlossen)
 #   ausser    Seiten ohne den Hinweis, als Pfad wie unter content/ ohne .md:
 #               "/sponsor/*"  alle einzelnen Sponsorenseiten (die Übersicht /sponsoren/ zeigt ihn weiter)

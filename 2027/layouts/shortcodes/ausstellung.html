@@ -1,0 +1,24 @@
+{{- /* Tabelle aller Sponsoren (Platin bis Bronze, immer) sowie Medienpartner, Veranstalter und Kooperationspartner nur mit Stand,
+	sortiert nach Stufe (Platin zuerst), innerhalb der Stufe nach Namen. Die Standnummer kommt aus stand: in
+	content/sponsor/*.md; ohne Stand steht ein Strich. Aufruf auf der Sponsorenseite: {{< ausstellung >}} */ -}}
+{{- $sponsoren := slice "Platin" "Gold" "Silber" "Bronze" -}}
+{{- $reihenfolge := $sponsoren | append (slice "Medienpartner" "Kooperation" "Veranstalter") -}}
+{{- $liste := slice -}}
+{{- range $e := partialCached "sponsorenliste.html" "s" -}}
+	{{- if or (in $sponsoren $e.stufe) $e.seite.Params.stand }}{{ $liste = $liste | append $e }}{{ end -}}
+{{- end -}}
+{{- $sortiert := slice -}}
+{{- range $stufe := $reihenfolge -}}
+	{{- range sort (where $liste "stufe" $stufe) "name" }}{{ $sortiert = $sortiert | append . }}{{ end -}}
+{{- end -}}
+{{- range $liste }}{{ if not (in $reihenfolge .stufe) }}{{ $sortiert = $sortiert | append . }}{{ end }}{{ end -}}
+<div class="tabelle-rahmen" role="region" aria-label="Sponsoren und Aussteller" tabindex="0">
+	<table class="ausstellung">
+		<thead><tr><th scope="col">Aussteller</th><th scope="col">Stand</th><th scope="col">Stufe</th></tr></thead>
+		<tbody>
+			{{- range $sortiert }}
+			<tr><th scope="row"><a href="{{ partial "ziel.html" .url }}">{{ .name }}</a></th><td>{{ with .seite.Params.stand }}{{ . }}{{ else }}<span aria-label="kein Stand">–</span>{{ end }}</td><td>{{ .stufe }}</td></tr>
+			{{- end }}
+		</tbody>
+	</table>
+</div>

@@ -1,6 +1,6 @@
 ---
 title: HeiGIT
-stufe: Veranstalter
+stufe: Kooperation  # arbeitet eng mit dem FOSSGIS e.V. an der Konferenz; steht oben auf der Startseite
 logo: img/heigit.png
 weight: 180
 build:

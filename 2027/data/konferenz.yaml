@@ -20,26 +20,37 @@ foto:
 shop_start: "2027-01-07"
 konferenz_beginn: "2027-03-09"
 konferenz_ende: "2027-03-13"
-helfen_start_text: "Anfang Januar"
+storno_tage: 14                        # Tickets bis so viele Tage vor konferenz_beginn kostenlos stornierbar; im Text {{% frist "storno_ende" %}}
 
-# Fristen und Termine rund um die Konferenz. Im Text: {{% frist "cfp_ende" %}} ergibt „1. November 2026“.
-# Datum als "JJJJ-MM-TT"; steht nur der Monat fest, "JJJJ-MM" (ergibt „Januar 2027“, im Text z. B. „Anfang …“).
+# Fristen und Termine rund um die Konferenz, nach Thema geordnet. Im Text: {{% frist "cfp_ende" %}} ergibt „1. November 2026“.
+# Datum als "JJJJ-MM-TT". Steht erst der Monat fest: "JJJJ-MM" (ergibt „Januar 2027“); im Text dann „ab …“ oder „bis …“
+# schreiben oder {{% frist "name" "am" %}} („am 4. März 2027“ bzw. „im März 2027“), nicht „Anfang …“ oder „bis zum …“.
+# Außer diesen Namen gehen im Text auch shop_start, konferenz_beginn, konferenz_ende und storno_ende (berechnet).
 # Datum ändern: nur hier. Neue Frist: Zeile mit eigenem Namen ergänzen (Kleinbuchstaben und _), dann im Text verwenden.
+# Fristen in der Vergangenheit dürfen stehen bleiben.
 fristen:
-  cfp_start: "2026-10-01"           # Call for Participation öffnet
-  cfp_ende: "2026-11-01"            # Call for Participation schließt
-  voting_start: "2026-11-02"        # Community-Voting beginnt
-  voting_ende: "2026-11-15"         # Community-Voting endet
-  zusagen: "2026-12-01"             # Benachrichtigung der Vortragenden
-  fullpaper: "2026-12-21"           # Full-Paper für den Academic Track
-  review: "2027-01-07"              # Rückmeldungen zu Academic-Track-Einreichungen
-  programm: "2027-01"               # Programmveröffentlichung
-  drucksachen: "2027-02-01"         # Textbeitrag und Logo der Sponsoren für Drucksachen
-  tagungsband: "2027-02-02"         # Beiträge für den Tagungsband
-  infos_teilnehmende: "2027-03-04"  # Versand der Infos an die Teilnehmenden
-  helfen_infos: "2027-01"           # Informationstermine und Schulungen für Helfende beginnen
-  programmkomitee_melden: "2026-07-31" # Interesse an der Mitarbeit im Programmkomitee melden
-  programmkomitee_treffen: "2026-08" # Online-Treffen des Programmkomitees
+  # Programmkomitee
+  programmkomitee_melden: "2026-07-31"      # bis dann Interesse an der Mitarbeit im Programmkomitee melden
+  programmkomitee_treffen: "2026-08"        # Online-Treffen des Programmkomitees
+  # Call for Participation und Voting
+  cfp_start: "2026-10-01"                   # Call for Participation öffnet
+  cfp_ende: "2026-11-01"                    # Call for Participation schließt
+  voting_start: "2026-11-02"                # Community-Voting beginnt
+  voting_ende: "2026-11-15"                 # Community-Voting endet
+  cfp_benachrichtigung: "2026-12-01"        # Vortragende erfahren Zu- oder Absage
+  programm_veroeffentlichung: "2027-01"     # Programm erscheint auf der Website
+  # Academic Track und Tagungsband
+  academic_fullpaper: "2026-12-21"          # bis dann Full-Paper im Academic Track einreichen
+  academic_rueckmeldung: "2027-01-07"       # Reviewer geben Rückmeldung zu den Academic-Track-Einreichungen
+  tagungsband_einreichen: "2027-02-02"      # bis dann Beiträge für den Tagungsband einreichen
+  # Sponsoren und Aussteller
+  sponsoren_drucksachen: "2027-02-01"       # bis dann liefern Sponsoren Textbeitrag und Logo für Programmheft und Tagungsband
+  stand_anmeldung: "2027-02-16"             # bis dann einen Ausstellerstand anmelden
+  # Helfende
+  helfen_registrierung: "2027-01"           # ab dann im Helfer:innensystem registrieren
+  helfen_einfuehrungen: "2027-01"           # ab dann Online-Einführungen für Helfende
+  # Teilnehmende
+  infos_teilnehmende: "2027-03-04"          # Versand der Infos zur Teilnahme
 
 # Für Suchmaschinen. Davor steht automatisch „FOSSGIS-Konferenz 9.–13. März 2027 in Heidelberg.“
 # Zusammen höchstens etwa 160 Zeichen. Einzelne Seiten haben im Kopf eine eigene „description:“.
@@ -58,10 +69,10 @@ woche:
     detail: "180 Minuten, Mathematikon"
     haupt: false
   - was: Konferenz
-    detail: "Vorträge im audiMAX, Workshops 90 Min."
+    detail: "Vorträge im audiMAX, Workshops 90 Min., Abendveranstaltung"
     haupt: true
   - was: Konferenz
-    detail: "Vorträge im audiMAX, Workshops 90 Min."
+    detail: "Vorträge im audiMAX, Workshops 90 Min., Mitgliederversammlung"
     haupt: true
   - was: Konferenz
     detail: "Vorträge im audiMAX, Workshops 90 Min."
@@ -185,4 +196,8 @@ links:
   mail: "konferenz-orga@fossgis.de"
 
 dank: "Die FOSSGIS-Konferenz wird durch die freundliche Unterstützung dieser Sponsoren möglich."
+# veranstalter: Satz über den Logos von Veranstaltern und Kooperationspartnern (Startseite oben, Sponsorenseite).
+# veranstalter_kurz: Fußzeile jeder Seite, unter der Zeile „Eine Konferenz des“. Die Kooperationspartner (stufe: Kooperation
+#   in content/sponsor/) hängt die Website selbst an („…, in Kooperation mit …“); hier nicht eintragen.
+veranstalter_kurz: "[FOSSGIS e.V.](https://www.fossgis.de/) ([OpenStreetMap](https://www.openstreetmap.de/) und [OSGeo](https://www.osgeo.org/) in Deutschland)."
 veranstalter: "Die FOSSGIS-Konferenz 2027 wird vom gemeinnützigen [FOSSGIS e.V.](https://www.fossgis.de/) und der [OpenStreetMap-Community](https://www.openstreetmap.de/) in Kooperation mit dem [Geographischen Institut, Abt. Geoinformatik](https://www.geog.uni-heidelberg.de/de) der Universität Heidelberg und der [HeiGIT gGmbH](https://heigit.org/de/) organisiert."

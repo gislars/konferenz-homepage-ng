@@ -1,5 +1,5 @@
 {{- if hasPrefix .Destination "http" -}}
-<img src="{{ .Destination }}" alt="{{ .Text }}">
+<img src="{{ .Destination }}" alt="{{ .Text }}" loading="lazy">
 {{- else -}}
-<img src="{{ strings.TrimPrefix "/" .Destination | relURL }}" alt="{{ .Text }}">
+<img src="{{ strings.TrimPrefix "/" .Destination | relURL }}" alt="{{ .Text }}"{{ partial "bildmasse.html" .Destination | safeHTMLAttr }} loading="lazy">
 {{- end -}}

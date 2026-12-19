@@ -1,4 +1,16 @@
 <footer class="fuss">
+	{{- /* Erste Zeile fest „Eine Konferenz des“, zweite Zeile veranstalter_kurz aus data/konferenz.yaml; dahinter automatisch alle Kooperationspartner
+		(stufe: Kooperation in content/sponsor/*.md, Reihenfolge nach weight), verlinkt auf ihre Website */ -}}
+	{{- with (partialCached "konferenz.html" "k").veranstalter_kurz }}
+	{{- $partner := slice -}}
+	{{- range where (partialCached "sponsorenliste.html" "s") "stufe" "Kooperation" -}}
+		{{- $name := replace .name " " "\u00a0" }}{{/* geschütztes Leerzeichen: der Name bricht nicht über zwei Zeilen */}}
+		{{- $partner = $partner | append (cond (ne (string .seite.Params.website) "") (printf "[%s](%s)" $name .seite.Params.website) $name) -}}
+	{{- end -}}
+	{{- $text := . -}}
+	{{- with $partner }}{{ $text = printf "%s, in Kooperation mit %s." (strings.TrimSuffix "." $text) (delimit . ", " " und ") }}{{ end }}
+	<p class="fuss__traeger">Eine Konferenz des<br>{{ $text | markdownify }}</p>
+	{{- end }}
 	<ul>
 		<li><a href="{{ site.Params.impressum }}">Impressum</a></li>
 		<li><a href="{{ (site.GetPage "agb").RelPermalink }}">AGB</a></li>

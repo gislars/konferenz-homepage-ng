@@ -1,0 +1,20 @@
+{{- /* Ticketstatus je Phase (ADR 0006, 0023): in der Seitenleiste, auf dem Handy auf der Startseite oben und sonst nach dem Inhalt */ -}}
+{{- $k := partialCached "konferenz.html" "k" -}}
+<div class="status">
+	<div class="nur-phase" data-phase="vor">
+		<p class="status__kopf">Ticketverkauf ab {{ $k.shop_start_text }}</p>
+		<a class="knopf" href="{{ (site.GetPage "anmeldung").RelPermalink }}">Preise und Bedingungen</a>
+	</div>
+	<div class="nur-phase" data-phase="shop">
+		<p class="status__kopf">Ticketshop offen</p>
+		<a class="knopf" href="{{ (site.GetPage "anmeldung").RelPermalink }}#Anmeldeformular">Jetzt anmelden</a>
+	</div>
+	<div class="nur-phase" data-phase="woche">
+		<p class="status__kopf">Die Konferenz läuft</p>
+		<a class="knopf" href="{{ $k.links.fahrplan }}">Zum Fahrplan</a>
+	</div>
+	<div class="nur-phase" data-phase="nach">
+		<p class="status__kopf">Die Konferenz hat stattgefunden</p>
+		<a class="knopf" href="{{ $k.links.videos }}">Vorträge ansehen</a>
+	</div>
+</div>

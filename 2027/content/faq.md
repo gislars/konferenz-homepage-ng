@@ -71,7 +71,7 @@ Ja, Sie arbeiten mindestens 10 Stunden für ein Ticket! Informationen finden Sie
 
 ### Ich brauche mein Ticket nicht.
 
-Sie können Ihr Ticket bis 14 Tage vor der Konferenz stornieren. In der Bestellbestätigung, die Sie per E-Mail erhalten, finden Sie einen Link, über den Sie Ihre Bestellung ändern oder stornieren können. Ansonsten können Sie uns auch einfach eine E-Mail an [konferenz-orga@fossgis.de](mailto:konferenz-orga@fossgis.de?subject=Bestellung_FOSSGIS-Konferenz_aendern) schreiben. Ab dem Zeitpunkt des Versandes der Informationen für Teilnehmende ist keine kostenfreie Stornierung mehr möglich.
+Sie können Ihr Ticket bis {{% frist "storno_ende" %}} ({{% wert "storno_tage" %}} Tage vor der Konferenz) stornieren. In der Bestellbestätigung, die Sie per E-Mail erhalten, finden Sie einen Link, über den Sie Ihre Bestellung ändern oder stornieren können. Ansonsten können Sie uns auch einfach eine E-Mail an [konferenz-orga@fossgis.de](mailto:konferenz-orga@fossgis.de?subject=Bestellung_FOSSGIS-Konferenz_aendern) schreiben. Ab dem Zeitpunkt des Versandes der Informationen für Teilnehmende ist keine kostenfreie Stornierung mehr möglich.
 
 ### Wo finde ich mein Konferenzticket?
 
@@ -202,9 +202,9 @@ Hier finden Sie die [Sponsoringbroschüre]({{% wert "links.sponsoring_pdf" %}}).
 
 Bitte senden Sie eine Email mit Angabe der gewünschten Sponsoringkategorie sowie Ihr Logo, Kontakt, Social Media und Text per E-Mail an [konferenz-orga@fossgis.de](mailto:konferenz-orga@fossgis.de?subject=Sponsoring).
 
-### Drucksache-Fristen für Textbeitrag und Logo?
+### Bis wann müssen Textbeitrag und Logo für die Drucksachen vorliegen?
 
-{{% frist "drucksachen" %}}
+Textbeitrag und Logo für Programmheft und Tagungsband bitte bis {{% frist "sponsoren_drucksachen" %}} an [{{% wert "links.mail" %}}](mailto:{{% wert "links.mail" %}}?subject=Sponsoring).
 
 ### Gibt es Sponsorentickets?
 
@@ -260,7 +260,7 @@ Ja, jede:r braucht ein Ticket.
 
 ### Was wäre mein Job als Helfer:in?
 
-Wir benötigen Helfer:innen für Videoaufzeichnung, an der Technik, Sessionleitung, beim Catering sowie beim Auf- und Abbau. Genaue Beschreibungen der Aufgaben sind im Helfersystem zu finden. Das Konferenzorgateam bietet ab {{% frist "helfen_infos" %}}, also zeitnah zur Konferenz, Helfer:inneninformationstermine an.
+Wir benötigen Helfer:innen für Videoaufzeichnung, an der Technik, Sessionleitung, beim Catering sowie beim Auf- und Abbau. Genaue Beschreibungen der Aufgaben sind im Helfersystem zu finden. Das Konferenzorgateam bietet ab {{% frist "helfen_einfuehrungen" %}}, also zeitnah zur Konferenz, Helfer:inneninformationstermine an.
 
 ## Kontakt zum Konferenzorgateam
 
