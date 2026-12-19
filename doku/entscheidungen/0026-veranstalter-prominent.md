@@ -1,13 +1,13 @@
 # 0026: Veranstalter und Kooperationspartner oben auf der Startseite
 
-- **Status:** angenommen
+- **Status:** angenommen, ergänzt durch [0028](0028-sponsorenseite-fuer-firmen.md) (Sponsorenseite; `verzeichnis.html` entfernt)
 - **Datum:** 2026-12-18
 
 ## Kontext
 
 Auf der Hugo-Startseite standen die Veranstalter ganz unten nach den Sponsoren, in einem Abschnitt mit fünf Logos unter der Stufe „Veranstalter“. Die PHP-Seiten 2026 und 2027 nennen sie dagegen direkt nach der Begrüßung: ein Satz, darunter große Logos in zwei Reihen (FOSSGIS e.V., OpenStreetMap, OSGeo; darunter Universität und Partner vor Ort).
 
-Vorgaben des Nutzers: Die Veranstalter treiben die Umsetzung der Konferenz und sollen prominent genannt werden. FOSSGIS e.V., OpenStreetMap und OSGeo sind eine Gruppe, denn der FOSSGIS e.V. ist zugleich deutsches Chapter von OpenStreetMap und OSGeo. Universität und Institute arbeiten eng mit dem FOSSGIS e.V. zusammen und sollen ebenfalls prominent erscheinen.
+Vorgaben des Orgateams: Die Veranstalter treiben die Umsetzung der Konferenz und sollen prominent genannt werden. FOSSGIS e.V., OpenStreetMap und OSGeo sind eine Gruppe, denn der FOSSGIS e.V. ist zugleich deutsches Chapter von OpenStreetMap und OSGeo. Universität und Institute arbeiten eng mit dem FOSSGIS e.V. zusammen und sollen ebenfalls prominent erscheinen.
 
 ## Möglichkeiten
 

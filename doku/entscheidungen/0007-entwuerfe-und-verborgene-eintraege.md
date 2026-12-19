@@ -7,6 +7,10 @@
 
 Texte und Einträge werden oft vorbereitet, bevor sie erscheinen dürfen (z. B. FAQ-Antworten, die die Orga noch klärt, oder Medienpartner vom Vorjahr). Manche Einträge sollen gar keine eigene Seite haben.
 
+## Möglichkeiten
+
+Nicht festgehalten (nachgetragene Entscheidung, siehe [0035](0035-regeln-fuer-entscheidungen.md)).
+
 ## Entscheidung
 
 - **Textstellen**, die noch nicht erscheinen: `{{< entwurf >}} … {{< /entwurf >}}`. Der Shortcode gibt nichts aus; `make pruefen` listet offene Entwürfe als Hinweis.

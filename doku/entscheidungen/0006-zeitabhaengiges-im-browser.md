@@ -1,11 +1,15 @@
 # 0006: Zeitabhängige Teile im Browser umschalten
 
-- **Status:** angenommen, ergänzt durch [0023](0023-phase-konferenzwoche.md) (Phase `woche`)
+- **Status:** angenommen, ergänzt durch [0021](0021-folgen-aus-dem-layout-review.md) (Phase schon beim Bau) und [0023](0023-phase-konferenzwoche.md) (Phase `woche`)
 - **Datum:** vor 2026-12-18, nachgetragen am 2026-12-18
 
 ## Kontext
 
 Manche Texte gelten nur vor dem Ticketverkauf, während des Verkaufs oder nach der Konferenz; Hinweise in der Seitenleiste nur für einen Zeitraum. Eine statische Seite ([0002](0002-statische-website-mit-hugo.md)) ändert sich erst beim nächsten Bau, und einen automatischen Bau gibt es nicht.
+
+## Möglichkeiten
+
+Nicht festgehalten (nachgetragene Entscheidung, siehe [0035](0035-regeln-fuer-entscheidungen.md)).
 
 ## Entscheidung
 

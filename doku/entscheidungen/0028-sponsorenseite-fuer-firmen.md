@@ -2,6 +2,7 @@
 
 - **Status:** angenommen
 - **Datum:** 2026-12-18
+- **Ergänzt / löst ab:** ergänzt [0026](0026-veranstalter-prominent.md) (kein eigener Abschnitt für Veranstalter auf der Sponsorenseite)
 
 ## Kontext
 

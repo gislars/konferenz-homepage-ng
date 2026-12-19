@@ -7,6 +7,10 @@
 
 Das Orgateam wechselt, und nicht alle kennen die Regeln für Dateinamen, Felder, Bilder, Schriftbild und Barrierefreiheit. Regeln, die nur in einer Anleitung stehen, werden vergessen.
 
+## Möglichkeiten
+
+Nicht festgehalten (nachgetragene Entscheidung, siehe [0035](0035-regeln-fuer-entscheidungen.md)).
+
 ## Entscheidung
 
 - Regeln werden möglichst als Prüfung in `werkzeug/pruefen.py` (`make pruefen`) geschrieben, nicht nur als Text.

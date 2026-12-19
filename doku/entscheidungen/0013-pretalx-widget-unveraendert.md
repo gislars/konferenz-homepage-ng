@@ -7,6 +7,10 @@
 
 Die Programmseite bindet den Fahrplan über das Widget von pretalx ein. In der Rasteransicht wird die Seite dadurch sehr breit.
 
+## Möglichkeiten
+
+Nicht festgehalten; auch die Begründung, warum das Widget trotz der Breite unverändert bleibt, ist nicht mehr nachvollziehbar (nachgetragene Entscheidung, siehe [0035](0035-regeln-fuer-entscheidungen.md)).
+
 ## Entscheidung
 
 Das Widget wird so eingebunden, wie pretalx es liefert, ohne eigene Anpassungen, auch wenn die Rasteransicht die Seite sehr breit macht.

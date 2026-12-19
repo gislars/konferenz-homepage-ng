@@ -7,6 +7,10 @@
 
 Hugo hat keine Langzeitversion; neue Versionen ändern gelegentlich Verhalten oder entfernen Funktionen. Lokal und auf GitHub soll dasselbe Ergebnis entstehen.
 
+## Möglichkeiten
+
+Nicht festgehalten (nachgetragene Entscheidung, siehe [0035](0035-regeln-fuer-entscheidungen.md)).
+
 ## Entscheidung
 
 - Jeder Jahrgang legt die zu Beginn aktuelle Hugo-Version in `.hugo-version` fest. GitHub installiert genau diese; `make vorschau` und `make bauen` brechen mit Erklärung ab, wenn lokal eine andere läuft.

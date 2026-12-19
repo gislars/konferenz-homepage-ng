@@ -7,6 +7,10 @@
 
 Ein Review von `data/konferenz.yaml` aus Sicht eines neuen Orgateam-Mitglieds hat gezeigt: Die Struktur hing eng an der jetzigen Darstellung. Bedeutung steckte in der Reihenfolge (erstes Ticket = regulärer Preis, zweites = ermäßigt), Links waren Sprungmarken im Text (`#Kostenfrei`), Markdown wirkte nur in manchen Feldern, Tippfehler in Feldnamen blieben unbemerkt, und Wochentage und Preise standen zusätzlich fest in Vorlagen und Texten. Ein neues Jahr oder ein neues Design hätte viele versteckte Stellen berührt.
 
+## Möglichkeiten
+
+Nicht einzeln festgehalten; Grundlage sind die Befunde des Reviews im Kontext, jeweils umsetzen oder lassen (siehe [0035](0035-regeln-fuer-entscheidungen.md)).
+
 ## Entscheidung
 
 - **Bedeutung steht in Feldern, nicht in der Reihenfolge:** Tickets haben `art: regulaer` bzw. `art: ermaessigt`. Abgeleitete Angaben werden berechnet (Preisspanne „0–…“ über `vor_ort_frei_waehlbar`, Wochentext, Haupttage, Wochentag des letzten Tages).

@@ -7,6 +7,10 @@
 
 Das Repository ist öffentlich. Namen von Vortragenden, Team und Sponsoren gehören auf die Website, sollen aber nicht in Anleitungen, Beispielen oder Skripten auftauchen, wo sie niemand mehr pflegt oder löscht.
 
+## Möglichkeiten
+
+Nicht festgehalten (nachgetragene Entscheidung, siehe [0035](0035-regeln-fuer-entscheidungen.md)).
+
 ## Entscheidung
 
 - Persönliche Daten nur in den Inhalten der Website (`content/`, `data/`).

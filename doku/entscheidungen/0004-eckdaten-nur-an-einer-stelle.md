@@ -7,6 +7,10 @@
 
 Datum, Preise, Ticketstart und Links standen früher an vielen Stellen im Text. Bei Änderungen wurde leicht eine Stelle vergessen.
 
+## Möglichkeiten
+
+Nicht festgehalten (nachgetragene Entscheidung, siehe [0035](0035-regeln-fuer-entscheidungen.md)).
+
 ## Entscheidung
 
 - Eckdaten, Preise, Links und Menü stehen nur in `data/konferenz.yaml`.
