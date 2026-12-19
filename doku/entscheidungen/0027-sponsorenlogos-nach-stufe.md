@@ -2,6 +2,7 @@
 
 - **Status:** angenommen
 - **Datum:** 2026-12-18
+- **Überprüfen bei:** Antwort der Orga zu Logogröße je Stufe (`OFFENE-FRAGEN.md`)
 
 ## Kontext
 

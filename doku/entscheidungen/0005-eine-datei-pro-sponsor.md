@@ -7,6 +7,10 @@
 
 Sponsoren standen zunächst gesammelt in `data/sponsoren.yaml`, Profiltexte getrennt davon. Wer einen Sponsor pflegte, musste mehrere Dateien kennen; leere Angaben wurden gelöscht, und beim nächsten Mal war unklar, was man eintragen kann.
 
+## Möglichkeiten
+
+Nicht festgehalten (nachgetragene Entscheidung, siehe [0035](0035-regeln-fuer-entscheidungen.md)).
+
 ## Entscheidung
 
 - **Pro Sache genau eine Datei:** jeder Sponsor, Medienpartner und Veranstalter ist `content/sponsor/<name>.md`, alle Angaben im Front Matter, darunter der Beschreibungstext. `data/sponsoren.yaml` gibt es nicht mehr.

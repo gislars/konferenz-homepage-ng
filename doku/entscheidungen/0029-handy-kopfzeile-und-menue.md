@@ -1,6 +1,6 @@
 # 0029: Auf dem Handy schmale Kopfzeile mit Knopf „Menü“, Seitenleiste nach dem Inhalt
 
-- **Status:** angenommen
+- **Status:** angenommen, ergänzt durch [0036](0036-kein-ticketknopf-in-der-handy-kopfzeile.md) (kein Ticketknopf in der Kopfzeile)
 - **Datum:** 2026-12-19
 
 ## Kontext
@@ -32,8 +32,4 @@ Hinweise, Status und Platin-Logos werden dafür **zweimal** in die Seite geschri
 - Aufbau: `layouts/partials/leiste.html` (Kopf, Menü, Knopf-Skript, Seitenleiste am Desktop), `status.html`, `platin.html`, `toc.html` (je einmal Inhalt, an zwei Stellen eingebunden), `baseof.html` (Handy-Blöcke vor und nach `<main>`), Regeln in `assets/css/site.css` im Block `@media (max-width: 900px), (max-height: 500px)`.
 - Neue Inhalte für die Seitenleiste gehören in eines dieser Partials, damit sie auf beiden Geräten erscheinen.
 - `make pruefen` misst zusätzlich das Querformat (915 × 412) und warnt, wenn `<main>` erst unterhalb der Bildschirmmitte beginnt (Regel `handy`). Fremde Widgets, Karten und Videos müssen in `<div class="einbettung">` stehen (Regel `einbettung`), sonst verbreitern sie die Seite.
-- Kein Ticketknopf in der Kopfzeile, auch nicht im Verkauf und in der Konferenzwoche (siehe Nachtrag).
-
-## Nachtrag 2026-12-19: kein Ticketknopf in der Kopfzeile
-
-Offen war, ob der Ticketknopf in den Phasen `shop` und `woche` zusätzlich klein in die Kopfzeile kommt. Entschieden: **nein.** Die Kopfzeile trägt schon Name, Ort, Datum und „Menü“; bei 320 px ist kein Platz für einen zweiten Knopf mit 44 px. Ohne mitlaufenden Kopf wäre er nur am Seitenanfang zu sehen, wo auf der Startseite schon der Ticketstatus steht und auf Unterseiten der Inhalt beginnen soll. Zwei Knöpfe nebeneinander würden mit „Menü“ konkurrieren. Der Ticketstatus steht auf jeder Unterseite nach dem Inhalt, „Anmeldung“ im Menü. Begründung und Vergleich mit anderen Hugo-Themes: [Recherche vom 2026-12-19](../reviews/2026-12-19-hugo-vorlagen-mobil.md), Abschnitt 4. Soll es später doch einen geben, dann als Textlink „Tickets“, nur in `shop` und `woche` und erst ab etwa 360 px Breite, festgehalten als neue ADR.
+- Kein Ticketknopf in der Kopfzeile, auch nicht im Verkauf und in der Konferenzwoche: [0036](0036-kein-ticketknopf-in-der-handy-kopfzeile.md) (stand zuerst als Nachtrag hier).

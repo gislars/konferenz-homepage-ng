@@ -7,6 +7,10 @@
 
 Manches lässt sich automatisch ermitteln, aber nicht sicher: Welche Vorträge im Fahrplan gehören zu einem Sponsor? Ein Firmenname in einer Biografie kann auch einen früheren Arbeitgeber meinen.
 
+## Möglichkeiten
+
+Nicht festgehalten (nachgetragene Entscheidung, siehe [0035](0035-regeln-fuer-entscheidungen.md)).
+
 ## Entscheidung
 
 Skripte machen nur Vorschläge; sichtbar wird etwas erst, wenn ein Mensch es freischaltet. Beispiel: `make fahrplan` trägt gefundene Vorträge mit `aktiv: false` in die Sponsorendatei ein, die Orga setzt nach Prüfung `aktiv: true`. Abgelehnte Vorschläge bleiben mit `aktiv: false` stehen und kommen nicht wieder.

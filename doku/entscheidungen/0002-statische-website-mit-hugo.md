@@ -7,6 +7,10 @@
 
 Die Konferenz-Website bestand bisher aus PHP-Dateien, ein Ordner pro Jahr. Texte, Eckdaten und Gestaltung waren darin vermischt; Änderungen setzten HTML- und PHP-Kenntnisse voraus.
 
+## Möglichkeiten
+
+Nicht festgehalten (nachgetragene Entscheidung, siehe [0035](0035-regeln-fuer-entscheidungen.md)).
+
 ## Entscheidung
 
 - Die Website wird mit Hugo als **statische Seite** gebaut: Texte als Markdown in `content/`, Eckdaten in `data/`, Gestaltung in `layouts/` und `assets/`. `make bauen` erzeugt fertiges HTML in `public/`, das ohne PHP auf dem Server liegt.

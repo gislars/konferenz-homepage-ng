@@ -1,11 +1,11 @@
 # 0024: Fristen als Daten in konferenz.yaml
 
-- **Status:** angenommen
+- **Status:** angenommen, ergänzt durch [0037](0037-stornofrist-berechnet.md) (`storno_ende`)
 - **Datum:** 2026-12-18
 
 ## Kontext
 
-Mindestens 16 Stellen nannten Termine fest im Text, acht davon im Call for Papers (UX-Review, Befund D1). Dieselbe Frist stand teils an mehreren Stellen und widersprach sich dann (Community-Voting). Das verletzt „Eckdaten nur an einer Stelle“ ([0004](0004-eckdaten-nur-an-einer-stelle.md)). Vorgabe des Nutzers: Es darf für das Orgateam nicht kompliziert werden; Änderungen müssen schnell gehen.
+Mindestens 16 Stellen nannten Termine fest im Text, acht davon im Call for Papers (UX-Review, Befund D1). Dieselbe Frist stand teils an mehreren Stellen und widersprach sich dann (Community-Voting). Das verletzt „Eckdaten nur an einer Stelle“ ([0004](0004-eckdaten-nur-an-einer-stelle.md)). Vorgabe des Orgateams: Es darf für das Orgateam nicht kompliziert werden; Änderungen müssen schnell gehen.
 
 ## Möglichkeiten
 

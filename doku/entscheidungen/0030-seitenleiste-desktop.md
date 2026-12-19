@@ -2,6 +2,7 @@
 
 - **Status:** angenommen
 - **Datum:** 2026-12-19
+- **Überprüfen bei:** Redesign (Farbe der Hinweis-Boxen, Größe des Kopfs)
 
 ## Kontext
 

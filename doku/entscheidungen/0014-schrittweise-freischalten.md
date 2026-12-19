@@ -7,6 +7,10 @@
 
 Zu Beginn der Planung einer Konferenz stehen noch nicht alle Angaben fest. Menüpunkte und Unterseiten werden deshalb erst aktiviert, wenn ihr Inhalt verlässlich ist. Das betrifft viele Bereiche, zum Beispiel das Rahmenprogramm, die Exkursionen oder die Apps-Seite.
 
+## Möglichkeiten
+
+Nicht festgehalten (siehe [0035](0035-regeln-fuer-entscheidungen.md)).
+
 ## Entscheidung
 
 - Die Website wird **schrittweise je nach Planungsstand** veröffentlicht. Ein Menüpunkt und seine Seiten erscheinen erst, wenn die Orga sie freigibt.

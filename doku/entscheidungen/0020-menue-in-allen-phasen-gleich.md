@@ -1,6 +1,6 @@
 # 0020: Das Menü sieht in allen Phasen gleich aus
 
-- **Status:** angenommen
+- **Status:** angenommen, ergänzt durch [0023](0023-phase-konferenzwoche.md) (vierte Phase `woche`)
 - **Datum:** 2026-12-18
 
 ## Kontext

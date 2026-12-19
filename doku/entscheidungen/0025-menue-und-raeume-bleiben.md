@@ -10,6 +10,10 @@ Das UX-Review schlug vor dem Redesign zwei weitere Umbauten vor:
 - **S3:** Menüpunkte nach dem Gesuchten benennen („Tickets & Anmeldung“, „Anreise & Unterkunft“) und das Team in die Fußzeile verschieben.
 - **O3:** Räume und Orte als Daten (`raeume.yaml`), Raumliste mit Ankern und Lageplan, Prüfung gegen den Fahrplan.
 
+## Möglichkeiten
+
+Je Punkt: wie im Kontext vorgeschlagen umbauen, oder beim jetzigen Stand bleiben.
+
 ## Entscheidung
 
 - **Menü:** Benennung und Reihenfolge bleiben wie sie sind (Liste `menue` in `data/konferenz.yaml`). [0020](0020-menue-in-allen-phasen-gleich.md) gilt weiter.

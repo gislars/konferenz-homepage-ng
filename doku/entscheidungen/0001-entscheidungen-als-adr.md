@@ -1,11 +1,11 @@
 # 0001: Entscheidungen als ADRs festhalten
 
-- **Status:** angenommen
+- **Status:** angenommen, ergänzt durch [0035](0035-regeln-fuer-entscheidungen.md) (Status, Änderungen, offene Punkte)
 - **Datum:** 2026-12-18
 
 ## Kontext
 
-Die bisherigen Entscheidungen standen verstreut in der Übergabedatei für Agenten, in der LIESMICH und in `OFFENE-FRAGEN.md`. Für Menschen im Orgateam war nicht sichtbar, warum etwas so gebaut ist, und offene Entscheidungen gingen leicht unter.
+Die bisherigen Entscheidungen standen verstreut in einer Übergabedatei für Agenten (nicht im Repository), in der LIESMICH und in `OFFENE-FRAGEN.md`. Für Menschen im Orgateam war nicht sichtbar, warum etwas so gebaut ist, und offene Entscheidungen gingen leicht unter.
 
 ## Möglichkeiten
 
