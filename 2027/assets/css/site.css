@@ -1,4 +1,4 @@
-/* Layout A aus dem Entwurf, plus die Bausteine für Anmeldung, Sponsoren und Team.
+/* Vorläufige Gestaltung bis zum Redesign, mit den Bausteinen für Anmeldung, Sponsoren und Team.
 
    Einheitliches Schriftbild: Schriftgrößen nur aus --text-*, Schriftfarben nur --ink, --stone, --orange-text
    (und --surface auf dunklem Grund), Schnitt nur normal oder fett (kursiv nur über <em> im Text).
@@ -37,6 +37,9 @@ img { max-width: 100%; height: auto; }
 .beta-hinweis strong { display: block; font-size: var(--text-m); }
 .beta-hinweis a { color: var(--surface); font-weight: 700; }
 .beta-hinweis a:focus-visible { outline-color: var(--surface); }
+/* Entwürfe, nur in make vorschau-entwuerfe sichtbar (layouts/shortcodes/entwurf.html) */
+.entwurf { margin: var(--space-4) 0; padding: var(--space-2) var(--space-4); border: var(--border-nav) dashed var(--orange); background: var(--surface); }
+.entwurf__marke { margin: 0; font-size: var(--text-s); font-weight: 700; color: var(--orange-text); }
 .foto-nachweis { font-size: var(--text-xs); color: var(--surface); background: var(--overlay); padding: 1px 6px; }
 
 .nur-phase { display: none; }
@@ -336,6 +339,7 @@ mark.treffer { background: var(--orange-light); color: inherit; padding: 0 1px; 
 .auftritt .label { display: block; }
 .auftritt ul { margin: var(--space-1) 0 0; padding-left: 1.2em; }
 .auftritt ul.auftritt__vortraege { list-style: none; padding-left: 0; display: grid; gap: var(--space-2); }
+.quelle { font-size: var(--text-s); color: var(--stone); }
 .blaettern { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--space-3); align-items: end; margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--pavement); }
 .blaettern a:not(.blaettern__mitte) { text-decoration: none; font-weight: 700; }
 .blaettern .label { display: block; font-weight: 700; }

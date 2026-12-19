@@ -20,4 +20,4 @@ Nicht festgehalten (nachgetragene Entscheidung, siehe [0035](0035-regeln-fuer-en
 
 ## Folgen
 
-Neue Regeln bekommen eine neue Prüfung mit verständlicher Meldung. Die LIESMICH beschreibt, was geprüft wird; die Prüfung ist die verbindliche Fassung.
+Neue Regeln bekommen eine neue Prüfung mit verständlicher Meldung. Die Referenz (`2027/REFERENZ.md`) beschreibt, was geprüft wird; die Prüfung ist die verbindliche Fassung.

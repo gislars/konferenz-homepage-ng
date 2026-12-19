@@ -58,6 +58,9 @@ vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den V
   aktiv: true  # Vorschlag: 3D im Web-GIS mit MapLibre und deck.gl: hoch performant und Community-getrieben
 - code: Y3779D
   aktiv: true  # Vorschlag: Eine länderübergreifende Softwareinitiative zur archäologischen Grabungsdokumentation
+dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; aktiv: true zeigt das Open-Source-Engagement
+  name: wheregroup
+  aktiv: true  # Vorschlag von make dienstleister: WhereGroup GmbH
 ---
 
 Die **WhereGroup** ist eines der größten Softwareunternehmen in Deutschland, das für die Wirtschaft und die öffentliche Verwaltung GIS-Lösungen mit Open-Source-Software entwickelt. Als mittelständisches Unternehmen mit über 60 Mitarbeitenden an vier Standorten steht die **WhereGroup** aus Überzeugung für Innovation und einen kooperativen Umgang mit ihren Kunden auf Augenhöhe.

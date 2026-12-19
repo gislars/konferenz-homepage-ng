@@ -1,4 +1,4 @@
-# Layout-Review FOSSGIS-Konferenz 2027 (Hugo, „Layout A“)
+# Layout-Review FOSSGIS-Konferenz 2027 (Hugo, vorläufige Gestaltung)
 
 Stand: 2026-12-18. Geprüft wurden der Quelltext (`2027/layouts/`, `2027/assets/css/site.css`, `data/konferenz.yaml`, `hugo.toml`, ADRs 0001–0018) und die gerenderten Seiten. Dafür lief ein eigener `hugo server` auf Port 1414, inzwischen wieder beendet. Im Browser angesehen bei 1280×800 und 375×812 (Handy-Emulation): Startseite, Programm, Rahmenprogramm, Anmeldung (`?phase=shop`), Standort, Helfen, FAQ, Sponsoren, eine Sponsorenseite. Gemessen wurde per JavaScript im Browser (Positionen, Überschriften, Landmarks). Mit echtem Screenreader und echtem Gerät habe ich nicht getestet. Die Kontrastwerte habe ich für die Hauptfarben von Hand nachgerechnet. Im Repository wurde nichts geändert.
 

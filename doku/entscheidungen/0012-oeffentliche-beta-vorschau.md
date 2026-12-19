@@ -25,4 +25,4 @@ Möglichkeit 3.
 
 - Alles im Repository ist öffentlich, auch Testdaten und Entwürfe.
 - Die echte Website (`make bauen`) zeigt die Leiste nie.
-- Einrichtung und Workflows: LIESMICH „Vorschau einrichten“, `layouts/partials/beta-hinweis.html`.
+- Einrichtung und Workflows: `doku/betrieb.md`, „Beta-Vorschau auf GitHub“, `layouts/partials/beta-hinweis.html`.

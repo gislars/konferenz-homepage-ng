@@ -17,6 +17,6 @@ Jeder Jahrgang ist ein eigenes, vollständiges Hugo-Projekt in einem Ordner, der
 
 ## Folgen
 
-- Ablauf beim Jahreswechsel: LIESMICH „Neues Jahr“.
+- Ablauf beim Jahreswechsel: `doku/betrieb.md`, „Neuer Jahrgang“.
 - Verbesserungen an Vorlagen und Werkzeugen gelten nur für den Jahrgang, in dem sie gemacht werden.
 - GitHub prüft und baut immer den neuesten Jahrgangsordner.

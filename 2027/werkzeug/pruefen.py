@@ -3,8 +3,8 @@
 
 Aufruf im Jahrgangsordner:   make pruefen      (oder: python3 werkzeug/pruefen.py)
 Optionen:
-  --schnell   ohne Chromium (keine Handy- und Kontrastprüfung)
-  --streng    Warnungen zählen wie Fehler (für GitHub vor dem Mergen)
+  --schnell   ohne Chromium (keine Prüfung von Handy-Ansicht, Kontrast, Tippzielen, gemessenen Schriftgrößen)
+  --streng    Warnungen zählen wie Fehler
 
 Benötigt: hugo, python3 mit PyYAML und Pillow; für Handy und Kontrast Chromium oder Chrome.
 Ergebnis: Liste der Funde; Rückgabewert 1, wenn es Fehler gibt.
@@ -294,7 +294,7 @@ def pruefe_hinweise(hinweise):
 
 
 SPONSOR_FELDER = {'title', 'name', 'stufe', 'logo', 'weight', 'draft', 'build', 'nav', 'description', 'kurz', 'website', 'links', 'email', 'telefon', 'adresse', 'social',
-                  'stand', 'vortraege', 'jobs'}
+                  'stand', 'vortraege', 'jobs', 'dienstleister'}
 URL = re.compile(r'^https?://\S+$')
 
 
@@ -303,6 +303,9 @@ def pruefe_sponsorseiten():
     gewichte = defaultdict(list)
     fp = f'{PROJEKT}/data/fahrplan.json'
     fahrplan = json.load(open(fp, encoding='utf-8')).get('vortraege', {}) if os.path.exists(fp) else None
+    dp = f'{PROJEKT}/data/dienstleister.json'
+    staende = defaultdict(list)
+    verzeichnis = json.load(open(dp, encoding='utf-8')).get('firmen', {}) if os.path.exists(dp) else {}
     for d in sorted(os.listdir(f'{PROJEKT}/content/sponsor')):
         if not d.endswith('.md') or d == '_index.md':
             continue
@@ -324,7 +327,7 @@ def pruefe_sponsorseiten():
         if 'build' in k and k['build'] != {'render': 'never'}:
             fund('Fehler', zeile(pd, 'build:'), 'sponsor', 'build: nur in der Form „build:“ / „  render: never“ (keine eigene Profilseite)')
         ohne_profil = k.get('build') == {'render': 'never'}
-        if ohne_profil and set(k) & {'kurz', 'links', 'email', 'telefon', 'adresse', 'social', 'stand', 'vortraege', 'jobs'}:
+        if ohne_profil and set(k) & {'kurz', 'links', 'email', 'telefon', 'adresse', 'social', 'stand', 'vortraege', 'jobs', 'dienstleister'}:
             fund('Warnung', ort, 'sponsor', 'ohne eigene Profilseite (render: never) werden Kontakt, Stand, Vorträge und Jobs nirgends gezeigt')
         if ohne_profil and open(pd, encoding='utf-8').read().split('---', 2)[-1].strip():
             fund('Warnung', ort, 'sponsor', 'ohne eigene Profilseite (render: never) wird der Text unter dem Seitenkopf nirgends gezeigt')
@@ -337,6 +340,8 @@ def pruefe_sponsorseiten():
             fund('Fehler', zeile(pd, 'adresse:'), 'sponsor', 'adresse: eine Liste von Zeilen, z. B. - "Musterstraße 1"')
         if k.get('stand') is not None and not isinstance(k['stand'], (str, int)):
             fund('Fehler', zeile(pd, 'stand:'), 'sponsor', 'stand: die Standnummer, z. B. stand: "12"')
+        if k.get('stand') and not k.get('draft'):
+            staende[str(k['stand'])].append(d)
         if k.get('stufe') == 'Bronze' and k.get('stand'):
             fund('Warnung', zeile(pd, 'stand:'), 'sponsor',
                  'Bronze-Sponsor mit Standnummer: laut Sponsoringbroschüre ist im Bronzepaket kein Ausstellerstand buchbar. '
@@ -354,6 +359,15 @@ def pruefe_sponsorseiten():
             codes.add(e['code'])
             if fahrplan is not None and e['aktiv'] is True and str(e['code']) not in fahrplan:
                 fund('Warnung', wo, 'sponsor', f'vortraege: {e["code"]} ist aktiv, steht aber nicht in data/fahrplan.json (abgesagt? Tippfehler? make fahrplan); erscheint nicht')
+        dl = k.get('dienstleister')
+        if dl is not None:
+            if not isinstance(dl, dict) or set(dl) != {'name', 'aktiv'} or not isinstance(dl['aktiv'], bool):
+                fund('Fehler', zeile(pd, 'dienstleister:'), 'sponsor', f'dienstleister: braucht genau name und aktiv (true oder false), gefunden: {dl}')
+            elif dl['aktiv'] and not dl['name']:
+                fund('Fehler', zeile(pd, 'dienstleister:'), 'sponsor', 'dienstleister: aktiv: true, aber kein name; den Namen aus …/firma/NAME eintragen')
+            elif dl['aktiv'] and dl['name'] not in verzeichnis:
+                fund('Warnung', zeile(pd, 'dienstleister:'), 'sponsor',
+                     f'dienstleister: „{dl["name"]}“ steht nicht in data/dienstleister.json (Tippfehler? make dienstleister); Abschnitt „Open Source“ erscheint nicht')
         for f, teile in (('links', ('text', 'url')), ('social', ('name', 'url')), ('jobs', ('titel', 'url'))):
             if k.get(f) is None:   # Feld gelöscht oder leer gelassen: erscheint einfach nicht
                 continue
@@ -371,6 +385,9 @@ def pruefe_sponsorseiten():
                     fund('Fehler', zeile(pd, str(e['url'])), 'sponsor', f'{f}: url „{e["url"]}“ muss mit https:// beginnen')
         if str(k.get('website', '')).startswith('http://'):
             fund('Hinweis', zeile(pd, 'website:'), 'sponsor', f'website „{k["website"]}“ nutzt http://; gibt es die Seite auch mit https://?')
+    for nr, liste in sorted(staende.items()):
+        if len(liste) > 1:
+            fund('Hinweis', f'content/sponsor/{liste[0]}', 'sponsor', f'stand: {nr} haben mehrere: {", ".join(liste)}; gewollt (geteilter Stand)?')
     for w, liste in sorted(gewichte.items()):
         if len(liste) > 1:
             fund('Warnung', f'content/sponsor/{liste[0]}', 'sponsor', f'weight: {w} haben mehrere: {", ".join(liste)}; Reihenfolge ist dann zufällig')
@@ -382,11 +399,12 @@ PLATZHALTER = re.compile(r'@(beispiel\.de|example\.(org|com)|(\w+\.)?fossgis\.de
 
 
 def pruefe_personendaten():
-    """Projektregel: keine persönlichen Daten in Doku und Code (siehe LIESMICH.md)."""
-    dateien = [f'{PROJEKT}/LIESMICH.md', f'{PROJEKT}/Makefile', f'{PROJEKT}/hugo.toml']
+    """Projektregel: keine persönlichen Daten in Doku und Code (siehe CONTRIBUTING.md, ADR 0010)."""
+    dateien = [f'{PROJEKT}/LIESMICH.md', f'{PROJEKT}/REFERENZ.md', f'{PROJEKT}/Makefile', f'{PROJEKT}/hugo.toml']
     dateien += glob.glob(f'{PROJEKT}/werkzeug/*.py') + glob.glob(f'{PROJEKT}/layouts/**/*.html', recursive=True)
     dateien += glob.glob(f'{os.path.dirname(PROJEKT)}/.github/workflows/website-*.yml')
     dateien += glob.glob(f'{os.path.dirname(PROJEKT)}/doku/**/*.md', recursive=True)
+    dateien += [f'{os.path.dirname(PROJEKT)}/README.md', f'{os.path.dirname(PROJEKT)}/CONTRIBUTING.md', f'{PROJEKT}/AUFGABEN.md']
     for pd in dateien:
         if not os.path.isfile(pd):
             continue
@@ -896,7 +914,9 @@ def chromium():
 def pruefe_browser(ziel, port, seiten):
     prog = chromium()
     if not prog:
-        fund('Hinweis', 'chromium', 'handy', 'Chromium/Chrome nicht gefunden, Handy- und Kontrastprüfung übersprungen')
+        fund('Hinweis', 'chromium', 'handy', 'Chromium/Chrome nicht gefunden: Handy-Ansicht, Kontrast, Tippziele und gemessene Schriftgrößen '
+             'wurden NICHT geprüft. Für reine Textänderungen reicht das; bei Änderungen an CSS oder '
+             'layouts/ Chromium oder Google Chrome installieren (z. B. sudo apt install chromium). Auf GitHub läuft die volle Prüfung.')
         return
     seiten = [s for s in seiten if not s.endswith(('404.html',))]
     harness = MESSUNG.replace('__SEITEN__', json.dumps(seiten)).replace('__GROESSEN__', json.dumps(HANDY_GROESSEN)).replace('__DETAIL__', str(HANDY_DETAIL)) \

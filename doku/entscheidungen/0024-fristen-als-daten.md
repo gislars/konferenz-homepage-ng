@@ -29,6 +29,6 @@ Möglichkeit 1.
 ## Folgen
 
 - Eine Frist ändern: eine Zeile in `data/konferenz.yaml`. Neue Frist: Zeile ergänzen und im Text verwenden.
-- Beim Jahreswechsel geht man die Liste `fristen:` mit durch (LIESMICH, „Neues Jahr“).
+- Beim Jahreswechsel geht man die Liste `fristen:` mit durch (`doku/betrieb.md`, „Neuer Jahrgang“).
 - Eine Phase für die Einreichungszeit oder Hinweise nach Fristen sind damit später möglich, aber nicht Teil dieser Entscheidung.
 - Umsetzung: `layouts/shortcodes/frist.html`, Schema in `werkzeug/konferenz.schema.json`, Regel in `werkzeug/pruefen.py`.

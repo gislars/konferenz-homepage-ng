@@ -50,6 +50,9 @@ vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den V
   aktiv: true  # Vorschlag: Nah am (Hoch-)Wasser gebaut? Mit GDA Wasser alles im Blick
 - code: NZWLGH
   aktiv: true  # Vorschlag: Das Radverkehrsinformationssystems Schleswig-Holstein auf dem Weg zu Open Source
+dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; aktiv: true zeigt das Open-Source-Engagement
+  name: terrestris
+  aktiv: false  # Vorschlag von make dienstleister: terrestris GmbH & Co. KG
 ---
 
 terrestris ist Dienstleister für maßgeschneiderte Geoinformationslösungen auf Basis Freier und Open-Source-Software. Wir entwickeln passgenaue Anwendungen, die den Anforderungen unserer Kundinnen und Kunden entsprechen – Grundlage für faire, transparente und oft langfristige Partnerschaften. Unser Leistungsspektrum reicht von Beratung und Konzeption über Entwicklung bis hin zu Wartung und Support und umfasst:

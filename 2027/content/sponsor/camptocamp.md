@@ -48,6 +48,9 @@ vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den V
   aktiv: true  # Vorschlag: Papierlos ins Feld mit QGIS und Mergin Maps
 - code: ZPBVZE
   aktiv: true  # Vorschlag: Virtual Ocean: eine neue Perspektive auf die Ozeane eröffnen
+dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; aktiv: true zeigt das Open-Source-Engagement
+  name: camptocamp
+  aktiv: false  # Vorschlag von make dienstleister: Camptocamp
 ---
 
 Camptocamp gehört zu den führenden Dienstleistern im Bereich Open Source GIS. Unsere Arbeit stützt sich auf über 20 Jahre Erfahrung in der Umsetzung von innovativen GIS-Lösungen für Behörden und Unternehmen. Das Besondere an Camptocamp sind die hochqualifizierten Mitarbeitenden und ihr Engagement im Ökosystem Open Source GIS. Wir sind Initiator und Hauptbeitragender der Open Source Projekte GeoServer-Cloud, GeoNetwork-UI und MapFish-Print. Für die anspruchsvollen Projekte unserer Kunden entwickeln wir massgeschneiderte Lösungen auf Basis modernster Open-Source-Technologien.

@@ -42,6 +42,9 @@ vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den V
   aktiv: true  # Vorschlag: Cloud-native Geodaten als Ersatz für Geodienste
 - code: N9PQVB
   aktiv: true  # Vorschlag: QGIS Web Client Anwendertreffen
+dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; aktiv: true zeigt das Open-Source-Engagement
+  name: sourcepole
+  aktiv: false  # Vorschlag von make dienstleister: Sourcepole AG
 ---
 
 Sourcepole betreibt die leistungsfähige Web-GIS Plattform **QGIS Cloud** zur Publikation von Karten, Daten und Diensten im Internet. Gestalten Sie professionelle Karten mit dem vollen Leistungsumfang von QGIS. Mit nur ein paar Maus-Klicks stellen Sie die Karten ins Internet und teilen Sie Ihre Arbeit einfach über **[qgiscloud.com](https://qgiscloud.com/)** mit einer breiten Öffentlichkeit. Mit QGIS Cloud erhalten Sie eine vollständige Geodateninfrastruktur bestehend aus PostGIS Datawarehouse, QGIS-Server Web Server und QWC2 als Webclient.

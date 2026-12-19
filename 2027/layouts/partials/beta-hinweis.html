@@ -5,3 +5,7 @@
 	Inhalte können veraltet, unvollständig oder Testdaten sein. Die gültigen Angaben stehen auf <a href="https://fossgis-konferenz.de/">fossgis-konferenz.de</a>.
 </div>
 {{- end }}
+{{- /* Nur in make vorschau-entwuerfe: verborgene Seiten (draft: true, auch über cascade) kennzeichnen. */ -}}
+{{- if and (eq hugo.Environment "entwuerfe") .Draft }}
+<div class="beta-hinweis" role="note"><strong>Entwurf – diese Seite ist verborgen</strong> (<code>draft: true</code>) und erscheint nicht auf der Website.</div>
+{{- end }}

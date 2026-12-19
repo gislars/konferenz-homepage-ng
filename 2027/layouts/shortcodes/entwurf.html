@@ -5,6 +5,17 @@
 	Antwort …
 	{{< /entwurf >}}
 	Zum Veröffentlichen die beiden Zeilen {{< entwurf >}} und {{< /entwurf >}} löschen. make pruefen listet offene Entwürfe als Hinweis.
+	Nur in make vorschau-entwuerfe (Umgebung „entwuerfe“) erscheint der Text, markiert als Entwurf; sonst bewusst keine Ausgabe.
+	Mit Überschriften (z. B. FAQ-Fragen, die die Seite selbst in Einträge teilt) bekommt jede Überschrift die Marke,
+	sonst steht der Text in einem gestrichelten Rahmen.
 */ -}}
-{{- /* bewusst keine Ausgabe; .Inner wird nur erwähnt, damit Hugo den schließenden Teil erlaubt */ -}}
-{{- $_ := .Inner -}}
+{{- if eq hugo.Environment "entwuerfe" }}
+{{- $html := .Inner | .Page.RenderString (dict "display" "block") }}
+{{- if findRE `<h[2-6]` $html 1 }}
+{{ replaceRE `(<h[2-6][^>]*>)` `${1}<span class="entwurf__marke">Entwurf: </span>` $html | safeHTML }}
+{{- else }}
+<div class="entwurf" role="note"><p class="entwurf__marke">Entwurf, noch nicht veröffentlicht</p>
+{{ $html }}
+</div>
+{{- end }}
+{{- else }}{{ $_ := .Inner }}{{ end -}}

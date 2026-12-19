@@ -2,7 +2,7 @@
 # (Zeile oben: Editoren wie VS Code zeigen damit erlaubte Felder und Tippfehler an; nicht löschen.)
 # Jährliche Eckdaten. Texte der einzelnen Seiten stehen in content/*.md.
 # Jede Angabe steht nur hier. Jahr, „9.–13. März 2027“, Wochentage und der Ticketstart als Text
-# werden aus den Datumsangaben berechnet. In Texten: {{% wert "datum" %}}, siehe LIESMICH.md.
+# werden aus den Datumsangaben berechnet. In Texten: {{% wert "datum" %}}, siehe REFERENZ.md.
 ort:
   name: Heidelberg                     # Stadt; steht in der Seitenleiste, der Preistabelle und für Suchmaschinen
   adresse: "audiMAX der Universität Heidelberg, Im Neuenheimer Feld 289, 69120 Heidelberg"  # für Suchmaschinen
