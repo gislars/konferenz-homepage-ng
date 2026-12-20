@@ -64,7 +64,7 @@ Der Ticketshop ist geschlossen. Rechnung und Bestellung finden Sie weiterhin üb
 
 - Per E-Mail erhalten Sie einen Link zu Ihrer Bestellung. Dort finden Sie sofort die Rechnung und nach Zahlungseingang das Ticket. Über den Link können Sie die Bestellung auch ändern oder bis {{% frist "storno_ende" %}} ({{% wert "storno_tage" %}} Tage vor der Konferenz) kostenfrei stornieren.
 - {{% frist "infos_teilnehmende" "Am" %}} schicken wir Ihnen alle Infos zur Teilnahme.
-- Workshops nachbuchen: siehe [FAQ](/faq/).
+- Workshops und Exkursionen buchen Sie über denselben Link nach.
 
 ## Noch Fragen?
 

@@ -12,12 +12,11 @@ Hier ein paar Ansichten, probieren Sie es einfach selbst aus.
 
 Die App funktioniert auch auf dem Tablet wunderbar und Sie haben alles in der Übersicht.
 
-Sie helfen auf der FOSSGIS und haben eine [Helferschicht gebucht]({{% wert "links.helfersystem" %}})?\
-Dann integrieren Sie es in die App und behalten den Überblick.
+Sie helfen auf der FOSSGIS und haben eine [Helferschicht gebucht]({{% wert "links.helfersystem" %}})? Dann übernehmen Sie Ihre Schichten in die App und behalten den Überblick.
 
 ### QField-FOSSGIS-App {#QFieldAPP}
 
-Greife mit der QField-FOSSGIS-App auf das Programm zu und erkunde des Konferenzstandort in der Karte. Erstelle Deine persönliche Liste mit Workshops und Vorträgen.
+Mit der QField-FOSSGIS-App greifen Sie auf das Programm zu und erkunden den Konferenzstandort in der Karte. Außerdem können Sie sich Ihre persönliche Liste mit Workshops und Vorträgen erstellen.
 
 #### Erklärvideo QField-FOSSGIS-App
 

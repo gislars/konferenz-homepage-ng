@@ -4,10 +4,8 @@ description: "Bei der FOSSGIS-Konferenz helfen: Aufgaben vor und während der Ko
 nav: helfen
 ---
 
-## Unterstützung der Konferenzorganisation und -umsetzung
+Seit vielen Jahren findet die FOSSGIS-Konferenz im deutschsprachigen Raum an wechselnden Standorten statt, die Anzahl der Teilnehmenden steigt mit jedem Jahr. Die Konferenz wird vorwiegend durch ehrenamtliches Engagement getragen. Dies ermöglicht eine flexible Konferenzorganisation und vielfältiges Rahmenprogramm. Die Aufgaben werden auf mehrere Schultern verteilt. Ohne die Unterstützung durch zahlreiche ehrenamtlich Mitorganisierende vor der Veranstaltung und Helfer:innen während der Veranstaltung wäre eine FOSSGIS-Konferenz nicht möglich.
 
-Seit vielen Jahren findet die FOSSGIS-Konferenz im deutschsprachigen Raum an wechselnden Standorten statt, die Anzahl der Teilnehmenden steigt mit jedem Jahr.\
-Die Konferenz wird vorwiegend durch ehrenamtliches Engagement getragen. Dies ermöglicht eine flexible Konferenzorganisation und vielfältiges Rahmenprogramm. Die Aufgaben werden auf mehrere Schultern verteilt. Ohne die Unterstützung durch zahlreiche ehrenamtlich Mitorganisierende vor der Veranstaltung und Helfer:innen während der Veranstaltung wäre eine FOSSGIS-Konferenz nicht möglich.\
 Diese Seite enthält einen Einblick in die Aufgaben, die das Konferenzorganisationsteam leistet.
 
 **Damit die FOSSGIS erfolgreich stattfinden kann, brauchen wir Deine\* Unterstützung!**\
@@ -17,12 +15,13 @@ Diese Seite enthält einen Einblick in die Aufgaben, die das Konferenzorganisati
 
 - Diese Seite lesen.
 - Ab {{% frist "helfen_registrierung" %}} im [Helfer:innensystem]({{% wert "links.helfersystem" %}}) registrieren und Schichten buchen.
+- Für das kostenfreie Helfer:innenticket den Gutscheincode per {{< mail an="helfen" betreff="Anfrage_Gutscheincode_Helferticket" text="Mail an das Helfer:innenteam" >}} anfordern.
 - Fragen und Absprachen im [Chat für Helfende]({{% wert "links.helferchat" %}}).
 
 ### Wie kannst Du bei der Durchführung der Konferenz unterstützen? {#HelfenvorOrt}
 
 {{< frage "Freiwillig Helfende (mit kostenfreiem Helfer:innenticket)" >}}
-Die Konferenz wird vorwiegend durch ehrenamtliches Engagement getragen. Ab {{% wert "helfen_stunden" %}} Stunden Mithilfe gibt es ein kostenfreies Helfer:innenticket.
+Ab {{% wert "helfen_stunden" %}} Stunden Mithilfe gibt es ein kostenfreies Helfer:innenticket.
 {{< /frage >}}
 
 {{< frage "Bezahlt Helfende (Aufwandsentschädigung über FOSSGIS e.V.)" >}}
@@ -56,18 +55,12 @@ Der Welcome Desk ist die Servicestelle für alle Teilnehmer:innen. Eine detailli
 {{< /frage >}}
 
 {{< frage "Catering (freiwillig / bezahlt)" >}}
-Die Pausenversorgung für die Konferenzteilnehmenden ist wichtig und wird von einem Caterer erledigt. Helfer:innen untersützen den Caterer bei diversen Aufgaben während der Veranstaltung.
+Die Pausenversorgung für die Konferenzteilnehmenden ist wichtig und wird von einem Caterer erledigt. Helfer:innen unterstützen den Caterer bei diversen Aufgaben während der Veranstaltung.
 {{< /frage >}}
 
 {{< frage "Auf- und Abbau (freiwillig / bezahlt)" >}}
-Am Dienstag, den {{% wert "beginn_text" %}}, wird ab 12 Uhr aufgebaut, jede Hilfe ist willkommen. Treffpunkt im Foyer des audiMAX.\
-Der Abbau startet nach dem Sektempfang am Freitag.
+Am Dienstag, den {{% wert "beginn_text" %}}, wird ab 12 Uhr aufgebaut, jede Hilfe ist willkommen. Treffpunkt im Foyer des audiMAX. Der Abbau startet nach dem Sektempfang am Freitag.
 {{< /frage >}}
-
-### Schritte, die zu tun sind, um Vor-Ort-Helfer:in zu werden
-
-- Diese Seite gelesen haben.
-- Um Interesse zu bekunden sowie einen Gutscheincode für Helfer:innenticket zu erhalten, eine {{< mail an="helfen" betreff="Anfrage_Gutscheincode_Helferticket" text="Mail" >}} ans Helfer:innenteam schreiben.
 
 ### Wo kannst Du bei der Vorbereitung und Organisation der Konferenz unterstützen?
 

@@ -12,7 +12,8 @@
 #   kurz:       (optional) kurzer Text für die Übersicht; fehlt er, steht dort "text"
 #   text:       Beschreibung in Markdown; mehrzeilig nach "|"
 #   exkursion:  (optional) macht den Eintrag zur Exkursion, mit treffpunkt und anmeldung (Pflicht), betreuung und
-#               dauer (freiwillig); Plätze und Kosten in anmeldung, z. B. "im Ticketshop unter Extras, 15 Plätze"
+#               dauer (freiwillig); erscheinen als Zeilen „Treffpunkt“, „Betreuung“, „Dauer“, „Anmeldung“, also ohne
+#               dieses Wort im Wert, z. B. anmeldung: "erforderlich, Schutzgebühr 5 €" oder "nicht erforderlich"
 #   abgesagt:   true = bleibt sichtbar, mit dem Hinweis „Abgesagt“
 # Eintrag entfernen: den ganzen Block ab "- titel:" löschen.
 
@@ -38,7 +39,7 @@
     treffpunkt: "Brückenstraße 26, 69120 Heidelberg"
     betreuung: "Lisa Shkredova"
     dauer: "90 Minuten"
-    anmeldung: "Anmeldung erforderlich, Schutzgebühr: 5 EUR"
+    anmeldung: "erforderlich, Schutzgebühr 5 €"
   kurz: "Die Tour folgt der Geschichte der Heidelberger Mapping-Community und ihrer Rolle in der OSM-Forschung …"
   text: |
     Diese Tour folgt der Geschichte der Heidelberger Mapping-Community und ihrer Rolle in der OSM-Forschung. Außerdem schauen wir uns an, wie sich Heidelberg als eine der jüngsten Städte Deutschlands verändert. Studierende und Forschung prägen die Stadt, und auf ehemaligen US-Militärflächen entstehen neue Stadtquartiere. Unterwegs sprechen wir darüber, wie die Menschen diese Veränderungen erleben und was Karten über eine Stadt zeigen können und wo ihre Grenzen liegen.
@@ -50,7 +51,7 @@
     treffpunkt: "Bismarckplatz [an der Spaghettisäule](https://www.openstreetmap.org/node/1712794581)"
     betreuung: "Dr. Richard Leiner"
     dauer: "90 Minuten"
-    anmeldung: "Anmeldung erforderlich, Schutzgebühr: 5 EUR"
+    anmeldung: "erforderlich, Schutzgebühr 5 €"
   kurz: "Auf der geographischen Stadtexkursion werfen wir einen Blick auf Geschichte, Stadtentwicklung, Übertourismus …"
   text: |
     Heidelberg ist Schloss und Romantik - und noch mehr: Auf der geographischen Stadtexkursion werfen wir einen Blick auf Geschichte, Stadtentwicklung, Übertourismus in der Altstadt, den Wissenschaftsstandort, die Hochwassersituation und die lokalen Nachhaltigkeitsdebatten … und was der Raum sonst noch zu bieten hat.
@@ -72,7 +73,7 @@
   exkursion:
     treffpunkt: "[Südausgang audiMAX](https://www.openstreetmap.org/?mlat=49.416722&mlon=8.671657#map=19/49.416722/8.671657)"
     betreuung: "Livi Szamek"
-    anmeldung: "Anmeldung erforderlich, Schutzgebühr: 5 EUR"
+    anmeldung: "erforderlich, Schutzgebühr 5 €"
   text: |
     Beschreibung für TN folgt.
 
@@ -89,7 +90,7 @@
   exkursion:
     treffpunkt: "TBD"
     betreuung: "Livi Szamek"
-    anmeldung: "keine Anmeldung erforderlich"
+    anmeldung: "nicht erforderlich"
   kurz: "OpenStreetMap-Daten sind die Grundlage vieler Anwendungen …"
   text: |
     Bitte eigenen Rechner mitbringen.
@@ -109,7 +110,7 @@
   exkursion:
     treffpunkt: "[Kornmarkt Heidelberg](https://www.openstreetmap.org/?mlat=49.411726&mlon=8.711726#map=19/49.411726/8.711726)"
     betreuung: "Jakob Schnell"
-    anmeldung: "Anmeldung erforderlich, Gebühr: 17,40 EUR"
+    anmeldung: "erforderlich, Gebühr 17,40 €"
   kurz: "Inbegriff deutscher Romantik: Wer diese Führung durch die Innenräume des Heidelberger Schlosses miterlebt …"
   text: |
     Inbegriff deutscher Romantik: Wer diese Führung durch die Innenräume des Heidelberger Schlosses miterlebt hat, weiß, warum die beeindruckende Ruine so viele Besucher begeistert. Erleben Sie die ehemalige Residenz der Kurfürsten von der Pfalz – im 16. und 17. Jahrhundert eines der prächtigsten Schlösser Europas, Anfang des 19. Jahrhundert weltberühmt als Ruine und Sehnsuchtsort der romantischen Dichter.
@@ -130,7 +131,7 @@
     treffpunkt: "[audiMAX Treppe Südausgang](https://www.openstreetmap.org/?mlat=49.416722&mlon=8.671657#map=19/49.416722/8.671657)"
     betreuung: "Till Frankenbach"
     dauer: "ca. 120 Minuten"
-    anmeldung: "Anmeldung erforderlich, Schutzgebühr: 5 EUR"
+    anmeldung: "erforderlich, Schutzgebühr 5 €"
   kurz: "Die Wanderung führt über die Dossenheimer Schauenburg auf die Oberkante des Schriesheimer Steinbruchs …"
   text: |
     Eine Strecke bis zum Start der Wanderung wird mit ÖPNV zurückgelegt. Die Wanderung führt über die Dossenheimer Schauenburg auf die Oberkante des Schriesheimer Steinbruchs. Am exponierten Aussichtspunkt genießen wir den Sonnenuntergang und machen ein Gruppenfoto. Danach geht es mit einem genussvollen Ausblick auf den Oberrheingraben an den kurzen Abstieg nach Schriesheim. Da es auf dem Rückweg dunkel wird, bitte eine Kopflampe mitbringen.

@@ -291,6 +291,35 @@ def pruefe_entwuerfe():
             )
 
 
+def pruefe_ueberschriften():
+    """
+    Erste Überschrift, die direkt nach dem Seitenkopf den Seitentitel wiederholt.
+
+    Beispiel: Titel „Rahmenprogramm“, darunter „Rahmenprogramm und Social Events“. Die Stufen selbst prüft die
+    Regel ueberschrift im fertigen HTML.
+    """
+    for p in sorted(glob.glob(f"{PROJEKT}/content/**/*.md", recursive=True)):
+        if "/bausteine/" in p:
+            continue  # Bausteine stehen mitten in anderen Seiten
+        text = Path(p).read_text(encoding="utf-8")
+        kopf = re.match(r"^---\n(.*?)\n---\n", text, re.DOTALL)
+        if not kopf:
+            continue
+        m = re.search(r'^title:\s*"?(.*?)"?\s*$', kopf.group(1), re.MULTILINE)
+        titel = (m.group(1) if m else "").strip().lower()
+        rest = re.sub(r"<!--.*?-->", "", text[kopf.end() :], flags=re.DOTALL).lstrip()
+        m = re.match(r"(#{2,6}) (.+?)(?:\s*\{#.*\})?\s*$", rest.split("\n", 1)[0])
+        if titel and m and m.group(2).strip().lower().startswith(titel):
+            nr = text[: kopf.end() + text[kopf.end() :].find(m.group(0))].count("\n") + 1
+            fund(
+                "Warnung",
+                f"{os.path.relpath(p, PROJEKT)}:{nr}",
+                "ueberschriften",
+                f"„{m.group(2)}“ wiederholt den Seitentitel „{m.group(2)[: len(titel)]}“; Überschrift löschen, "
+                f"der Text darunter wird zur Einleitung",
+            )
+
+
 DATUMSFELDER = {"date", "publishdate", "pubdate", "published", "expirydate", "unpublishdate"}
 
 
@@ -2370,6 +2399,7 @@ def main():
         pruefe_sponsorseiten()
         pruefe_doppelte_felder()
         pruefe_entwuerfe()
+        pruefe_ueberschriften()
         pruefe_freischaltung()
         pruefe_fragen()
         pruefe_einbettungen()

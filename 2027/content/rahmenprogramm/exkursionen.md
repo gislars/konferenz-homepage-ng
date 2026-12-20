@@ -6,16 +6,6 @@ nav: rahmenprogramm
 
 <!-- Die Exkursionen stehen in data/rahmenprogramm.yaml. -->
 
-### Exkursionsangebote {#angebote}
-
-Hier werden die Exkursionsangebote ausführlich beschrieben.
-
-Eine Anmeldung ist mit der Konferenz-Ticket-Buchung möglich und zur Teilnahme auch notwendig.
-
-Falls Sie schon ein Konferenzticket gebucht haben und zusätzlich eine Exkursion oder Workshop hinzubuchen wollen, schreiben Sie eine {{< mail an="orga" betreff="Nachbuchung_Zusatzprodukt" text="E-Mail" >}} an das Konferenzteam und bitten um Nachbuchung unter Angabe Ihres Namens, E-Mail-Adresse, Bestellnummer der Konferenzticketbestellung, was genau hingebucht werden soll (Titel + Datum).
+Exkursionen buchen Sie beim Ticketkauf im Ticketshop mit (unter Extras); ohne Buchung ist keine Teilnahme möglich. Haben Sie Ihr Ticket schon gekauft, buchen Sie über den Link zu Ihrer Bestellung nach (steht in der Bestellmail). Fragen beantwortet das Orgateam unter {{< mail an="orga" >}}.
 
 {{% exkursionen %}}
-
-### Kontakt {#kontakt}
-
-Fragen bitte per E-Mail an {{< mail an="orga" >}}.
