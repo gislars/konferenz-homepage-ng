@@ -302,6 +302,10 @@ ul.haken { list-style: none; padding: 0; }
 ul.haken li { padding-left: 1.6em; position: relative; margin-bottom: var(--space-2); }
 ul.haken li::before { content: "✓"; position: absolute; left: 0; font-weight: 700; color: var(--orange-text); }
 ul.kontakt { list-style: none; padding: 0; }
+.exkursion__daten { margin: 0 0 var(--space-3); max-width: 75ch; }  /* Eckdaten einer Exkursion: Bezeichnung links, Wert rechts (layouts/shortcodes/exkursionen.html) */
+.exkursion__daten > div { display: grid; grid-template-columns: 7em minmax(0, 1fr); column-gap: var(--space-3); padding: var(--space-1) 0; border-bottom: 1px solid var(--break); }
+.exkursion__daten dt { font-weight: 700; }
+.exkursion__daten dd { margin: 0; }
 ul.kontakt li { display: grid; grid-template-columns: 7em 1fr; padding: var(--space-1) 0; border-bottom: 1px solid var(--break); max-width: none; }
 
 .inhalt ul:has(> li.frage-eintrag) { list-style: none; padding: 0; margin: 0; }

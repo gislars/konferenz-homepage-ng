@@ -18,6 +18,7 @@ make finden TEXT="Garderobe ist geöffnet"
 - **Link nach außen:** `[Ticketshop](https://…)`. Links öffnen keinen neuen Tab.
 - **Bild:** erst [hinzufügen](#bild-hinzufügen), dann `![Was auf dem Bild zu sehen ist](/programm/img/beispiel.png)`. Der Text in den eckigen Klammern ist Pflicht; er wird vorgelesen.
 - **Überschriften:** `###` beginnt einen Abschnitt und erscheint unter „Auf dieser Seite“, `####` ist eine Zwischenüberschrift. Den Seitentitel nicht wiederholen.
+- **Anrede:** Sie. Nur die Seite Helfen duzt (dort erklärt).
 
 ```markdown
 ### Anreise

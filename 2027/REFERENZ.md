@@ -138,6 +138,7 @@ Dateinamen nur mit Kleinbuchstaben, Ziffern und Bindestrichen. Fotos als JPEG, L
 - **Regeln:** Felder in `data/` und im Seitenkopf (Pflichtfelder, Tippfehler, Datumsformat), doppelte Felder, Dateinamen, Menü und Seiten, Sponsoren mit Logo und Profilseite, Fristen (auch ihre Reihenfolge: Call for Participation vor Voting vor Benachrichtigung), Freischalten nur von Hand.
 - **Doppelte Angaben:** Werte aus `konferenz.yaml`, die noch fest im Text stehen; Jahr in `hugo.toml`, Ordnername und Datumsangaben passen zusammen.
 - **Links:** alle internen Links, Sprungmarken und Bilder; kein `target="_blank"`.
+- **Überschriften:** Die erste Überschrift wiederholt nicht den Seitentitel.
 - **Barrierefreiheit:** Alternativtexte, Überschriftenebenen, Linktexte, Link „Zum Inhalt“, Titel von Einbettungen, Sprache.
 - **Mit Chromium zusätzlich:** jede Seite bei 320 und 375 px Breite und im Querformat (nichts steht seitlich über, Inhalt beginnt oben), Farbkontrast (WCAG AA) hell und im Dunkelmodus, mitlaufende Kopfzeile im Hochformat (Knopf sichtbar, Sprungziele frei), Tippziele mindestens 24 px, Schriftgrößen und Farben auf den fertigen Seiten.
 - **Testmodus:** Auf der echten Website wertet keine Seite URL-Parameter aus (`?phase=`, `?cfp=`, `?heute=` nur lokal und in der Beta).

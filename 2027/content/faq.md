@@ -139,8 +139,7 @@ Nein.
 
 ### Kann ich nachträglich einen Workshop buchen?
 
-- Wenn Ihre Bestellung noch nicht bezahlt ist, können Sie unter *Bestellung stornieren oder umbuchen* die entsprechende Änderung vornehmen und Workshops hinzubuchen. Eine neue Rechnung wird erstellt.
-- Wenn Ihre Bestellung schon bezahlt ist, schreiben Sie, um einen Workshop nachzubuchen, eine {{< mail an="orga" betreff="Workshop_nachbuchen" text="E-Mail" >}} mit folgenden Angaben: Bestellnummer Ticketbuchung; Name Teilnehmer:in; E-Mail-Adresse Teilnehmer:in; welcher Workshop. Eine Gebühr von 130 bzw. 180 EUR wird pro Workshop in Rechnung gestellt.
+Ja, solange es freie Plätze gibt. Öffnen Sie den Link zu Ihrer Bestellung (steht in der Bestellmail) und buchen Sie den Workshop dort hinzu, auch wenn Sie schon bezahlt haben; Sie erhalten dann eine Rechnung über den Differenzbetrag. Genauso buchen Sie Exkursionen nach.
 
 ### Bekomme ich eine Bestätigung für meinen Workshop?
 

@@ -176,7 +176,7 @@ extras:
   - name: Exkursionen
     seite: rahmenprogramm/exkursionen
     preis: "je nach Angebot"
-    hinweis: "begrenzte Plätze, je Tag eine Exkursion"
+    hinweis: "begrenzte Plätze"
   - name: "Abendveranstaltung"
     wann: "Mittwoch, 10.03."
     seite: rahmenprogramm

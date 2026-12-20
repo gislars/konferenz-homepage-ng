@@ -31,7 +31,7 @@ Keine persönlichen Daten eintragen (siehe Regel in `LIESMICH.md`).
 - [ ] **Bildungszeit:** Thüringen und Sachsen-Anhalt standen unter „Anerkennung“ und „im Antragsverfahren“; vorläufig nur anerkannt. Gilt der Bescheid Sachsen-Anhalt von 2024 auch 2027? Welchen Stand hat Hamburg (stand in keiner Liste)?
 - [ ] **CfP-Formate:** Wie lang ist ein Vortrag in der Studi- und Azubi-Session? Gibt es eine Länge für Abstracts? Bekommen Azubis ein Ticket wie Studierende? (`data/formate.yaml`)
 - [ ] **Aufbau:** Montag (Programmseite) oder Dienstag ab 12 Uhr (`content/helfen.md`)? Auf Helfen fehlen außerdem Termine für Schulung und Infotreffen (UX-Review O6).
-- [ ] **Anrede und Begriffe:** Sie überall, Du nur auf Helfen? Welches Wort für den Ticketshop (heute sechs verschiedene)? (UX-Review D3)
+- [ ] **Begriffe:** Welches Wort für den Ticketshop (heute sechs verschiedene)? (UX-Review D3)
 - [ ] **Fristen:** Bitte `fristen:` in `data/konferenz.yaml` einmal durchsehen; fehlt eine?
 
 ## Apps-Seite (`content/programm/apps.md`)
