@@ -2,16 +2,16 @@
 # Die Vorschau veröffentlicht website-vorschau.yml: Pull Requests unter https://<organisation>.github.io/<repository>/pr-<nummer>/,
 # der Stand von main (Beta-Vorschau) direkt unter https://<organisation>.github.io/<repository>/.
 # Geprüft wird der neueste Jahrgang (der Ordner JJJJ mit der höchsten Jahreszahl).
-# Lokal läuft dieselbe Prüfung mit: make -C 2027 pruefen
+# Lokal läuft dieselbe Prüfung mit: make -C 2027 pruefen (dazu für Python-Skripte und Workflows: make -C 2027 code-pruefen)
 name: Website prüfen
 
 on:
   pull_request:
     types: [opened, synchronize, reopened, labeled]
-    paths: ["[0-9][0-9][0-9][0-9]/**", "doku/**", ".github/workflows/website-*.yml"]
+    paths: ["[0-9][0-9][0-9][0-9]/**", "doku/**", ".github/workflows/website-*.yml", "pyproject.toml"]
   push:
     branches: [main]
-    paths: ["[0-9][0-9][0-9][0-9]/**"]
+    paths: ["[0-9][0-9][0-9][0-9]/**", "pyproject.toml"]
 
 permissions:
   contents: read
@@ -25,11 +25,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false  # dieser Workflow pusht nie
 
       - name: Neuesten Jahrgang finden
         id: jahrgang
         run: |
-          ORDNER=$(ls -d [0-9][0-9][0-9][0-9]/ | tr -d / | sort | tail -1)
+          ORDNER=$(printf '%s\n' [0-9][0-9][0-9][0-9] | sort | tail -1)
           echo "Jahrgang: $ORDNER"
           echo "ordner=$ORDNER" >> "$GITHUB_OUTPUT"
 
@@ -47,6 +49,16 @@ jobs:
       - name: Prüfen (Regeln, Links, Handy, Kontrast)
         working-directory: ${{ steps.jahrgang.outputs.ordner }}
         run: python3 werkzeug/pruefen.py
+
+      # Python-Skripte (ruff) und Workflows (actionlint, zizmor), Versionen aus pyproject.toml;
+      # läuft auch, wenn die Prüfung davor scheitert.
+      - name: Python-Skripte und Workflows prüfen
+        if: success() || failure()
+        working-directory: ${{ steps.jahrgang.outputs.ordner }}
+        run: |
+          python3 -c 'import tomllib; print("\n".join(tomllib.load(open("../pyproject.toml", "rb"))["dependency-groups"]["entwicklung"]))' > "$RUNNER_TEMP/entwicklung.txt"
+          pip install -r "$RUNNER_TEMP/entwicklung.txt"
+          python3 werkzeug/code_pruefen.py --github
 
       # Pull Requests bekommen ihre Vorschau auch bei Fehlern, main nur bei bestandener Prüfung.
       # HUGO_ENVIRONMENT=vorschau zeigt auf jeder Seite die Leiste „Beta-Entwicklung“ und sperrt Suchmaschinen aus.

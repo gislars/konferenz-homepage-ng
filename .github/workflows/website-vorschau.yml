@@ -9,9 +9,11 @@
 # Sicherheit: Dieser Workflow läuft mit Schreibrechten, führt aber keinen Code aus dem Pull Request aus,
 # er kopiert nur die fertig gebauten Dateien. Vorschauen gibt es automatisch für Mitglieder und
 # Mitarbeitende des Repositorys; bei anderen erst, wenn ein Mitglied das Label „vorschau“ setzt.
+# Deshalb ist workflow_run hier vertretbar: Der Inhalt des Artefakts wird nur als Dateien kopiert, die PR-Nummer
+# daraus geprüft und mit Commit und Rolle bei GitHub abgeglichen (Schritt „Pull Request prüfen“).
 name: Website-Vorschau veröffentlichen
 
-on:
+on:  # zizmor: ignore[dangerous-triggers] (Begründung oben)
   workflow_run:
     workflows: ["Website prüfen"]
     types: [completed]
@@ -34,6 +36,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      ANLASS: ${{ github.event.workflow_run.event }}
       ERGEBNIS: ${{ github.event.workflow_run.conclusion }}
     steps:
       - name: Vorschau herunterladen
@@ -48,7 +51,7 @@ jobs:
         id: pr
         run: |
           PR=$(cat vorschau/pr-nummer)
-          if [ "${{ github.event.workflow_run.event }}" = "push" ]; then
+          if [ "$ANLASS" = "push" ]; then
             [ "$PR" = "main" ] || { echo "Unerwartete Kennung für main"; exit 1; }
             echo "erlaubt=ja" >> "$GITHUB_OUTPUT"
             echo "nummer=main" >> "$GITHUB_OUTPUT"
@@ -66,6 +69,7 @@ jobs:
           case "$ROLLE" in
             OWNER|MEMBER|COLLABORATOR) ;;
             *) if [ "$LABEL" != "true" ]; then
+                 # shellcheck disable=SC1111  # deutsche Anführungszeichen im Text sind gewollt
                  echo "Keine Vorschau: $ROLLE braucht das Label „vorschau“."
                  echo "erlaubt=nein" >> "$GITHUB_OUTPUT"; exit 0
                fi ;;
@@ -118,11 +122,13 @@ jobs:
           PR: ${{ steps.pr.outputs.nummer }}
         run: |
           URL="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/pr-$PR/"
+          # shellcheck disable=SC1111  # deutsche Anführungszeichen im Text sind gewollt
           if [ "$ERGEBNIS" = "success" ]; then PRUEFUNG="bestanden ✅"; else PRUEFUNG="mit Fehlern ❌ (Details im Lauf „Website prüfen“)"; fi
           BODY="<!-- website-vorschau -->
           **Vorschau der Website:** $URL
 
           Stand ${HEAD_SHA:0:7}, Prüfung $PRUEFUNG. Nach einem neuen Commit dauert es 1–2 Minuten, bis die Vorschau aktuell ist."
+          # shellcheck disable=SC2001  # Einrückung jeder Zeile entfernen, das geht nur mit sed
           BODY=$(sed 's/^          //' <<< "$BODY")
           ID=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate --jq '.[] | select(.body | startswith("<!-- website-vorschau -->")) | .id' | head -1)
           if [ -n "$ID" ]; then

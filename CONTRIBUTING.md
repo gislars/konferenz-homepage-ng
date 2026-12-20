@@ -47,6 +47,23 @@ Schriftgrößen, Farben und Schnitte stehen nur in `assets/css/site.css`; die Sk
 2. In `werkzeug/konferenz.schema.json` aufnehmen; daraus liest `make pruefen` die erlaubten Felder, und Editoren zeigen es beim Schreiben an.
 3. Berechnete Werte in `layouts/partials/konferenz.html` ergänzen, für den Text in der [Referenz](2027/REFERENZ.md#werte-im-text).
 
+## Python-Skripte
+
+Die Skripte in `werkzeug/` brauchen nur Python 3.12 mit PyYAML und Pillow; das Orgateam kommt damit ohne weitere Werkzeuge aus. Für die Entwicklung gibt es zusätzlich drei Prüfwerkzeuge. Sie sind optional und für `make pruefen` nicht nötig.
+
+| Werkzeug | prüft |
+|---|---|
+| [ruff](https://docs.astral.sh/ruff/) | Python-Skripte in `werkzeug/`: Regeln und Schreibweise |
+| [actionlint](https://github.com/rhysd/actionlint) | Workflows in `.github/workflows/`: Syntax, Ausdrücke, Shell-Befehle (mit shellcheck, falls installiert) |
+| [zizmor](https://docs.zizmor.sh/) | Workflows: Sicherheit (Rechte, Einschleusen von Code, festgelegte Versionen der Actions) |
+
+- `make code-pruefen` lässt alle drei laufen (`werkzeug/code_pruefen.py`), `make code-formatieren` ordnet die Skripte und behebt, was ruff selbst beheben kann. Beide Befehle stehen bewusst nicht in der Übersicht von `make`.
+- Die Versionen stehen in `pyproject.toml` im Hauptordner unter `[dependency-groups]`, dort auch die Regeln für ruff; die Einstellungen für zizmor in `.github/zizmor.yml`. Genommen wird ein installiertes Werkzeug in genau dieser Version, sonst `uvx` aus [uv](https://docs.astral.sh/uv/), das es beim ersten Aufruf lädt und zwischenspeichert, ohne virtuelle Umgebung im Projekt. Fehlt beides, gibt es nur einen Hinweis.
+- Auf GitHub läuft dieselbe Prüfung im Workflow „Website prüfen“; ein Fund dort lässt den Pull Request scheitern.
+- Neue Version: in `pyproject.toml` ändern, dann `make code-formatieren` und `make code-pruefen`.
+- Gewollte Ausnahmen stehen mit Begründung direkt an der Stelle (`# shellcheck disable=…`, `# zizmor: ignore[…]`).
+- Docstrings im Google-Stil; Funktionen und Klassen haben mindestens eine Zeile, die sagt, wozu sie da sind.
+
 ## Keine persönlichen Daten in Doku und Code
 
 Namen von Vortragenden, Team und Sponsoren dürfen auf der Website stehen (`content/`, `data/`). In der Doku (`README.md`, diese Datei, `LIESMICH.md`, `REFERENZ.md`, `doku/`), in `Makefile`, `werkzeug/`, `layouts/`, `hugo.toml` und den Workflows stehen keine echten Namen, E-Mail-Adressen oder Telefonnummern, auch nicht als Beispiel oder Kommentar. Platzhalter: „Vorname Nachname“, „Beispiel GmbH“, `info@beispiel.de`, `+49 30 123456`, pretalx-Code `ABCDEF`. `make pruefen` meldet E-Mail-Adressen und Telefonnummern als Fehler (ADR 0010).
@@ -54,6 +71,6 @@ Namen von Vortragenden, Team und Sponsoren dürfen auf der Website stehen (`cont
 ## Commits, Pull Requests, Entscheidungen
 
 - Commit-Nachricht: eine kurze deutsche Betreffzeile, die sagt, was sich ändert.
-- Vor dem Pull Request `make pruefen` ohne Fehler; Änderungen am Aussehen auch in der Vorschau auf dem Handy ansehen.
+- Vor dem Pull Request `make pruefen` ohne Fehler, bei Änderungen an `werkzeug/` auch `make code-pruefen`; Änderungen am Aussehen auch in der Vorschau auf dem Handy ansehen.
 - Ändert sich Aufbau, Vorlage oder Werkzeug grundsätzlich, eine Entscheidung festhalten ([so geht's](doku/entscheidungen/README.md)). Angenommene Entscheidungen nicht umschreiben, sondern durch eine neue ablösen.
 - Doku mitändern: Überblick und Einstieg in die LIESMICH, Anleitungen je Aufgabe nach `AUFGABEN.md`, Nachschlagewissen in die Referenz, Betrieb nach `doku/betrieb.md`, Entwicklung hierher. Jede Angabe nur an einer Stelle.
