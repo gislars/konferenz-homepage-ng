@@ -1,9 +1,9 @@
 ---
 title: Bundesamt für Kartographie und Geodäsie (BKG)
 name: Bundesamt für Kartographie und Geodäsie  # kurzer Name unter dem Logo; leer = title
-stufe: Gold  # Platin, Gold, Silber, Bronze, Medienpartner oder Veranstalter
+stufe: Gold  # Platin, Gold, Silber, Bronze, Medienpartner, Veranstalter oder Kooperation
 logo: img/s/104-bkg-logo-rgb.png
-weight: 60  # Reihenfolge, kleinere Zahl weiter vorn
+weight: 60  # freiwillig: Reihenfolge innerhalb der Stufe, kleinere Zahl weiter vorn; 0 oder leer = hinter denen mit Zahl, nach Namen
 nav: sponsoren
 kurz: ""  # ein Satz, der groß unter dem Namen steht
 website: https://www.bkg.bund.de/

@@ -1,11 +1,20 @@
 {{- /*
-	Alle Sponsoren, Medienpartner, Veranstalter und Kooperationspartner aus content/sponsor/*.md, sortiert nach weight.
+	Alle Sponsoren, Medienpartner, Veranstalter und Kooperationspartner aus content/sponsor/*.md, sortiert nach Stufe
+	(Platin zuerst), innerhalb der Stufe nach weight (kleinere Zahl zuerst) und dann nach Namen. weight ist freiwillig:
+	ohne weight (oder weight: 0) steht ein Eintrag hinter denen mit Zahl, nach Namen. Bei gleicher Zahl entscheidet der Name.
 	Je Eintrag: stufe, name (Anzeigename, sonst title), logo, url (Profilseite oder bei "build: render: never" die website), seite.
 */ -}}
-{{- $liste := slice -}}
-{{- range (site.GetPage "/sponsor").RegularPages.ByWeight -}}
+{{- $stufen := slice "Platin" "Gold" "Silber" "Bronze" "Medienpartner" "Veranstalter" "Kooperation" -}}
+{{- $roh := slice -}}
+{{- range (site.GetPage "/sponsor").RegularPages -}}
 	{{- $profil := ne .Params.build.render "never" -}}
 	{{- $url := cond $profil (printf "%s/" .Path) (string .Params.website) -}}
-	{{- $liste = $liste | append (dict "stufe" .Params.stufe "name" (or .Params.name .Title) "logo" .Params.logo "url" $url "seite" . "profil" $profil) -}}
+	{{- $name := or .Params.name .Title -}}
+	{{- $stufe := .Params.stufe -}}
+	{{- $rang := len $stufen -}}
+	{{- range $i, $s := $stufen }}{{ if eq $s $stufe }}{{ $rang = $i }}{{ end }}{{ end -}}
+	{{- $gewicht := cond (gt .Weight 0) .Weight 999999 -}}
+	{{- $schluessel := printf "%02d|%06d|%s" $rang $gewicht (lower $name) -}}
+	{{- $roh = $roh | append (dict "stufe" $stufe "name" $name "logo" .Params.logo "url" $url "seite" . "profil" $profil "schluessel" $schluessel) -}}
 {{- end -}}
-{{- return $liste -}}
+{{- return sort $roh "schluessel" -}}

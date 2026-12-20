@@ -1,9 +1,9 @@
 ---
 title: terrestris
 name: ""  # kurzer Name unter dem Logo; leer = title
-stufe: Silber  # Platin, Gold, Silber, Bronze, Medienpartner oder Veranstalter
+stufe: Silber  # Platin, Gold, Silber, Bronze, Medienpartner, Veranstalter oder Kooperation
 logo: img/s/201-terrestris.png
-weight: 70  # Reihenfolge, kleinere Zahl weiter vorn
+weight: 70  # freiwillig: Reihenfolge innerhalb der Stufe, kleinere Zahl weiter vorn; 0 oder leer = hinter denen mit Zahl, nach Namen
 nav: sponsoren
 kurz: ""  # ein Satz, der groß unter dem Namen steht
 website: https://www.terrestris.de/
@@ -50,7 +50,7 @@ vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den V
   aktiv: true  # Vorschlag: Nah am (Hoch-)Wasser gebaut? Mit GDA Wasser alles im Blick
 - code: NZWLGH
   aktiv: true  # Vorschlag: Das Radverkehrsinformationssystems Schleswig-Holstein auf dem Weg zu Open Source
-dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; aktiv: true zeigt das Open-Source-Engagement
+dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; make dienstleister schlägt vor, aktiv: true zeigt das Open-Source-Engagement
   name: terrestris
   aktiv: false  # Vorschlag von make dienstleister: terrestris GmbH & Co. KG
 ---

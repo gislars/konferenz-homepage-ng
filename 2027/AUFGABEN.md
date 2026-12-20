@@ -2,9 +2,17 @@
 
 Schritt-für-Schritt-Anleitungen für die Pflege der Konferenz-Website, jeweils mit Beispiel. Den Überblick („Was ändere ich wo?“), den Ablauf mit Pull Request und das Glossar enthält die [LIESMICH](LIESMICH.md); alle Bausteine und Felder im Detail die [Referenz](REFERENZ.md). In Befehlen und Dateinamen sind Wörter in Großbuchstaben Platzhalter, die man durch den passenden Wert ersetzt, z. B. `content/sponsor/KURZNAME.md` → `content/sponsor/beispiel.md`.
 
+**Inhalt:** [Text ändern](#text-ändern-verlinken-bild-einfügen) · [Datei zum Herunterladen](#datei-zum-herunterladen-pdf) · [Bildungszeit](#bildungszeit) · [FAQ](#faq-frage-ergänzen) · [Frist](#frist-eintragen-oder-ändern) · [Sponsor aufnehmen](#sponsor-aufnehmen) · [Medienpartner, Veranstalter, Kooperation](#medienpartner-veranstalter-oder-kooperationspartner-aufnehmen) · [Sponsor ändern oder entfernen](#sponsor-ändern-oder-entfernen) · [Standplan](#standplan-einbinden) · [Call for Participation und pretalx](#call-for-participation-und-pretalx-abgleichen) · [Vorträge von Sponsoren](#vorträge-von-sponsoren-zuordnen) · [Open-Source-Engagement](#open-source-engagement-eines-sponsors-zeigen) · [Eckdaten und Werte](#eckdaten-und-werte-im-text) · [Verbergen oder freischalten](#seite-oder-bereich-verbergen-oder-freischalten) · [Aufklappbare Einträge](#aufklappbare-einträge) · [Standort und Hotels](#standort-anreise-hotels-und-karte) · [Rahmenprogramm und Exkursionen](#rahmenprogramm-und-exkursionen) · [Team](#team) · [Hinweis in der Seitenleiste](#hinweis-in-der-seitenleiste) · [Jobbörse](#jobbörse-zeigen) · [Ticketverkauf und Anmeldeseite](#ticketverkauf-und-anmeldeseite) · [Neue Seite](#neue-seite) · [Bild hinzufügen](#bild-hinzufügen) · [Nach der Konferenz](#nach-der-konferenz)
+
 ## Text ändern, verlinken, Bild einfügen
 
 Texte sind Markdown: `**fett**`, `*kursiv*`, Listen mit `-`. Keine eigenen Farben oder Schriftgrößen.
+
+**Welche Datei?** Die Adresse sagt es: `/standort/` ist `content/standort.md`, `/rahmenprogramm/` (ein Bereich mit Unterseiten) ist `content/rahmenprogramm/_index.md`, `/rahmenprogramm/exkursionen/` ist `content/rahmenprogramm/exkursionen.md`. Termine, Team, Preise und Hinweise stehen dagegen in `data/` (siehe Tabelle in der [LIESMICH](LIESMICH.md#was-ändere-ich-wo)). Im Zweifel, oder bei einer Meldung „Tippfehler auf der Seite …“, ein paar Wörter aus dem Satz suchen; das zeigt Datei, Zeile und Seite:
+
+```bash
+make finden TEXT="Garderobe ist geöffnet"
+```
 
 - **Link auf eine andere Seite:** `[Anmeldung](/anmeldung/)`, ohne Jahreszahl; die Website ergänzt sie. Auf einen Abschnitt: `[Extras](/anmeldung/#Extras)`. Die Sponsorenseite heißt `/sponsoren/`.
 - **Link nach außen:** `[Ticketshop](https://…)`. Links öffnen keinen neuen Tab.
@@ -21,6 +29,38 @@ das Programm im [Fahrplan](https://pretalx.com/…).
 ![Lageplan mit den Hörsälen und dem Foyer](/programm/img/beispiel.png)
 ```
 
+## Datei zum Herunterladen (PDF)
+
+Dokumente zum Herunterladen liegen in `static/data/`. Bescheide zur Bildungszeit legt `make bildungszeit` selbst ab, siehe [Bildungszeit](#bildungszeit). Nicht verwechseln mit dem Ordner `data/`, der die Eckdaten enthält.
+
+1. Datei nach `static/data/` kopieren und dabei sauber benennen: nur Kleinbuchstaben, Ziffern und Bindestriche, vorn das Datum des Dokuments, falls bekannt:
+
+   ```bash
+   cp ~/Downloads/"Bescheid Land 2027.pdf" static/data/JJJJ-MM-TT-bescheid-land.pdf
+   ```
+
+2. Verlinken ohne `static`: `[Download Anerkennungsbescheid](/data/JJJJ-MM-TT-bescheid-land.pdf)`.
+3. `make pruefen` meldet Links auf Dateien, die es nicht gibt.
+
+## Bildungszeit
+
+Der Stand je Bundesland steht in `data/bildungszeit.yaml`; die Seite `/anmeldung/bildungszeit/` baut ihre vier Listen (anerkannt, beantragt, abgelehnt, kein Antrag) daraus, alphabetisch. Jedes Land steht dort genau einmal, es kann also nicht in zwei Listen zugleich stehen.
+
+Anerkennung mit Bescheid (kopiert das PDF nach `static/data/`, setzt das Land auf „anerkannt“ und verlinkt den Bescheid):
+
+```bash
+make bildungszeit LAND=Thüringen BESCHEID="~/Downloads/Bescheid Thüringen.pdf"
+```
+
+Nur den Stand ändern, z. B. Antrag gestellt oder abgelehnt:
+
+```bash
+make bildungszeit LAND=Hessen STATUS=beantragt
+make bildungszeit LAND=Hessen STATUS=abgelehnt
+```
+
+Erlaubt sind `anerkannt`, `beantragt`, `abgelehnt`, `kein_antrag`; Umlaute im Land dürfen auch als `ue` geschrieben werden. Ohne Werkzeug geht es auch von Hand in `data/bildungszeit.yaml` (Felder im Kopf der Datei erklärt). Die Texte zwischen den Listen stehen in `content/anmeldung/bildungszeit.md`.
+
 ## FAQ-Frage ergänzen
 
 In `content/faq.md` ist `##` ein Themenbereich und `###` eine Frage; alles darunter ist die Antwort:
@@ -35,6 +75,10 @@ Nein.
 
 Suche, Aufklappen und eine eigene Adresse je Frage (`/faq/#gibt-es-tagestickets`) entstehen automatisch. Antworten kurz halten und auf die Fachseite verlinken.
 
+- **Vorher nachsehen,** ob es die Frage schon gibt: `grep -n "^###" content/faq.md` listet alle Fragen. Gibt es eine ähnliche, lieber deren Antwort ergänzen.
+- Die FAQ spricht mit **Sie** an.
+- **E-Mail-Adressen** nicht ausschreiben, sondern den Baustein nehmen: `{{< mail an="orga" >}}` (alle Adressen: [Werte im Text](REFERENZ.md#werte-im-text)).
+
 ## Frist eintragen oder ändern
 
 Termine wie Call for Papers, Tagungsband oder Drucksachen stehen in `data/konferenz.yaml` unter `fristen:`, im Text steht nur der Name:
@@ -47,55 +91,56 @@ fristen:
 
 Im Text: `bis {{% frist "cfp_ende" %}}` ergibt „bis 1. November 2026“, bei nur einem Monat „bis November 2026“. Für „am“/„im“: `{{% frist "programm_veroeffentlichung" "am" %}}`.
 
-- **Ändern:** nur das Datum in `konferenz.yaml`; alle Stellen im Text ändern sich mit.
+- **Ändern:** nur das Datum in `konferenz.yaml`; alle Stellen im Text ändern sich mit. Fristen, die davon abhängen, mitprüfen (z. B. beginnt das Voting nach dem Ende des Call for Participation); `make pruefen` warnt, wenn die Reihenfolge nicht mehr stimmt.
+- **Call for Participation verlängert:** zusätzlich in pretalx den Einreichungsschluss ändern, `make pretalx-text` (siehe [pretalx abgleichen](#call-for-participation-und-pretalx-abgleichen)) und in `content/callforpapers.md` den Zusatz „(keine Verlängerung)“ streichen (steht zweimal).
 - **Später den Tag eintragen:** `"2027-01"` durch `"2027-01-12"` ersetzen.
 - **Neue Frist:** Zeile unter dem passenden Thema ergänzen, Name kurz, klein, mit `_`, ähnlich wie die Namen daneben.
+- **Datum im Text:** Ein Datum der Konferenz (z. B. Buchungsschluss im Hotelkontingent) nie fest in den Text schreiben, sondern als Frist anlegen und mit `{{% frist "name" %}}` einsetzen. `make pruefen` meldet feste Daten im Text.
 
 Alle Schreibweisen: [Fristen im Text](REFERENZ.md#fristen-im-text).
 
 ## Sponsor aufnehmen
 
-1. Logo hinzufügen: `python3 werkzeug/bild.py ~/Downloads/Logo.png --nach static/img/s`
-2. Datei anlegen: `make sponsor NAME=beispiel`. Das erzeugt `content/sponsor/beispiel.md` mit allen Feldern; die Profilseite heißt dann `/sponsor/beispiel/`.
-3. Im Seitenkopf (der Block zwischen den beiden `---` am Anfang) mindestens `title`, `stufe`, `logo`, `weight` und `website` ausfüllen, darunter den Beschreibungstext. Die Kommentare in der Datei sagen, was wohin gehört.
-4. `make pruefen`.
+1. Datei anlegen, mit Logo: `make sponsor NAME="Beispiel GmbH" LOGO=~/Downloads/Logo.png`. Enthält ein Name oder Pfad Leerzeichen, gehört er in Anführungszeichen. Das erzeugt `content/sponsor/beispiel-gmbh.md` mit allen Feldern; die Profilseite heißt dann `/sponsor/beispiel-gmbh/`. Das Logo wird verkleinert, ohne Metadaten als `static/img/s/beispiel-gmbh.png` abgelegt und wie der Name schon eingetragen. Ohne `LOGO=…` bleibt das Feld `logo` leer.
+2. Im Seitenkopf (der Block zwischen den beiden `---` am Anfang) mindestens `stufe` und `website` ausfüllen, darunter den Beschreibungstext. Die Kommentare in der Datei sagen, was wohin gehört. `weight` ist freiwillig: Ohne Zahl stehen die Sponsoren einer Stufe nach Namen; soll einer weiter vorn stehen, Zahlen vergeben (siehe [Reihenfolge](REFERENZ.md#sponsoren)).
+3. `make pruefen`.
 
 ```bash
-python3 werkzeug/bild.py ~/Downloads/Logo.png --nach static/img/s
-make sponsor NAME=beispiel
+make sponsor NAME="Beispiel GmbH" LOGO=~/Downloads/Logo.png
 ```
 
-Im Seitenkopf von `content/sponsor/beispiel.md` dann zum Beispiel:
+Im Seitenkopf von `content/sponsor/beispiel-gmbh.md` dann zum Beispiel:
 
 ```yaml
-title: "Beispiel GmbH"
+title: "Beispiel GmbH"  # schon eingetragen
 stufe: Gold  # Platin, Gold, Silber, Bronze, …
-logo: img/s/105-beispiel.png
-weight: 40  # Reihenfolge, kleinere Zahl weiter vorn
+logo: img/s/beispiel-gmbh.png  # schon eingetragen
 website: https://www.beispiel.de/
 ```
 
 **Vorhandene Zeilen ausfüllen, keine neuen schreiben.** Steht ein Feld doppelt, bricht der Bau ab. Leere Felder (`""`) einfach stehen lassen; sie erscheinen nicht.
 
+- **Text kommt später:** den Satz „Beschreibung des Unternehmens in Markdown.“ löschen; die Seite zeigt dann Logo, Kurzsatz und Kontakt. `make pruefen` warnt, solange der Satz noch dasteht.
+- **Langer Name:** Dateiname und Adresse entstehen aus `NAME`. Für einen kürzeren Dateinamen `KURZ=` angeben, der volle Name bleibt im Feld `title`: `make sponsor NAME="Beispiel Geodaten und Karten GmbH" KURZ="beispiel"`.
+
 ## Medienpartner, Veranstalter oder Kooperationspartner aufnehmen
 
 Diese erscheinen meist nur als Logo, das direkt auf ihre Website verlinkt, ohne eigene Profilseite. Dafür reicht eine kurze Datei:
 
-1. Logo hinzufügen: `python3 werkzeug/bild.py ~/Downloads/Logo.png --nach static/img/s`
-2. Datei `content/sponsor/KURZNAME.md` mit diesem Inhalt anlegen und die Werte ersetzen:
+1. Datei `content/sponsor/KURZNAME.md` (z. B. `beispiel.md`) mit diesem Inhalt anlegen und die Werte ersetzen:
 
    ```yaml
    ---
    title: Beispiel-Medienpartner
    stufe: Medienpartner          # oder Veranstalter, Kooperation
-   logo: img/s/510-beispiel.png
-   weight: 250                   # Reihenfolge, kleinere Zahl weiter vorn
+   logo: ""                      # trägt Schritt 2 ein
    website: https://www.beispiel.de/
    build:
      render: never               # keine eigene Profilseite, das Logo verlinkt auf website
    ---
    ```
 
+2. Logo dazu: `make logo KURZ=beispiel LOGO="~/Downloads/Logo.png"`. Breite Banner wirken als Logo sehr klein; besser um ein kompaktes Logo bitten.
 3. `make pruefen`.
 
 Soll ein Partner doch eine Profilseite mit Text und Kontakt bekommen, wie einen [Sponsor anlegen](#sponsor-aufnehmen) und nur `stufe` ändern.
@@ -105,11 +150,14 @@ Soll ein Partner doch eine Profilseite mit Text und Kontakt bekommen, wie einen 
 Alles steht im Seitenkopf von `content/sponsor/KURZNAME.md`:
 
 - **Stufe:** `stufe:` ändern. Die Logogröße passt sich an.
-- **Logo tauschen:** neues Logo hinzufügen (wie oben), Pfad bei `logo:` eintragen, altes Bild löschen.
+- **Reihenfolge:** `weight:` innerhalb der Stufe, kleinere Zahl weiter vorn (z. B. 10, 20, 30); `0` = nach Namen, hinter denen mit Zahl. Wechselt ein Sponsor die Stufe, die Zahl prüfen.
+- **Logo tauschen:** `make logo KURZ=KURZNAME LOGO="~/Downloads/Logo neu.png"` (KURZNAME wie die Sponsorendatei ohne `.md`). Das bereitet das Logo auf, trägt es bei `logo:` ein und löscht das alte Bild, wenn es sonst niemand nutzt.
+- **Text:** steht unter dem zweiten `---`. Website, Programmheft und Tagungsband sollten denselben Text haben. Höchstlänge mit Leerzeichen: Platin 2000, Gold 1050, Silber 700, Bronze 300 Zeichen; `make pruefen` warnt bei längeren Texten. Zählen: `wc -m`.
+- **Social Media und weitere Links:** unter `social:` bzw. `links:` je Eintrag zwei Zeilen (`name`/`url` bzw. `text`/`url`). Einen Eintrag entfernen: beide Zeilen löschen; war es der letzte, `- name: ""` und `url: ""` stehen lassen.
 - **Stand:** Nummer bei `stand: ""` eintragen, sobald der Hallenplan steht. Die Nummer muss zum [Standplan](#standplan-einbinden) passen.
 - **Stellenangebote:** unter `jobs:` je Stelle `titel` und `url`; für weitere Stellen die zwei Zeilen kopieren.
 - **Noch nicht zeigen:** `draft: true` in den Seitenkopf; zum Zeigen die Zeile löschen.
-- **Entfernen:** Datei und Logo löschen. `make pruefen` meldet Links, die noch auf die Profilseite zeigen.
+- **Entfernen** (Sponsor hat abgesagt): Datei und Logo löschen; Git hebt die alte Fassung auf. Nur vorläufig ausblenden: `draft: true`. Hatte er einen Stand, ist die Nummer frei; [Standplan](#standplan-einbinden) prüfen. `make pruefen` meldet Links, die noch auf die Profilseite zeigen.
 
 ```yaml
 stufe: Silber
@@ -191,8 +239,8 @@ Datum, Ort, Preise, Ticketstart und Links stehen nur in `data/konferenz.yaml`. I
 In `data/konferenz.yaml`:
 
 ```yaml
-konferenz_beginn: "2027-03-09"
-konferenz_ende: "2027-03-13"
+konferenz_beginn: "JJJJ-03-09"
+konferenz_ende: "JJJJ-03-13"
 ```
 
 Im Text:
@@ -245,6 +293,16 @@ Beschreibung, auch mit Listen und mehreren Absätzen.
 
 Die zweite Angabe ist die kurze Adresse zum Verlinken (`/helfen/#beispiel`); ohne sie entsteht die Adresse aus dem Titel.
 
+## Standort, Anreise, Hotels und Karte
+
+Alles steht auf einer Seite, `content/standort.md` (Adresse `/standort/`), mit Abschnitten für Konferenzort, Vor Ort (Hilfe, Garderobe, WLAN, Barrierefreiheit), Anreise und Unterkünfte.
+
+- **Hotel ergänzen oder entfernen:** in `content/standort.md` unter „Unterkünfte und Hotels“ eine Zeile der passenden Liste, z. B. `- [Hotel Beispiel](https://www.beispiel.de/)`.
+- **Hotelkontingent:** der Link steht unter „Serviceangebot …“ in derselben Datei.
+- **Anreise, WLAN, Garderobe:** Text im jeweiligen Abschnitt ändern.
+- **Adresse eines Gebäudes:** nicht im Text, sondern unter `ort.gebaeude` in `data/konferenz.yaml`; sie erscheint dann überall, wo `{{< adresse >}}` steht, und für Suchmaschinen.
+- **Karte (Gebäude, Hotels, Haltestellen auf der Karte):** wird in uMap selbst bearbeitet, nicht hier; die Website zeigt die Karte nur an. Die Adresse der Karte steht im Baustein `{{< karte … adresse="…" >}}` oben in `content/standort.md` und ändert sich nur bei einer neuen Karte.
+
 ## Rahmenprogramm und Exkursionen
 
 Alles steht in `data/rahmenprogramm.yaml`; daraus entstehen die Übersicht nach Tagen und die Exkursionsseite:
@@ -257,25 +315,64 @@ Alles steht in `data/rahmenprogramm.yaml`; daraus entstehen die Übersicht nach 
     Beschreibung in Markdown.
 ```
 
-**Absagen:** `abgesagt: true` ergänzen (bleibt mit „Abgesagt“ sichtbar). **Entfernen:** den ganzen Block ab `- titel:` löschen. Exkursionen bekommen zusätzlich `exkursion:`; die Felder erklärt der Kopf der Datei.
+- **Verschieben:** Datum in `termine` (und `zeitangabe`) ändern, `anker` nicht ändern, weil andere Seiten darauf verlinken. Texte wie „am ersten Abend“ mit anpassen. Die Grafik „Programm im Überblick“ (`content/programm/_index.md`) zeigt einige Termine ebenfalls; sie muss dann neu erstellt werden.
+- **Absagen:** `abgesagt: true` ergänzen (bleibt mit „Abgesagt“ sichtbar). **Entfernen:** den ganzen Block ab `- titel:` löschen.
+- **Exkursion:** zusätzlich `exkursion:` mit `treffpunkt` und `anmeldung` (Pflicht), `betreuung` und `dauer` (freiwillig). Plätze und Kosten gehören in `anmeldung`:
+
+  ```yaml
+  - titel: "Stadtführung"
+    anker: stadtfuehrung
+    termine: ["2027-03-13 10:00"]
+    text: |
+      Beschreibung in Markdown.
+    exkursion:
+      treffpunkt: "Universitätsplatz"
+      dauer: "2 Stunden"
+      anmeldung: "im Ticketshop unter Extras, kostenlos, 15 Plätze"
+  ```
 
 ## Team
 
-Foto hinzufügen und einen Eintrag in `data/team.yaml` ergänzen (die Reihenfolge in der Datei ist die auf der Seite):
+Neue Person, Foto direkt vom Handy oder aus der Mail:
 
 ```bash
-python3 werkzeug/bild.py ~/Downloads/Foto.jpg --nach static/team/img
+make team NAME="Vorname Nachname" ROLLE="Programmkomitee" FOTO="~/Downloads/IMG_2041.jpg"
 ```
 
-```yaml
-- name: "Vorname Nachname"
-  rolle: "Programmkomitee"
-  foto: "team/img/vorname-nachname.jpg"
+Das verkleinert das Foto, entfernt Ort und Kameradaten, legt es als `static/team/img/vorname-nachname.jpg` ab und trägt die Person in `data/team.yaml` ein: am Ende der Personen, vor den Teams (Zeile `# Teams`). `LINK="https://…"` fügt eine Website hinzu; ohne `FOTO` erscheint das Konferenzlogo.
+
+Ändern, Reihenfolge, entfernen: von Hand in `data/team.yaml` (die Reihenfolge in der Datei ist die auf der Seite). Foto später nachtragen oder tauschen:
+
+```bash
+python3 werkzeug/bild.py "~/Downloads/foto.jpg" --nach static/team/img --name "Vorname Nachname"
 ```
+
+und beim Eintrag `foto: "team/img/vorname-nachname.jpg"` ergänzen.
 
 ## Hinweis in der Seitenleiste
 
-Ein Eintrag in `data/hinweise.yaml` je Hinweis. Mit `ab`/`bis` den Zeitraum, mit `nur`/`ausser` die Seiten wählen. Abschalten: Eintrag löschen. Alle Felder erklärt der Kopf der Datei.
+Ein Eintrag in `data/hinweise.yaml` je Hinweis. Mit `ab`/`bis` oder `phase` den Zeitraum, mit `nur`/`ausser` die Seiten wählen. Alle Felder erklärt der Kopf der Datei.
+
+Ein Hinweis erscheint und verschwindet von selbst, auf eine von zwei Arten:
+
+- **Feste Tage** mit `ab` und `bis` (`"JJJJ-MM-TT"`), für einmalige Meldungen. Ansehen vorab: in `make vorschau` im Kasten „Test“ ein Datum wählen.
+- **Phase** mit `phase`, für Hinweise, die jedes Jahr wiederkommen: `vor` (bis zum Ticketverkauf), `shop` (Ticketverkauf), `woche` (Konferenzwoche), `nach` (danach). Die Tage kommen aus `data/konferenz.yaml`, fürs nächste Jahr ist nichts zu ändern; auf der alten Website verschwindet der Hinweis nach der Konferenz. Ansehen vorab: im Kasten „Test“ die Phase wählen.
+
+Ohne `bis` und ohne `phase` endet ein Hinweis mit der Konferenz (`konferenz_ende`), damit er nicht für immer auf der Website dieses Jahrgangs stehen bleibt. Soll er auch danach erscheinen: ein `bis`-Datum eintragen, oder `phase: nach` (dann bleibt er für immer).
+
+```yaml
+- titel: "Jetzt Ticket sichern"
+  link: "/anmeldung/"
+  phase: shop             # mehrere: phase: [shop, woche]
+```
+
+Ausblenden von Hand: Eintrag löschen, oder vor jede seiner Zeilen ein `#` setzen (auskommentieren). Ein auskommentierter Hinweis lässt sich später wieder einschalten, indem man die `#` entfernt:
+
+```yaml
+# - titel: "Workshop-Plätze frei"
+#   text: "Anmeldung bis Ende Februar"
+#   link: "/anmeldung/#Extras"
+```
 
 ```yaml
 - titel: "Workshop-Plätze frei"
@@ -288,7 +385,7 @@ Ein Eintrag in `data/hinweise.yaml` je Hinweis. Mit `ab`/`bis` den Zeitraum, mit
 
 ## Jobbörse zeigen
 
-Der Abschnitt „Jobbörse“ auf der Startseite steht in `content/jobboerse.md`. Zum Zeigen den Zeitraum im Text eintragen und die Zeile `draft: true` löschen; zum Ausblenden wieder einfügen. `make pruefen` meldet, wenn noch „TT.MM.“ im Text steht.
+Der Abschnitt „Jobbörse“ auf der Startseite steht in `content/jobboerse.md`. Zum Zeigen die Zeile `draft: true` löschen; zum Ausblenden wieder einfügen. Der Text nennt die Pinnwand vor Ort und die digitale Jobbörse: Für die digitale den Zeitraum statt „TT.MM.“ eintragen; gibt es sie nicht oder stehen die Daten noch nicht fest, den Satz dazu löschen. `make pruefen` meldet, wenn noch „TT.MM.“ im Text steht.
 
 ```yaml
 ---
@@ -301,13 +398,13 @@ draft: true  # diese Zeile löschen, um den Abschnitt zu zeigen
 
 - **Ticketstart:** `shop_start` in `data/konferenz.yaml`. Anfangs darf nur der Monat dort stehen („Ticketverkauf ab Januar 2027“); den Ticketshop schaltet die Website erst ein, wenn der Tag eingetragen ist.
 - **Vor Ort ausgebucht:** `vor_ort_ausgebucht: true` setzen und veröffentlichen lassen.
-- **Preise, Leistungen, Extras:** `tickets`, `leistungen`, `extras` in `data/konferenz.yaml`. Preise immer in Anführungszeichen: `"385 €"`.
+- **Preise, Leistungen, Extras:** `tickets`, `leistungen`, `extras` in `data/konferenz.yaml`. Preise immer in Anführungszeichen: `"999 €"`. Ein Preis steht nur dort; Anmeldeseite, Startseite und der Bereich „0–… €“ für Beitragende passen sich an.
 - **Text der Anmeldeseite:** `content/anmeldung/_index.md`. Was nur in einer Phase erscheinen soll, steht zwischen `{{% phase "shop" %}}` und `{{% /phase %}}` ([Phasen](REFERENZ.md#phasen)).
 
 In `data/konferenz.yaml`:
 
 ```yaml
-shop_start: "2027-01-07"     # vorher nur "2027-01"
+shop_start: "JJJJ-01-15"     # vorher nur "JJJJ-01"
 vor_ort_ausgebucht: true
 ```
 
@@ -350,15 +447,17 @@ Mit `nur_cfp: true` steht ein Menüpunkt nur während des Call for Participation
 python3 werkzeug/bild.py ~/Downloads/Foto.JPG --nach static/programm/img
 ```
 
-Das Skript verkleinert, entfernt Metadaten (z. B. GPS-Ort) und benennt die Datei nach den Regeln. `make bilder` bringt alle Bilder in `static/` auf diesen Stand. Grenzen je Ordner: [Bilder](REFERENZ.md#bilder).
+Das Skript verkleinert, entfernt Metadaten (z. B. GPS-Ort) und benennt die Datei nach den Regeln; den Namen übernimmt es aus der Datei, mit `--name "Lageplan Foyer"` wird daraus `lageplan-foyer.jpg`. `make bilder` bringt alle Bilder in `static/` auf diesen Stand. Grenzen je Ordner: [Bilder](REFERENZ.md#bilder).
 
 ## Nach der Konferenz
+
+**Umschalten muss man nichts:** Ab dem Tag nach `konferenz_ende` zeigt die Website von selbst die Nachlese. Ansehen vorab: in `make vorschau` im Kasten „Test“ die Phase „nach“ wählen.
 
 In `data/konferenz.yaml` unter `links:` die Adressen für `videos` (und gegebenenfalls `videos_tib`, `videos_youtube`, `tagungsband`) eintragen. Sie erscheinen nach Konferenzende automatisch auf der Programmseite; `tagungsband` leer heißt ohne Tagungsband.
 
 Bis die Aufzeichnungen wirklich da sind, steht `videos_online: false`; die Website sagt dann „Die Aufzeichnungen erscheinen nach und nach“ und zeigt noch keinen Knopf „Vorträge ansehen“. Sind die Videos online, auf `true` setzen und veröffentlichen.
 
-Für die Startseite außerdem, wenn vorhanden: `links.feedback` (Umfrage, zeigt die Karte „Feedback geben“; wieder leeren, wenn die Umfrage endet) und `naechste_konferenz` (Termin und Ort des nächsten Jahres, zeigt die Karte „Nächste Konferenz“).
+Für die Startseite außerdem, wenn vorhanden: `links.feedback` (Umfrage, zeigt die Karte „Feedback geben“) mit dem letzten Tag der Umfrage unter `fristen:` als `feedback_ende` (die Zeile steht schon da, nur das `#` vorn entfernen und das Datum eintragen; danach verschwindet die Karte von selbst) und `naechste_konferenz` (Termin und Ort des nächsten Jahres, zeigt die Karte „Nächste Konferenz“).
 
 ```yaml
 videos_online: true
@@ -369,4 +468,6 @@ links:
   videos: "https://media.ccc.de/c/fossgis2027"
   feedback: "https://www.beispiel.de/umfrage"
   tagungsband: "https://www.beispiel.de/tagungsband-2027.pdf"
+fristen:
+  feedback_ende: "JJJJ-04-30"   # letzter Tag der Umfrage
 ```

@@ -1,9 +1,9 @@
 ---
 title: Sourcepole AG
 name: Sourcepole  # kurzer Name unter dem Logo; leer = title
-stufe: Silber  # Platin, Gold, Silber, Bronze, Medienpartner oder Veranstalter
+stufe: Silber  # Platin, Gold, Silber, Bronze, Medienpartner, Veranstalter oder Kooperation
 logo: img/s/207-sourcepole.png
-weight: 130  # Reihenfolge, kleinere Zahl weiter vorn
+weight: 130  # freiwillig: Reihenfolge innerhalb der Stufe, kleinere Zahl weiter vorn; 0 oder leer = hinter denen mit Zahl, nach Namen
 nav: sponsoren
 kurz: ""  # ein Satz, der groß unter dem Namen steht
 website: https://sourcepole.ch/
@@ -42,7 +42,7 @@ vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den V
   aktiv: true  # Vorschlag: Cloud-native Geodaten als Ersatz für Geodienste
 - code: N9PQVB
   aktiv: true  # Vorschlag: QGIS Web Client Anwendertreffen
-dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; aktiv: true zeigt das Open-Source-Engagement
+dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; make dienstleister schlägt vor, aktiv: true zeigt das Open-Source-Engagement
   name: sourcepole
   aktiv: false  # Vorschlag von make dienstleister: Sourcepole AG
 ---

@@ -67,7 +67,7 @@ Nein.
 
 ### Kann ich für mein Ticket arbeiten?
 
-Ja, Sie arbeiten mindestens 10 Stunden für ein Ticket! Informationen finden Sie unter [Helfen](/helfen/).
+Ja, Sie arbeiten mindestens {{% wert "helfen_stunden" %}} Stunden für ein Ticket! Informationen finden Sie unter [Helfen](/helfen/).
 
 ### Kann ich mein Ticket stornieren?
 
@@ -232,10 +232,10 @@ Ja, jede:r braucht ein Ticket.
 
 ### Was wäre mein Job als Helfer:in?
 
-Wir benötigen Helfer:innen für Videoaufzeichnung, an der Technik, Sessionleitung, beim Catering sowie beim Auf- und Abbau. Genaue Beschreibungen der Aufgaben sind im Helfersystem zu finden. Das Konferenzorgateam bietet ab {{% frist "helfen_einfuehrungen" %}}, also zeitnah zur Konferenz, Helfer:inneninformationstermine an.
+Wir benötigen Helfer:innen für Videoaufzeichnung, an der Technik, Sessionleitung, beim Catering sowie beim Auf- und Abbau. Genaue Beschreibungen der Aufgaben sind im [Helfersystem]({{% wert "links.helfersystem" %}}) zu finden. Das Konferenzorgateam bietet ab {{% frist "helfen_einfuehrungen" %}}, also zeitnah zur Konferenz, Helfer:inneninformationstermine an.
 
 ## Kontakt zum Konferenzorgateam
 
-- Matrixkanal: [#FOSSGIS2027:matrix.org](https://matrix.to/#/#fossgis_helfen:matrix.org)
+- [Matrix-Raum der Konferenz]({{% wert "links.matrix" %}}); für Helfende gibt es einen eigenen [Chat]({{% wert "links.helferchat" %}})
 - Fragen an das Konferenzorgateam bitte per E-Mail an {{< mail an="orga" betreff="Konferenzorganisationsteam_erreichen" >}}
 - Fragen an das Programmkomitee bitte per Mail an {{< mail an="programm" betreff="Programmkomitee_erreichen" >}}

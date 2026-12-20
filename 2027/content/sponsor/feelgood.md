@@ -1,9 +1,9 @@
 ---
 title: FeelGood GeoSolutions GmbH
 name: FeelGood  # kurzer Name unter dem Logo; leer = title
-stufe: Silber  # Platin, Gold, Silber, Bronze, Medienpartner oder Veranstalter
+stufe: Silber  # Platin, Gold, Silber, Bronze, Medienpartner, Veranstalter oder Kooperation
 logo: img/s/205-feelgood-logo.png
-weight: 110  # Reihenfolge, kleinere Zahl weiter vorn
+weight: 110  # freiwillig: Reihenfolge innerhalb der Stufe, kleinere Zahl weiter vorn; 0 oder leer = hinter denen mit Zahl, nach Namen
 nav: sponsoren
 kurz: Work smarter – not harder  # ein Satz, der groß unter dem Namen steht
 website: https://www.feelgoodgeosolutions.de/
@@ -30,7 +30,7 @@ jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen k
 vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
 - code: QLWNXZ
   aktiv: true  # Vorschlag: Punktlandung mit Open Source – GNSS-Vermessung in der Praxis
-dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; aktiv: true zeigt das Open-Source-Engagement
+dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; make dienstleister schlägt vor, aktiv: true zeigt das Open-Source-Engagement
   name: feelgoodgeosolutions
   aktiv: false  # Vorschlag von make dienstleister: FeelGood GeoSolutions GmbH
 ---

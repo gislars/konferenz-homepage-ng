@@ -12,7 +12,7 @@ Für alle, die Aussehen, Vorlagen, Werkzeuge oder Workflows ändern. Wer nur Inh
 | `2027/assets/css/site.css` | das gesamte CSS |
 | `2027/static/` | Bilder und PDFs; Bilder stehen Hugo zusätzlich als `assets/static/` zur Verfügung (Verkleinern beim Bau) |
 | `2027/archetypes/` | Vorlagen für neue Dateien (`make sponsor`) |
-| `2027/werkzeug/` | Python-Skripte: Prüfung, Bilder, Fahrplan, CfP-Text für pretalx, Schema für `konferenz.yaml` |
+| `2027/werkzeug/` | Python-Skripte: Prüfung (`pruefen.py`), Bilder (`bild.py`), Fahrplan (`fahrplan.py`), Open-Source-Engagement aus der Dienstleisterliste (`dienstleister.py`), neue Sponsorendatei (`sponsor.py`), Logo tauschen (`logo.py`), Person ins Team (`team.py`), Bildungszeit (`bildungszeit.py`), Datei zu einem Text finden (`finden.py`), CfP-Text für pretalx (`pretalx_text.py`), Prüfung des Codes (`code_pruefen.py`), Schema für `konferenz.yaml` |
 | `.github/workflows/` | Prüfung und Beta-Vorschau auf GitHub ([Betrieb](doku/betrieb.md#beta-vorschau-auf-github)) |
 | `doku/` | Betrieb, Entscheidungen (ADRs), Reviews |
 
@@ -49,7 +49,16 @@ Schriftgrößen, Farben und Schnitte stehen nur in `assets/css/site.css`; die Sk
 
 ## Python-Skripte
 
-Die Skripte in `werkzeug/` brauchen nur Python 3.12 mit PyYAML und Pillow; das Orgateam kommt damit ohne weitere Werkzeuge aus. Für die Entwicklung gibt es zusätzlich drei Prüfwerkzeuge. Sie sind optional und für `make pruefen` nicht nötig.
+Die Skripte in `werkzeug/` brauchen nur Python 3.12 mit PyYAML und Pillow; das Orgateam kommt damit ohne weitere Werkzeuge aus. Jedes Skript beschreibt am Anfang, was es tut; `python3 werkzeug/SKRIPT.py --help` zeigt die Optionen.
+
+`make pruefen` ruft `werkzeug/pruefen.py` auf. Direkt aufgerufen kennt es diese Optionen:
+
+- `--schnell`: ohne Chromium. Dann fehlen alle Messungen im Browser: Handy-Ansicht (seitliches Verschieben, Kopfzeile, Menüknopf, Sprungziele), Kontrast hell und dunkel, Tippziele, Schriftbild nach der Skala und zu groß ausgelieferte Bilder. Diese Messungen sind der größte Teil der Laufzeit (gemessen im Dezember 2026: rund 1 statt 5 Sekunden). Vor dem Pull Request ohne `--schnell` prüfen.
+- `--streng`: Warnungen zählen wie Fehler.
+- `--stile`: listet zusätzlich alle Kombinationen aus Schriftgröße, Schnitt und Farbe auf den fertigen Seiten (siehe [Gestaltung](#gestaltung)).
+- `--pretalx`: nur der Abgleich mit pretalx, braucht Internet; dafür gibt es `make pretalx-abgleich`.
+
+Für die Entwicklung gibt es zusätzlich drei Prüfwerkzeuge. Sie sind optional und für `make pruefen` nicht nötig.
 
 | Werkzeug | prüft |
 |---|---|

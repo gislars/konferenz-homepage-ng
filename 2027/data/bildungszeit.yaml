@@ -1,0 +1,60 @@
+# Bildungszeit (Bildungsurlaub): Stand der Anerkennung je Bundesland. Daraus entstehen die Listen auf
+# /anmeldung/bildungszeit/ (Shortcode {{% bildungszeit "anerkannt" %}} usw.), alphabetisch sortiert.
+#
+# Am einfachsten mit make (ändert diese Datei und legt den Bescheid ab):
+#   make bildungszeit LAND=Thüringen BESCHEID="~/Downloads/Bescheid Thüringen.pdf"   anerkannt, mit Bescheid
+#   make bildungszeit LAND=Hessen STATUS=abgelehnt                                    nur den Stand ändern
+#
+# Felder je Land (alle 16 stehen hier, jedes nur einmal):
+#   land      Name des Bundeslandes, nicht ändern
+#   status    anerkannt | beantragt | abgelehnt | kein_antrag | "" (leer = erscheint in keiner Liste)
+#   bescheid  nur bei anerkannt: PDF unter static/, z. B. "data/2027-01-15-bescheid-bildungszeit-hessen.pdf"
+
+- land: "Baden-Württemberg"
+  status: "kein_antrag"
+  bescheid: ""
+- land: "Bayern"
+  status: "kein_antrag"
+  bescheid: ""
+- land: "Berlin"
+  status: "abgelehnt"
+  bescheid: ""
+- land: "Brandenburg"
+  status: "abgelehnt"
+  bescheid: ""
+- land: "Bremen"
+  status: "abgelehnt"
+  bescheid: ""
+- land: "Hamburg"
+  status: ""
+  bescheid: ""
+- land: "Hessen"
+  status: "abgelehnt"
+  bescheid: ""
+- land: "Mecklenburg-Vorpommern"
+  status: "kein_antrag"
+  bescheid: ""
+- land: "Niedersachsen"
+  status: "beantragt"
+  bescheid: ""
+- land: "Nordrhein-Westfalen"
+  status: "kein_antrag"
+  bescheid: ""
+- land: "Rheinland-Pfalz"
+  status: "beantragt"
+  bescheid: ""
+- land: "Saarland"
+  status: "abgelehnt"
+  bescheid: ""
+- land: "Sachsen"
+  status: "beantragt"
+  bescheid: ""
+- land: "Sachsen-Anhalt"
+  status: "anerkannt"
+  bescheid: "data/2024-12-03-bescheid-anerkennung-bildungsveranstaltung-sachsen-anhalt.pdf"
+- land: "Schleswig-Holstein"
+  status: "beantragt"
+  bescheid: ""
+- land: "Thüringen"
+  status: "anerkannt"
+  bescheid: "data/2026-05-20-aenderungsbescheid-thueringen-anerkennung-bildungszeit-fossgis2027.pdf"

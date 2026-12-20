@@ -1,9 +1,9 @@
 ---
 title: Dataport
 name: ""  # kurzer Name unter dem Logo; leer = title
-stufe: Platin  # Platin, Gold, Silber, Bronze, Medienpartner oder Veranstalter
+stufe: Platin  # Platin, Gold, Silber, Bronze, Medienpartner, Veranstalter oder Kooperation
 logo: img/s/002-dataport.png
-weight: 20  # Reihenfolge, kleinere Zahl weiter vorn
+weight: 20  # freiwillig: Reihenfolge innerhalb der Stufe, kleinere Zahl weiter vorn; 0 oder leer = hinter denen mit Zahl, nach Namen
 nav: sponsoren
 kurz: ""  # ein Satz, der groß unter dem Namen steht
 website: https://www.dataport.de/

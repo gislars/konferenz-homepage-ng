@@ -90,9 +90,11 @@
 				<a href="{{ $k.links.fahrplan }}">Zum Fahrplan</a>
 			</div>
 			{{- with $k.links.feedback }}
-			<div>
+			{{- /* Mit fristen.feedback_ende verschwindet die Karte nach diesem Tag (beim Bau und im Browser, wie zeitraum) */}}
+			{{- $ende := "" }}{{ with hugo.Data.konferenz.fristen }}{{ with .feedback_ende }}{{ $ende = partial "frist-datum.html" (dict "name" "feedback_ende" "ende" true "ort" "layouts/index.html") }}{{ end }}{{ end }}
+			<div{{ with $ende }} class="zeitraum" data-bis="{{ . }}"{{ if lt . (now.Format "2006-01-02") }} hidden{{ end }}{{ end }}>
 				<h3>Feedback geben</h3>
-				<p>Wie war die Konferenz? Ihre Rückmeldung hilft bei der Planung des nächsten Jahres.</p>
+				<p>Wie war die Konferenz? Ihre Rückmeldung hilft bei der Planung des nächsten Jahres.{{ with $ende }} Die Umfrage läuft bis {{ partial "frist-text.html" (dict "name" "feedback_ende" "ort" "layouts/index.html") }}.{{ end }}</p>
 				<a href="{{ . }}">Zur Umfrage</a>
 			</div>
 			{{- end }}

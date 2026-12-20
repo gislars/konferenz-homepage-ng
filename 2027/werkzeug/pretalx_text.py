@@ -13,6 +13,7 @@ Aufklappbare Einträge werden zu normalen Absätzen, Links zeigen auf die Websit
 make pretalx-abgleich nutzt klartext() und pretalx_klartext(), um den Text in pretalx mit der Website zu vergleichen.
 """
 
+import argparse
 from html.parser import HTMLParser
 import os
 from pathlib import Path
@@ -286,6 +287,7 @@ def bauen():
 
 def main():
     """Text für pretalx erzeugen und als pretalx-cfp.md speichern; Aufruf über make pretalx-text."""
+    argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
     ziel, url = bauen()
     try:
         datei = os.path.join(ziel, SEITE, "index.html")

@@ -161,6 +161,11 @@
       "type": "boolean",
       "description": "true zeigt auf der Anmeldeseite den Hinweis auf Onlinetickets und Warteliste."
     },
+    "helfen_stunden": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "So viele Stunden Mithilfe ergeben ein kostenfreies Ticket."
+    },
     "tickets": {
       "type": "array",
       "description": "Eine Zeile der Preistabelle je Ticket, in dieser Reihenfolge.",
@@ -355,6 +360,18 @@
         "feedback": {
           "type": "string",
           "description": "Umfrage nach der Konferenz; Karte auf der Startseite in der Phase „nach“, leer = keine Karte."
+        },
+        "helfersystem": {
+          "type": "string",
+          "description": "Helfer:innensystem (Schichten buchen); steht auf Helfen, Anmeldung und Apps."
+        },
+        "helferchat": {
+          "type": "string",
+          "description": "Chat für Helfende (z. B. Matrix-Raum); steht auf Helfen und in der FAQ."
+        },
+        "matrix": {
+          "type": "string",
+          "description": "Matrix-Raum der Konferenz für Fragen an das Orgateam; steht auf Anmeldung und in der FAQ."
         }
       },
       "required": [

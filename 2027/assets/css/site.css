@@ -267,7 +267,7 @@ table.ausstellung { width: 100%; border-collapse: collapse; }
 		radial-gradient(farthest-side at 0 50%, var(--overlay), transparent) left / 14px 100% no-repeat scroll,
 		radial-gradient(farthest-side at 100% 50%, var(--overlay), transparent) right / 14px 100% no-repeat scroll; }
 .tabelle-rahmen:focus-visible { outline: 3px solid var(--ink); }
-table.vergleich { width: 100%; border-collapse: collapse; }
+table.vergleich { width: 100%; border-collapse: collapse; hyphens: manual; }  /* nicht trennen („Live-stream“); auf schmalen Handys stehen statt der Tabelle Karten */
 .vergleich th, .vergleich td { padding: var(--space-2); border-bottom: 1px solid var(--break); text-align: left; vertical-align: top; }
 .vergleich thead th { border-bottom: 2px solid var(--orange); text-align: center; }
 .vergleich td { text-align: center; }

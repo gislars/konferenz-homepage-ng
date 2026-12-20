@@ -1,9 +1,9 @@
 ---
 title: norBIT GmbH
 name: norBIT  # kurzer Name unter dem Logo; leer = title
-stufe: Bronze  # Platin, Gold, Silber, Bronze, Medienpartner oder Veranstalter
+stufe: Bronze  # Platin, Gold, Silber, Bronze, Medienpartner, Veranstalter oder Kooperation
 logo: img/s/301-norbit.png
-weight: 140  # Reihenfolge, kleinere Zahl weiter vorn
+weight: 140  # freiwillig: Reihenfolge innerhalb der Stufe, kleinere Zahl weiter vorn; 0 oder leer = hinter denen mit Zahl, nach Namen
 nav: sponsoren
 kurz: ""  # ein Satz, der groß unter dem Namen steht
 website: https://www.norbit.de/
@@ -24,7 +24,7 @@ jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen k
 - titel: "Consectetur adipiscing elit (m/w/d)"
   url: "https://www.example.com/jobs/lorem-ipsum-9-2/"
 vortraege: []  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
-dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; aktiv: true zeigt das Open-Source-Engagement
+dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; make dienstleister schlägt vor, aktiv: true zeigt das Open-Source-Engagement
   name: norbit
   aktiv: false  # Vorschlag von make dienstleister: norBIT GmbH
 ---

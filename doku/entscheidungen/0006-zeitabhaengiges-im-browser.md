@@ -1,6 +1,6 @@
 # 0006: Zeitabhängige Teile im Browser umschalten
 
-- **Status:** angenommen, ergänzt durch [0021](0021-folgen-aus-dem-layout-review.md) (Phase schon beim Bau), [0023](0023-phase-konferenzwoche.md) (Phase `woche`) und [0056](0056-call-for-participation-als-zustand.md) (Zustand Call for Participation), teilweise abgelöst durch [0046](0046-testparameter-nur-lokal-und-in-der-beta.md) (Punkt: Testparameter)
+- **Status:** angenommen, ergänzt durch [0021](0021-folgen-aus-dem-layout-review.md) (Phase schon beim Bau), [0023](0023-phase-konferenzwoche.md) (Phase `woche`), [0056](0056-call-for-participation-als-zustand.md) (Zustand Call for Participation) und [0060](0060-hinweise-nach-phase.md) (Hinweise nach Phase), teilweise abgelöst durch [0046](0046-testparameter-nur-lokal-und-in-der-beta.md) (Punkt: Testparameter)
 - **Datum:** vor 2026-12-18, nachgetragen am 2026-12-18
 
 ## Kontext

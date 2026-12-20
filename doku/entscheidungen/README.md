@@ -28,8 +28,8 @@ Was erst mit dem Redesign entschieden wird, steht in [`doku/redesign.md`](../red
 | [0002](0002-statische-website-mit-hugo.md) | Statische Website mit Hugo statt PHP, live ab 2028 | angenommen |
 | [0003](0003-ein-ordner-pro-jahrgang.md) | Ein Ordner pro Jahrgang | angenommen |
 | [0004](0004-eckdaten-nur-an-einer-stelle.md) | Eckdaten nur an einer Stelle | angenommen, teilweise abgelöst durch 0044 |
-| [0005](0005-eine-datei-pro-sponsor.md) | Eine Datei pro Sponsor mit vorausgefüllten Feldern | angenommen |
-| [0006](0006-zeitabhaengiges-im-browser.md) | Zeitabhängige Teile im Browser umschalten | angenommen, ergänzt durch 0021, 0023, 0056, teilweise abgelöst durch 0046 |
+| [0005](0005-eine-datei-pro-sponsor.md) | Eine Datei pro Sponsor mit vorausgefüllten Feldern | angenommen, ergänzt durch 0059 |
+| [0006](0006-zeitabhaengiges-im-browser.md) | Zeitabhängige Teile im Browser umschalten | angenommen, ergänzt durch 0021, 0023, 0056, 0060, teilweise abgelöst durch 0046 |
 | [0007](0007-entwuerfe-und-verborgene-eintraege.md) | Entwürfe und nicht gezeigte Einträge | angenommen |
 | [0008](0008-automatik-schlaegt-vor.md) | Automatik schlägt vor, freigeschaltet wird von Hand | angenommen |
 | [0009](0009-regeln-als-pruefung.md) | Regeln werden von make pruefen durchgesetzt | angenommen |
@@ -50,7 +50,7 @@ Was erst mit dem Redesign entschieden wird, steht in [`doku/redesign.md`](../red
 | [0024](0024-fristen-als-daten.md) | Fristen als Daten in konferenz.yaml | angenommen, ergänzt durch 0037, 0056 |
 | [0025](0025-menue-und-raeume-bleiben.md) | Menübenennung bleibt, Räume vorerst nicht als Daten | angenommen, ergänzt durch 0057 |
 | [0026](0026-veranstalter-prominent.md) | Veranstalter und Kooperationspartner oben auf der Startseite | angenommen, ergänzt durch 0028 |
-| [0027](0027-sponsorenlogos-nach-stufe.md) | Sponsorenlogos auf der Startseite ohne Namen, Größe nach Stufe | angenommen |
+| [0027](0027-sponsorenlogos-nach-stufe.md) | Sponsorenlogos auf der Startseite ohne Namen, Größe nach Stufe | angenommen, ergänzt durch 0059 |
 | [0028](0028-sponsorenseite-fuer-firmen.md) | Sponsorenseite für Firmen: Sponsor werden, Ausstellung, Logos | angenommen |
 | [0029](0029-handy-kopfzeile-und-menue.md) | Auf dem Handy schmale Kopfzeile mit Knopf „Menü“, Seitenleiste nach dem Inhalt | angenommen, ergänzt durch 0036, 0052, 0055, teilweise abgelöst durch 0031, 0054 |
 | [0030](0030-seitenleiste-desktop.md) | Seitenleiste am Desktop: Abschnitte im Menü, Ticketstatus darunter, Werbezone unten | angenommen, teilweise abgelöst durch 0055 |
@@ -67,7 +67,7 @@ Was erst mit dem Redesign entschieden wird, steht in [`doku/redesign.md`](../red
 | [0041](0041-ohne-javascript-nutzbar.md) | Jede Seite ist ohne JavaScript nutzbar | angenommen |
 | [0042](0042-make-python-und-chromium.md) | make als Bedienung, Python und Chromium für die Werkzeuge | angenommen |
 | [0043](0043-cfp-als-menuepunkt-waehrend-der-einreichung.md) | Call for Participation als Menüpunkt während der Einreichungszeit | angenommen, löst 0020 teilweise ab |
-| [0044](0044-jede-angabe-nur-einmal-pflegen.md) | Jede Angabe nur an einer Stelle pflegen, mehrfach anzeigen erlaubt | angenommen, löst 0004 teilweise ab, ergänzt durch 0045, 0048 |
+| [0044](0044-jede-angabe-nur-einmal-pflegen.md) | Jede Angabe nur an einer Stelle pflegen, mehrfach anzeigen erlaubt | angenommen, löst 0004 teilweise ab, ergänzt durch 0045, 0048, 0061 |
 | [0045](0045-website-fuehrt-beim-cfp.md) | Website führt beim Call for Participation, pretalx bekommt eine Kopie | angenommen, ergänzt 0044, teilweise abgelöst durch 0058 |
 | [0046](0046-testparameter-nur-lokal-und-in-der-beta.md) | Testparameter und Test-Umschalter nur lokal und in der Beta | angenommen, löst 0006 teilweise ab, ergänzt 0012, 0023 |
 | [0047](0047-dunkelmodus.md) | Dunkelmodus folgt dem Gerät, mit Umschalter | angenommen |
@@ -82,3 +82,7 @@ Was erst mit dem Redesign entschieden wird, steht in [`doku/redesign.md`](../red
 | [0056](0056-call-for-participation-als-zustand.md) | Call for Participation als eigener Zustand neben den Phasen | angenommen, ergänzt 0006, 0023, 0024 |
 | [0057](0057-unterseiten-ohne-hugo-menues.md) | Unterseiten aus dem Feld nav, ohne Hugo-Menüs | angenommen, löst 0019 teilweise ab |
 | [0058](0058-bauen-und-pruefen-ohne-internet.md) | Bauen und Prüfen ohne Internet, Abfragen bei fremden Diensten nur auf ausdrücklichen Aufruf | angenommen, löst 0045 teilweise ab |
+| [0059](0059-sponsorenreihenfolge-je-stufe.md) | Reihenfolge der Sponsoren je Stufe, weight freiwillig | angenommen, ergänzt 0005, 0027 |
+| [0060](0060-hinweise-nach-phase.md) | Hinweise in der Seitenleiste auch nach Phase | angenommen, ergänzt 0006 |
+| [0061](0061-bildungszeit-als-daten.md) | Bildungszeit als Daten je Bundesland | angenommen, ergänzt 0044 |
+| [0062](0062-befehle-fuer-die-haeufigsten-aufgaben.md) | Befehle für die häufigsten Aufgaben | angenommen |

@@ -89,29 +89,33 @@ Beispiel: in der FAQ einen Satz ergänzen. Jede weitere Änderung läuft genauso
 
 ## Was ändere ich wo?
 
-Texte liegen in `content/SEITE.md`, bei Bereichen mit Unterseiten in `content/BEREICH/_index.md` (z. B. `content/anmeldung/_index.md`), die Startseite in `content/_index.md`.
+Texte liegen in `content/SEITE.md`, bei Bereichen mit Unterseiten in `content/BEREICH/_index.md` (z. B. `content/anmeldung/_index.md`), die Startseite in `content/_index.md`. Die Adresse zeigt die Datei: `/standort/` ist `content/standort.md` ([mehr](AUFGABEN.md#text-ändern-verlinken-bild-einfügen)).
 
 | Ich will … | Datei | Anleitung |
 |---|---|---|
+| herausfinden, in welcher Datei ein Text steht (z. B. für einen Tippfehler) | `make finden TEXT="ein paar Wörter"` | [Welche Datei?](AUFGABEN.md#text-ändern-verlinken-bild-einfügen) |
 | einen Text ändern, einen Link oder ein Bild einfügen | `content/…` | [Text](AUFGABEN.md#text-ändern-verlinken-bild-einfügen) |
+| eine Datei (PDF) zum Herunterladen anbieten | `static/data/` | [Datei zum Herunterladen](AUFGABEN.md#datei-zum-herunterladen-pdf) |
+| ein Bundesland bei der Bildungszeit eintragen (anerkannt mit Bescheid, beantragt, abgelehnt) | `make bildungszeit LAND=… BESCHEID=…` | [Bildungszeit](AUFGABEN.md#bildungszeit) |
 | eine FAQ-Frage ergänzen oder ändern | `content/faq.md` | [FAQ](AUFGABEN.md#faq-frage-ergänzen) |
 | eine Frist eintragen oder ändern | `data/konferenz.yaml`, `fristen:` | [Fristen](AUFGABEN.md#frist-eintragen-oder-ändern) |
-| einen Sponsor aufnehmen | `make sponsor NAME=KURZNAME` | [Sponsor aufnehmen](AUFGABEN.md#sponsor-aufnehmen) |
+| einen Sponsor aufnehmen | `make sponsor NAME="Firmenname" LOGO=Logodatei` | [Sponsor aufnehmen](AUFGABEN.md#sponsor-aufnehmen) |
 | einen Medienpartner, Veranstalter oder Kooperationspartner aufnehmen | `content/sponsor/KURZNAME.md` | [Partner aufnehmen](AUFGABEN.md#medienpartner-veranstalter-oder-kooperationspartner-aufnehmen) |
-| Stufe, Logo, Stand oder Stellen eines Sponsors ändern, Sponsor entfernen | `content/sponsor/KURZNAME.md` | [Sponsor ändern](AUFGABEN.md#sponsor-ändern-oder-entfernen) |
+| Stufe, Reihenfolge, Logo, Text, Links, Stand oder Stellen eines Sponsors ändern, Sponsor entfernen | `content/sponsor/KURZNAME.md`, Logo: `make logo KURZ=… LOGO=…` | [Sponsor ändern](AUFGABEN.md#sponsor-ändern-oder-entfernen) |
 | den Standplan der Firmenausstellung einbinden | `content/sponsor/_index.md`, Bild in `static/img/` | [Standplan](AUFGABEN.md#standplan-einbinden) |
 | Vorträge von Sponsoren zuordnen | `make fahrplan` | [Sponsorenvorträge](AUFGABEN.md#vorträge-von-sponsoren-zuordnen) |
 | das Open-Source-Engagement eines Sponsors zeigen | `make dienstleister` | [Open Source](AUFGABEN.md#open-source-engagement-eines-sponsors-zeigen) |
-| Datum, Ort, Preise, Links ändern | `data/konferenz.yaml` | [Eckdaten](AUFGABEN.md#eckdaten-und-werte-im-text) |
+| Datum, Ort, Preise, Stunden für das Helferticket und die festen Links (Ticketshop, pretalx, Videos, Helfersystem, Helferchat, Matrix-Raum …) ändern; andere Links stehen im Text der Seite | `data/konferenz.yaml` | [Eckdaten](AUFGABEN.md#eckdaten-und-werte-im-text) |
 | ein Format des Call for Participation (Dauer, Ticket, Beschreibung) | `data/formate.yaml` | [CfP und pretalx](AUFGABEN.md#call-for-participation-und-pretalx-abgleichen) |
 | den CfP-Text in pretalx auf den Stand der Website bringen | `make pretalx-text` | [CfP und pretalx](AUFGABEN.md#call-for-participation-und-pretalx-abgleichen) |
 | einen Text, der auf mehreren Seiten steht (z. B. Gutscheincode für Beitragende) | `content/bausteine/` | [Werte im Text](REFERENZ.md#werte-im-text) |
 | eine E-Mail-Adresse ändern oder im Text verlinken | `data/konferenz.yaml` `kontakt:`, im Text `{{< mail an="orga" >}}` | [Werte im Text](REFERENZ.md#werte-im-text) |
 | eine Seite oder einen Bereich verbergen, freischalten oder vorab ansehen | Seitenkopf bzw. `_index.md` | [Freischalten](AUFGABEN.md#seite-oder-bereich-verbergen-oder-freischalten) |
 | einen aufklappbaren Eintrag (z. B. auf Helfen) | `content/SEITE.md` | [Aufklappbare Einträge](AUFGABEN.md#aufklappbare-einträge) |
+| Hotels, Anreise, WLAN, Adresse oder Karte | `content/standort.md`, Adresse in `data/konferenz.yaml` | [Standort](AUFGABEN.md#standort-anreise-hotels-und-karte) |
 | einen Termin im Rahmenprogramm oder eine Exkursion | `data/rahmenprogramm.yaml` | [Rahmenprogramm](AUFGABEN.md#rahmenprogramm-und-exkursionen) |
-| eine Person im Team | `data/team.yaml` | [Team](AUFGABEN.md#team) |
-| einen Hinweis in der Seitenleiste zeigen | `data/hinweise.yaml` | [Hinweise](AUFGABEN.md#hinweis-in-der-seitenleiste) |
+| eine Person ins Team aufnehmen, mit Foto | `make team NAME=… ROLLE=… FOTO=…`, sonst `data/team.yaml` | [Team](AUFGABEN.md#team) |
+| einen Hinweis in der Seitenleiste zeigen oder ausblenden | `data/hinweise.yaml` | [Hinweise](AUFGABEN.md#hinweis-in-der-seitenleiste) |
 | die Jobbörse auf der Startseite zeigen | `content/jobboerse.md` | [Jobbörse](AUFGABEN.md#jobbörse-zeigen) |
 | Ticketverkauf starten, „vor Ort ausgebucht“ melden | `data/konferenz.yaml` | [Tickets](AUFGABEN.md#ticketverkauf-und-anmeldeseite) |
 | eine neue Seite oder einen Menüpunkt | `content/`, `data/konferenz.yaml` `menue:` | [Neue Seite](AUFGABEN.md#neue-seite) |

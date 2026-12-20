@@ -4,8 +4,9 @@ Prüft die Konferenz-Website: Quellen, gebaute Seiten, Handybreite und Kontraste
 
 Aufruf im Jahrgangsordner:   make pruefen      (oder: python3 werkzeug/pruefen.py)
 Optionen:
-  --schnell   ohne Chromium (keine Prüfung von Handy-Ansicht, Kontrast, Tippzielen, gemessenen Schriftgrößen)
+  --schnell   ohne Chromium: keine Messung von Handy-Ansicht, Kontrast, Tippzielen, Schriftbild und Bildgrößen
   --streng    Warnungen zählen wie Fehler
+  --stile     zusätzlich alle Kombinationen aus Schriftgröße, Schnitt und Farbe auf den fertigen Seiten auflisten
   --pretalx   nur der Abgleich mit pretalx (make pretalx-abgleich): Website bauen, dann Text und Einreichungsarten
               in pretalx damit vergleichen. Braucht Internet; die übrigen Prüfungen laufen ohne Netz.
 
@@ -48,6 +49,9 @@ PROJEKT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # ---------------------------------------------------------------- Regeln, an einer Stelle
 DATEINAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*\.[a-z0-9]+$")  # klein, Ziffern, Bindestrich
 INHALT_NAME = re.compile(r"^([a-z0-9]+(-[a-z0-9]+)*|_index)\.md$")
+# Höchstlänge des Sponsorentextes je Stufe in Zeichen (für Programmheft und Tagungsband); andere Stufen ohne Grenze
+SPONSOR_TEXT_LAENGE = {"Platin": 2000, "Gold": 1050, "Silber": 700, "Bronze": 300}
+SPONSOR_PLATZHALTER = "Beschreibung des Unternehmens in Markdown."  # letzte Zeile von archetypes/sponsor.md
 SPONSOR_STUFEN = {"Platin", "Gold", "Silber", "Bronze", "Medienpartner", "Veranstalter", "Kooperation"}
 NAV_OHNE_MENUE = {"start", "agb", "datenschutz"}  # Seiten, die nicht im Menü stehen
 ALT_OHNE_AUSSAGE = re.compile(r"^(firmenlogo|logo|bild|foto|image|grafik)$", re.IGNORECASE)
@@ -409,8 +413,73 @@ def pruefe_fragen():
                 )
 
 
-def pruefe_hinweise(hinweise):
-    """data/hinweise.yaml: Felder, Bilder und die Seitenangaben in nur und ausser."""
+BUNDESLAENDER = (
+    "Baden-Württemberg",
+    "Bayern",
+    "Berlin",
+    "Brandenburg",
+    "Bremen",
+    "Hamburg",
+    "Hessen",
+    "Mecklenburg-Vorpommern",
+    "Niedersachsen",
+    "Nordrhein-Westfalen",
+    "Rheinland-Pfalz",
+    "Saarland",
+    "Sachsen",
+    "Sachsen-Anhalt",
+    "Schleswig-Holstein",
+    "Thüringen",
+)
+
+
+def pruefe_bildungszeit(eintraege):
+    """data/bildungszeit.yaml: jedes Land genau einmal, bekannter Status, Bescheid nur bei anerkannt und vorhanden."""
+    ort = "data/bildungszeit.yaml"
+    if not isinstance(eintraege, list):
+        fund("Fehler", ort, "bildungszeit", "muss eine Liste von Einträgen sein (jeder beginnt mit „- land:“)")
+        return
+    gesehen = set()
+    for e in eintraege:
+        if not isinstance(e, dict):
+            fund("Fehler", ort, "bildungszeit", "jeder Eintrag beginnt mit „- land:“")
+            continue
+        land = str(e.get("land", ""))
+        wo = zeile(f"{PROJEKT}/{ort}", f'land: "{land}"')
+        felder_pruefen(e, wo, "bildungszeit", {"land"}, {"land", "status", "bescheid"}, "Bildungszeit")
+        if land not in BUNDESLAENDER:
+            fund("Fehler", wo, "bildungszeit", f"„{land}“ ist kein Bundesland; Schreibweise wie {BUNDESLAENDER[-1]}")
+        elif land in gesehen:
+            fund("Fehler", wo, "bildungszeit", f"{land} steht zweimal; jedes Land nur einmal, den Stand über status")
+        gesehen.add(land)
+        status = str(e.get("status") or "")
+        bescheid = str(e.get("bescheid") or "")
+        if status not in ("anerkannt", "beantragt", "abgelehnt", "kein_antrag", ""):
+            fund(
+                "Fehler",
+                wo,
+                "bildungszeit",
+                f"status „{status}“ gibt es nicht; erlaubt sind anerkannt, beantragt, abgelehnt, kein_antrag",
+            )
+        if bescheid and status != "anerkannt":
+            fund("Warnung", wo, "bildungszeit", f"{land}: bescheid steht nur bei anerkannt; hier wird er nicht gezeigt")
+        if bescheid and not os.path.isfile(f"{PROJEKT}/static/{bescheid}"):
+            fund(
+                "Fehler",
+                wo,
+                "bildungszeit",
+                f"bescheid „{bescheid}“ gibt es nicht unter static/; am einfachsten neu ablegen mit "
+                f'make bildungszeit LAND={land} BESCHEID="~/Downloads/bescheid.pdf"',
+            )
+        if status == "anerkannt" and not bescheid:
+            fund("Hinweis", wo, "bildungszeit", f"{land} ist anerkannt, aber ohne Bescheid zum Herunterladen")
+    for land in BUNDESLAENDER:
+        if land not in gesehen:
+            fund("Warnung", ort, "bildungszeit", f'{land} fehlt; mit status: "" eintragen, wenn der Stand offen ist')
+
+
+def pruefe_hinweise(hinweise, konferenz_ende=""):
+    """data/hinweise.yaml: Felder, Zeitraum, Bilder und die Seitenangaben in nur und ausser."""
     ort = "data/hinweise.yaml"
     if not isinstance(hinweise, list):
         fund("Fehler", ort, "hinweise", "muss eine Liste von Einträgen sein (jeder beginnt mit „- titel:“)")
@@ -426,7 +495,7 @@ def pruefe_hinweise(hinweise):
             wo,
             "hinweise",
             {"titel", "link"},
-            {"titel", "link", "absender", "text", "linktext", "bild", "ab", "bis", "ausser", "nur"},
+            {"titel", "link", "absender", "text", "linktext", "bild", "ab", "bis", "phase", "ausser", "nur"},
             "Hinweis",
         )
         if h.get("link") and not re.match(r"^(https?://|/)", str(h["link"])):
@@ -436,12 +505,35 @@ def pruefe_hinweise(hinweise):
                 fund("Fehler", wo, "hinweise", f"{f}: „{h[f]}“ ist kein Datum der Form JJJJ-MM-TT")
         if "ab" in h and "bis" in h and str(h["ab"]) > str(h["bis"]):
             fund("Fehler", wo, "hinweise", "ab liegt nach bis")
-        if "bis" in h and str(h["bis"]) < datetime.now().strftime("%Y-%m-%d"):
+        if "phase" in h:
+            phasen = h["phase"] if isinstance(h["phase"], list) else [h["phase"]]
+            falsch = [p for p in phasen if p not in ("vor", "shop", "woche", "nach")]
+            if falsch or not phasen:
+                fund(
+                    "Fehler",
+                    wo,
+                    "hinweise",
+                    f"phase: „{', '.join(map(str, falsch))}“ gibt es nicht; erlaubt sind vor, shop, woche, nach, "
+                    "mehrere als Liste, z. B. phase: [shop, woche]",
+                )
+            if "ab" in h or "bis" in h:
+                fund("Fehler", wo, "hinweise", "phase und ab/bis zusammen geht nicht; nur eins von beiden angeben")
+        # ohne bis und ohne phase endet ein Hinweis mit der Konferenz (ADR 0060)
+        bis = str(h["bis"]) if "bis" in h else ("" if "phase" in h else konferenz_ende)
+        if "ab" in h and "bis" not in h and "phase" not in h and bis and str(h["ab"]) > bis:
+            fund(
+                "Fehler",
+                wo,
+                "hinweise",
+                f"ab {h['ab']} liegt nach dem Konferenzende {bis}, ohne bis endet der Hinweis aber dort; "
+                "bis eintragen, oder ab durch phase: nach ersetzen",
+            )
+        elif bis and bis < datetime.now().strftime("%Y-%m-%d"):
             fund(
                 "Hinweis",
                 wo,
                 "hinweise",
-                f"„{h.get('titel')}“ ist seit {h['bis']} abgelaufen und wird nicht mehr gezeigt; Eintrag löschen?",
+                f"„{h.get('titel')}“ ist seit {bis} abgelaufen und wird nicht mehr gezeigt; Eintrag löschen?",
             )
         if h.get("bild") and not os.path.exists(f"{PROJEKT}/static/{h['bild']}"):
             fund("Fehler", wo, "hinweise", f"bild „{h['bild']}“ gibt es nicht unter static/")
@@ -491,7 +583,6 @@ URL = re.compile(r"^https?://\S+$")
 
 def pruefe_sponsorseiten():
     """Sponsoren, Medienpartner, Veranstalter und Kooperationspartner: je eine Datei content/sponsor/<name>.md."""
-    gewichte = defaultdict(list)
     fp = f"{PROJEKT}/data/fahrplan.json"
     fahrplan = json.loads(Path(fp).read_text(encoding="utf-8")).get("vortraege", {}) if os.path.exists(fp) else None
     dp = f"{PROJEKT}/data/dienstleister.json"
@@ -503,7 +594,27 @@ def pruefe_sponsorseiten():
         pd = f"{PROJEKT}/content/sponsor/{d}"
         ort = os.path.relpath(pd, PROJEKT)
         k = kopfdaten(pd) or {}
-        felder_pruefen(k, ort, "sponsor", {"title", "stufe", "logo", "weight", "website"}, SPONSOR_FELDER, "Seitenkopf")
+        felder_pruefen(k, ort, "sponsor", {"title", "stufe", "logo", "website"}, SPONSOR_FELDER, "Seitenkopf")
+        text = Path(pd).read_text(encoding="utf-8").split("---", 2)[-1]
+        # Länge wie im Programmheft: ohne Markdown-Zeichen und Link-Adressen, Leerzeichen zählen mit
+        lesbar = re.sub(r"\s+", " ", re.sub(r"[*_#>`]|\]\([^)]*\)|\[", "", text)).strip()
+        grenze = SPONSOR_TEXT_LAENGE.get(k.get("stufe"))
+        if grenze and len(lesbar) > grenze:
+            fund(
+                "Warnung",
+                ort,
+                "sponsor",
+                f"der Text hat {len(lesbar)} Zeichen, für {k['stufe']} sind höchstens {grenze} vorgesehen "
+                "(Programmheft und Tagungsband); kürzen oder mit dem Sponsor klären",
+            )
+        if SPONSOR_PLATZHALTER in text:
+            fund(
+                "Warnung",
+                zeile(pd, SPONSOR_PLATZHALTER),
+                "sponsor",
+                f"„{SPONSOR_PLATZHALTER}“ ist der Platzhalter der Vorlage und erscheint so auf der Website; durch den "
+                "Text des Sponsors ersetzen oder löschen, wenn er erst später kommt",
+            )
         if k.get("stufe") and k["stufe"] not in SPONSOR_STUFEN:
             fund(
                 "Fehler",
@@ -513,16 +624,16 @@ def pruefe_sponsorseiten():
             )
         if k.get("logo") and not os.path.isfile(f"{PROJEKT}/static/{k['logo']}"):
             fund("Fehler", zeile(pd, "logo:"), "sponsor", f"Logo static/{k['logo']} fehlt")
-        if "weight" in k:
-            if not isinstance(k["weight"], int) or isinstance(k["weight"], bool):
-                fund(
-                    "Fehler",
-                    zeile(pd, "weight:"),
-                    "sponsor",
-                    "weight: eine ganze Zahl (Reihenfolge, kleinere Zahl steht weiter vorn)",
-                )
-            elif not k.get("draft"):
-                gewichte[k["weight"]].append(d)
+        if k.get("weight") not in (None, "") and (
+            not isinstance(k["weight"], int) or isinstance(k["weight"], bool) or k["weight"] < 0
+        ):
+            fund(
+                "Fehler",
+                zeile(pd, "weight:"),
+                "sponsor",
+                "weight: eine ganze Zahl ab 0 (Reihenfolge innerhalb der Stufe, kleinere Zahl weiter vorn;"
+                " 0 = nach Namen)",
+            )
         if "draft" in k and k["draft"] is not True:
             fund(
                 "Fehler",
@@ -683,18 +794,10 @@ def pruefe_sponsorseiten():
     for nr, liste in sorted(staende.items()):
         if len(liste) > 1:
             fund(
-                "Hinweis",
-                f"content/sponsor/{liste[0]}",
-                "sponsor",
-                f"stand: {nr} haben mehrere: {', '.join(liste)}; gewollt (geteilter Stand)?",
-            )
-    for w, liste in sorted(gewichte.items()):
-        if len(liste) > 1:
-            fund(
                 "Warnung",
                 f"content/sponsor/{liste[0]}",
                 "sponsor",
-                f"weight: {w} haben mehrere: {', '.join(liste)}; Reihenfolge ist dann zufällig",
+                f"stand: {nr} steht bei {', '.join(liste)}; jede Standnummer gibt es nur einmal",
             )
 
 
@@ -810,6 +913,14 @@ DATUM_IM_TEXT = re.compile(
 )
 
 
+FRISTEN_FOLGE = [
+    ("cfp_start", "cfp_ende"),
+    ("cfp_ende", "voting_start"),
+    ("voting_start", "voting_ende"),
+    ("voting_ende", "cfp_benachrichtigung"),
+]
+
+
 def pruefe_fristen(k):
     """
     fristen: in data/konferenz.yaml prüfen (ADR 0024).
@@ -828,6 +939,9 @@ def pruefe_fristen(k):
         return
     texte = {p: Path(p).read_text(encoding="utf-8") for p in glob.glob(f"{PROJEKT}/content/**/*.md", recursive=True)}
     alle = "".join(texte.values())
+    vorlagen = "".join(
+        Path(p).read_text(encoding="utf-8") for p in glob.glob(f"{PROJEKT}/layouts/**/*.html", recursive=True)
+    )
     fest = {}  # Schreibweisen der Fristen, die im Text nicht fest stehen sollen
     for name, wert in fristen.items():
         ort = zeile(pd, f"{name}:")
@@ -864,7 +978,7 @@ def pruefe_fristen(k):
                 )
         n = re.escape(str(name))
         # genutzt im Shortcode frist, in zeitraum ab="…" usw. oder als Zeitangabe in zeitleiste („bis name |“)
-        if not re.search(
+        if f'"name" "{name}"' not in vorlagen and not re.search(  # z. B. feedback_ende in layouts/index.html
             rf'frist "{n}"|(?:ab|bis|vor|nach)="{n}"|^\s*(?:vom|bis|ab|am) (?:\S+ bis )?{n}\b|^\s*vom {n} bis ',
             alle,
             re.MULTILINE,
@@ -874,6 +988,17 @@ def pruefe_fristen(k):
                 ort,
                 "fristen",
                 f'Frist „{name}“ steht in keinem Text; verwenden mit {{{{% frist "{name}" %}}}} oder Zeile löschen',
+            )
+    # Fristen, die aufeinander folgen müssen (z. B. nach Verlängerung des Call for Participation)
+    for vorher, nachher in FRISTEN_FOLGE:
+        a, b = str(fristen.get(vorher, "")), str(fristen.get(nachher, ""))
+        if len(a) == len(b) == 10 and b < a:
+            fund(
+                "Warnung",
+                zeile(pd, f"{nachher}:"),
+                "fristen",
+                f"{nachher} ({b}) liegt vor {vorher} ({a}); hängt die eine Frist von der anderen ab, beide anpassen "
+                "(Reihenfolge: cfp_start, cfp_ende, voting_start, voting_ende, cfp_benachrichtigung)",
             )
     for p, text in sorted(texte.items()):
         rel = os.path.relpath(p, PROJEKT)
@@ -1363,8 +1488,8 @@ def pruefe_quellen(daten):
             "Fehler",
             zeile(pj, "TT.MM"),
             "jobboerse",
-            "die Jobbörse ist sichtbar, aber der Zeitraum ist noch „TT.MM.“; Daten eintragen oder wieder draft: true "
-            "setzen",
+            "die Jobbörse ist sichtbar, aber der Zeitraum ist noch „TT.MM.“; Daten eintragen, den Satz mit „TT.MM.“ "
+            "löschen (gibt es keine digitale Jobbörse) oder wieder draft: true setzen",
         )
 
     # Datenfelder, die keine Vorlage benutzt
@@ -1476,7 +1601,8 @@ def pruefe_quellen(daten):
     zaehler = defaultdict(int)
     for p in glob.glob(f"{PROJEKT}/content/**/*.md", recursive=True) + glob.glob(f"{PROJEKT}/data/*.yaml"):
         for z in zeilen(p):
-            zaehler[os.path.relpath(p, PROJEKT)] += len(re.findall(rf"(?<!\d){alt}(?!\d)", z))
+            # Jahr am Anfang eines Dateinamens (data/2026-05-20-bescheid….pdf) ist kein veralteter Text
+            zaehler[os.path.relpath(p, PROJEKT)] += len(re.findall(rf"(?<![\d/]){alt}(?!\d)", z))
     for p, n in sorted(zaehler.items()):
         if n:
             fund("Hinweis", p, "vorjahr", f"{n}× „{alt}“; beim Jahreswechsel prüfen, ob das noch stimmt")
@@ -1604,10 +1730,26 @@ def bauen(ziel, port, pfad):
         "production",
     ]  # wie die echte Website (make bauen), unabhängig von HUGO_ENVIRONMENT
     r = subprocess.run(cmd, check=False, capture_output=True, text=True)
+    # Doppelte Felder sind schon mit verständlicher Meldung erkannt (doppelt-feld); Hugos eigene Meldung dazu
+    # („mapping key … already defined“) würde dieselbe Ursache nur noch einmal unverständlich nennen.
+    doppelt_erkannt = any(f[2] == "doppelt-feld" for f in funde)
+    unerklaert = 0
     for roh in (r.stdout + r.stderr).splitlines():
         if re.search(r"\b(WARN|ERROR)\b", roh):
+            if doppelt_erkannt and "already defined" in roh:
+                continue
             z = roh.strip()  # verschachtelte Vorlagenfehler: die Ursache steht am Ende, also Anfang und Ende zeigen
             fund("Fehler", "hugo", "bauen", z if len(z) <= 400 else f"{z[:120]} … {z[-280:]}")
+            unerklaert += 1
+    if r.returncode and doppelt_erkannt and not unerklaert:
+        fund(
+            "Hinweis",
+            "hugo",
+            "bauen",
+            "die Website ließ sich wegen der doppelten Felder nicht bauen, deshalb sind die fertigen Seiten "
+            "(Links, Handy, Kontrast …) nicht geprüft; nach dem Beheben make pruefen wiederholen",
+        )
+        return False
     if r.returncode:
         fund("Fehler", "hugo", "bauen", f"Bau abgebrochen (Rückgabewert {r.returncode})")
         return False
@@ -1903,10 +2045,19 @@ async function messen(seite, breite, hoehe){
     for(const e of d.querySelectorAll('img, table, iframe, video, pre, svg, pretalx-schedule'))
       if(e.getBoundingClientRect().width>breite) grund.push(e.tagName.toLowerCase()+' '
         +(e.getAttribute('src')||'').split('/').pop()+' '+Math.round(e.getBoundingClientRect().width)+' px');
-    const w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT); let lang='';
-    while(w.nextNode()){ if(/^(SCRIPT|STYLE|NOSCRIPT)$/.test(w.currentNode.parentElement.tagName)) continue;
-      for(const t of w.currentNode.textContent.split(/\s+/)) if(t.length>lang.length) lang=t; }
-    if(lang.length>22) grund.push('langes Wort „'+lang.slice(0,60)+'“');
+    // Innerstes Element, das über den rechten Rand ragt, mit seinem Text (z. B. eine zu lange Preisangabe)
+    if(!grund.length){
+      const raus=[...d.body.querySelectorAll('*')].filter(e=>{const r=e.getBoundingClientRect();
+        return r.width>0&&r.right>breite+1&&getComputedStyle(e).position!=='fixed';});
+      for(const e of raus.filter(e=>!raus.some(k=>k!==e&&e.contains(k))).slice(0,2))
+        grund.push('„'+e.textContent.trim().replace(/\s+/g,' ').slice(0,60)+'“ ragt über den Rand');
+    }
+    if(!grund.length){
+      const w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT); let lang='';
+      while(w.nextNode()){ if(/^(SCRIPT|STYLE|NOSCRIPT)$/.test(w.currentNode.parentElement.tagName)) continue;
+        for(const t of w.currentNode.textContent.split(/\s+/)) if(t.length>lang.length) lang=t; }
+      if(lang.length>22) grund.push('langes Wort „'+lang.slice(0,60)+'“');
+    }
     erg.zuBreit={breite:d.documentElement.scrollWidth, elemente:grund.slice(0,3)};
   }
   if(breite===DETAIL){
@@ -2168,7 +2319,7 @@ def ausgabe(streng):
     for (st, regel, text), orte in zeilen:
         ort = orte[0] if len(orte) == 1 else f"{orte[0]} und {len(orte) - 1} weitere"
         print(f"{st.upper():8} {regel:13} {ort}: {text}")
-    zahl = {s: sum(len(o) for (st, _, _), o in gruppen.items() if st == s) for s in reihenfolge}
+    zahl = {s: sum(1 for (st, _, _) in gruppen if st == s) for s in reihenfolge}  # je ausgegebene Zeile
     print(f"\n{zahl['Fehler']} Fehler, {zahl['Warnung']} Warnungen, {zahl['Hinweis']} Hinweise")
     return 1 if zahl["Fehler"] or (streng and zahl["Warnung"]) else 0
 
@@ -2208,10 +2359,14 @@ def main():
         "rahmenprogramm": yaml.safe_load(Path(f"{PROJEKT}/data/rahmenprogramm.yaml").read_text(encoding="utf-8")),
         "formate": yaml.safe_load(Path(f"{PROJEKT}/data/formate.yaml").read_text(encoding="utf-8")) or [],
         "hinweise": yaml.safe_load(Path(f"{PROJEKT}/data/hinweise.yaml").read_text(encoding="utf-8")) or [],
+        "bildungszeit": yaml.safe_load(Path(f"{PROJEKT}/data/bildungszeit.yaml").read_text(encoding="utf-8")) or []
+        if os.path.exists(f"{PROJEKT}/data/bildungszeit.yaml")
+        else [],
     }
     if not a.pretalx:
         pruefe_quellen(daten)
-        pruefe_hinweise(daten["hinweise"])
+        pruefe_hinweise(daten["hinweise"], str((daten["konferenz"] or {}).get("konferenz_ende", "")))
+        pruefe_bildungszeit(daten["bildungszeit"])
         pruefe_sponsorseiten()
         pruefe_doppelte_felder()
         pruefe_entwuerfe()

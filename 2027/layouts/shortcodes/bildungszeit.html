@@ -1,0 +1,10 @@
+{{- /* Bundesländer mit einem Stand der Bildungszeit aus data/bildungszeit.yaml, als Liste (ADR 0061).
+	Aufruf mit Prozentzeichen: {{% bildungszeit "anerkannt" %}}; außerdem "beantragt", "abgelehnt", "kein_antrag". */ -}}
+{{- $status := .Get 0 -}}
+{{- if not (in (slice "anerkannt" "beantragt" "abgelehnt" "kein_antrag") $status) }}{{ errorf "{{%% bildungszeit %q %%}} in %s: erlaubt sind anerkannt, beantragt, abgelehnt, kein_antrag" $status .Position }}{{ end -}}
+{{- $liste := where (hugo.Data.bildungszeit | default slice) "status" $status -}}
+{{- range sort $liste "land" }}
+- **{{ .land }}**{{ with .bescheid }} – [Anerkennungsbescheid (PDF)](/{{ . }}){{ end }}
+{{- else }}
+- derzeit keines
+{{- end }}
