@@ -158,9 +158,9 @@ Reisekosten zu hoch? {{% baustein "reisekosten" %}}
 
 ## Über die Konferenz {#konferenz}
 
-Die FOSSGIS-Konferenz ist die größte deutschsprachige Konferenz für Open Source Software für Geoinformationen und OpenStreetMap. Konferenzveranstalter sind der gemeinnützige FOSSGIS e.V. und die OpenStreetMap-Community in Kooperation mit dem Geographischen Institut, Abt. Geoinformatik der Universität Heidelberg und der HeiGIT GmbH.
+Die FOSSGIS-Konferenz ist die größte deutschsprachige Konferenz für Open Source Software für Geoinformationen und OpenStreetMap. {{% wert "veranstalter" %}}
 
-Freie quelloffene Software, Open Data und Open Science leisten einen wichtigen Beitrag zur Stärkung der Digitalen Souveränität. Ziel der jährlichen Konferenz ist die Verbreitung von Freier Open Source Software (FOSS) für Geoinformationssysteme (GIS). Hier treffen sich Anwender:innen, Entwickler:innen, Wissenschaftler:innen und Interessierte zum gemeinsamen Austausch über GIS-Software, OpenStreetMap (OSM) und neue Projekte und Themen mit Geodatenbezug. Mit Vorträgen, Workshops, Demo-Sessions, Anwender:innentreffen und Gelegenheiten zum Netzwerken und Austausch wird die Veranstaltung vorwiegend in Präsenz stattfinden. Die gleichzeitig stattfindende Firmen- und Projektausstellung ermöglicht einen direkten Kontakt zu Dienstleistern und Projekten.
+{{% baustein "ueber-die-konferenz" %}}
 
 Am Samstag finden zwei weitere Events statt:
 

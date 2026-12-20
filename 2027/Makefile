@@ -1,5 +1,5 @@
 # Befehle für die Konferenz-Website. Aufruf im Jahrgangsordner (z. B. 2027): make pruefen
-.PHONY: hilfe vorschau vorschau-entwuerfe pruefen bilder sponsor fahrplan fahrplan-ansehen dienstleister dienstleister-ansehen pretalx-text bauen hugo-version hugo-installieren
+.PHONY: hilfe vorschau vorschau-entwuerfe pruefen bilder sponsor fahrplan fahrplan-ansehen dienstleister dienstleister-ansehen pretalx-text pretalx-abgleich bauen hugo-version hugo-installieren
 
 # Pfad des Jahrgangs aus hugo.toml, z. B. /2027/
 PFAD := $(shell sed -nE 's|^baseURL = "https?://[^/]+(/[^"]*)"|\1|p' hugo.toml)
@@ -44,6 +44,9 @@ dienstleister-ansehen: ## wie dienstleister, zeigt die Vorschläge nur an und ä
 
 pretalx-text:     ## CfP-Text für pretalx aus der Website erzeugen (pretalx-cfp.md), dann in pretalx einfügen
 	python3 werkzeug/pretalx_text.py
+
+pretalx-abgleich: ## CfP-Text und Einreichungsarten in pretalx mit der Website vergleichen (braucht Internet)
+	python3 werkzeug/pruefen.py --pretalx
 
 # Im Git-Klon bekommt jede Seite das Datum ihres letzten Commits (lastmod in der Sitemap); ohne Git (z. B. ZIP) fehlt es nur.
 GITINFO := $(if $(shell git rev-parse --is-inside-work-tree 2>/dev/null),--enableGitInfo)

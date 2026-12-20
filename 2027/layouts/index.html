@@ -113,6 +113,12 @@
 		</div>
 	</div>
 </section>
+{{- with site.GetPage "/bausteine/ueber-die-konferenz" }}{{/* content/bausteine/ueber-die-konferenz.md, auch im Call for Participation */}}
+<section class="abschnitt" id="ueber">
+	<h2>Was ist die FOSSGIS-Konferenz?</h2>
+	{{ .Content }}
+</section>
+{{- end }}
 <section class="abschnitt">
 	<h2>Sponsoren</h2>
 	<p>{{ $k.dank | markdownify }}</p>

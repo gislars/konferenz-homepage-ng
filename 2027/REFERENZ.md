@@ -140,7 +140,7 @@ Dateinamen nur mit Kleinbuchstaben, Ziffern und Bindestrichen. Fotos als JPEG, L
 - **Testmodus:** Auf der echten Website wertet keine Seite URL-Parameter aus (`?phase=`, `?cfp=`, `?heute=` nur lokal und in der Beta).
 - **E-Mail:** Adressen aus `kontakt:` dürfen nicht fest im Text stehen, nur über `{{< mail >}}`.
 - **Kalender:** die Kalenderdatei des Rahmenprogramms (Zeilenform, Pflichtangaben je Termin, keine doppelten Termine).
-- **pretalx** (mit Internet): Einreichungsarten und Standarddauer in pretalx gegen `data/formate.yaml`, der CfP-Text in pretalx gegen die CfP-Seite der Website (Hinweis, solange etwas abweicht; ohne Netz übersprungen).
+- **Ohne Netz** (ADR 0058): `make pruefen` lädt nichts aus dem Internet und meldet einen Fehler, wenn eine Vorlage beim Bau etwas aus dem Netz laden würde. Den Abgleich mit pretalx (Einreichungsarten und Standarddauer gegen `data/formate.yaml`, CfP-Text gegen die CfP-Seite der Website) macht `make pretalx-abgleich`.
 - **Hinweise:** wo noch das Vorjahr steht, offene Entwürfe, unbenutzte Dateien in `static/`.
 
 Fremde Widgets und Videos stehen in `<div class="einbettung"> … </div>`, sonst verbreitern sie die Seite.

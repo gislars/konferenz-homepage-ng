@@ -5,6 +5,8 @@ Aufruf im Jahrgangsordner:   make pruefen      (oder: python3 werkzeug/pruefen.p
 Optionen:
   --schnell   ohne Chromium (keine Prüfung von Handy-Ansicht, Kontrast, Tippzielen, gemessenen Schriftgrößen)
   --streng    Warnungen zählen wie Fehler
+  --pretalx   nur der Abgleich mit pretalx (make pretalx-abgleich): Website bauen, dann Text und Einreichungsarten
+              in pretalx damit vergleichen. Braucht Internet; die übrigen Prüfungen laufen ohne Netz.
 
 Benötigt: hugo, python3 mit PyYAML und Pillow; für Handy und Kontrast Chromium oder Chrome.
 Ergebnis: Liste der Funde; Rückgabewert 1, wenn es Fehler gibt.
@@ -248,6 +250,16 @@ def pruefe_einbettungen():
                 n = davor.count('\n') + 1
                 fund('Warnung', f'{os.path.relpath(pd, PROJEKT)}:{n}', 'einbettung',
                      f'<{m.group(1)}> steht nicht in <div class="einbettung"> … </div>; auf dem Handy kann es dann die ganze Seite seitlich verbreitern')
+
+
+def pruefe_offline():
+    """Bauen kommt ohne Internet aus (ADR 0058): keine Vorlage und kein Shortcode lädt beim Bau Daten aus dem Netz."""
+    for pd in sorted(glob.glob(f'{PROJEKT}/layouts/**/*.*', recursive=True)):
+        for n, z in enumerate(open(pd, encoding='utf-8'), 1):
+            if re.search(r'\b(resources\.GetRemote|getJSON|getCSV)\b', z):
+                fund('Fehler', f'{os.path.relpath(pd, PROJEKT)}:{n}', 'offline',
+                     'lädt beim Bau Daten aus dem Netz; Bauen muss ohne Internet gehen (ADR 0058). Daten mit einem eigenen '
+                     'make-Befehl holen und als Kopie in data/ ablegen, wie make fahrplan')
 
 
 def pruefe_fragen():
@@ -848,7 +860,7 @@ def pretalx_laden(url):
 
 def pruefe_pretalx(ziel, port, pfad, daten):
     """Die Website führt: vergleicht die Einreichungsarten und den CfP-Text in pretalx mit der Website.
-    Unterschiede sind Hinweise; ohne Netz entfällt der Abgleich."""
+    Nur mit --pretalx (make pretalx-abgleich). Unterschiede sind Hinweise; ist pretalx nicht erreichbar, ein Fehler."""
     basis = (daten['konferenz'].get('links') or {}).get('pretalx') or ''
     m = re.match(r'(https?://[^/]+)/([^/]+)/?$', basis)
     if not m:
@@ -863,7 +875,7 @@ def pruefe_pretalx(ziel, port, pfad, daten):
             url = d.get('next')
         cfp_html = pretalx_laden(f'{host}/{slug}/cfp')
     except Exception as e:
-        fund('Hinweis', 'pretalx', 'pretalx', f'pretalx nicht erreichbar ({e.__class__.__name__}); Abgleich mit pretalx übersprungen')
+        fund('Fehler', 'pretalx', 'pretalx', f'pretalx nicht erreichbar ({e.__class__.__name__}); Internetverbindung prüfen und make pretalx-abgleich wiederholen')
         return
 
     # Einreichungsarten: Name und Standarddauer
@@ -1303,6 +1315,7 @@ def main():
     ap.add_argument('--schnell', action='store_true', help='ohne Chromium')
     ap.add_argument('--streng', action='store_true', help='Warnungen zählen als Fehler')
     ap.add_argument('--stile', action='store_true', help='alle verwendeten Kombinationen aus Schriftgröße, Schnitt und Farbe auflisten')
+    ap.add_argument('--pretalx', action='store_true', help='nur Text und Einreichungsarten in pretalx mit der Website vergleichen (braucht Internet)')
     a = ap.parse_args()
     global STILE_ZEIGEN
     STILE_ZEIGEN = a.stile
@@ -1317,17 +1330,19 @@ def main():
              'rahmenprogramm': yaml.safe_load(open(f'{PROJEKT}/data/rahmenprogramm.yaml', encoding='utf-8')),
              'formate': yaml.safe_load(open(f'{PROJEKT}/data/formate.yaml', encoding='utf-8')) or [],
              'hinweise': yaml.safe_load(open(f'{PROJEKT}/data/hinweise.yaml', encoding='utf-8')) or []}
-    pruefe_quellen(daten)
-    pruefe_hinweise(daten['hinweise'])
-    pruefe_sponsorseiten()
-    pruefe_doppelte_felder()
-    pruefe_entwuerfe()
-    pruefe_freischaltung()
-    pruefe_fragen()
-    pruefe_einbettungen()
-    pruefe_mail()
-    pruefe_personendaten()
-    pruefe_gestaltung()
+    if not a.pretalx:
+        pruefe_quellen(daten)
+        pruefe_hinweise(daten['hinweise'])
+        pruefe_sponsorseiten()
+        pruefe_doppelte_felder()
+        pruefe_entwuerfe()
+        pruefe_freischaltung()
+        pruefe_fragen()
+        pruefe_einbettungen()
+        pruefe_offline()
+        pruefe_mail()
+        pruefe_personendaten()
+        pruefe_gestaltung()
 
     pfad = urlparse(tomllib.load(open(f'{PROJEKT}/hugo.toml', 'rb'))['baseURL']).path or '/'
     ziel = tempfile.mkdtemp(prefix='pruefen-')
@@ -1336,9 +1351,11 @@ def main():
         with socketserver.TCPServer(('127.0.0.1', 0), handler) as server:
             port = server.server_address[1]
             threading.Thread(target=server.serve_forever, daemon=True).start()
-            if bauen(ziel, port, pfad):
+            gebaut = bauen(ziel, port, pfad)
+            if gebaut and a.pretalx:
+                pruefe_pretalx(ziel, port, pfad, daten)   # nur hier geht die Prüfung ins Netz (ADR 0058)
+            elif gebaut:
                 seiten = pruefe_html(ziel, port, pfad)
-                pruefe_pretalx(ziel, port, pfad, daten)
                 pruefe_kalender(ziel)
                 pruefe_testmodus(ziel)
                 if not a.schnell:

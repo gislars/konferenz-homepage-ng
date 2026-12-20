@@ -6,7 +6,7 @@ logo: img/s/002-dataport.png
 weight: 20  # Reihenfolge, kleinere Zahl weiter vorn
 nav: sponsoren
 kurz: ""  # ein Satz, der groß unter dem Namen steht
-website: http://www.dataport.de/
+website: https://www.dataport.de/
 links:  # weitere Adressen des Sponsors; keine? dann "" stehen lassen
 - text: ""
   url: ""
