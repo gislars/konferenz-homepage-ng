@@ -1,0 +1,48 @@
+# Werkzeuge für die Entwicklung (make code-pruefen, siehe CONTRIBUTING.md): ruff prüft die Python-Skripte in
+# <jahr>/werkzeug/, actionlint und zizmor die GitHub-Workflows. Alle sind optional: make pruefen und alle anderen
+# Befehle für das Orgateam kommen ohne aus.
+
+[dependency-groups]
+# Die einzige Stelle für die Versionen: make code-pruefen und die Prüfung auf GitHub lesen sie hier aus.
+entwicklung = ["ruff==0.17.8", "actionlint-py==1.7.12.25", "zizmor==1.30.1"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/W/F: pycodestyle und pyflakes, D: Docstrings, I: Importreihenfolge, Q: Anführungszeichen,
+# C4: Comprehensions, N: Namen nach PEP 8, UP: Python-3.12-Syntax, B: typische Fehler (bugbear),
+# SIM: Vereinfachungen (u. a. Dateien sicher schließen), FURB: modernere Schreibweisen, PERF: Leistung,
+# PLW: Warnungen aus Pylint (u. a. subprocess.run ohne check).
+# D213 (Zusammenfassung in der zweiten Zeile) muss ausdrücklich gewählt werden, weil die
+# Google-Konvention sie sonst abschaltet.
+select = ["E", "W", "F", "D", "D213", "I", "Q", "C4", "N", "UP", "B", "SIM", "FURB", "PERF", "PLW"]
+ignore = [
+    # Whitespace: vor ':' bzw. nach ',' und um Rechenoperatoren
+    "E203",
+    "E226",
+    "E231",
+    # Docstrings: D100 Modul, D104 Package; D212 widerspricht D213
+    "D100",
+    "D104",
+    "D212",
+    # Komplexität
+    "C901",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Skripte mit Bindestrich im Namen werden nur aufgerufen, nie importiert
+"*/werkzeug/php-uebertragen.py" = ["N999"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.flake8-quotes]
+inline-quotes = "double"
+
+[tool.ruff.lint.isort]
+# Abschnitte stdlib / Drittanbieter / Projekt, darin "import x" und "from x import y" nach Modulnamen gemischt
+force-sort-within-sections = true
+order-by-type = false
+known-first-party = ["bild", "pretalx_text"]

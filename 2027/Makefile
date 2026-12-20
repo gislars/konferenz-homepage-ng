@@ -1,5 +1,5 @@
 # Befehle für die Konferenz-Website. Aufruf im Jahrgangsordner (z. B. 2027): make pruefen
-.PHONY: hilfe vorschau vorschau-entwuerfe pruefen bilder sponsor fahrplan fahrplan-ansehen dienstleister dienstleister-ansehen pretalx-text pretalx-abgleich bauen hugo-version hugo-installieren
+.PHONY: hilfe vorschau vorschau-entwuerfe pruefen bilder sponsor fahrplan fahrplan-ansehen dienstleister dienstleister-ansehen pretalx-text pretalx-abgleich bauen hugo-version hugo-installieren code-pruefen code-formatieren
 
 # Pfad des Jahrgangs aus hugo.toml, z. B. /2027/
 PFAD := $(shell sed -nE 's|^baseURL = "https?://[^/]+(/[^"]*)"|\1|p' hugo.toml)
@@ -71,3 +71,11 @@ hugo-installieren: ## Hugo aus .hugo-version nach ~/.local/bin laden (offizielle
 	tar -xzf hugo_extended_$${V}_linux-amd64.tar.gz -C $(HOME)/.local/bin hugo; \
 	$(HOME)/.local/bin/hugo version; \
 	echo "Fertig. Im offenen Terminal einmal 'hash -r' eingeben (oder ein neues Terminal öffnen)."
+
+# Nur für die Entwicklung (CONTRIBUTING.md), daher ohne „##“ und nicht in der Übersicht.
+# Werkzeuge und Versionen stehen in ../pyproject.toml; fehlen sie, gibt es nur einen Hinweis (kein Fehler).
+code-pruefen:     # Python-Skripte (ruff) und GitHub-Workflows (actionlint, zizmor) prüfen
+	@python3 werkzeug/code_pruefen.py
+
+code-formatieren: # Python-Skripte mit ruff ordnen und alles automatisch Behebbare beheben
+	@python3 werkzeug/code_pruefen.py --formatieren

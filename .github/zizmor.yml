@@ -1,0 +1,9 @@
+# Einstellungen für zizmor, die Sicherheitsprüfung der Workflows (make code-pruefen, Prüfung auf GitHub).
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        # Actions von GitHub selbst laufen ohnehin auf GitHubs Runnern: Versions-Tag genügt.
+        "actions/*": ref-pin
+        # Alle anderen nur mit festem Commit-Hash.
+        "*": hash-pin
