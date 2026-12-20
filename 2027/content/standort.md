@@ -7,9 +7,7 @@ nav: standort
 ### Konferenzort
 
 **Adresse:**\
-audiMAX Uni Heidelberg\
-Im Neuenheimer Feld 289\
-69120 Heidelberg
+{{< adresse >}}
 
 {{< karte titel="Karte mit den Konferenzorten" adresse="https://umap.openstreetmap.de/de/map/fossgis-2027_136954?scaleControl=false&miniMap=false&scrollWheelZoom=true&zoomControl=true&editMode=disabled&moreControl=true&searchControl=null&tilelayersControl=null&embedControl=null&datalayersControl=true&onLoadPanel=none&captionBar=false&captionMenus=true" >}}
 

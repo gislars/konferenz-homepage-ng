@@ -5,8 +5,15 @@
 # werden aus den Datumsangaben berechnet. In Texten: {{% wert "datum" %}}, siehe REFERENZ.md.
 ort:
   name: Heidelberg                     # Stadt; steht in der Seitenleiste, der Preistabelle und für Suchmaschinen
-  adresse: "audiMAX der Universität Heidelberg, Im Neuenheimer Feld 289, 69120 Heidelberg"  # für Suchmaschinen
   detail: "Universität, audiMAX und Mathematikon"  # kurz, welche Gebäude; steht oben auf der Anmeldeseite unter dem Ort
+  # Gebäude mit Adresse; das erste ist der Hauptort. Steht auf der Standortseite ({{< adresse >}}) und für Suchmaschinen.
+  gebaeude:
+    - name: "audiMAX der Universität Heidelberg"
+      strasse: "Im Neuenheimer Feld 289"
+      plz: "69120"
+    - name: "Mathematikon"
+      strasse: "Im Neuenheimer Feld 205"
+      plz: "69120"
 logo: img/fossgis-logo-2027.png  # quadratisch, mindestens 512×512 px; daraus entstehen auch das Symbol für den Startbildschirm und das Web-Manifest
 sprache: "Deutsch, in Ausnahmefällen Englisch"  # Konferenzsprache; steht im Call for Participation und in der FAQ
 foto:

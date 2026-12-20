@@ -45,8 +45,11 @@ dienstleister-ansehen: ## wie dienstleister, zeigt die Vorschläge nur an und ä
 pretalx-text:     ## CfP-Text für pretalx aus der Website erzeugen (pretalx-cfp.md), dann in pretalx einfügen
 	python3 werkzeug/pretalx_text.py
 
+# Im Git-Klon bekommt jede Seite das Datum ihres letzten Commits (lastmod in der Sitemap); ohne Git (z. B. ZIP) fehlt es nur.
+GITINFO := $(if $(shell git rev-parse --is-inside-work-tree 2>/dev/null),--enableGitInfo)
+
 bauen: hugo-version ## fertige Seite nach public/ bauen (alte Dateien dort werden entfernt)
-	hugo --minify --noBuildLock --cleanDestinationDir --environment production
+	hugo --minify --noBuildLock --cleanDestinationDir --environment production $(GITINFO)
 
 hugo-version:     ## prüfen, ob die richtige Hugo-Version installiert ist
 	@if [ "$(HUGO_IST)" != "$(HUGO_SOLL)" ]; then \

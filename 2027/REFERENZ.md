@@ -30,6 +30,8 @@ E-Mail-Adressen stehen unter `kontakt:` in `data/konferenz.yaml` (`orga`, `progr
 
 Die Adresse `orga` steht außerdem in der Fußzeile und bei einer Suche ohne Treffer (FAQ, Helfen).
 
+Postadressen der Gebäude stehen unter `ort.gebaeude` in `data/konferenz.yaml` (Name, Straße, Postleitzahl; die Stadt ist `ort.name`). `{{< adresse >}}` setzt das erste Gebäude in den Text, `{{< adresse 2 >}}` das zweite. Dieselben Angaben bekommen Suchmaschinen in den strukturierten Daten der Startseite.
+
 Gleicher Text an mehreren Stellen: Jede Angabe wird nur an einer Stelle gepflegt, darf aber auf mehreren Seiten erscheinen.
 
 | Schreibweise | ergibt |

@@ -1,0 +1,9 @@
+{{- /*
+	Adresse eines Gebäudes aus data/konferenz.yaml (ort.gebaeude), damit sie nur dort steht.
+	{{< adresse >}} zeigt das erste Gebäude (Hauptort), {{< adresse 2 >}} das zweite usw.
+*/ -}}
+{{- $k := partialCached "konferenz.html" "k" -}}
+{{- $n := int (.Get 0 | default 1) -}}
+{{- $g := index ($k.ort.gebaeude | default slice) (sub $n 1) -}}
+{{- if not $g }}{{ errorf "{{< adresse %d >}} in %s: so viele Gebäude stehen nicht unter ort.gebaeude in data/konferenz.yaml" $n .Position }}{{ end -}}
+{{ $g.name }}<br>{{ $g.strasse }}<br>{{ $g.plz }} {{ $k.ort.name }}
