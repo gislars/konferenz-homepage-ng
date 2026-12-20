@@ -6,8 +6,13 @@
 {{- if $einleitung -}}
 	{{- $out = printf `<div class="einleitung">%s</div>` $einleitung -}}
 {{- end -}}
+{{- /* Stelle nach der Einleitung, z. B. für das Suchfeld (inhalt.html ersetzt die Markierung) */ -}}
+{{- $out = printf "%s<!--nach-einleitung-->" $out -}}
 {{- range $block := after 1 $bloecke -}}
-	{{- $out = printf "%s%s" $out (partial "teil.html" (printf "<h3%s" $block)) -}}
+	{{- /* Ein Abschnitt endet an der nächsten Überschrift ##; was danach kommt, steht wieder außerhalb */ -}}
+	{{- $stuecke := split $block "<h2" -}}
+	{{- $out = printf "%s%s" $out (partial "teil.html" (printf "<h3%s" (index $stuecke 0))) -}}
+	{{- range after 1 $stuecke }}{{ $out = printf "%s<h2%s" $out . }}{{ end -}}
 {{- end -}}
 {{- /* Auf h1 (Seitentitel) folgt h2: kleinste Ebene im Text auf h2 schieben. Gestaltet wird über Klassen. */ -}}
 {{- $min := 6 -}}

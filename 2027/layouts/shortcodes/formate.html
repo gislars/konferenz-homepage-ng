@@ -1,0 +1,16 @@
+{{- /*
+	Die Formate aus data/formate.yaml als aufklappbare Liste; Name, Dauer und Ticket stehen immer sichtbar,
+	die Beschreibung klappt auf. Aufruf auf der CfP-Seite: {{< formate >}}
+*/ -}}
+{{- $formate := hugo.Data.formate -}}
+{{- if not $formate }}{{ errorf "{{< formate >}} in %s: data/formate.yaml fehlt oder ist leer" .Position }}{{ end -}}
+<div class="formate">
+{{- range $formate }}
+	<details class="frage formate__eintrag" id="{{ .anker | default (anchorize .name) }}">
+		<summary><span class="frage__titel">{{ .name }}</span><span class="formate__eckdaten"><span>{{ partial "format-dauer.html" . }}</span> · <span>Ticket: {{ .ticket | default "nein" }}</span></span></summary>
+		<div class="antwort">
+{{ .text | $.Page.RenderString (dict "display" "block") }}
+		</div>
+	</details>
+{{- end }}
+</div>

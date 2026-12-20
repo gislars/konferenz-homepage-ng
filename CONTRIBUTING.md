@@ -10,9 +10,9 @@ Für alle, die Aussehen, Vorlagen, Werkzeuge oder Workflows ändern. Wer nur Inh
 | `2027/data/` | Eckdaten, Fristen, Menü, Team, Rahmenprogramm, Hinweise (YAML) |
 | `2027/layouts/` | Vorlagen: `_default/` Seitengerüst, `partials/` Bausteine der Seiten, `shortcodes/` Bausteine im Text, `sponsor/` Profilseite |
 | `2027/assets/css/site.css` | das gesamte CSS |
-| `2027/static/` | Bilder und PDFs, unverändert ausgeliefert |
+| `2027/static/` | Bilder und PDFs; Bilder stehen Hugo zusätzlich als `assets/static/` zur Verfügung (Verkleinern beim Bau) |
 | `2027/archetypes/` | Vorlagen für neue Dateien (`make sponsor`) |
-| `2027/werkzeug/` | Python-Skripte: Prüfung, Bilder, Fahrplan, Schema für `konferenz.yaml` |
+| `2027/werkzeug/` | Python-Skripte: Prüfung, Bilder, Fahrplan, CfP-Text für pretalx, Schema für `konferenz.yaml` |
 | `.github/workflows/` | Prüfung und Beta-Vorschau auf GitHub ([Betrieb](doku/betrieb.md#beta-vorschau-auf-github)) |
 | `doku/` | Betrieb, Entscheidungen (ADRs), Reviews |
 
@@ -36,7 +36,9 @@ Die Website wird von einem ehrenamtlichen Orgateam gepflegt. Jede Änderung muss
 Schriftgrößen, Farben und Schnitte stehen nur in `assets/css/site.css`; die Skala (`--text-xs` bis `--text-xxxl`), die Farben und die Schnitte 400/700 sind oben in der Datei erklärt.
 
 - Neue Regeln nutzen nur diese Variablen, keine festen Werte.
+- Dunkelmodus: Jede Farbvariable, die im Dunkeln anders aussehen muss, bekommt ihren dunklen Wert im Block `:root[data-farbe="dunkel"]` direkt darunter; eigene Regeln für dunkel gibt es nur für Logos (helle Fläche). Ein- und Ausschalten steuert das Script in `layouts/partials/kopf.html` (Einstellung des Geräts oder Wahl in der Fußzeile). `make pruefen` misst den Kontrast hell und dunkel.
 - `make pruefen` meldet Werte außerhalb der Skala, in `site.css` und auf den fertigen Seiten. Welche Kombinationen vorkommen: `python3 werkzeug/pruefen.py --stile`.
+- **Bilder** in Vorlagen immer über `layouts/partials/bild.html` einbinden, mit der größten Anzeigegröße (`b`, `h`); Hugo verkleinert sie beim Bau und setzt `srcset`, `width` und `height`. Bilder im Markdown-Text laufen automatisch darüber (`_markup/render-image.html`). `make pruefen` warnt, wenn ein Bild mehr als dreimal so breit ausgeliefert wie angezeigt wird.
 
 ## Neues Feld in `konferenz.yaml`
 

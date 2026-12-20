@@ -2,6 +2,8 @@
 
 Stand: 2026-12-19, Arbeitsdokument für das Redesign (Branch `redesign`). Grundlage: [`redesign-grundlagen.md`](redesign-grundlagen.md). Ergebnis soll eine Entscheidung über das Menü sein, festgehalten als ADR (löst ggf. [0025](entscheidungen/0025-menue-und-raeume-bleiben.md) ab). Hier geht es nur um Struktur und Benennung, nicht um Gestaltung.
 
+**Stand im Branch (2026-12-19):** Variante A ist gewählt (Menü bleibt, nur Lücken schließen). Der Tree Test ist abgeschafft; Abschnitt 4 und 5 bleiben nur als Beleg für die Beobachtungen aus dem Probelauf stehen.
+
 ## 1. Bestand
 
 **Menü (8 Punkte):** Programm · Rahmenprogramm · Anmeldung · Standort · Helfen · Sponsoren · Team · FAQ
@@ -56,10 +58,10 @@ Beleg für tatsächliche Nachfrage sind die Fragen der FAQ (gesammelt aus Anfrag
 
 Alle Varianten: gleiches Menü in allen Phasen (0020), Startseite zeigt die Hauptaufgaben der Phase, Fußzeile mit Impressum, AGB, Datenschutz, Alle FOSSGIS-Konferenzen. Unterseiten erscheinen am Desktop unter dem aktiven Menüpunkt (wie heute die Abschnitte, 0030) und auf jeder Bereichsseite als Liste.
 
-### Variante A: heute (8 Punkte)
+### Variante A: heute (8 Punkte) – gewählt
 
 Programm · Rahmenprogramm · Anmeldung · Standort · Helfen · Sponsoren · Team · FAQ
-Nur Lücken schließen: Call for Participation unter „Programm“ als Unterseite sichtbar; WLAN, Hilfe, Garderobe, Barrierefreiheit zusätzlich auf „Standort“.
+Nur Lücken schließen: Call for Participation als eigener Menüpunkt während der Einreichung (zuerst als Unterseite von „Programm“ geplant, geändert am 2026-12-20, siehe `redesign.md`); WLAN, Hilfe, Garderobe, Barrierefreiheit zusätzlich auf „Standort“.
 
 ### Variante B: nach Aufgaben (5 Punkte)
 
@@ -96,7 +98,7 @@ Fußzeile zusätzlich: Team, Presse.
 | Vor-Ort-Infos | Standort + FAQ | **1 Ort** | unter „Teilnehmen“ |
 | Risiko | bleibt unübersichtlich | „Mitmachen“ ist ein Sammelbegriff (schwacher Wegweiser) | „Teilnehmen“ wird groß |
 
-## 4. Tree Test
+## 4. Tree Test (abgeschafft)
 
 Ein Tree Test prüft nur Struktur und Benennung: Testpersonen sehen das Menü als aufklappbaren Textbaum, ohne Gestaltung, und zeigen für jede Aufgabe, wo sie suchen würden. Gemessen wird: richtig gefunden, erster Klick richtig, Umwege.
 

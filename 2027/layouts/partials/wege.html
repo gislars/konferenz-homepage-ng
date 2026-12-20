@@ -1,18 +1,29 @@
 {{- $k := partialCached "konferenz.html" "k" -}}
+{{- /* Links nur auf freigeschaltete Seiten; ist eine Seite noch Entwurf, fehlt ihr Link (sonst href="") */ -}}
 <div class="wege">
+	{{- /* nur während des Call for Participation (fristen.cfp_start bis cfp_ende) */}}
+	<div class="nur-cfp">
+		<h3>Vortragen</h3>
+		<p>Vorträge, Workshops und Lightning Talks bis {{ partial "frist-text.html" (dict "name" "cfp_ende" "ort" "layouts/partials/wege.html") }} einreichen.</p>
+		<a href="{{ $k.links.pretalx }}cfp">Vortrag einreichen</a>
+	</div>
 	<div>
 		<h3>Teilnehmen</h3>
 		<p>Tickets vor Ort und online, dazu Workshops und weitere Extras.</p>
-		<a href="{{ (site.GetPage "anmeldung").RelPermalink }}">Preise und Anmeldung</a>
+		{{- with (site.GetPage "anmeldung").RelPermalink }}
+		<a href="{{ . }}">Preise und Anmeldung</a>
+		{{- else }}
+		<p>Ticketverkauf ab {{ $k.shop_start_text }}.</p>
+		{{- end }}
 	</div>
 	<div>
 		<h3>Helfen</h3>
 		<p>Ab 10 Stunden Mithilfe ist die Teilnahme kostenfrei. Registrierung ab {{ partial "frist-text.html" (dict "name" "helfen_registrierung" "ort" "layouts/partials/wege.html") }}.</p>
-		<a href="{{ (site.GetPage "helfen").RelPermalink }}">Aufgaben und Ablauf</a>
+		{{- with (site.GetPage "helfen").RelPermalink }}<a href="{{ . }}">Aufgaben und Ablauf</a>{{ end }}
 	</div>
 	<div>
 		<h3>Sponsern</h3>
 		<p>Sponsoring und Firmenausstellung finanzieren die Konferenz.</p>
-		<a href="{{ (site.GetPage "sponsor").RelPermalink }}">Sponsoren und Sponsoring</a>
+		{{- with (site.GetPage "sponsor").RelPermalink }}<a href="{{ . }}#sponsor-werden">Sponsor werden</a>{{ end }}
 	</div>
 </div>

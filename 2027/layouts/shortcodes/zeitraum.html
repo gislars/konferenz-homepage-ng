@@ -1,0 +1,23 @@
+{{- /* Zeigt den Inhalt nur in einem Zeitraum nach den Fristen in data/konferenz.yaml (fristen:, dazu shop_start,
+	konferenz_beginn, konferenz_ende). Angaben, alle wahlweise:
+	  ab="voting_start"   ab diesem Tag (einschließlich)
+	  bis="voting_ende"   bis zu diesem Tag (einschließlich)
+	  vor="voting_start"  nur vor diesem Tag
+	  nach="cfp_ende"     erst nach diesem Tag
+	  kasten="ja"         mit Rahmen hervorheben
+	Beispiel: {{% zeitraum ab="voting_start" bis="voting_ende" kasten="ja" %}} … {{% /zeitraum %}}
+	Steht bei einer Frist nur der Monat, gilt ab dem 1. bzw. bis zum Monatsende. Entschieden wird beim Bau;
+	das Script in phase-links.html rechnet mit dem heutigen Tag nach (zum Testen ?heute=JJJJ-MM-TT).
+	Keine Überschriften (##) hineinschreiben: „Auf dieser Seite“ würde sie auch zeigen, wenn der Inhalt verborgen ist. */ -}}
+{{- $werte := dict -}}
+{{- range $feld := slice "ab" "bis" "vor" "nach" }}
+	{{- with $.Get $feld }}
+		{{- $werte = merge $werte (dict $feld (partial "frist-datum.html" (dict "name" . "ende" (in (slice "bis" "nach") $feld) "ort" (string $.Position)))) }}
+	{{- end }}
+{{- end -}}
+{{- if not $werte }}{{ errorf "{{%% zeitraum %%}} in %s: ab=, bis=, vor= oder nach= fehlt" .Position }}{{ end -}}
+{{- $heute := now.Format "2006-01-02" -}}
+{{- $sichtbar := and (or (not $werte.ab) (ge $heute $werte.ab)) (or (not $werte.bis) (le $heute $werte.bis)) (or (not $werte.vor) (lt $heute $werte.vor)) (or (not $werte.nach) (gt $heute $werte.nach)) -}}
+<div class="zeitraum{{ if eq (.Get "kasten") "ja" }} kasten kasten--text{{ end }}"{{ with $werte.ab }} data-ab="{{ . }}"{{ end }}{{ with $werte.bis }} data-bis="{{ . }}"{{ end }}{{ with $werte.vor }} data-vor="{{ . }}"{{ end }}{{ with $werte.nach }} data-nach="{{ . }}"{{ end }}{{ if not $sichtbar }} hidden{{ end }}>
+{{ .Inner }}
+</div>

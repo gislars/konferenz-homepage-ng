@@ -4,8 +4,6 @@ description: "Bildungszeit (Bildungsurlaub) für die FOSSGIS-Konferenz: in welch
 nav: anmeldung
 ---
 
-[Zurück zur Anmeldung](/anmeldung/)
-
 ### Was ist Bildungszeit? {#Bildungszeit}
 
 Bildungszeit, umgangssprachlich auch Bildungsurlaub ist der gesetzlich verbriefte Anspruch auf Weiterbildung für Arbeitnehmer:innen im Rahmen der Arbeitszeit. Mit der Bildungszeit fördert der Staat die Initiative von Arbeitnehmer:innen zum lebenslangen Lernen.
@@ -75,4 +73,4 @@ Kontakt\
 Webseite:\
 [/anmeldung](/anmeldung/)\
 E-Mail:\
-<konferenz-orga@fossgis.de>
+{{< mail an="orga" >}}

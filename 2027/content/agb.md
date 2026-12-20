@@ -14,7 +14,7 @@ Für den Verkauf der Konferenz-Tickets und Workshops an Verbraucher besteht für
 
 Sie haben das Recht, innerhalb von vierzehn Tagen nach Vertragsschluss ohne Angabe von Gründen den Vertrag über den Kauf eines Konferenz-Tickets und Workshopteilnahme zu widerrufen. Zur Wahrung der Frist ist es ausreichend, wenn Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist auf einem der folgenden Wege übermitteln:
 
-- Email: konferenz-orga@fossgis.de
+- Email: {{< mail an="orga" >}}
 - Telefon: +49 (0)30 62 93 2037
 - Stornierungsmöglichkeit im Anmeldesystem
 

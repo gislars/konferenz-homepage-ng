@@ -5,7 +5,8 @@
 {{- $k := partialCached "konferenz.html" "k" -}}
 <div class="nur-phase" data-phase="nach">
 	<h2 id="aufzeichnungen">Vortragsaufzeichnungen</h2>
-	<p>Die Vorträge der FOSSGIS {{ $k.jahr }} sind aufgezeichnet und veröffentlicht:</p>
+	{{- /* videos_online in data/konferenz.yaml: erst true, wenn die Aufzeichnungen wirklich da sind */}}
+	<p>{{ if $k.videos_online }}Die Vorträge der FOSSGIS {{ $k.jahr }} sind aufgezeichnet und veröffentlicht:{{ else }}Die Vorträge der FOSSGIS {{ $k.jahr }} wurden aufgezeichnet; die Videos erscheinen nach und nach:{{ end }}</p>
 	<ul>
 		{{- with $k.links.videos }}<li><a href="{{ . }}">media.ccc.de</a></li>{{ end }}
 		{{- with $k.links.videos_tib }}<li><a href="{{ . }}">TIB AV-Portal</a></li>{{ end }}

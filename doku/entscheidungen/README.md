@@ -54,7 +54,8 @@ Was erst mit dem Redesign entschieden wird, steht in [`doku/redesign.md`](../red
 | [0028](0028-sponsorenseite-fuer-firmen.md) | Sponsorenseite für Firmen: Sponsor werden, Ausstellung, Logos | angenommen |
 | [0029](0029-handy-kopfzeile-und-menue.md) | Auf dem Handy schmale Kopfzeile mit Knopf „Menü“, Seitenleiste nach dem Inhalt | angenommen, ergänzt durch 0036 |
 | [0030](0030-seitenleiste-desktop.md) | Seitenleiste am Desktop: Abschnitte im Menü, Ticketstatus darunter, Werbezone unten | angenommen |
-| 0031–0032 | Handy-Kopfzeile und Handy-Schriftskala | reserviert (Entwurf zum Redesign, offen) |
+| [0031](0031-mitlaufende-kopfzeile-auf-dem-handy.md) | Auf dem Handy bleibt die Kopfzeile im Hochformat oben stehen | vorgeschlagen (Branch `redesign`), löst 0029 teilweise ab |
+| 0032 | Eigene Handy-Schriftskala | verworfen, keine Datei (`doku/redesign.md`) |
 | [0033](0033-anleitung-in-drei-dateien.md) | Doku nach Zielgruppe: README, LIESMICH, Aufgaben, Referenz, Betrieb, CONTRIBUTING | angenommen |
 | [0034](0034-open-source-engagement-aus-dienstleisterliste.md) | Open-Source-Engagement der Sponsoren per Abgleich mit der Dienstleisterliste | angenommen |
 | [0035](0035-regeln-fuer-entscheidungen.md) | Regeln für Status, Änderungen und Umfang der Entscheidungen | angenommen |
@@ -65,3 +66,18 @@ Was erst mit dem Redesign entschieden wird, steht in [`doku/redesign.md`](../red
 | [0040](0040-deutsche-bezeichner.md) | Deutsche Namen für Dateien, Felder und Befehle | angenommen |
 | [0041](0041-ohne-javascript-nutzbar.md) | Jede Seite ist ohne JavaScript nutzbar | angenommen |
 | [0042](0042-make-python-und-chromium.md) | make als Bedienung, Python und Chromium für die Werkzeuge | angenommen |
+| [0043](0043-cfp-als-menuepunkt-waehrend-der-einreichung.md) | Call for Participation als Menüpunkt während der Einreichungszeit | vorgeschlagen (Branch `redesign`), löst 0020 teilweise ab |
+| [0044](0044-jede-angabe-nur-einmal-pflegen.md) | Jede Angabe nur an einer Stelle pflegen, mehrfach anzeigen erlaubt | vorgeschlagen (Branch `redesign`), löst 0004 teilweise ab, ergänzt durch 0045, 0048 |
+| [0045](0045-website-fuehrt-beim-cfp.md) | Website führt beim Call for Participation, pretalx bekommt eine Kopie | vorgeschlagen (Branch `redesign`), ergänzt 0044 |
+| [0046](0046-testparameter-nur-lokal-und-in-der-beta.md) | Testparameter und Test-Umschalter nur lokal und in der Beta | vorgeschlagen (Branch `redesign`), löst 0006 teilweise ab, ergänzt 0012, 0023 |
+| [0047](0047-dunkelmodus.md) | Dunkelmodus folgt dem Gerät, mit Umschalter | vorgeschlagen (Branch `redesign`) |
+| [0048](0048-kalender-abo-fuer-das-rahmenprogramm.md) | Kalenderdatei zum Abonnieren für das Rahmenprogramm | vorgeschlagen (Branch `redesign`), ergänzt 0044 |
+| [0049](0049-web-manifest-je-jahrgang.md) | Web-Manifest je Jahrgang mit quadratischem Logo | vorgeschlagen (Branch `redesign`) |
+| [0050](0050-fremde-inhalte-erst-nach-klick.md) | Fremde Dienste nur geprüft und erst nach Zutun | vorgeschlagen (Branch `redesign`) |
+| [0051](0051-schriftgroessen-in-rem.md) | Schriftgrößen in rem mit festem Verhältnis | vorgeschlagen (Branch `redesign`) |
+| [0052](0052-umbruchpunkte-in-em.md) | Umbruchpunkte des Layouts in em | vorgeschlagen (Branch `redesign`), ergänzt 0029, 0051 |
+| [0053](0053-konferenzwoche-mit-datum-und-art.md) | Tage der Konferenzwoche mit Datum und Art | vorgeschlagen (Branch `redesign`), ergänzt 0016 |
+| [0054](0054-menueknopf-mit-symbol.md) | Menüknopf auf dem Handy mit drei Strichen ohne sichtbare Beschriftung | vorgeschlagen (Branch `redesign`), löst 0029 teilweise ab |
+| [0055](0055-abschnitte-im-handy-menue.md) | Offenes Menü auf dem Handy zeigt die Abschnitte der Seite | vorgeschlagen (Branch `redesign`), löst 0030 teilweise ab |
+| [0056](0056-call-for-participation-als-zustand.md) | Call for Participation als eigener Zustand neben den Phasen | vorgeschlagen (Branch `redesign`), ergänzt 0006, 0023, 0024 |
+| [0057](0057-unterseiten-ohne-hugo-menues.md) | Unterseiten aus dem Feld nav, ohne Hugo-Menüs | vorgeschlagen (Branch `redesign`), löst 0019 teilweise ab |

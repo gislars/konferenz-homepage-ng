@@ -1,19 +1,56 @@
 <script>
 (function () {
-	var phase = document.documentElement.dataset.phase;
-	if (new URLSearchParams(location.search).get("phase")) {
+{{- if partial "testmodus.html" . }}
+	// Nur lokal und in der Beta-Vorschau (testmodus.html): Testparameter an interne Links weitergeben
+	var param = new URLSearchParams(location.search), mit = [];
+	if (param.get("phase")) mit.push("phase=" + encodeURIComponent(document.documentElement.dataset.phase));
+	if (param.get("cfp")) mit.push("cfp=" + encodeURIComponent(document.documentElement.dataset.cfp));
+	if (param.get("heute")) mit.push("heute=" + encodeURIComponent(document.documentElement.dataset.heute));
+	if (mit.length) {
 		document.querySelectorAll("a[href]").forEach(function (a) {
 			var href = a.getAttribute("href");
-			if (!href || href.charAt(0) === "#" || href.indexOf("://") !== -1 || href.indexOf("mailto:") === 0 || href.indexOf("phase=") !== -1) return;
-			a.setAttribute("href", href + (href.indexOf("?") === -1 ? "?" : "&") + "phase=" + encodeURIComponent(phase));
+			if (!href || href.charAt(0) === "#" || href.indexOf("://") !== -1 || href.indexOf("mailto:") === 0 || href.indexOf("phase=") !== -1 || href.indexOf("cfp=") !== -1 || href.indexOf("heute=") !== -1) return;
+			var anker = href.indexOf("#") === -1 ? "" : href.slice(href.indexOf("#"));
+			href = href.slice(0, href.length - anker.length);
+			a.setAttribute("href", href + (href.indexOf("?") === -1 ? "?" : "&") + mit.join("&") + anker);
 		});
 	}
+{{- end }}
 	if (document.querySelector("pretalx-schedule")) {
 		var f = document.createElement("script");
 		f.src = {{ printf "%swidgets/schedule.js" (partialCached "konferenz.html" "k").links.pretalx | jsonify | safeJS }};
 		f.async = true;
 		document.body.appendChild(f);
 	}
+	// Zeiträume (Shortcode zeitraum): mit dem heutigen Tag neu entscheiden
+	var heute = document.documentElement.dataset.heute;
+	document.querySelectorAll(".zeitraum").forEach(function (z) {
+		var d = z.dataset;
+		z.hidden = !((!d.ab || heute >= d.ab) && (!d.bis || heute <= d.bis) && (!d.vor || heute < d.vor) && (!d.nach || heute > d.nach));
+	});
+	// Zeitleiste (Shortcode zeitleiste): „vorbei“ und „läuft“ mit dem heutigen Tag neu setzen
+	document.querySelectorAll(".zeitleiste__eintrag").forEach(function (e) {
+		var d = e.dataset, vorbei = !!d.bis && heute > d.bis, laeuft = !vorbei && !!d.ab && heute >= d.ab;
+		e.classList.toggle("zeitleiste__eintrag--vorbei", vorbei);
+		e.classList.toggle("zeitleiste__eintrag--laeuft", laeuft);
+		e.querySelector(".zeitleiste__stand").textContent = vorbei ? "vorbei" : (laeuft ? "läuft" : "");
+	});
+	// Karten fremder Dienste (Shortcode karte): Knopf zeigen, nach dem Klick die Karte an seiner Stelle laden
+	document.querySelectorAll(".karte[data-karte]").forEach(function (k) {
+		var knopf = k.querySelector(".karte__laden");
+		if (!knopf) return;
+		knopf.hidden = false;
+		knopf.addEventListener("click", function () {
+			var f = document.createElement("iframe");
+			f.src = k.dataset.karte;
+			f.title = k.dataset.titel;
+			f.setAttribute("allowfullscreen", "");
+			k.insertBefore(f, k.firstChild);
+			k.querySelector(".karte__hinweis").remove();
+			knopf.remove();
+			f.focus();
+		});
+	});
 	if (document.querySelector("pretix-widget")) {
 		var l = document.createElement("link");
 		l.rel = "stylesheet";
@@ -25,5 +62,16 @@
 		s.crossOrigin = "anonymous";
 		document.body.appendChild(s);
 	}
+})();
+</script>
+<script>
+/* Zeigt ein Link auf einen aufklappbaren Eintrag (z. B. /faq/#storno, /callforpapers/#workshop), wird er aufgeklappt. */
+(function () {
+	function zeigeZiel() {
+		var ziel = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+		if (ziel && ziel.matches("details.frage")) { ziel.open = true; ziel.scrollIntoView(); }
+	}
+	zeigeZiel();
+	window.addEventListener("hashchange", zeigeZiel);
 })();
 </script>

@@ -14,6 +14,9 @@ import tomllib
 from collections import defaultdict
 from datetime import datetime
 from urllib.parse import unquote, urljoin, urlparse
+import urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pretalx_text
 
 
 import yaml
@@ -31,9 +34,17 @@ SPONSOR_STUFEN = {'Platin', 'Gold', 'Silber', 'Bronze', 'Medienpartner', 'Verans
 NAV_OHNE_MENUE = {'start', 'agb', 'datenschutz'}                         # Seiten, die nicht im Menü stehen
 ALT_OHNE_AUSSAGE = re.compile(r'^(firmenlogo|logo|bild|foto|image|grafik)$', re.I)
 LINKTEXT_OHNE_AUSSAGE = re.compile(r'^(hier|link|mehr|klicken sie hier|here|weiter)$', re.I)
-HANDY_GROESSEN = ((320, 800), (375, 800), (915, 412))   # Breite × Höhe in px; die letzte ist ein Handy im Querformat
+HANDY_GROESSEN = ((320, 560), (320, 450), (375, 800), (915, 412))   # Breite × Höhe in px: schmal, niedrig im Hochformat (große Systemschrift), üblich, Querformat
 HANDY_DETAIL = 375   # bei dieser Breite auch Kontrast, Tippziele und Schriftbild
 KONTRAST_MIN, KONTRAST_GROSS = 4.5, 3.0
+# Fremde Dienste, von denen die Website Skripte, Bilder, Videos oder Karten laden darf. Jeder hier muss in der
+# Datenschutzerklärung (content/datenschutz.md) stehen. Neue Dienste nur nach Rücksprache eintragen.
+FREMDE_HOSTS = {
+    'pretalx.com': 'Fahrplan-Widget (pretalx)',
+    'pretix.eu': 'Ticketshop-Widget (pretix)',
+    'umap.openstreetmap.de': 'Karte, lädt erst nach Klick (Shortcode karte)',
+    'files.fossgis.de': 'Dateien und Videos des FOSSGIS e.V.',
+}
 
 funde = []   # (stufe, ort, regel, text)
 
@@ -123,7 +134,7 @@ def felder_pruefen(eintrag, ort, regel, pflicht, erlaubt, name='Eintrag'):
 CSS_FREI = re.compile(r'(?<![-\w])(font-size|color|font-weight|font-style|font-family)\s*:\s*([^;}]+)')
 CSS_ERLAUBT = {
     'font-size': re.compile(r'^var\(--text-(xs|s|m|l|xl|xxl|xxxl)\)$|^inherit$'),
-    'color': re.compile(r'^var\(--(ink|stone|orange-text|surface|hinweis-text)\)$|^inherit$'),
+    'color': re.compile(r'^var\(--(ink|stone|orange-text|surface|hinweis-text|auf-orange|overlay-text)\)$|^inherit$'),
     'font-weight': re.compile(r'^(400|700)$'),
     'font-style': re.compile(r'^normal$'),
     'font-family': re.compile(r'^var\(--font-sans\)$|^inherit$'),
@@ -138,7 +149,13 @@ def pruefe_gestaltung():
     """Schriftgrößen, -farben und -schnitte nur aus der Skala in site.css; im Inhalt keine eigenen Stile."""
     p = f'{PROJEKT}/assets/css/site.css'
     css = re.sub(r'/\*.*?\*/', lambda m: '\n' * m.group(0).count('\n'), open(p, encoding='utf-8').read(), flags=re.S)
-    ohne_root = re.sub(r':root\s*\{[^}]*\}', lambda m: '\n' * m.group(0).count('\n'), css)
+    ohne_root = re.sub(r':root(?:\[[^\]]*\])?\s*\{[^}]*\}', lambda m: '\n' * m.group(0).count('\n'), css)
+    # Schriftgrößen der Skala in rem, damit eine größere Grundschrift im Browser mitwächst
+    for n, z in enumerate(css.split('\n'), 1):
+        for name, wert in re.findall(r'(--text-\w+)\s*:\s*([^;}]+)', z):
+            if not re.fullmatch(r'\d*\.?\d+rem', wert.strip()):
+                fund('Fehler', f'assets/css/site.css:{n}', 'gestaltung',
+                     f'{name}: {wert.strip()} bitte in rem angeben (16 px = 1rem), damit die im Browser eingestellte Schriftgröße wirkt')
     for n, z in enumerate(ohne_root.split('\n'), 1):
         for name, wert in CSS_FREI.findall(z):
             wert = wert.strip()
@@ -442,6 +459,21 @@ def pruefe_konferenz_felder(k):
     for block, (pflicht, erlaubt) in KONFERENZ_BLOECKE.items():
         if block in k:
             felder_pruefen(k[block], zeile(pd, f'{block}:'), 'daten', pflicht, erlaubt, name=block)
+    # Aus dem Logo entstehen das Symbol für den Startbildschirm und das Web-Manifest (layouts/partials/manifest.html)
+    logo = f"{PROJEKT}/static/{k.get('logo') or ''}"
+    if k.get('logo') and not os.path.isfile(logo):
+        fund('Fehler', zeile(pd, 'logo:'), 'daten', f"Logo static/{k['logo']} fehlt")
+    elif k.get('logo'):
+        if os.path.splitext(logo)[1].lower() not in ('.png', '.jpg', '.jpeg', '.webp'):
+            fund('Warnung', zeile(pd, 'logo:'), 'daten', 'Logo ist kein PNG, JPEG oder WebP; dann fehlen das Symbol für den Startbildschirm '
+                 'und das Web-Manifest')
+        else:
+            b, h = Image.open(logo).size
+            if b != h or b < 512:
+                fund('Warnung', zeile(pd, 'logo:'), 'daten', f'Logo ist {b}×{h} px; für das Symbol auf dem Startbildschirm (Web-Manifest) '
+                     'quadratisch und mindestens 512×512 px, sonst wird es beschnitten oder unscharf')
+
+
 LINK_IM_TEXT = re.compile(r'\]\(|<a\s', re.I)
 MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']
 # Feste Datumsangaben im Text: „04.03.2027“, „1. November 2026“, „Januar 2027“
@@ -468,9 +500,14 @@ def pruefe_fristen(k):
         except ValueError:
             try:
                 datetime.strptime(str(wert), '%Y-%m')
+                if name in ('cfp_start', 'cfp_ende'):
+                    fund('Warnung', ort, 'fristen', f'{name}: nur der Monat ({wert}); dann gilt der Call for Participation nie als offen: '
+                         'Menüpunkt, Weg „Vortragen“ und Knopf „Vortrag einreichen“ erscheinen nicht. Mit Tag eintragen, z. B. "2026-10-01"')
             except ValueError:
                 fund('Fehler', ort, 'fristen', f'{name}: „{wert}“ ist kein Datum; "JJJJ-MM-TT" oder, wenn nur der Monat feststeht, "JJJJ-MM" in Anführungszeichen')
-        if not re.search(rf'frist "{re.escape(str(name))}"', alle):
+        n = re.escape(str(name))
+        # genutzt im Shortcode frist, in zeitraum ab="…" usw. oder als Zeitangabe in zeitleiste („bis name |“)
+        if not re.search(rf'frist "{n}"|(?:ab|bis|vor|nach)="{n}"|^\s*(?:vom|bis|ab|am) (?:\S+ bis )?{n}\b|^\s*vom {n} bis ', alle, re.M):
             fund('Hinweis', ort, 'fristen', f'Frist „{name}“ steht in keinem Text; verwenden mit {{{{% frist "{name}" %}}}} oder Zeile löschen')
     for p, text in sorted(texte.items()):
         rel = os.path.relpath(p, PROJEKT)
@@ -504,6 +541,30 @@ def eintrag_zeile(liste, i):
     return zeile(pd, f'{liste}:')
 
 
+def pruefe_woche(k, beginn, ende):
+    """Konferenzwoche: jedes datum gültig, in der Konferenzwoche, aufsteigend; erster und letzter Tag passen zu beginn/ende."""
+    tage = []
+    for i, w in enumerate(k.get('woche') or []):
+        if not isinstance(w, dict) or w.get('datum') in (None, ''):
+            continue   # fehlendes Pflichtfeld meldet pruefe_konferenz_listen
+        ort = eintrag_zeile('woche', i)
+        try:
+            d = datetime.strptime(str(w['datum']), '%Y-%m-%d')
+        except ValueError:
+            fund('Fehler', ort, 'woche', f'datum: „{w["datum"]}“ bitte als "JJJJ-MM-TT" in Anführungszeichen angeben')
+            continue
+        if not beginn <= d <= ende:
+            fund('Fehler', ort, 'woche', f'datum: {d:%d.%m.%Y} liegt nicht zwischen konferenz_beginn und konferenz_ende ({beginn:%d.%m.}–{ende:%d.%m.%Y}); noch vom Vorjahr?')
+        elif tage and d <= tage[-1]:
+            fund('Fehler', ort, 'woche', f'datum: {d:%d.%m.} kommt doppelt vor oder steht vor dem Tag davor; die Tage bitte nach Datum ordnen')
+        tage.append(d)
+    wo = zeile(f'{PROJEKT}/data/konferenz.yaml', 'woche:')
+    if tage and tage[0] != beginn:
+        fund('Fehler', wo, 'woche', f'der erste Tag ({tage[0]:%d.%m.}) muss konferenz_beginn sein ({beginn:%d.%m.})')
+    if tage and tage[-1] != ende:
+        fund('Fehler', wo, 'woche', f'der letzte Tag ({tage[-1]:%d.%m.}) muss konferenz_ende sein ({ende:%d.%m.})')
+
+
 def pruefe_konferenz_listen(k, beginn=None, ende=None):
     """Felder und Werte der Listen in data/konferenz.yaml (Tippfehler, Preise als Text, art, seite/anker, Links)."""
     for liste, (pflicht, erlaubt) in KONFERENZ_LISTEN.items():
@@ -524,8 +585,8 @@ def pruefe_konferenz_listen(k, beginn=None, ende=None):
                 for f in ('vor_ort', 'online'):
                     if f in e and e[f] is not None and not isinstance(e[f], (bool, str)):
                         fund('Fehler', ort, liste, f'{f}: nur true (enthalten), false (nicht enthalten) oder ein Text in Anführungszeichen')
-            if liste == 'woche' and e.get('haupt') not in (None, True, False):
-                fund('Fehler', ort, liste, 'haupt: nur true oder false')
+            if liste == 'woche' and e.get('art') not in (None, 'konferenz', 'workshops', 'community'):
+                fund('Fehler', ort, liste, f"art: {e.get('art')} gibt es nicht; erlaubt: konferenz (Haupttag mit Vorträgen), workshops oder community")
             if e.get('anker') and not e.get('seite'):
                 fund('Fehler', ort, liste, 'anker: braucht auch seite: (die Seite, auf der die Sprungmarke steht)')
             if liste != 'menue' and e.get('seite') and not seitendatei(e['seite']):  # menue prüft pruefe_quellen
@@ -562,8 +623,8 @@ def pruefe_konferenz_listen(k, beginn=None, ende=None):
         fund('Fehler', ort, 'tickets', f'genau ein Ticket braucht „art: regulaer“ (gefunden: {arten.count("regulaer")}); sein Preis steht oben auf der Anmeldeseite')
     if arten.count('ermaessigt') > 1:
         fund('Fehler', ort, 'tickets', 'höchstens ein Ticket darf „art: ermaessigt“ haben')
-    if k.get('woche') and not any(isinstance(w, dict) and w.get('haupt') for w in k['woche']):
-        fund('Warnung', zeile(f'{PROJEKT}/data/konferenz.yaml', 'woche:'), 'woche', 'kein Tag mit „haupt: true“; der Text „Mittwoch bis Freitag“ (haupttage_text) bleibt dann leer')
+    if k.get('woche') and not any(isinstance(w, dict) and w.get('art') == 'konferenz' for w in k['woche']):
+        fund('Warnung', zeile(f'{PROJEKT}/data/konferenz.yaml', 'woche:'), 'woche', 'kein Tag mit „art: konferenz“; der Text „Mittwoch bis Freitag“ (haupttage_text) bleibt dann leer')
     for feld, wert in (('beschreibung', k.get('beschreibung')), ('alt', (k.get('foto') or {}).get('alt') if isinstance(k.get('foto'), dict) else None)):
         if LINK_IM_TEXT.search(str(wert or '')) or re.search(r'\*\*|__', str(wert or '')):
             fund('Warnung', zeile(f'{PROJEKT}/data/konferenz.yaml', f'{feld}:'), 'daten', f'{"foto.alt" if feld == "alt" else feld}: wird nicht als Markdown angezeigt (Suchmaschinen bzw. Alternativtext); bitte ohne Links und Formatierung')
@@ -612,6 +673,30 @@ def pruefe_quellen(daten):
         if isinstance(t, dict) and t.get('foto') and not os.path.isfile(f"{PROJEKT}/static/{t['foto']}"):
             fund('Fehler', ort, 'team', f"Foto static/{t['foto']} fehlt")
 
+    # Formate des Call for Participation (data/formate.yaml)
+    datei = f'{PROJEKT}/data/formate.yaml'
+    anker = set()
+    for e in daten['formate']:
+        ort = zeile(datei, f"name: \"{e.get('name')}\"") if isinstance(e, dict) else 'data/formate.yaml'
+        if not felder_pruefen(e, ort, 'formate', pflicht={'name', 'anker', 'minuten', 'ticket', 'text'},
+                              erlaubt={'name', 'anker', 'pretalx', 'minuten', 'ticket', 'text'}):
+            continue
+        if not isinstance(e['ticket'], str) or not e['ticket'].strip():
+            fund('Fehler', ort, 'formate', 'ticket: muss ein Text in Anführungszeichen sein: "ja", "nein" oder ein kurzer Text. '
+                 'Ohne Anführungszeichen werden yes, true oder on zu einem Wahrheitswert, und das Format fällt aus der Regel zum Gutscheincode')
+        minuten = e['minuten'] if isinstance(e['minuten'], list) else [e['minuten']]
+        if not all(isinstance(x, int) for x in minuten):
+            fund('Fehler', ort, 'formate', 'minuten: nur ganze Zahlen ohne „Min.“, z. B. minuten: 20 oder minuten: [90, 180]')
+        namen = e.get('pretalx', e['name'])
+        if isinstance(namen, list) and len(namen) != len(minuten):
+            fund('Fehler', ort, 'formate', f'pretalx: nennt {len(namen)} Einreichungsarten, minuten: hat {len(minuten)} Werte; je Art eine Dauer')
+        a = str(e['anker'])
+        if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', a):
+            fund('Fehler', ort, 'formate', f'anker „{a}“: nur Kleinbuchstaben, Ziffern und Bindestriche')
+        if a in anker:
+            fund('Fehler', ort, 'formate', f'anker „{a}“ gibt es zweimal')
+        anker.add(a)
+
     # Rahmenprogramm und Exkursionen (data/rahmenprogramm.yaml)
     datei = f'{PROJEKT}/data/rahmenprogramm.yaml'
     anker = set()
@@ -624,14 +709,26 @@ def pruefe_quellen(daten):
         if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', a):
             fund('Fehler', ort, 'rahmenprogramm', f'anker „{a}“: nur Kleinbuchstaben, Ziffern und Bindestriche')
         if a in anker:
-            fund('Fehler', ort, 'rahmenprogramm', f'anker „{a}“ gibt es zweimal')
+            fund('Fehler', ort, 'rahmenprogramm', f'anker „{a}“ gibt es zweimal (auch als Anker eines weiteren Termins, z. B. „name-2“)')
         anker.add(a)
-        termine = e['termine'] if isinstance(e['termine'], list) else [e['termine']]
+        if not isinstance(e['termine'], list) or not e['termine']:
+            fund('Fehler', ort, 'rahmenprogramm', 'termine: als Liste in eckigen Klammern, auch bei einem Termin, z. B. termine: ["2027-03-10 15:30"]')
+            continue
+        termine = e['termine']
+        # Weitere Termine bekommen auf der Seite und im Kalender die Anker „<anker>-2“, „<anker>-3“ … (shortcodes/rahmenprogramm.html)
+        for i in range(2, len(termine) + 1):
+            if f'{a}-{i}' in anker:
+                fund('Fehler', ort, 'rahmenprogramm', f'Anker „{a}-{i}“ gibt es doppelt: so heißt der {i}. Termin dieses Eintrags, aber auch ein anderer Eintrag')
+            anker.add(f'{a}-{i}')
         for t in termine:
+            # Uhrzeit immer zweistellig („09:30“), sonst sortiert die Seite „9:30“ nach „18:30“
+            if not re.fullmatch(r'\d{4}-\d\d-\d\d( \d\d:\d\d)?', str(t)):
+                fund('Fehler', ort, 'rahmenprogramm', f'Termin „{t}“: Form "JJJJ-MM-TT SS:MM" in Anführungszeichen, Uhrzeit zweistellig, z. B. "2027-03-10 09:30"')
+                continue
             try:
                 datetime.strptime(str(t), '%Y-%m-%d %H:%M' if len(str(t)) > 10 else '%Y-%m-%d')
             except ValueError:
-                fund('Fehler', ort, 'rahmenprogramm', f'Termin „{t}“: Form "JJJJ-MM-TT SS:MM" in Anführungszeichen, z. B. "2027-03-10 15:30"')
+                fund('Fehler', ort, 'rahmenprogramm', f'Termin „{t}“: kein gültiges Datum oder keine gültige Uhrzeit, z. B. "2027-03-10 15:30"')
                 continue
             if not str(k['konferenz_beginn']) <= str(t)[:10] <= str(k['konferenz_ende']):
                 fund('Warnung', ort, 'rahmenprogramm', f'Termin {t} liegt außerhalb der Konferenz ({k["konferenz_beginn"]} bis {k["konferenz_ende"]})')
@@ -708,9 +805,7 @@ def pruefe_quellen(daten):
             fund('Fehler', zeile(f'{PROJEKT}/hugo.toml', 'baseURL'), 'jahr', f'baseURL {basis} passt nicht zu konferenz_beginn {beginn.year}')
         if re.fullmatch(r'\d{4}', ordner) and ordner != str(beginn.year):
             fund('Fehler', 'data/konferenz.yaml', 'jahr', f'Ordner {ordner} passt nicht zu konferenz_beginn {beginn.year}')
-        tage = (ende - beginn).days + 1
-        if len(k.get('woche') or []) != tage:
-            fund('Fehler', zeile(f'{PROJEKT}/data/konferenz.yaml', 'woche:'), 'daten', f'woche hat {len(k.get("woche") or [])} Einträge, die Konferenz dauert {tage} Tage (ein Eintrag pro Tag)')
+        pruefe_woche(k, beginn, ende)
         pruefe_konferenz_listen(k, beginn, ende)
 
         # Werte aus data/konferenz.yaml, die in Texten noch fest stehen
@@ -744,15 +839,82 @@ def pruefe_quellen(daten):
             fund('Hinweis', p, 'vorjahr', f'{n}× „{alt}“; beim Jahreswechsel prüfen, ob das noch stimmt')
 
 
+# ---------------------------------------------------------------- pretalx
+def pretalx_laden(url):
+    anfrage = urllib.request.Request(url, headers={'User-Agent': 'FOSSGIS-Konferenzwebsite (make pruefen)'})
+    with urllib.request.urlopen(anfrage, timeout=15) as antwort:
+        return antwort.read().decode('utf-8')
+
+
+def pruefe_pretalx(ziel, port, pfad, daten):
+    """Die Website führt: vergleicht die Einreichungsarten und den CfP-Text in pretalx mit der Website.
+    Unterschiede sind Hinweise; ohne Netz entfällt der Abgleich."""
+    basis = (daten['konferenz'].get('links') or {}).get('pretalx') or ''
+    m = re.match(r'(https?://[^/]+)/([^/]+)/?$', basis)
+    if not m:
+        return
+    host, slug = m.groups()
+    datei = f'{PROJEKT}/data/formate.yaml'
+    try:
+        arten, url = [], f'{host}/api/events/{slug}/submission-types/'
+        while url:
+            d = json.loads(pretalx_laden(url))
+            arten += d.get('results', [])
+            url = d.get('next')
+        cfp_html = pretalx_laden(f'{host}/{slug}/cfp')
+    except Exception as e:
+        fund('Hinweis', 'pretalx', 'pretalx', f'pretalx nicht erreichbar ({e.__class__.__name__}); Abgleich mit pretalx übersprungen')
+        return
+
+    # Einreichungsarten: Name und Standarddauer
+    def name(a):
+        n = a.get('name')
+        return next(iter(n.values()), '') if isinstance(n, dict) else str(n)
+    in_pretalx = {name(a): a.get('default_duration') for a in arten if not a.get('requires_access_code')}
+    zugeordnet = set()
+    for f in daten['formate']:
+        if not isinstance(f, dict):
+            continue
+        namen = f.get('pretalx', f.get('name'))
+        namen = namen if isinstance(namen, list) else [namen]
+        minuten = f.get('minuten')
+        minuten = minuten if isinstance(minuten, list) else [minuten]
+        ort = zeile(datei, f"name: \"{f.get('name')}\"")
+        for i, n in enumerate(namen):
+            zugeordnet.add(n)
+            if n not in in_pretalx:
+                fund('Hinweis', ort, 'pretalx', f'Einreichungsart „{n}“ gibt es in pretalx nicht (dort: {", ".join(sorted(in_pretalx))}); Namen in „pretalx:“ angleichen oder die Art in pretalx anlegen')
+            elif i < len(minuten) and in_pretalx[n] != minuten[i]:
+                fund('Hinweis', ort, 'pretalx', f'„{n}“: Website {minuten[i]} Minuten, pretalx {in_pretalx[n]} Minuten; die Website führt, also in pretalx die Standarddauer ändern (oder hier, falls die Website falsch ist)')
+    for n in sorted(set(in_pretalx) - zugeordnet):
+        fund('Hinweis', datei, 'pretalx', f'Einreichungsart „{n}“ gibt es in pretalx, aber nicht in data/formate.yaml; Format ergänzen oder in pretalx entfernen')
+
+    # Ausschreibungstext
+    seite = os.path.join(ziel, pfad.strip('/'), pretalx_text.SEITE, 'index.html')
+    if not os.path.isfile(seite):
+        return
+    soll = pretalx_text.klartext(pretalx_text.markdown(open(seite, encoding='utf-8').read(), f'http://127.0.0.1:{port}{pfad}'))
+    ist = pretalx_text.pretalx_klartext(cfp_html)
+    if ist is None or soll == ist:
+        return
+    i = next((i for i, (a, b) in enumerate(zip(soll, ist)) if a != b), min(len(soll), len(ist)))
+    fund('Hinweis', f'{host}/{slug}/cfp', 'pretalx',
+         f'der CfP-Text in pretalx weicht von der Website ab, ab „{" ".join(ist[max(0, i - 3):i + 5])} …“ '
+         f'(Website: „{" ".join(soll[max(0, i - 3):i + 5])} …“); make pretalx-text ausführen und pretalx-cfp.md in pretalx einfügen '
+         f'(Einstellungen → Call for Participation → Text)')
+
+
 # ---------------------------------------------------------------- Bauen
 def bauen(ziel, port, pfad):
     cmd = ['hugo', '--source', PROJEKT, '--destination', os.path.join(ziel, pfad.strip('/')),
            '--baseURL', f'http://127.0.0.1:{port}{pfad}', '--noBuildLock', '--cleanDestinationDir',
-           '--printPathWarnings', '--panicOnWarning', '--cacheDir', os.path.join(ziel, '.cache')]
+           '--printPathWarnings', '--panicOnWarning', '--cacheDir', os.path.join(ziel, '.cache'),
+           '--environment', 'production']   # wie die echte Website (make bauen), unabhängig von HUGO_ENVIRONMENT
     r = subprocess.run(cmd, capture_output=True, text=True)
     for z in (r.stdout + r.stderr).splitlines():
         if re.search(r'\b(WARN|ERROR)\b', z):
-            fund('Fehler', 'hugo', 'bauen', z.strip()[:300])
+            z = z.strip()   # verschachtelte Vorlagenfehler: die Ursache steht am Ende, also Anfang und Ende zeigen
+            fund('Fehler', 'hugo', 'bauen', z if len(z) <= 400 else f'{z[:120]} … {z[-280:]}')
     if r.returncode:
         fund('Fehler', 'hugo', 'bauen', f'Bau abgebrochen (Rückgabewert {r.returncode})')
         return False
@@ -760,6 +922,77 @@ def bauen(ziel, port, pfad):
 
 
 # ---------------------------------------------------------------- Gebaute Seiten
+def pruefe_mail(kontakt=None):
+    """E-Mail-Adressen stehen in data/konferenz.yaml (kontakt:) und kommen per Shortcode mail in den Text. Eine Adresse aus
+    kontakt:, die fest im Text steht (auch ohne mailto:), ist eine doppelte Angabe: Fehler. Andere mailto:-Links: Hinweis."""
+    if kontakt is None:
+        kontakt = (yaml.safe_load(open(f'{PROJEKT}/data/konferenz.yaml', encoding='utf-8')) or {}).get('kontakt') or {}
+    adressen = {str(v).lower(): k for k, v in kontakt.items() if v}
+    for pd in sorted(glob.glob(f'{PROJEKT}/content/**/*.md', recursive=True)):
+        for n, z in enumerate(open(pd, encoding='utf-8'), 1):
+            fest = [a for a in adressen if a in z.lower()]
+            for a in fest:
+                fund('Fehler', f'{os.path.relpath(pd, PROJEKT)}:{n}', 'mail',
+                     f'{a} steht fest im Text, gepflegt wird sie in data/konferenz.yaml (kontakt: {adressen[a]}); '
+                     f'stattdessen {{{{< mail an="{adressen[a]}" >}}}} schreiben')
+            if fest:
+                continue
+            if 'mailto:' in z:
+                fund('Hinweis', f'{os.path.relpath(pd, PROJEKT)}:{n}', 'mail',
+                     'E-Mail-Adresse fest im Text; besser {{< mail an="orga" betreff="…" >}} (Adressen unter kontakt: in data/konferenz.yaml)')
+
+
+def fremde_hosts(s):
+    """Hosts, von denen eine gebaute Seite selbst etwas lädt (keine Links): src, Karten, Stylesheets, Skripte im Script."""
+    urls = re.findall(r'\s(?:src|data-src|data-karte|poster)="(https?://[^"]+)"', s)
+    urls += [h for tag in re.findall(r'<link\b[^>]*>', s) if re.search(r'rel="(?:stylesheet|preload|modulepreload)"', tag)
+             for h in re.findall(r'href="(https?://[^"]+)"', tag)]
+    for skript in re.findall(r'<script\b[^>]*>(.*?)</script>', s, re.S):
+        urls += re.findall(r'"(https?://[^"]+\.(?:js|css))"', skript.replace('\\/', '/'))
+    return {urlparse(html.unescape(u)).hostname for u in urls}
+
+
+def pruefe_testmodus(ziel):
+    """Testparameter (?phase=, ?cfp=, ?heute=) und Test-Umschalter dürfen nur lokal und in der Beta-Vorschau wirken
+    (layouts/partials/testmodus.html). Gebaut wird hier wie die echte Website: Dort darf keine Seite URL-Parameter auswerten."""
+    verboten = re.compile(r'location\.search|URLSearchParams|class="test-umschalter"')
+    for f in sorted(glob.glob(f'{ziel}/**/*.html', recursive=True)):
+        m = verboten.search(open(f, encoding='utf-8').read())
+        if m:
+            fund('Fehler', '/' + os.path.relpath(f, ziel), 'testmodus',
+                 f'„{m.group(0)}“ steht in der echten Website; Testparameter und Test-Umschalter nur mit '
+                 'if partial "testmodus.html" . ausgeben (nur lokal und in der Beta-Vorschau)')
+
+
+def pruefe_kalender(ziel):
+    """Kalenderdateien (.ics, z. B. Rahmenprogramm aus layouts/partials/rahmenprogramm-ics.html) nach RFC 5545: Zeilenenden,
+    Zeilenlänge, Pflichtangaben je Termin. Fehler hier entstehen in der Vorlage, nicht in den Daten."""
+    vorlage = 'layouts/partials/rahmenprogramm-ics.html'
+    for f in glob.glob(f'{ziel}/**/*.ics', recursive=True):
+        name = os.path.relpath(f, ziel)
+        roh = open(f, 'rb').read()
+        if roh.count(b'\n') != roh.count(b'\r\n'):
+            fund('Fehler', vorlage, 'kalender', f'{name}: Zeilen müssen mit CRLF enden, sonst lesen manche Kalender die Datei nicht')
+        if any(len(z) > 75 for z in roh.split(b'\r\n')):
+            fund('Fehler', vorlage, 'kalender', f'{name}: Zeilen länger als 75 Byte; Faltung in der Vorlage prüfen')
+        text = roh.decode('utf-8', 'replace').replace('\r\n ', '')
+        zeilen = [z for z in text.split('\r\n') if z]
+        if not zeilen or zeilen[0] != 'BEGIN:VCALENDAR' or zeilen[-1] != 'END:VCALENDAR':
+            fund('Fehler', vorlage, 'kalender', f'{name}: muss mit BEGIN:VCALENDAR beginnen und mit END:VCALENDAR enden')
+        if text.count('BEGIN:VEVENT') != text.count('END:VEVENT'):
+            fund('Fehler', vorlage, 'kalender', f'{name}: BEGIN:VEVENT und END:VEVENT passen nicht zusammen')
+        uids = []
+        for ev in text.split('BEGIN:VEVENT')[1:]:
+            felder = {z.split(':', 1)[0].split(';', 1)[0] for z in ev.split('END:VEVENT')[0].split('\r\n') if ':' in z}
+            for pflicht in ('UID', 'DTSTAMP', 'DTSTART', 'SUMMARY'):
+                if pflicht not in felder:
+                    fund('Fehler', vorlage, 'kalender', f'{name}: ein Termin ohne {pflicht}')
+            uids += re.findall(r'\r\nUID:([^\r]+)', ev)
+        for u in sorted({u for u in uids if uids.count(u) > 1}):
+            fund('Fehler', 'data/rahmenprogramm.yaml', 'kalender', f'{name}: UID {u} doppelt; Kalender zeigen dann nur einen der Termine. '
+                 'Ursache sind meist zwei Einträge mit gleichem Anker (auch „name-2“ für den 2. Termin eines Eintrags)')
+
+
 def pruefe_html(ziel, port, pfad):
     basis = f'http://127.0.0.1:{port}'
     seiten = {}
@@ -787,6 +1020,10 @@ def pruefe_html(ziel, port, pfad):
                 fund('Fehler', u, 'link', f'Ziel fehlt: {h}')
             elif x.fragment and p in seiten and unquote(x.fragment) not in seiten[p][1]:
                 fund('Fehler', u, 'link', f'Sprungmarke fehlt: {h}')
+        for host in sorted(h for h in fremde_hosts(s) if h and h not in FREMDE_HOSTS):
+            fund('Fehler', u, 'fremd', f'lädt Inhalte von {host}; dabei erfährt der Dienst die IP-Adresse der Besuchenden. '
+                 f'Erlaubt sind nur {", ".join(sorted(FREMDE_HOSTS))}. Wenn der Dienst gewollt ist: in die Datenschutzerklärung '
+                 f'aufnehmen lassen und in FREMDE_HOSTS in werkzeug/pruefen.py eintragen')
         if not re.search(r'<html[^>]*\blang="', s):
             fund('Fehler', u, 'html', 'Sprache fehlt (<html lang>)')
         beschr = re.search(r'<meta name="description" content="([^"]*)"', s)
@@ -854,6 +1091,25 @@ async function messen(seite, breite, hoehe){
   const d=f.contentDocument, erg={zuBreit:null, kontrast:[], klein:[], stile:[], hoehe:hoehe};
   // Wo beginnt der Inhalt? Steht davor zu viel (Kopf, Menü), sieht man nach dem Seitenwechsel nur das Menü
   const m=d.querySelector('main'); erg.inhaltOben=m?Math.round(m.getBoundingClientRect().top):null;
+  // Kopfzeile (ADR 0031): im Hochformat mitlaufend, im Querformat statisch; Sprungziele nicht unter dem Kopf
+  const leiste=d.querySelector('.leiste'), w=f.contentWindow, warte=()=>new Promise(r=>setTimeout(r,50));
+  if(leiste && breite<=900){
+    erg.kopf={pos:getComputedStyle(leiste).position, soll:hoehe>=breite};
+    if(erg.kopf.soll && d.documentElement.scrollHeight>2*hoehe){
+      w.scrollTo(0,d.documentElement.scrollHeight/2); await warte();
+      const k=d.querySelector('.menue__knopf'), r=k&&k.getBoundingClientRect();
+      erg.kopf.knopfSichtbar=!!r&&r.height>0&&r.top>=0&&r.bottom<=hoehe;
+      erg.kopf.h=Math.round(leiste.getBoundingClientRect().height);
+      erg.kopf.verdeckt=[];
+      for(const a of d.querySelectorAll('.toc--handy a[href^="#"]')){
+        const z=d.getElementById(decodeURIComponent(a.hash.slice(1))); if(!z)continue;
+        z.scrollIntoView(); await warte();
+        const t=Math.round(z.getBoundingClientRect().top), u=Math.round(leiste.getBoundingClientRect().bottom);
+        if(t<u-1) erg.kopf.verdeckt.push(`„${a.textContent.trim().slice(0,30)}“ (${t} px, Kopf bis ${u} px)`);
+      }
+      w.scrollTo(0,0); await warte();
+    }
+  }
   if(d.documentElement.scrollWidth>breite+1){
     const grund=[];
     for(const e of d.querySelectorAll('img, table, iframe, video, pre, svg, pretalx-schedule'))
@@ -865,21 +1121,38 @@ async function messen(seite, breite, hoehe){
     erg.zuBreit={breite:d.documentElement.scrollWidth, elemente:grund.slice(0,3)};
   }
   if(breite===DETAIL){
-    const gesehen=new Set();
-    for(const e of d.querySelectorAll('body *')){
-      if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;
-      const r=e.getBoundingClientRect(); if(!r.width||!r.height)continue;
-      const cs=getComputedStyle(e); if(cs.visibility==='hidden'||+cs.opacity===0)continue;
-      const bg=hintergrund(e); if(!bg)continue;
-      const l1=lum(cs.color),l2=lum(bg),k=(Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);
-      const px=parseFloat(cs.fontSize),gross=px>=24||(px>=18.66&&+cs.fontWeight>=700);
-      if(k<(gross?GROSS:MIN)){const key=cs.color+bg+gross;if(gesehen.has(key))continue;gesehen.add(key);
-        erg.kontrast.push(`${k.toFixed(2)}:1 bei ${e.tagName.toLowerCase()}${e.className?'.'+String(e.className).split(' ')[0]:''} „${e.textContent.trim().slice(0,30)}“ (${cs.color} auf ${bg})`);}
+    // Bilder: alle laden (auch loading="lazy"), dann ausgelieferte mit angezeigter Breite vergleichen
+    for(const i of d.images) i.loading='eager';
+    await Promise.all([...d.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r; setTimeout(r,4000)})));
+    erg.bilder=[];
+    for(const i of d.images){
+      const r=i.getBoundingClientRect(), quelle=i.currentSrc||i.src;
+      if(!r.width||!i.naturalWidth||/\.svg($|\?)/i.test(quelle))continue;
+      if(i.naturalWidth>300&&i.naturalWidth>3*r.width) erg.bilder.push(`${decodeURIComponent(quelle.split('/').pop())}: ${i.naturalWidth} px ausgeliefert, ${Math.round(r.width)} px angezeigt`);
     }
+    // Kontrast hell und dunkel (Dunkelmodus: data-farbe="dunkel", Farben in site.css); danach wieder hell für das Schriftbild
+    const gesehen=new Set();
+    for(const modus of ['hell','dunkel']){
+      d.documentElement.dataset.farbe=modus;
+      for(const e of d.querySelectorAll('body *')){
+        if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;
+        const r=e.getBoundingClientRect(); if(!r.width||!r.height)continue;
+        const cs=getComputedStyle(e); if(cs.visibility==='hidden'||+cs.opacity===0)continue;
+        const bg=hintergrund(e); if(!bg)continue;
+        const l1=lum(cs.color),l2=lum(bg),k=(Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);
+        const px=parseFloat(cs.fontSize),gross=px>=24||(px>=18.66&&+cs.fontWeight>=700);
+        if(k<(gross?GROSS:MIN)){const key=modus+cs.color+bg+gross;if(gesehen.has(key))continue;gesehen.add(key);
+          erg.kontrast.push(`${modus==='dunkel'?'im Dunkelmodus ':''}${k.toFixed(2)}:1 bei ${e.tagName.toLowerCase()}${e.className?'.'+String(e.className).split(' ')[0]:''} „${e.textContent.trim().slice(0,30)}“ (${cs.color} auf ${bg})`);}
+      }
+    }
+    d.documentElement.dataset.farbe='hell';
     // Schriftbild: Größe, Schnitt, Farbe jedes sichtbaren Textes (ohne fremde Widgets)
     const rs=getComputedStyle(d.documentElement), skala={}, farben={};
-    for(const n of ['xs','s','m','l','xl','xxl','xxxl']){const v=rs.getPropertyValue('--text-'+n).trim(); if(v) skala[parseFloat(v)]=n;}
-    for(const n of ['ink','stone','orange-text','surface','hinweis-text']){const v=rs.getPropertyValue('--'+n).trim(); if(v){const t=d.createElement('i');t.style.color=v;d.body.appendChild(t);farben[getComputedStyle(t).color]=n;t.remove();}}
+    // Stufen in Pixeln, wie der Browser sie aus rem ausrechnet (gleich gerundet wie die gemessenen Texte)
+    for(const n of ['xs','s','m','l','xl','xxl','xxxl']){if(!rs.getPropertyValue('--text-'+n).trim())continue;
+      const t=d.createElement('i');t.style.fontSize=`var(--text-${n})`;d.body.appendChild(t);
+      skala[Math.round(parseFloat(getComputedStyle(t).fontSize)*10)/10]=n;t.remove();}
+    for(const n of ['ink','stone','orange-text','surface','hinweis-text','auf-orange']){const v=rs.getPropertyValue('--'+n).trim(); if(v){const t=d.createElement('i');t.style.color=v;d.body.appendChild(t);farben[getComputedStyle(t).color]=n;t.remove();}}
     erg.skala=Object.keys(skala); erg.farben=Object.values(farben);
     for(const e of d.querySelectorAll('body *')){
       if(e.closest('pretalx-schedule, pretix-widget, iframe, noscript, script, style, .foto-nachweis'))continue;
@@ -947,13 +1220,34 @@ def pruefe_browser(ziel, port, seiten):
     for schluessel, e in json.loads(html.unescape(m.group(1))).items():
         seite, breite = schluessel.rsplit('@', 1)
         oben, hoehe = e.get('inhaltOben'), e.get('hoehe')
-        if oben is not None and hoehe and oben > hoehe / 2:
+        # Nur bei üblicher Höhe: Auf sehr niedrigen Bildschirmen (große Systemschrift) füllen Kopfzeile und Ticketstatus der Startseite
+        # zwangsläufig mehr als die Hälfte; das ist gewollt, der Status ist dort die wichtigste Angabe
+        if oben is not None and hoehe and hoehe >= 500 and oben > hoehe / 2:
             fund('Warnung', seite, 'handy', f'auf {breite}×{hoehe} px beginnt der Inhalt erst bei {oben} px (unter der Bildschirmmitte); '
                  'vor <main> steht zu viel, z. B. Menü, Hinweise oder Status (layouts/partials/leiste.html, baseof.html)')
+        kopf = e.get('kopf')
+        if kopf and hoehe:
+            css = 'assets/css/site.css, Block „Handy im Hochformat“'
+            if kopf['soll'] and kopf['pos'] != 'sticky':
+                fund('Fehler', seite, 'handy', f'auf {breite}×{hoehe} px läuft die Kopfzeile nicht mit (position: {kopf["pos"]}); '
+                     f'dann muss man auf langen Seiten für das Menü zurückscrollen ({css})')
+            elif not kopf['soll'] and kopf['pos'] in ('sticky', 'fixed'):
+                fund('Fehler', seite, 'handy', f'auf {breite}×{hoehe} px (Querformat) läuft die Kopfzeile mit und nimmt zu viel Höhe weg ({css})')
+            if kopf.get('knopfSichtbar') is False:
+                fund('Fehler', seite, 'handy', f'auf {breite}×{hoehe} px ist der Menüknopf nach dem Scrollen nicht mehr zu sehen ({css})')
+            if kopf.get('h') and kopf['h'] > 0.15 * hoehe:
+                fund('Warnung', seite, 'handy', f'auf {breite}×{hoehe} px ist die mitlaufende Kopfzeile {kopf["h"]} px hoch '
+                     f'(mehr als 15 % der Höhe); Kopfzeile schmaler halten (layouts/partials/leiste.html)')
+            for v in kopf.get('verdeckt', [])[:3]:
+                fund('Fehler', seite, 'handy', f'auf {breite}×{hoehe} px landet das Sprungziel {v} unter der Kopfzeile; '
+                     f'--kopf-h bzw. scroll-padding-top vergrößern ({css})')
         for k in e['kontrast']:
             fund('Fehler', seite, 'kontrast', f'Kontrast {k}; nötig {KONTRAST_MIN}:1, große Schrift {KONTRAST_GROSS}:1')
         for k in e['klein'][:3]:
             fund('Warnung', seite, 'tippziel', f'Tippziel kleiner als 24 px: {k}')
+        for b in e.get('bilder', [])[:3]:
+            fund('Warnung', seite, 'bild', f'Bild viel größer als angezeigt ({b}); in Vorlagen über layouts/partials/bild.html einbinden, '
+                 'sonst die Datei mit make bilder bzw. werkzeug/bild.py verkleinern')
     schriftbild([e for e in json.loads(html.unescape(m.group(1))).items() if e[1].get('stile')])
 
 
@@ -1021,6 +1315,7 @@ def main():
     daten = {'konferenz': yaml.safe_load(open(f'{PROJEKT}/data/konferenz.yaml', encoding='utf-8')),
              'team': yaml.safe_load(open(f'{PROJEKT}/data/team.yaml', encoding='utf-8')),
              'rahmenprogramm': yaml.safe_load(open(f'{PROJEKT}/data/rahmenprogramm.yaml', encoding='utf-8')),
+             'formate': yaml.safe_load(open(f'{PROJEKT}/data/formate.yaml', encoding='utf-8')) or [],
              'hinweise': yaml.safe_load(open(f'{PROJEKT}/data/hinweise.yaml', encoding='utf-8')) or []}
     pruefe_quellen(daten)
     pruefe_hinweise(daten['hinweise'])
@@ -1030,6 +1325,7 @@ def main():
     pruefe_freischaltung()
     pruefe_fragen()
     pruefe_einbettungen()
+    pruefe_mail()
     pruefe_personendaten()
     pruefe_gestaltung()
 
@@ -1042,6 +1338,9 @@ def main():
             threading.Thread(target=server.serve_forever, daemon=True).start()
             if bauen(ziel, port, pfad):
                 seiten = pruefe_html(ziel, port, pfad)
+                pruefe_pretalx(ziel, port, pfad, daten)
+                pruefe_kalender(ziel)
+                pruefe_testmodus(ziel)
                 if not a.schnell:
                     pruefe_browser(ziel, port, seiten)
             server.shutdown()

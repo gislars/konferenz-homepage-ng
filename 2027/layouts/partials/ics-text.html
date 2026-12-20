@@ -1,0 +1,6 @@
+{{- /* Text für eine iCal-Zeile (RFC 5545): Backslash, Semikolon, Komma und Zeilenumbrüche maskieren */ -}}
+{{- $s := replace . `\` `\\` -}}
+{{- $s = replace $s ";" `\;` -}}
+{{- $s = replace $s "," `\,` -}}
+{{- $s = replaceRE `\r?\n` `\n` $s -}}
+{{- return $s -}}

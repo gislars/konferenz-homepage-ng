@@ -1,5 +1,5 @@
 {{- $ziel := .Destination -}}
-{{- if or (hasPrefix $ziel "http") (hasPrefix $ziel "mailto:") (hasPrefix $ziel "#") -}}
+{{- if or (hasPrefix $ziel "http") (hasPrefix $ziel "mailto:") (hasPrefix $ziel "tel:") (hasPrefix $ziel "#") -}}
 <a href="{{ $ziel | safeURL }}">{{ .Text | safeHTML }}</a>
 {{- else -}}
 {{- $home := site.Home.RelPermalink -}}

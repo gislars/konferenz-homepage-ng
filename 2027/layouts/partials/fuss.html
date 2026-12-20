@@ -12,10 +12,31 @@
 	<p class="fuss__traeger">Eine Konferenz des<br>{{ $text | markdownify }}</p>
 	{{- end }}
 	<ul>
+		{{- /* Kontakt zur Orga auf jeder Seite (statt FAQ, die schon im Menü steht); Adresse aus kontakt.orga in data/konferenz.yaml */}}
+		{{- with hugo.Data.konferenz.kontakt.orga }}
+		<li><a href="mailto:{{ . }}">Kontakt: {{ . }}</a></li>
+		{{- end }}
 		<li><a href="{{ site.Params.impressum }}">Impressum</a></li>
 		<li><a href="{{ (site.GetPage "agb").RelPermalink }}">AGB</a></li>
-		<li><a href="{{ (site.GetPage "faq").RelPermalink }}">FAQ</a></li>
 		<li><a href="{{ (site.GetPage "datenschutz").RelPermalink }}">Datenschutzerklärung</a></li>
 		<li><a href="{{ site.Params.alle_konferenzen }}">Alle FOSSGIS-Konferenzen</a></li>
 	</ul>
+	{{- /* Hell oder dunkel (Script in kopf.html, Farben in site.css); ohne JavaScript ausgeblendet */}}
+	<div class="farbwahl" role="group" aria-label="Darstellung" hidden>
+		<span>Darstellung:</span>
+		<button type="button" data-farbe="auto" aria-pressed="false">Automatisch</button>
+		<button type="button" data-farbe="hell" aria-pressed="false">Hell</button>
+		<button type="button" data-farbe="dunkel" aria-pressed="false">Dunkel</button>
+	</div>
+	<script>
+	(function () {
+		var f = window.fossgisFarbe, gruppe = document.querySelector(".farbwahl");
+		if (!f || !gruppe) return;
+		var knoepfe = gruppe.querySelectorAll("button");
+		function zeige() { var w = f.wahl(); knoepfe.forEach(function (k) { k.setAttribute("aria-pressed", String(k.dataset.farbe === w)); }); }
+		knoepfe.forEach(function (k) { k.addEventListener("click", function () { f.setze(k.dataset.farbe); zeige(); }); });
+		zeige();
+		gruppe.hidden = false;
+	})();
+	</script>
 </footer>

@@ -1,0 +1,12 @@
+{{- /* Unterseiten eines Menüpunkts: alle veröffentlichten Seiten mit demselben nav: wie die Seite des Menüpunkts,
+	ohne diese selbst; Reihenfolge nach weight:, sonst nach Titel. Aufruf: partial "unterseiten.html" <Seite des Menüpunkts>
+	Sponsorenseiten zählen nicht: Sie haben dasselbe nav: wie /sponsoren/, stehen dort aber schon als Logowand und
+	blättern untereinander (sponsor/single.html). */ -}}
+{{- $bereich := . -}}
+{{- $liste := slice -}}
+{{- with $bereich.Params.nav }}
+	{{- range (where site.Pages "Params.nav" .).ByWeight }}
+		{{- if and .RelPermalink (ne .RelPermalink $bereich.RelPermalink) (not .IsHome) (ne .Section "sponsor") }}{{ $liste = $liste | append . }}{{ end }}
+	{{- end }}
+{{- end }}
+{{- return $liste -}}

@@ -1,36 +1,69 @@
 ---
 title: "Call for Participation"
-description: "Call for Participation der FOSSGIS-Konferenz: Themen, Einreichungstypen, Fristen und Community Voting."
-nav: programm
+description: "Call for Participation der FOSSGIS-Konferenz: Fristen, Formate, Themen, Bewertung und Community Voting."
+nav: callforpapers
 ---
 
-## Community Voting FOSSGIS 2027 {#CV}
+Die FOSSGIS-Konferenz findet vom {{% wert "datum" %}} im audiMAX Heidelberg statt. Gesucht werden Vorträge, Workshops und weitere Beiträge zu freier Software für Geoinformation, OpenStreetMap und offenen Geodaten.
+{#CfP}
 
-Interessierte Teilnehmende und die Community sind eingeladen die Einreichungen für die FOSSGIS 2027 zu bewerten. Das Ergebnis des Community Votings dient dem Programmkomitee als Meinungsbild und wird in die Bewertung einbezogen.
+{{% zeitraum vor="cfp_start" kasten="ja" %}}
+**Die Einreichung öffnet {{% frist "cfp_start" "am" %}}.**
+{{% /zeitraum %}}
 
-Vorgehensweise:
+{{% zeitraum ab="cfp_start" bis="cfp_ende" kasten="ja" %}}
+**Einreichen bis {{% frist "cfp_ende" %}} (keine Verlängerung)**
 
-- 1\. Den Link zur Öffentlichen Abstimmung klicken, um sich dafür anzumelden: [Link zum Community Voting.]({{% wert "links.pretalx" %}}p/voting/signup)
-- 2\. Sie erhalten eine E-Mail mit Ihrem persönlichen Zugang zur Öffentlichen Abstimmung in Form eines Links.
-- 3\. Einreichungen anschauen und bewerten - dies kann in Etappen erfolgen.
+<a class="knopf" href="{{% wert "links.pretalx" %}}cfp">Jetzt bei pretalx einreichen</a>
+{{% /zeitraum %}}
 
-Das Community-Voting ist bis {{% frist "voting_ende" %}} möglich.
+{{% zeitraum ab="voting_start" bis="voting_ende" kasten="ja" %}}
+**Community Voting: Bewerten Sie die Einreichungen, bis {{% frist "voting_ende" %}}**
+{#CV}
 
-## Call for Participation FOSSGIS 2027 zum Nachlesen {#CfP}
+1. [Für das Community Voting anmelden]({{% wert "links.pretalx" %}}p/voting/signup).
+2. Sie erhalten eine E-Mail mit einem Link zu Ihrem persönlichen Zugang zur öffentlichen Abstimmung.
+3. Einreichungen anschauen und bewerten – das geht auch in Etappen.
+{{% /zeitraum %}}
 
-Die FOSSGIS-Konferenz ist die größte deutschsprachige Konferenz für Open Source Software für Geoinformationen und OpenStreetMap und wird vom {{% wert "datum" %}} im audiMAX Heidelberg stattfinden. Konferenzveranstalter sind der gemeinnützige FOSSGIS e.V. und die OpenStreetMap-Community in Kooperation mit dem Geographischen Institut, Abt. Geoinformatik der Universität Heidelberg und der HeiGIT GmbH.
+{{% zeitraum nach="cfp_ende" %}}
+**Die Einreichung ist geschlossen; die Frist endete {{% frist "cfp_ende" "am" %}}.** Der Aufruf bleibt hier zum Nachlesen stehen.
+{{% /zeitraum %}}
 
-Freie quelloffene Software, Open Data und Open Science leisten einen wichtigen Beitrag zur Stärkung der Digitalen Souveränität. Ziel der jährlichen Konferenz ist die Verbreitung von Freier Open Source Software (FOSS) für Geoinformationssysteme (GIS). Hier treffen sich Anwender:innen, Entwickler:innen, Wissenschaftler:innen und Interessierte zum gemeinsamen Austausch über GIS-Software, OpenStreetMap (OSM) und neue Projekte und Themen mit Geodatenbezug. Mit Vorträgen, Workshops, Demo-Sessions, Anwender:innentreffen und Gelegenheiten zum Netzwerken und Austausch wird die Veranstaltung vorwiegend in Präsenz stattfinden. Die gleichzeitig stattfindende Firmen- und Projektausstellung ermöglicht einen direkten Kontakt zu Dienstleistern und Projekten.
+## Auf einen Blick {#ueberblick}
 
-Am Samstag werden zwei weitere Events stattfinden:\
-Der OSM-Samstag und ein Community Sprint, angelehnt an die Code Sprints der internationalen FOSS4G-Konferenzen. Der OSM-Samstag wird im Barcamp-Format von der deutschsprachigen OpenStreetMap-Community gestaltet. Es finden Vorträge und Diskussionsrunden zu aktuellen OSM-Themen statt. Themenvorschläge werden im OSM-/FOSSGIS-Wiki gesammelt und können auch spontan vor Ort erfolgen.\
-Beim Community Sprint haben Interessierte Gelegenheit an ihren eigenen Projekten zu arbeiten und sich mit anderen auszutauschen. Um die Kapazitäten zu planen ist eine Anmeldung zur Teilnahme erforderlich.
+- **Einreichen:** bei [pretalx]({{% wert "links.pretalx" %}}cfp), Frist unter [Termine und Fristen](#termine). Dafür brauchen Sie ein Konto; ohne Konto lässt sich nichts einreichen. Ihre Einreichungen finden Sie unter [Meine Einreichungen]({{% wert "links.pretalx" %}}me/submissions/).
+- **Ort:** Alle Beiträge werden ausschließlich vor Ort in Heidelberg gehalten, auch Community-Sessions und Expert:innenfragestunden.
+- **Sprache:** {{% wert "sprache" %}}.
+- **Aufzeichnung:** Alle Vorträge werden live gestreamt und aufgezeichnet, die Videos erscheinen auf media.ccc.de und im TIB AV-Portal. Spricht etwas gegen eine Aufzeichnung, nennen Sie es bitte schon bei der Einreichung.
+- **Ticket:** Gutscheincode für Beitragende, siehe [Ticket und Reisekosten](#ticket).
+- **Fragen:** {{< mail an="programm" betreff="Frage_an_das_Programmkomitee" text="E-Mail an das Programmkomitee" >}} oder Telefon [+49 30 62932037](tel:+493062932037)
 
-Aufgrund des positiven Feedbacks für die 180-minütigen Workshops im letzten Jahr, soll dieses Format beibehalten werden. Dementsprechend ist der Dienstag vor der Konferenz für die langen Worskhops vorgesehen.
+## Termine und Fristen {#termine}
 
-**Der [Call for Participation]({{% wert "links.pretalx" %}}cfp) für die FOSSGIS 2027 ist bis {{% frist "cfp_ende" %}} geöffnet (keine Verlängerung).**
+{{< zeitleiste >}}
+vom cfp_start bis cfp_ende | Einreichen bei pretalx, Abstract für alle Formate (keine Verlängerung)
+vom voting_start bis voting_ende | Community Voting: Die Community bewertet die Einreichungen
+bis cfp_benachrichtigung | Zu- oder Absage; bei einer Zusage kommen alle Details per E-Mail
+bis academic_fullpaper | Full Paper einreichen | Academic Track
+bis academic_rueckmeldung | Rückmeldung der Begutachtenden | Academic Track
+ab programm_veroeffentlichung | Programm erscheint
+ab shop_start | Ticketverkauf
+bis tagungsband_einreichen | Beitrag für den Tagungsband einreichen, mit [Vorlage für den Beitrag](https://www.fossgis.de/wiki/Tagungsband#Dokumentvorlage_f%C3%BCr_Autoren); auch die überarbeiteten Academic-Track-Beiträge
+vom konferenz_beginn bis konferenz_ende | FOSSGIS-Konferenz 2027, mit OSM-Samstag und Community Sprint
+{{< /zeitleiste >}}
 
-## Themenbereiche
+## Formate {#formate}
+
+{{< formate >}}
+
+### Etwas anderes?
+
+Ihre Einreichung passt zu keinem Format? Dann melden Sie sich bitte vor dem Ende der Einreichungsfrist beim [Programmkomitee](#ueberblick).
+
+Für den OSM-Samstag und den Community Sprint am Samstag reicht man nichts ein (siehe [Über die Konferenz](#konferenz)).
+
+## Themen {#themen}
 
 Die FOSSGIS-Konferenz bedient ein weites Themenfeld, das unter anderem die folgenden Aspekte umfasst:
 
@@ -46,79 +79,37 @@ Die FOSSGIS-Konferenz bedient ein weites Themenfeld, das unter anderem die folge
 - Rasterdaten und Fernerkundung
 - 3D, Drohnen, LIDAR, Geo-AR/VR
 - Kartographie und Visualisierung
-- Offene Standards, z.B. INSPIRE, OGC
+- Offene Standards, z. B. INSPIRE, OGC
 - Geodatenmanagement
 - Open Data, Datenschutz und Lizenzen
 - Ausbildung, Lehre, Open Science
+{.spalten}
 
-## Einreichungstypen
+## Bewertung {#bewertung}
 
-Das Konferenzprogramm beinhaltet unterschiedliche Formate.
+### Voraussetzungen
 
-- **Vortrag**\
-    Vorträge bilden den Hauptteil der Konferenz. Ein Vortrag ist 20 Minuten lang. Danach sind 5 Minuten Zeit für Fragen.
-- **Lightning Talk**\
-    Ein Lightning Talk bietet Gelegenheit neue Software, neue Projekte oder neue Ideen in 5 Minuten zu präsentieren. Es ist möglich, noch kurz vor und während der Konferenz einen Lightning Talk einzureichen, sofern Kapazitäten im Programm verfügbar sind.
-- **Demo-Session**\
-    Die Demo-Session dient der Vorführung von Software oder Prozessen („Live-Hacking“) und ist 45 Minuten lang. Danach sind 10 Minuten Zeit für Fragen.
-- **Vortrag mit Paper im Academic Track**\
-    Begutachtung im Peer-Review-Verfahren durch das Academic Track-Komitee mit dem Ziel einer zitierfähigen Veröffentlichung eines Full Papers (6-8 Seiten). Der einzureichende Abstract sollte ca. 3.000 Zeichen umfassen. Einreichungen – bzw. die Full-Paper – im Academic-Track werden zusätzlich nach gängigen wissenschaftlichen Kriterien \_single blind\_ bewertet.
-- **Workshop**\
-    Workshops dienen der Vertiefung eines Themas, z.B. mit praktischen Übungen oder Fallbeispielen. Inhalte und Ziele sowie Anteile von Praxis und Theorie, konkrete Anforderungen an Teilnehmende sowie Zielgruppe (Einsteiger:innen, Fortgeschrittene oder Expert:innen) sollten benannt sein. Die Teilnahme am Workshop ist für Teilnehmende kostenpflichtig. Die Zahl der Teilnehmenden ist begrenzt. Es werden Workshops zu aktuellen und nachgefragten Themen bevorzugt. Für die Workshops gibt es folgende Formate:
-    - 90-minütiger Workshop von Mittwoch bis Freitag parallel zu den Vorträgen
-    - 180-minütiger Workshop für umfangreichere Themen am Dienstag (Vortag der Konferenz).
-- **Community-Session**\
-    Eine Community-Session kann in Form von Anwender:innentreffen oder „Birds of a Feather“-Sessions (BoF) stattfinden und ermöglicht Gleichgesinnten und Interessierten, sich konzentriert und selbstorganisiert zu einem bestimmten Thema in 60 Minuten auszutauschen.
-- **Expert:innenfragestunde**\
-    Die Idee des Formats ist, dass Expert:innen für 60 Minuten für Fragen von Teilnehmenden zur Verfügung stehen.
-- **Studi- und Azubi-Session**\
-    Auszubildende und Studierende können eine Abschluss-, Seminar-, Projektarbeit als Kurzvortrag vorstellen. Ausführliche Informationen sind in diesem [PDF](https://files.fossgis.de/Konferenz/2027/CallforStudents_FOSSGIS-2027.pdf) zu finden.
-- **Poster-Session**\
-    Die Poster-Session bietet eine Plattform, um innovative Ideen, laufende (Forschungs-)Projekte und Studienarbeiten in einem interaktiven Format vorzustellen. Das Posterformat kann dabei zwischen A0 bis A2 gewählt werden. Zusätzlich besteht die Option, einen Kurzbeitrag (max. 3 Seiten) einzureichen, der im Tagungsband veröffentlicht wird.
-- **Sonstiges**\
-    Ihre Einreichung passt nicht zu einem der Einreichungstypen? Dann setzen Sie sich bitte vor dem Ende der Einreichungsfrist mit dem Programm-Komitee [per E-Mail](mailto:programm@fossgis.de?subject=Frage_an_das_Programmkomitee) in Verbindung.
+Ohne diese Punkte kann eine Einreichung nicht angenommen werden:
 
-## Bewertungskriterien
-
-Bei der Bewertung der Einreichungen finden folgende Kriterien Anwendung.
-
-- Die Inhalte des Beitrags dienen der Wissensvermittlung und dem Erfahrungsaustausch bezüglich aktueller Themen.
-- Bei der Einreichung muss es um freie Software oder freie Daten gehen.
+- Es geht um freie Software oder freie Daten.
     - [Software ist frei](https://www.gnu.org/licenses/license-list.html), wenn ihre Lizenzbedingungen von der Free Software Foundation als frei anerkannt werden und der Quellcode öffentlich verfügbar ist.
-    - Daten sind frei, wenn ihre Lizenzbedingungen der [Open Definition](https://opendefinition.org/) entsprechen.
-    - Der FOSSGIS e.V. unterstützt die Initiative [Public Money, Public Code](https://publiccode.eu/de/). Wir ermuntern alle Projekte und Organisationen, die mit öffentlichen Mitteln freie Software finanzieren, sich und ihre Projekte / Software vorzustellen und von ihren Erfahrungen zu berichten.
-    - Selbstverständlich freuen wir uns über Beiträge, die die Migration von unfreier zu freier Software oder die Nutzung proprietärer Formate/Schnittstellen mit freier Software thematisieren.
-- Vorträge sollten einen Neuigkeitswert bieten und aufzeigen, inwieweit das Thema die Verbreitung von Open Source unterstützt (beispielsweise durch Projektverantwortung (Maintainer), Unterstützung (Contributor), Einsatz/Anwendung (User)).
-- Die Einreichung wird nach inhaltlichen Kriterien bewertet. Daher ist für die Bewertung eine aussagekräftige Beschreibung (die mehr Information als die Zusammenfassung enthält) wichtig.
-- Eine Einreichung muss von einer oder mehreren natürlichen Personen erfolgen, die den Vortrag / Workshop auch halten.
-- Beiträge von Sponsoren werden nicht bevorzugt behandelt, die Vorträge dienen nicht der reinen Firmenpräsentation.
-- Werbebeiträge sind unerwünscht.
-- Das Ergebnis des Community-Votings wird vom Programmkomitee als Stimmungsbild aus der Community bei der Programmgestaltung einbezogen.
+    - Daten sind frei, wenn ihre Lizenzbedingungen der [Open Definition](https://opendefinition.org/od/2.1/de/) entsprechen.
+- Eine oder mehrere natürliche Personen reichen ein und halten den Vortrag oder Workshop auch selbst.
+- Keine Werbung: Die Vorträge dienen nicht der reinen Firmenpräsentation, und Beiträge von Sponsoren werden nicht bevorzugt behandelt.
 
-## Grundsätze der Programmgestaltung
+### Das erhöht Ihre Chancen
 
-Das Programmkomitee wünscht sich in jeder Hinsicht Diversität unter den Vortragenden. Neue Vortragende sind willkommen! Daher freuen wir uns besonders über Einreichungen von Personen, die noch nicht oder noch nicht oft vorgetragen haben. Sollten Sie unsicher sein, zögern Sie nicht das Programmkomitee zu kontaktieren ([per E-Mail](mailto:programm@fossgis.de?subject=Fragen_ans_Programmkomitee), Telefon: +49 30-62932037)
+- Der Beitrag dient der Wissensvermittlung und dem Erfahrungsaustausch zu aktuellen Themen.
+- Er bietet einen Neuigkeitswert und zeigt, inwieweit das Thema die Verbreitung von Open Source unterstützt, beispielsweise durch Projektverantwortung (Maintainer), Unterstützung (Contributor) oder Einsatz und Anwendung (User).
+- Die Beschreibung ist aussagekräftig und enthält mehr Information als die Zusammenfassung; bewertet wird nach inhaltlichen Kriterien.
+- Der FOSSGIS e.V. unterstützt die Initiative [Public Money, Public Code](https://publiccode.eu/de/). Wir ermuntern alle Projekte und Organisationen, die mit öffentlichen Mitteln freie Software finanzieren, sich und ihre Projekte vorzustellen und von ihren Erfahrungen zu berichten.
+- Selbstverständlich freuen wir uns über Beiträge, die die Migration von unfreier zu freier Software oder die Nutzung proprietärer Formate und Schnittstellen mit freier Software thematisieren.
 
-Das Programmkomitee ist bestrebt ein ausgewogenes und informatives Programm anzubieten und achtet auf Ausgewogenheit bezüglich Vortragenden und Firmen.
+Das Ergebnis des Community Votings bezieht das Programmkomitee als Stimmungsbild aus der Community in die Programmgestaltung ein. Es achtet auf ein ausgewogenes und informatives Programm, auch bezüglich Vortragenden und Firmen. Werden Themen doppelt eingereicht, sucht es gemeinsam mit den Einreichenden eine Lösung.
 
-Die Beiträge werden ausschließlich vor Ort präsentiert. Die Konferenzsprache ist Deutsch. In Ausnahmefällen können Beiträge auf Englisch erfolgen. Falls Themen doppelt eingereicht werden, bemüht sich das Programmkomitee, gemeinsam mit den Einreichenden eine Lösung zu finden.
+### Wer bewertet? {#PKO}
 
-Die Vorträge werden live gestreamt sowie die Formate Community-Session und Expert:innenfragestunde hybrid gestaltet. Aus diesem Grund ist es erforderlich, dass alle Vortragenden dem Streaming und der Aufzeichnung ihrer Beiträge zustimmen. Für den Fall, dass Sie keine Aufzeichnung wünschen, kontaktieren Sie bitte das Programmkomitee.
-
-## Veröffentlichung
-
-Der Konferenzbeitrag umfasst die Kurzbeschreibung für das Programmheft, den Beitrag im Tagungsband, die Vortragsfolien sowie die Liveübertragung und Videoaufzeichnung des Vortrags. Die Konferenzbeiträge werden unter der Lizenz CC BY 4.0 veröffentlicht. Hier steht der [Lizenztext von CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode.de).
-
-## Konferenzticket für Beitragende
-
-Beitragende haben die Möglichkeit, ein kostenfreies Konferenzticket zu erhalten. Dies ist auf einen Beitragenden pro Einreichung beschränkt. Beim Einlösen des Gutscheines wird generell ein normaler Konferenzpreis fällig. Sie können dann selbst entscheiden, wie viel Sie zahlen wollen.
-
-Studierende Vortragende erhalten einen Gutscheincode für ein kostenfreies Konferenz-Ticket.
-
-Um möglichst vielen Personen die Teilnahme zu ermöglichen, hat der FOSSGIS e.V. ein Förderprogramm aus dem – auf Antrag – Teile der Anreise und/oder Übernachtung bezahlt werden können, siehe [Reisekostenbeihilfe des FOSSGIS e.V.](https://fossgis.de/f%c3%b6rderungen/reisekostenbeihilfe-beantragen/).
-
-## Das Programmkomitee {#PKO}
-
+{{< frage "Programmkomitee (18 Personen)" "programmkomitee" >}}
 - Astrid Emde (GIS-Consultant und FOSSGIS-Begeisterte)
 - Benjamin Herfort (HeiGIT)
 - Berit Mohr (GIS-Consultant und Open-Source-Begeisterte)
@@ -137,9 +128,9 @@ Um möglichst vielen Personen die Teilnahme zu ermöglichen, hat der FOSSGIS e.V
 - Pirmin Kalberer (FOSSGIS-Vorstand, GIS-Entwickler & -Anbieter)
 - Torsten Wiebke (Forstwissenschaftler, Fan von Freier- und Open Source-(GIS)-Software)
 - Ulrike Assmann (Kartographin, GIS und Hydrographie)
+{{< /frage >}}
 
-## Review Academic-Track
-
+{{< frage "Begutachtung im Academic Track (7 Personen)" "review-academic-track" >}}
 - Christian Strobl (Geographical Information Officer / StMUV Bayern, Lehrauftrag GIS / LMU München)
 - Jan Schmalfuß-Schwarz (Wiss. Mitarbeiter am Lehrstuhl für Allgemeine Didaktik und Empirische Unterrichtsforschung der TU Dresden)
 - Helga Tauscher (Professorin für Informatik im Ingenieurwesen, HTW Berlin)
@@ -147,19 +138,31 @@ Um möglichst vielen Personen die Teilnahme zu ermöglichen, hat der FOSSGIS e.V
 - Pascal Neis (Hochschule Mainz)
 - Peter Löwe (Bereichsleiter IT und eScience am WZB Berlin)
 - Torsten Wiebke (Forstwissenschaftler, Wiss. Leiter Waldinventuren und Fernerkundung am Landesbetrieb Forst Brandenburg)
+{{< /frage >}}
 
-## Termine und Fristen
+## Neu im Vortragen? {#neu}
 
-- vom {{% frist "cfp_start" %}} bis {{% frist "cfp_ende" %}}: Call for Participation für alle Einreichungstypen, Einreichung Abstract (Achtung: keine Verlängerung)
-- vom {{% frist "voting_start" %}} bis {{% frist "voting_ende" %}}: Community-Voting
-- bis {{% frist "cfp_benachrichtigung" %}}: Benachrichtigung der Vortragenden (Zusagen/Absagen)
-- bis {{% frist "academic_fullpaper" %}}: Einreichung Full-Paper (6–8 Seiten) für zugelassene Academic-Track-Beiträge
-- bis {{% frist "academic_rueckmeldung" %}}: Rückmeldungen zu Academic-Track-Einreichungen durch die Reviewer
-- ab {{% frist "programm_veroeffentlichung" %}}: Programmveröffentlichung
-- ab {{% frist "shop_start" %}}: Ticketverkauf
-- bis {{% frist "tagungsband_einreichen" %}}: Einreichungsfrist für Beitrag im Tagungsband (inkl. verbesserte Academic-Track-Einreichungen), [Vorlage für den Beitrag im Tagungsband](https://www.fossgis.de/wiki/Tagungsband#Dokumentvorlage_f%C3%BCr_Autoren).
-- {{% wert "datum" %}}: FOSSGIS-Konferenz 2027 (inkl. OSM-Samstag und Community Sprint)
+Das Programmkomitee wünscht sich in jeder Hinsicht Diversität unter den Vortragenden. Daher freuen wir uns besonders über Einreichungen von Personen, die noch nicht oder noch nicht oft vorgetragen haben. Wenn Sie unsicher sind, fragen Sie das [Programmkomitee](#ueberblick).
 
-Das FOSSGIS 2027 Programmkomitee freut sich auf Ihre Einreichung und steht für Fragen [per E-Mail](mailto:programm@fossgis.de?subject=Frage_an_das_Programmkomitee) zur Verfügung.
+## Veröffentlichung {#veroeffentlichung}
 
-Hier geht es [zur Einreichung zum Call for Participation FOSSGIS 2027]({{% wert "links.pretalx" %}}cfp). Dieser ist bis {{% frist "cfp_ende" %}} möglich (Achtung: keine Verlängerung).
+Der Konferenzbeitrag umfasst die Kurzbeschreibung für das Programmheft, den Beitrag im Tagungsband, die Vortragsfolien sowie die Liveübertragung und Videoaufzeichnung des Vortrags. Alles wird unter der Lizenz CC BY 4.0 veröffentlicht ([Lizenztext von CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode.de)).
+
+## Ticket und Reisekosten {#ticket}
+
+{{% baustein "gutschein-beitragende" %}}
+
+{{% baustein "gutschein-einloesen" %}}
+
+Reisekosten zu hoch? {{% baustein "reisekosten" %}}
+
+## Über die Konferenz {#konferenz}
+
+Die FOSSGIS-Konferenz ist die größte deutschsprachige Konferenz für Open Source Software für Geoinformationen und OpenStreetMap. Konferenzveranstalter sind der gemeinnützige FOSSGIS e.V. und die OpenStreetMap-Community in Kooperation mit dem Geographischen Institut, Abt. Geoinformatik der Universität Heidelberg und der HeiGIT GmbH.
+
+Freie quelloffene Software, Open Data und Open Science leisten einen wichtigen Beitrag zur Stärkung der Digitalen Souveränität. Ziel der jährlichen Konferenz ist die Verbreitung von Freier Open Source Software (FOSS) für Geoinformationssysteme (GIS). Hier treffen sich Anwender:innen, Entwickler:innen, Wissenschaftler:innen und Interessierte zum gemeinsamen Austausch über GIS-Software, OpenStreetMap (OSM) und neue Projekte und Themen mit Geodatenbezug. Mit Vorträgen, Workshops, Demo-Sessions, Anwender:innentreffen und Gelegenheiten zum Netzwerken und Austausch wird die Veranstaltung vorwiegend in Präsenz stattfinden. Die gleichzeitig stattfindende Firmen- und Projektausstellung ermöglicht einen direkten Kontakt zu Dienstleistern und Projekten.
+
+Am Samstag finden zwei weitere Events statt:
+
+- Der **OSM-Samstag** wird im Barcamp-Format von der deutschsprachigen OpenStreetMap-Community gestaltet. Es finden Vorträge und Diskussionsrunden zu aktuellen OSM-Themen statt. Themenvorschläge werden im OSM-/FOSSGIS-Wiki gesammelt und können auch spontan vor Ort erfolgen.
+- Beim **Community Sprint**, angelehnt an die Code Sprints der internationalen FOSS4G-Konferenzen, haben Interessierte Gelegenheit, an ihren eigenen Projekten zu arbeiten und sich mit anderen auszutauschen. Um die Kapazitäten zu planen, ist eine Anmeldung zur Teilnahme erforderlich.

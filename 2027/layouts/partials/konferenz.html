@@ -2,8 +2,8 @@
 	Eckdaten aus data/konferenz.yaml plus daraus berechnete Werte, damit nichts doppelt gepflegt wird.
 	Aufruf in Vorlagen: {{ $k := partialCached "konferenz.html" "k" }}
 	Berechnet: jahr, datum („9.–13. März JJJJ“), beginn_text, ende_text („TT.MM.JJJJ“), ende_kurz („TT.MM.“),
-	shop_start_text („Donnerstag, 07.01.2027“; steht nur der Monat fest: „Januar JJJJ“), ende_wochentag („Samstag“), woche[].tag/.datum,
-	woche_text („Di Workshops, Mi–Fr Konferenz, Sa OSM-Samstag“), haupttage_text („Mittwoch bis Freitag“, aus haupt: true),
+	shop_start_text („Donnerstag, 07.01.2027“; steht nur der Monat fest: „Januar JJJJ“), ende_wochentag („Samstag“), woche[].wochentag/.datum_kurz/.folgetag,
+	woche_text („Di Workshops, Mi–Fr Konferenz, Sa OSM-Samstag“), haupttage_text („Mittwoch bis Freitag“, aus art: konferenz),
 	regulaer, ermaessigt (Ticket mit art: regulaer bzw. ermaessigt), preis_vor_ort (Preis des regulären Tickets),
 	tickets (mit vor_ort „0–385 €“ bei vor_ort_frei_waehlbar), links.fahrplan, links.pretix_css,
 	beschreibung (mit Datum und Ort davor)
@@ -19,31 +19,37 @@
 {{- else -}}
 	{{- $datum = printf "%s – %s" ($beginn | time.Format "2. January") ($ende | time.Format "2. January 2006") -}}
 {{- end -}}
+{{- /* Konferenzwoche: Datum je Tag aus den Daten; Wochentag, Kurzdatum und Folgetag (für das Zusammenfassen) berechnet */ -}}
 {{- $woche := slice -}}
-{{- range $i, $w := $k.woche -}}
-	{{- $tag := $beginn.AddDate 0 0 $i -}}
-	{{- $woche = $woche | append (merge $w (dict "tag" ($tag | time.Format "Monday") "datum" ($tag | time.Format "02.01."))) -}}
+{{- range $k.woche -}}
+	{{- $tag := time.AsTime .datum -}}
+	{{- $woche = $woche | append (merge . (dict
+		"wochentag" ($tag | time.Format "Monday")
+		"datum_kurz" ($tag | time.Format "02.01.")
+		"folgetag" ($tag.AddDate 0 0 1 | time.Format "2006-01-02"))) -}}
 {{- end -}}
-{{- /* Wochentext: gleiche Tage hintereinander zusammenfassen, Wochentag kurz (erste zwei Buchstaben) */ -}}
+{{- /* Wochentext: gleiche Namen an aufeinanderfolgenden Tagen zusammenfassen, Wochentag kurz (erste zwei Buchstaben) */ -}}
 {{- $teile := slice -}}
 {{- range $i, $w := $woche -}}
-	{{- if or (eq $i 0) (ne $w.was (index $woche (sub $i 1)).was) -}}
+	{{- $vorher := dict -}}
+	{{- if $i }}{{ $vorher = index $woche (sub $i 1) }}{{ end -}}
+	{{- if not (and (eq $w.was $vorher.was) (eq $w.datum $vorher.folgetag)) -}}
 		{{- $letzter := $w -}}
 		{{- $weiter := true -}}
 		{{- range $m, $x := $woche -}}
 			{{- if and $weiter (gt $m $i) -}}
-				{{- if eq $x.was $w.was }}{{ $letzter = $x }}{{ else }}{{ $weiter = false }}{{ end -}}
+				{{- if and (eq $x.was $w.was) (eq $x.datum $letzter.folgetag) }}{{ $letzter = $x }}{{ else }}{{ $weiter = false }}{{ end -}}
 			{{- end -}}
 		{{- end -}}
-		{{- $tage := substr $w.tag 0 2 -}}
-		{{- if ne $letzter.datum $w.datum }}{{ $tage = printf "%s–%s" $tage (substr $letzter.tag 0 2) }}{{ end -}}
+		{{- $tage := substr $w.wochentag 0 2 -}}
+		{{- if ne $letzter.datum $w.datum }}{{ $tage = printf "%s–%s" $tage (substr $letzter.wochentag 0 2) }}{{ end -}}
 		{{- $teile = $teile | append (printf "%s %s" $tage $w.was) -}}
 	{{- end -}}
 {{- end -}}
 {{- $haupttage := "" -}}
-{{- with where $woche "haupt" true -}}
-	{{- $haupttage = (index . 0).tag -}}
-	{{- if gt (len .) 1 }}{{ $haupttage = printf "%s bis %s" $haupttage (index . (sub (len .) 1)).tag }}{{ end -}}
+{{- with where $woche "art" "konferenz" -}}
+	{{- $haupttage = (index . 0).wochentag -}}
+	{{- if gt (len .) 1 }}{{ $haupttage = printf "%s bis %s" $haupttage (index . (sub (len .) 1)).wochentag }}{{ end -}}
 {{- end -}}
 {{- /* Tickets: reguläres und ermäßigtes über art, nicht über die Reihenfolge */ -}}
 {{- $regulaer := dict -}}

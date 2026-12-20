@@ -3,7 +3,7 @@
 <div class="platin">
 	<p>Platinsponsoren</p>
 	{{- range . }}
-	<a href="{{ partial "ziel.html" .url }}"><img src="{{ partial "logo-src.html" .logo }}" alt="{{ .name }}"{{ partial "bildmasse.html" .logo | safeHTMLAttr }} loading="lazy"></a>
+	<a href="{{ partial "ziel.html" .url }}"><img {{ partial "bild.html" (dict "pfad" .logo "b" 130 "h" 40) | safeHTMLAttr }} alt="{{ .name }}" loading="lazy"></a>
 	{{- end }}
 </div>
 {{- end }}

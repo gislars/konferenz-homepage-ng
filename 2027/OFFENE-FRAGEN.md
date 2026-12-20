@@ -7,8 +7,8 @@ Keine persönlichen Daten eintragen (siehe Regel in `LIESMICH.md`).
 
 - [ ] **FAQ: Kann ich mein Kind mitbringen?** Dürfen Kinder mit? Gibt es einen Eltern-Kind-Raum, Wickelmöglichkeiten oder eine Betreuung? Steht als Entwurf in `content/faq.md`.
 - [ ] **FAQ: Wird auf der Konferenz fotografiert oder gefilmt?** Wer fotografiert, wofür werden die Fotos genutzt, wie zeigt man, dass man nicht fotografiert werden möchte? Steht als Entwurf in `content/faq.md`.
-- [ ] **FAQ: WLAN.** Dort steht noch „comming soon“ (`content/faq.md`, Bereich „Zugang“).
-- [ ] **Barrierefreiheit** als eigener Abschnitt. Inhalte fehlen noch. Heute steht nur „weitestgehend barrierefrei“. Gebraucht wird je Gebäude (audiMAX, Mathematikon, INF 306): stufenloser Zugang, Aufzug, barrierefreies WC, Induktionsschleife, Ruheraum, reservierte Plätze, Stream als Alternative, Ansprechperson (UX-Review O2).
+- [ ] **WLAN.** Auf `content/standort.md` (Abschnitt „Vor Ort“, `#wlan`) steht vorläufig „Informationen zum WLAN folgen.“; die FAQ verlinkt dorthin. Gebraucht werden Netzname und Zugang (z. B. eduroam, Gastnetz).
+- [ ] **Barrierefreiheit:** Der Abschnitt steht jetzt auf `content/standort.md` (`#barrierefreiheit`), Inhalte fehlen noch. Heute steht nur „weitestgehend barrierefrei“. Gebraucht wird je Gebäude (audiMAX, Mathematikon, INF 306): stufenloser Zugang, Aufzug, barrierefreies WC, Induktionsschleife, Ruheraum, reservierte Plätze, Stream als Alternative, Ansprechperson (UX-Review O2).
 - [ ] **Code of Conduct:** Gibt es einen, und wo wird er veröffentlicht? Dazu: Awareness-Kontakt per E-Mail, eine Stelle vor Ort und ein Telefon in der Konferenzwoche (UX-Review O1). `content/helfen.md` sagt öffentlich, der Kodex stehe „schon lange auf der Agenda“; den Satz anpassen, sobald es eine Antwort gibt.
 - [ ] **Allergene und Unverträglichkeiten:** Wie werden Allergene beim Essen gekennzeichnet, wohin wendet man sich? Ergänzt dann die FAQ-Frage zur Verpflegung.
 - [ ] **Räume und Gebäude:** Der Fahrplan nennt 17 Räume, darunter einen Hörsaal in INF 306 („HS4“) und „HS5 (TBA)“. Das Gebäude INF 306 kommt auf der Website nicht vor, das Mathematikon hat keine Adresse. Adressen, Wege zwischen den Gebäuden und ein Lageplan fehlen (UX-Review O3).
@@ -22,7 +22,7 @@ Keine persönlichen Daten eintragen (siehe Regel in `LIESMICH.md`).
   - Presse: Kontakt, Kurzporträt, Logos und Fotos statt nur Wiki-Verweis.
   - Kanäle zum Informiert-Bleiben (z. B. Mastodon, RSS, Newsletter): welche gibt es?
   - Englische Kurzseite (was, wann, wo, Vortragssprache, Tickets, Anreise, Kontakt).
-- [ ] **Datenschutzerklärung:** Sie behandelt nur pretix und sagt pauschal „Wir speichern keine IP-Adressen“. Es fehlen die Karte (uMap), pretalx, das Video von files.fossgis.de und die Beta-Vorschau auf GitHub Pages. Ergänzen lassen (Orga oder Vorstand, UX-Review T1).
+- [ ] **Datenschutzerklärung:** Sie behandelt nur pretix und sagt pauschal „Wir speichern keine IP-Adressen“. Es fehlen die Karte (uMap), pretalx, das Video von files.fossgis.de, die Beta-Vorschau auf GitHub Pages und die Speicherung der gewählten Darstellung (hell/dunkel) im Browser (`localStorage`, nur nach Klick in der Fußzeile, keine Übertragung). Ergänzen lassen (Orga oder Vorstand, UX-Review T1).
 
 ## Fragen zu vorhandenen Texten
 
@@ -35,7 +35,7 @@ Keine persönlichen Daten eintragen (siehe Regel in `LIESMICH.md`).
 - [ ] **AGB, Streitbeilegung:** `content/agb.md` verweist auf die Plattform der EU-Kommission zur Online-Streitbeilegung. Diese Plattform wurde nach unserem Kenntnisstand im Juli 2025 eingestellt, und die Pflicht zum Hinweis darauf ist entfallen (noch nicht nachgeprüft). Bitte vom Vorstand oder juristisch prüfen lassen: Absatz streichen oder neu fassen? Der Satz, dass der FOSSGIS e.V. nicht an Verbraucherschlichtungsverfahren teilnimmt, ist davon unabhängig.
 - [ ] **Bildungszeit:** Thüringen und Sachsen-Anhalt stehen zugleich unter „Anerkennung“ und „im Antragsverfahren“ (`content/anmeldung/bildungszeit.md`). Welcher Stand gilt?
 - [ ] **Abendveranstaltung:** „Im Ticket enthalten“, zugleich Anmeldung und Kostenbeteiligung erwünscht, in den Extras „0 €, Spende“. Wie meldet man sich an, und was kostet sie? (`data/rahmenprogramm.yaml`, `data/konferenz.yaml`)
-- [ ] **Kostenfreie Tickets für Beitragende:** Die beiden fast gleichen FAQ-Antworten nennen verschiedene Ausnahmen (einmal nur Lightning Talks, einmal auch Poster). Der Call for Papers nennt zusätzlich einen Gutscheincode für studierende Vortragende, den die Anmeldeseite nicht kennt. Was gilt? Danach nur auf der Anmeldeseite, FAQ und CfP verlinken.
+- [ ] **Call for Participation, Formate:** Wie lang ist ein Kurzvortrag in der Studi- und Azubi-Session, wie viel Zeit gibt es für ein Poster, und wann ist die Poster-Session? 2026 waren es 20 Minuten bzw. 10 Minuten je Poster, die Poster fast alle am Donnerstagvormittag; das kann 2027 anders sein. Gibt es eine Länge für das Abstract normaler Vorträge? Bekommen Auszubildende in der Studi- und Azubi-Session ein kostenfreies Ticket wie Studierende? (`data/formate.yaml`; Gutachten `doku/reviews/2026-12-20-cfp-gutachten.md`)
 - [ ] **Helfen:** Wann ist Aufbau? `content/helfen.md` sagt Dienstag ab 12 Uhr, der Zeitplan auf der Programmseite Montag. Außerdem fehlt dort der Link zum Helfersystem, und die Schritte lauten nur „Diese Seite lesen“ und „Mail schreiben“; Termine für Schulung und Infotreffen fehlen (UX-Review O6).
 - [ ] **Anrede und Begriffe:** Sie überall und Du nur auf Helfen? Die Apps-Seite wechselt mitten im Text. Für den Ticketshop stehen sechs Wörter (Ticketshop, Bestellsystem, Ticketsystem, Buchungssystem, Anmeldesystem, Webinterface), für das Helfersystem drei; welche sollen bleiben? (UX-Review D3)
 - [ ] **Fristen prüfen:** Die Termine aus Call for Papers, FAQ, Anmeldung und Helfen stehen jetzt unter `fristen:` in `data/konferenz.yaml` und erscheinen im Text automatisch. Der Ticketstart darf anfangs nur der Monat sein, ebenso jede Frist (LIESMICH, „Fristen“). Bitte die Liste einmal durchsehen; fehlt eine Frist, Zeile ergänzen (LIESMICH, „Fristen“).
@@ -60,7 +60,7 @@ Keine persönlichen Daten eintragen (siehe Regel in `LIESMICH.md`).
 
 ## Handy und Barrierefreiheit (aus dem Mobil-Review)
 
-- [ ] **Test auf echten Geräten:** Die Handy-Ansicht (ADR 0029) ist nur im Browser nachgestellt. Bitte auf einem Android-Handy und einem iPhone ansehen: Knopf „Menü“, „Auf dieser Seite“, Querformat, Programmseite. Mit Screenreader (TalkBack, VoiceOver) ist noch nichts geprüft.
+- [ ] **Test auf echten Geräten:** Die Handy-Ansicht (ADR 0029) ist nur im Browser nachgestellt. Bitte auf einem Android-Handy und einem iPhone ansehen: Menüknopf (drei Striche) und mitlaufende Kopfzeile, „Auf dieser Seite“, Querformat, Dunkelmodus, Programmseite. Auf Android (Firefox) ist das schon getestet, auf dem iPhone noch nicht. Mit Screenreader (TalkBack, VoiceOver) ist noch nichts geprüft.
 - [ ] **Gilt das Barrierefreiheitsstärkungsgesetz (BFSG) für den Ticketverkauf des Vereins?** Das Gesetz verweist auf WCAG 2.1 AA und nimmt Kleinstunternehmen aus. Die Website zielt ohnehin auf WCAG 2.2 AA; zu klären ist, ob daraus Pflichten folgen (z. B. Erklärung zur Barrierefreiheit). Keine Rechtsberatung, vereinsintern klären.
 
 ## Vor dem Veröffentlichen

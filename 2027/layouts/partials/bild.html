@@ -1,0 +1,48 @@
+{{- /* Bild aus static/ passend zur Anzeigegröße: src, srcset (für scharfe Bildschirme) und width/height als HTML-Attribute.
+	Hugo verkleinert das Bild beim Bau; die Datei in static/ bleibt unverändert. Groß wird nie gerechnet.
+	Aufruf: <img {{ partial "bild.html" (dict "pfad" "img/s/logo.png" "b" 270 "h" 135) | safeHTMLAttr }} alt="…">
+	  b, h     größte Anzeigegröße in CSS-Pixeln (Kasten, in den das Bild passt); ohne h ein Quadrat
+	  sizes    wenn das Bild je nach Bildschirm verschieden groß erscheint, z. B. "(max-width: 700px) 130px, 400px":
+	           dann gibt es Stufen in halber, einfacher und doppelter Größe des Kastens, und der Browser wählt
+	  fuellen  true = quadratisch zuschneiden (Teamfotos), b ist dann die Kantenlänge
+	Fremde Adressen, SVG und GIF bleiben, wie sie sind; für SVG gibt es keine Maße. */ -}}
+{{- $pfad := strings.TrimPrefix "/" (string .pfad) -}}
+{{- $b := int (.b | default 0) -}}
+{{- $h := int (.h | default $b) -}}
+{{- $bild := "" -}}
+{{- if and $pfad (not (hasPrefix $pfad "http")) -}}{{ $bild = resources.Get (printf "static/%s" $pfad) }}{{- end -}}
+{{- if and $bild (in (slice "jpeg" "png" "webp") $bild.MediaType.SubType) -}}
+	{{- if .fuellen -}}
+		{{- $x1 := $bild -}}
+		{{- $x2 := $bild -}}
+		{{- $m := math.Min $bild.Width $bild.Height (mul $b 2) | int -}}
+		{{- if ge $m $b -}}
+			{{- $x1 = $bild.Fill (printf "%dx%d" $b $b) -}}
+			{{- if gt $m $b }}{{ $x2 = $bild.Fill (printf "%dx%d" $m $m) }}{{ else }}{{ $x2 = $x1 }}{{ end -}}
+		{{- end -}}
+		{{- $dichte := div (float $x2.Width) $x1.Width -}}
+		src="{{ $x1.RelPermalink }}"{{ if gt $dichte 1.1 }} srcset="{{ $x1.RelPermalink }} 1x, {{ $x2.RelPermalink }} {{ printf "%.2f" $dichte }}x"{{ end }} width="{{ $x1.Width }}" height="{{ $x1.Height }}"
+	{{- else -}}
+		{{- /* Stufen: Kasten mal 0,5 / 1 / 2, jeweils nur, wenn das Bild größer ist; sonst das Bild selbst */ -}}
+		{{- $stufen := slice -}}
+		{{- $adressen := slice -}}
+		{{- $x1 := $bild -}}
+		{{- range $f := cond (isset $ "sizes") (slice 0.5 1.0 2.0) (slice 1.0 2.0) -}}
+			{{- $sb := int (mul $b $f) }}{{ $sh := int (mul $h $f) -}}
+			{{- $s := $bild -}}
+			{{- if or (gt $bild.Width $sb) (gt $bild.Height $sh) }}{{ $s = $bild.Fit (printf "%dx%d" $sb $sh) }}{{ end -}}
+			{{- if eq $f 1.0 }}{{ $x1 = $s }}{{ end -}}
+			{{- if not (in $adressen $s.RelPermalink) }}{{ $stufen = $stufen | append $s }}{{ $adressen = $adressen | append $s.RelPermalink }}{{ end -}}
+		{{- end -}}
+		src="{{ $x1.RelPermalink }}"
+		{{- if isset $ "sizes" -}}
+			{{- if gt (len $stufen) 1 }} srcset="{{ range $i, $s := $stufen }}{{ if $i }}, {{ end }}{{ $s.RelPermalink }} {{ $s.Width }}w{{ end }}" sizes="{{ $.sizes }}"{{ end -}}
+		{{- else -}}
+			{{- $x2 := index $stufen (sub (len $stufen) 1) -}}
+			{{- $dichte := div (float $x2.Width) $x1.Width -}}
+			{{- if gt $dichte 1.1 }} srcset="{{ $x1.RelPermalink }} 1x, {{ $x2.RelPermalink }} {{ printf "%.2f" $dichte }}x"{{ end -}}
+		{{- end }} width="{{ $x1.Width }}" height="{{ $x1.Height }}"
+	{{- end -}}
+{{- else -}}
+	src="{{ partial "logo-src.html" $pfad }}"{{ partial "bildmasse.html" $pfad }}
+{{- end -}}

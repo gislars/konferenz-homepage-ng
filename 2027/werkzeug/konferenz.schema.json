@@ -29,7 +29,11 @@
     },
     "logo": {
       "type": "string",
-      "description": "Logo des Jahrgangs, Pfad in static/, z. B. img/fossgis-logo-2027.png."
+      "description": "Logo des Jahrgangs, Pfad in static/, z. B. img/fossgis-logo-2027.png. Quadratisch, mindestens 512×512 px (PNG, JPEG oder WebP); daraus entstehen auch das Symbol für den Startbildschirm und das Web-Manifest."
+    },
+    "sprache": {
+      "type": "string",
+      "description": "Konferenzsprache als Satzteil ohne Punkt, z. B. \"Deutsch, in Ausnahmefällen Englisch\"; steht im Call for Participation und in der FAQ."
     },
     "foto": {
       "type": "object",
@@ -91,24 +95,36 @@
     },
     "woche": {
       "type": "array",
-      "description": "Ein Eintrag pro Konferenztag, der erste ist konferenz_beginn.",
+      "description": "Ein Eintrag pro Programmtag, nach Datum geordnet; der erste ist konferenz_beginn, der letzte konferenz_ende, Tage ohne Programm dazwischen fehlen.",
       "items": {
         "type": "object",
         "properties": {
+          "datum": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Datum des Tages als \"JJJJ-MM-TT\"."
+          },
+          "art": {
+            "type": "string",
+            "enum": [
+              "konferenz",
+              "workshops",
+              "community"
+            ],
+            "description": "konferenz = Haupttag mit Vorträgen (hervorgehoben, ergibt haupttage_text), workshops oder community."
+          },
           "was": {
             "type": "string",
-            "description": "Art des Tages; gleiche Tage hintereinander werden zusammengefasst."
+            "description": "Name des Tages; gleiche Namen an aufeinanderfolgenden Tagen werden zusammengefasst."
           },
           "detail": {
             "type": "string",
             "description": "Kurze Zeile dazu. Markdown erlaubt."
-          },
-          "haupt": {
-            "type": "boolean",
-            "description": "true = Haupttag (Vorträge)."
           }
         },
         "required": [
+          "datum",
+          "art",
           "was"
         ],
         "additionalProperties": false
@@ -265,6 +281,10 @@
           "text": {
             "type": "string",
             "description": "Beschriftung im Menü, ohne Links."
+          },
+          "nur_cfp": {
+            "type": "boolean",
+            "description": "true: Menüpunkt nur während des Call for Participation (fristen.cfp_start bis cfp_ende)."
           }
         },
         "required": [
@@ -305,18 +325,58 @@
           "type": "string",
           "description": "Informationen für Sponsoren als PDF."
         },
-        "mail": {
+        "feedback": {
           "type": "string",
-          "description": "E-Mail-Adresse des Orgateams."
+          "description": "Umfrage nach der Konferenz; Karte auf der Startseite in der Phase „nach“, leer = keine Karte."
         }
       },
       "required": [
         "shop",
-        "pretalx",
-        "mail"
+        "pretalx"
       ],
       "additionalProperties": false,
       "description": "Adressen, die sich jedes Jahr ändern. Im Text: {{% wert \"links.shop\" %}}."
+    },
+    "videos_online": {
+      "type": "boolean",
+      "description": "true, sobald die Aufzeichnungen online sind; bis dahin heißt es „erscheinen nach und nach“."
+    },
+    "naechste_konferenz": {
+      "type": "object",
+      "description": "Ausblick auf die nächste Konferenz (Startseite, Phase „nach“); leer = kein Hinweis.",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "Ein Satz, z. B. Termin und Ort."
+        },
+        "link": {
+          "type": "string",
+          "description": "Adresse der nächsten Konferenz."
+        }
+      },
+      "additionalProperties": false
+    },
+    "kontakt": {
+      "type": "object",
+      "description": "E-Mail-Adressen; im Text {{< mail an=\"orga\" >}}. orga steht auch in der Fußzeile.",
+      "properties": {
+        "orga": {
+          "type": "string",
+          "description": "Orgateam."
+        },
+        "programm": {
+          "type": "string",
+          "description": "Programmkomitee."
+        },
+        "helfen": {
+          "type": "string",
+          "description": "Helfer:innenteam."
+        }
+      },
+      "required": [
+        "orga"
+      ],
+      "additionalProperties": false
     },
     "dank": {
       "type": "string",
@@ -341,7 +401,8 @@
     "woche",
     "tickets",
     "menue",
-    "links"
+    "links",
+    "kontakt"
   ],
   "additionalProperties": false
 }

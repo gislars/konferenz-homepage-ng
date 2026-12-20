@@ -1,0 +1,15 @@
+{{- /* Karte von einem fremden Dienst (z. B. uMap), die erst nach einem Klick lädt: Bis dahin erfährt der Dienst nichts
+	von den Besuchern. Ohne JavaScript bleibt nur der Link auf die Karte in voller Größe.
+	Aufruf: {{< karte titel="Karte mit den Konferenzorten" adresse="https://umap.openstreetmap.de/de/map/…" >}}
+	  adresse  Adresse der Karte, wie der Dienst sie zum Teilen anbietet
+	  titel    sagt, was auf der Karte zu sehen ist (für Screenreader)
+	Eingebettet wird ohne Zoomen per Mausrad, damit die Karte beim Scrollen der Seite nicht hängen bleibt.
+	Das Laden nach dem Klick erledigt layouts/partials/phase-links.html. */ -}}
+{{- $adresse := .Get "adresse" -}}
+{{- $titel := .Get "titel" | default "Karte" -}}
+{{- $eingebettet := replaceRE `scrollWheelZoom=true` "scrollWheelZoom=false" $adresse -}}
+{{- if not (strings.Contains $eingebettet "scrollWheelZoom=") }}{{ $eingebettet = printf "%s%sscrollWheelZoom=false" $eingebettet (cond (strings.Contains $eingebettet "?") "&" "?") }}{{ end -}}
+<div class="karte" data-karte="{{ $eingebettet }}" data-titel="{{ $titel }}">
+	<p class="karte__hinweis">{{ $titel }}. Die Karte kommt von {{ (urls.Parse $adresse).Host }} und wird erst geladen, wenn Sie sie anzeigen lassen; dabei erfährt der Dienst Ihre IP-Adresse.</p>
+	<p class="karte__knoepfe"><button type="button" class="knopf karte__laden" hidden>Karte hier anzeigen</button> <a href="{{ $adresse }}">Karte in voller Größe öffnen</a></p>
+</div>

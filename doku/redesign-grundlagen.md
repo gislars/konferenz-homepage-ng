@@ -31,7 +31,7 @@ Die Website ist eine **Hilfe**: Besucherinnen und Besucher mit sehr unterschiedl
   - Das Konferenzlogo des Jahrgangs (z. B. Heidelberg 2027) ist ein eigenes Zeichen und vom Manual nicht erfasst.
   - Eine Hausschrift gibt es nicht; die Systemschriften der Website (Regel 9) stehen damit nicht im Widerspruch.
 - **Barrierefreiheit:** Ziel ist **WCAG 2.2 AA**. BITV 2.0 gilt nur für öffentliche Stellen, ist aber ein guter Maßstab. Ob das Barrierefreiheitsstärkungsgesetz den Ticketverkauf erfasst, ist offen (Ausnahme für Kleinstunternehmen; der Shop läuft über pretix); geklärt wird das in `2027/OFFENE-FRAGEN.md`, nicht im Design. [Norm] <https://www.w3.org/TR/WCAG22/>, <https://www.gesetze-im-internet.de/bitv_2_0/>
-- **Bestehende Entscheidungen** gelten weiter, solange sie nicht durch eine neue ADR abgelöst werden, insbesondere: gleiches Menü in allen Phasen (0020), Veröffentlichen von Hand (0015), pretalx-Widget unverändert (0013), Handy-Kopfzeile (0029), Seitenleiste am Desktop (0030), Pflegegrundsätze aus `CLAUDE.md` (eine Datei je Sache, keine doppelten Angaben, Farben und Größen nur über Variablen).
+- **Bestehende Entscheidungen** gelten weiter, solange sie nicht durch eine neue ADR abgelöst werden, insbesondere: gleiches Menü in allen Phasen (0020; im Branch ausgenommen: Menüpunkt „Call for Participation“ nur während der Einreichung, siehe `redesign.md`), Veröffentlichen von Hand (0015), pretalx-Widget unverändert (0013), Handy-Kopfzeile (0029; im Branch ergänzt durch die mitlaufende Kopfzeile, siehe `redesign.md`), Seitenleiste am Desktop (0030), Pflegegrundsätze aus `CLAUDE.md` (eine Datei je Sache, keine doppelten Angaben, Farben und Größen nur über Variablen).
 
 ## 3. Leitregeln (Prüfliste für jede Änderung)
 
@@ -82,7 +82,7 @@ Zum Vergleich die PHP-Live-Seite 2027: Datum und Ort gut sichtbar, aber die Übe
 
 **Zu entscheiden** (Konflikt mit bisherigen Festlegungen):
 
-- **Anzahl der Menüpunkte:** Heute 8 (Programm, Rahmenprogramm, Anmeldung, Standort, Helfen, Sponsoren, Team, FAQ). Vorbilder und Regel 3 sprechen für weniger; ADR 0025 hat die Benennung bewusst beibehalten. Prüfen per Tree Test, bevor etwas geändert wird.
+- **Anzahl der Menüpunkte:** Heute 8 (Programm, Rahmenprogramm, Anmeldung, Standort, Helfen, Sponsoren, Team, FAQ). Vorbilder und Regel 3 sprechen für weniger; ADR 0025 hat die Benennung bewusst beibehalten. Prüfen per Tree Test, bevor etwas geändert wird. *Im Branch entschieden (2026-12-19): Variante A, die acht Punkte bleiben; kein Tree Test.*
 - **Rolle der FAQ:** Regel 4 (GOV.UK: FAQ vermeiden) gegen den Nutzen einer Sammelstelle (PyCon DE, re:publica). Vorschlag: FAQ als Register mit Kurzantwort und Link, Inhalte wandern auf die Fachseiten (deckt sich mit S6/D4 aus dem UX-Review).
 
 **Passt nicht:** Mega-Menüs, Aufmacher-Videos, Fotos der Vortragenden auf der Startseite (Gewicht, Bildpflege, Personendaten), Blog-Startseite, Ticketseite nur mit eingebettetem Shop ohne sichtbare Preise, nachgebaute Lagepläne (Räume erst mit Geodaten, 0025).

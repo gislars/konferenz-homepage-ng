@@ -1,0 +1,19 @@
+{{- /*
+	Link auf eine E-Mail-Adresse aus data/konferenz.yaml (kontakt:), damit jede Adresse nur dort steht.
+	  {{< mail an="orga" >}}                                    → Adresse als Linktext
+	  {{< mail an="orga" betreff="Rechnung_aendern" >}}          → mit Betreff
+	  {{< mail an="programm" text="E-Mail an das Programmkomitee" >}}  → eigener Linktext
+	an: orga, programm oder helfen (Namen unter kontakt: in data/konferenz.yaml)
+*/ -}}
+{{- $an := .Get "an" -}}
+{{- $kontakt := hugo.Data.konferenz.kontakt | default dict -}}
+{{- if not $an }}{{ errorf "{{< mail >}} in %s: an= fehlt, z. B. {{< mail an=\"orga\" >}}" .Position }}{{ end -}}
+{{- if not (isset $kontakt $an) -}}
+	{{- $namen := slice }}{{ range $n, $_ := $kontakt }}{{ $namen = $namen | append $n }}{{ end -}}
+	{{- errorf "{{< mail an=%q >}} in %s: diese Adresse gibt es nicht; erlaubt: %s (kontakt: in data/konferenz.yaml)" $an .Position (delimit $namen ", ") -}}
+{{- end -}}
+{{- $adresse := index $kontakt $an -}}
+{{- $ziel := printf "mailto:%s" $adresse -}}
+{{- with .Get "betreff" }}{{ $ziel = printf "%s?subject=%s" $ziel (. | urlquery) }}{{ end -}}
+<a href="{{ $ziel | safeURL }}">{{ with .Get "text" }}{{ . | $.Page.RenderString }}{{ else }}{{ $adresse }}{{ end }}</a>
+{{- /* kein Zeilenumbruch danach, damit Satzzeichen direkt anschließen */ -}}

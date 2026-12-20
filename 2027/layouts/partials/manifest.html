@@ -1,0 +1,26 @@
+{{- /* Web-Manifest dieses Jahrgangs: Name, Symbol und Startadresse, wenn man die Seite auf dem Handy zum Startbildschirm
+	hinzufügt. Alles kommt aus data/konferenz.yaml (Jahr, logo); das Logo muss quadratisch sein (JPEG, PNG oder WebP).
+	Kein Service Worker, also keine Offline-Funktion (ADR 0038). Aufruf: partialCached "manifest.html" "m" */ -}}
+{{- $k := partialCached "konferenz.html" "k" -}}
+{{- with resources.Get (printf "static/%s" $k.logo) -}}
+{{- if in (slice "jpeg" "png" "webp") .MediaType.SubType -}}
+{{- $logo := . -}}
+{{- $symbole := slice -}}
+{{- range slice 192 512 -}}
+	{{- $bild := $logo.Fill (printf "%dx%d png #ffffff" . .) -}}
+	{{- $symbole = $symbole | append (dict "src" $bild.RelPermalink "sizes" (printf "%dx%d" . .) "type" "image/png") -}}
+{{- end -}}
+{{- $manifest := dict
+	"name" (printf "FOSSGIS-Konferenz %v" $k.jahr)
+	"short_name" (printf "FOSSGIS %v" $k.jahr)
+	"lang" "de"
+	"start_url" ("" | relURL)
+	"scope" ("" | relURL)
+	"display" "minimal-ui"
+	"background_color" "#ffffff"
+	"theme_color" "#ffffff"
+	"icons" $symbole -}}
+{{- $datei := resources.FromString "manifest.webmanifest" (jsonify (dict "indent" "  ") $manifest) }}
+<link rel="manifest" href="{{ $datei.RelPermalink }}">
+{{- end -}}
+{{- end -}}

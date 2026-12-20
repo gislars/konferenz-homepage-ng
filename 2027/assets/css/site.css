@@ -2,9 +2,12 @@
 
    Einheitliches Schriftbild: Schriftgrößen nur aus --text-*, Schriftfarben nur --ink, --stone, --orange-text
    (und --surface auf dunklem Grund), Schnitt nur normal oder fett (kursiv nur über <em> im Text).
+   Die Größen stehen in rem, damit eine im Browser eingestellte größere Grundschrift mitwächst. Ab --text-m ist jede
+   Stufe das 1,2-Fache der vorigen (bei 16 px Grundschrift: 17, 20,4, 24,5, 29,4, 35,3 px), darunter zwei feste
+   Stufen für Nebentext (15 und 13 px).
    make pruefen meldet jede Abweichung. Feste Rollen:
      --text-xxxl  Seitentitel (h1)
-     --text-xxl   Abschnitt (h2), Name in der Seitenleiste, Schrittnummer
+     --text-xxl   Abschnitt (h2), Name in der Seitenleiste
      --text-xl    Unterabschnitt (h3), hervorgehobene Kennzahl, Statuszeile
      --text-l     Eintrag (h4, Eintragstitel), Preis
      --text-m     Fließtext, Links, Menü, Zeitangaben
@@ -14,33 +17,62 @@
    Grün (--hinweis-flaeche, --hinweis-text) nur für die Hinweis-Boxen aus data/hinweise.yaml: Werbung hebt sich so
    von Navigation und Handlung (orange) ab (ADR 0030). */
 :root {
-	--text-xs: 13px; --text-s: 15px; --text-m: 17px; --text-l: 18px; --text-xl: 20px; --text-xxl: 24px; --text-xxxl: 36px;
+	--text-xs: .8125rem; --text-s: .9375rem; --text-m: 1.0625rem; --text-l: 1.275rem; --text-xl: 1.53rem; --text-xxl: 1.836rem; --text-xxxl: 2.203rem;
 	--orange: #ee7f00; --orange-text: #a85800; --orange-light: #ffd097; --ink: #333333; --stone: #737373;
 	--hinweis-flaeche: #acdb8b; --hinweis-text: #2c5712;
 	--pavement: #d5d5d5; --break: #dddddd; --surface: #ffffff; --surface-alt: #f4f4f4; --overlay: rgba(0, 0, 0, .75);
+	--auf-orange: #333333;  /* Schrift auf oranger Fläche (Knöpfe); bleibt im Dunkelmodus dunkel */
+	--overlay-text: #ffffff;  /* Schrift auf --overlay (Fotonachweis) */
+	color-scheme: light;
 	--font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
 	--space-1: 5px; --space-2: 10px; --space-3: 15px; --space-4: 20px; --space-5: 30px; --space-6: 50px;
 	--border-nav: 5px;
+	--schritt-kreis: 1.75rem;  /* Kreis mit Schrittnummer im Wegweiser, etwas höher als die Titelzeile */
 }
+/* Dunkelmodus (doku/redesign.md): dieselben Variablen mit dunklen Werten, sonst nichts Eigenes. Eingeschaltet über
+   data-farbe="dunkel" am <html>; das setzt das Script in kopf.html nach der Einstellung des Geräts oder nach der Wahl in der
+   Fußzeile (fuss.html). Ohne JavaScript bleibt die Seite hell. --orange bleibt (nur Linien und Flächen mit --auf-orange). */
+:root[data-farbe="dunkel"] {
+	--orange-text: #ffa64d; --orange-light: #6b4300; --ink: #e8e8e8; --stone: #a8a8a8;
+	--hinweis-flaeche: #2f4d1c; --hinweis-text: #d4efc0;
+	--pavement: #4d4d4d; --break: #3a3a3a; --surface: #181818; --surface-alt: #262626;
+	--auf-orange: #181818; --bild-flaeche: #ffffff;
+	color-scheme: dark;
+}
+/* Logos und Grafiken haben oft dunkle Schrift auf durchsichtigem Grund: im Dunkelmodus auf heller Fläche. Fotos (JPEG) bleiben. */
+:root[data-farbe="dunkel"] :is(.logoband, .sponsorlogos, .platin, .steckbrief__logo, .hinweis-box) img,
+:root[data-farbe="dunkel"] .inhalt :is(img[src$=".png"], img[src$=".svg"], img[src$=".webp"]) { background: var(--bild-flaeche); padding: var(--space-1); border-radius: 8px; }
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }  /* hidden gilt immer, auch bei Klassen mit display (z. B. .knopf) */
 body { overflow-wrap: break-word; hyphens: auto; margin: 0; background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: var(--text-m); line-height: 1.5; }
+h1, h2, h3, h4, summary, dt, .knopf { hyphens: manual; }  /* Überschriften, Aufklapper und Knöpfe nicht trennen („Participa-tion“, „einrei-chen“); nur Fließtext trennt */
 a { color: var(--ink); text-underline-offset: .15em; }
 a:hover { color: var(--orange-text); }
 a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 h1, h2, h3 { line-height: 1.15; }
 img { max-width: 100%; height: auto; }
-.knopf { display: inline-block; min-height: 44px; padding: .6em 1.1em; background: var(--orange); color: var(--ink); font-weight: 700; text-decoration: none; }
+.knopf { display: inline-block; min-height: 44px; padding: .6em 1.1em; background: var(--orange); color: var(--auf-orange); font-weight: 700; text-decoration: none; }
 .knopf:hover { background: var(--ink); color: var(--surface); }
+.knopf--zweit { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }  /* zweite Aufgabe neben dem Hauptknopf, z. B. „Vortrag einreichen“ */
 .status__kopf { font-weight: 700; font-size: var(--text-xl); margin: 0 0 var(--space-3); }
+.status__cfp { margin-top: var(--space-4); }
 /* Leiste „Beta-Entwicklung“, nur in der Vorschau (layouts/partials/beta-hinweis.html) */
 .beta-hinweis { padding: var(--space-2) var(--space-4); background: var(--ink); color: var(--surface); border-bottom: var(--border-nav) solid var(--orange); font-size: var(--text-s); }
 .beta-hinweis strong { display: block; font-size: var(--text-m); }
 .beta-hinweis a { color: var(--surface); font-weight: 700; }
 .beta-hinweis a:focus-visible { outline-color: var(--surface); }
+/* Umschalter für Phase und CfP, nur in der Vorschau (layouts/partials/test-umschalter.html) */
+.test-umschalter { position: fixed; right: var(--space-2); bottom: var(--space-2); z-index: 10; background: var(--ink); color: var(--surface); font-size: var(--text-s); border: 2px solid var(--orange); }
+.test-umschalter summary { padding: var(--space-1) var(--space-2); cursor: pointer; font-weight: 700; }
+.test-umschalter div { padding: 0 var(--space-2) var(--space-2); }
+.test-umschalter p { margin: var(--space-1) 0; }
+.test-umschalter button { margin: 0 var(--space-1) var(--space-1) 0; padding: var(--space-1) var(--space-2); min-height: 32px; border: 1px solid var(--surface); background: var(--ink); color: var(--surface); font: inherit; cursor: pointer; }
+.test-umschalter input { font: inherit; padding: var(--space-1); min-height: 32px; }
+.test-umschalter button[aria-pressed="true"] { background: var(--orange); color: var(--auf-orange); border-color: var(--orange); font-weight: 700; }
 /* Entwürfe, nur in make vorschau-entwuerfe sichtbar (layouts/shortcodes/entwurf.html) */
 .entwurf { margin: var(--space-4) 0; padding: var(--space-2) var(--space-4); border: var(--border-nav) dashed var(--orange); background: var(--surface); }
 .entwurf__marke { margin: 0; font-size: var(--text-s); font-weight: 700; color: var(--orange-text); }
-.foto-nachweis { font-size: var(--text-xs); color: var(--surface); background: var(--overlay); padding: 1px 6px; }
+.foto-nachweis { font-size: var(--text-xs); color: var(--overlay-text); background: var(--overlay); padding: 1px 6px; }
 
 .nur-phase { display: none; }
 /* data-phase eines Blocks kann mehrere Phasen nennen: data-phase="shop woche" */
@@ -52,8 +84,12 @@ html[data-phase="vor"] span.nur-phase[data-phase~="vor"],
 html[data-phase="shop"] span.nur-phase[data-phase~="shop"],
 html[data-phase="woche"] span.nur-phase[data-phase~="woche"],
 html[data-phase="nach"] span.nur-phase[data-phase~="nach"] { display: inline; }
+/* nur während des Call for Participation (html data-cfp="offen", siehe baseof.html) */
+.nur-cfp { display: none; }
+html[data-cfp="offen"] .nur-cfp { display: block; }
 
 
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }  /* nur für Screenreader */
 .sprunglink { position: absolute; left: -9999px; top: var(--space-2); z-index: 10; background: var(--surface); color: var(--ink); padding: var(--space-2) var(--space-3); font-weight: 700; }
 .sprunglink:focus { left: var(--space-2); outline: 3px solid var(--ink); }
 main:focus { outline: none; }
@@ -68,11 +104,24 @@ main:focus { outline: none; }
 .leiste .datum { display: block; font-weight: 700; margin-top: var(--space-1); color: var(--ink); }
 .leiste .menue ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--pavement); }
 .leiste .menue a { display: block; padding: 7px 0 7px var(--space-2); border-bottom: 1px solid var(--pavement); border-left: 3px solid transparent; font-weight: 700; text-decoration: none; }
-.leiste .menue a[aria-current] { border-left-color: var(--orange); color: var(--orange-text); }
+/* Orange markiert nur die Seite, auf der man ist; der Menüpunkt darüber (aria-current="true", auf Unterseiten) bleibt schlicht */
+.leiste .menue a[aria-current="page"] { border-left-color: var(--orange); color: var(--orange-text); }
 /* Abschnitte der aktuellen Seite unter ihrem Menüpunkt (ADR 0030); bei sehr vielen scrollt nur diese Liste */
+.menue__knopf { display: none; }  /* nur auf dem Handy mit JavaScript (Handy-Block), sonst ist das Menü immer offen */
 .menue__abschnitte { list-style: none; margin: 0; padding: var(--space-1) 0 var(--space-2) var(--space-4); border-bottom: 1px solid var(--pavement); max-height: 40vh; overflow-y: auto; }
 .leiste .menue .menue__abschnitte a { padding: 3px 0 3px var(--space-2); border-bottom: 0; border-left: 1px solid var(--pavement); font-weight: 400; font-size: var(--text-s); }
 .leiste .menue .menue__abschnitte a:hover { border-left-color: var(--orange); }
+/* Unterseiten unter dem aktuellen Menüpunkt (layouts/partials/unterseiten.html); auch auf dem Handy sichtbar */
+.leiste .menue .menue__unterseiten { border-top: 0; padding-left: var(--space-3); }
+.leiste .menue .menue__unterseiten a { font-weight: 400; }
+/* Unterseite: Bereich über dem Titel; Seite eines Menüpunkts: Liste der Unterseiten am Ende */
+.brotkruemel { font-size: var(--text-s); margin-bottom: var(--space-1); }
+.brotkruemel a::before { content: "‹ "; }
+.unterseiten { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--pavement); }
+.unterseiten h2 { font-size: var(--text-xl); margin: 0 0 var(--space-3); }
+.unterseiten ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.unterseiten a { font-weight: 700; }
+.unterseiten span { display: block; font-size: var(--text-s); color: var(--stone); }
 /* Ticketstatus direkt unter dem Menü; ist die Leiste höher als das Fenster, bleibt er unten im Blick */
 .leiste__status { position: sticky; bottom: calc(-1 * var(--space-4)); background: var(--surface); padding: var(--space-2) 0 var(--space-3); border-top: 1px solid var(--pavement); z-index: 1; }
 .leiste__status .status__kopf { font-size: var(--text-m); margin-bottom: var(--space-2); }
@@ -83,7 +132,6 @@ main:focus { outline: none; }
 .hinweise { display: grid; gap: var(--space-2); }
 .hinweis-box { display: grid; gap: 2px; padding: var(--space-2) var(--space-3); background: var(--hinweis-flaeche); color: var(--hinweis-text); text-decoration: none; border-radius: 8px; }
 .hinweis-box .label, .hinweis-box__titel, .hinweis-box__text, .hinweis-box__link { color: var(--hinweis-text); }
-.hinweis-box[hidden] { display: none; }
 .hinweis-box__titel, .hinweis-box__kopf { display: flex; align-items: center; gap: var(--space-1); font-weight: 700; }
 .hinweis-box__text { font-size: var(--text-s); }
 .hinweis-box__link { font-size: var(--text-s); text-decoration: underline; text-underline-offset: .15em; }
@@ -101,7 +149,7 @@ main:focus { outline: none; }
 /* Nur auf dem Handy (siehe @media unten): aufklappbares „Auf dieser Seite“, Bereich nach dem Inhalt, Status oben auf der Startseite */
 .nur-handy { display: none; }
 
-.inhalt-rahmen { min-width: 0; padding: var(--space-5) var(--space-6) var(--space-4) 90px; max-width: 980px; }
+.inhalt-rahmen { min-width: 0; padding: var(--space-5) var(--space-6) var(--space-4); max-width: 980px; }
 .inhalt-rahmen > main > h1, .seitenkopf { font-size: var(--text-xxxl); margin: 0 0 var(--space-4); }
 .abschnitt h2, .inhalt h2 { font-size: var(--text-xxl); margin: var(--space-6) 0 var(--space-3); padding-bottom: var(--space-1); border-bottom: 1px solid var(--orange); }
 .foto { position: relative; margin: 0 0 var(--space-4); }
@@ -111,7 +159,8 @@ main:focus { outline: none; }
 .woche li { display: grid; grid-template-columns: 10em 7.5em 1fr; gap: var(--space-3); padding: var(--space-2) 0 var(--space-2) var(--space-2); border-bottom: 1px solid var(--break); border-left: var(--border-nav) solid transparent; }  /* gleicher Einzug in allen Zeilen, Spalten bündig */
 .woche li.haupt { border-left-color: var(--orange); }
 .woche__teil { white-space: nowrap; }  /* Umbruch nur zwischen den Angaben aus detail, nie mitten im Wort */
-.wege { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+.wege { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13em), 1fr)); gap: var(--space-4); }  /* drei oder vier Wege, stapeln nach Breite */
+.wege--vier, .wege:has(> .nur-cfp) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18em), 1fr)); }  /* vier Wege (mit „Vortragen“, Konferenzwoche): zwei mal zwei statt drei und einer */
 .wege h3 { font-size: var(--text-xl); margin: 0 0 var(--space-1); }
 
 /* Logo und Name bilden eine Einheit: Name direkt unter dem Logo, Linie darunter, deutlicher Abstand zur nächsten Zeile */
@@ -161,24 +210,55 @@ table.ausstellung { width: 100%; border-collapse: collapse; }
 .einbettung { max-width: 100%; overflow-x: auto; }  /* breite Widgets (pretalx) scrollen im Rahmen statt die ganze Seite zu verbreitern */
 .einbettung pretalx-schedule { display: block; max-width: 100%; }
 .einbettung iframe { width: 100%; height: 500px; border: 0; }
+/* Karte, die erst nach Klick lädt ({{< karte >}}): vorher ein Kasten mit Hinweis und Knöpfen in Kartenhöhe */
+.karte { margin: var(--space-4) 0; padding: var(--space-4); background: var(--surface-alt); }
+.karte iframe { display: block; height: 500px; border: 0; margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) var(--space-3); width: calc(100% + 2 * var(--space-4)); }
+.karte__hinweis { margin: 0 0 var(--space-3); }
+.karte__laden { border: 0; cursor: pointer; font-family: var(--font-sans); font-size: var(--text-m); }  /* Knopf wie ein Link-Knopf (.knopf) */
+.karte__knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin: 0; }
 .einbettung video { width: 100%; max-width: 640px; height: auto; }
 .inhalt h4 { font-size: var(--text-l); margin: var(--space-4) 0 var(--space-2); }
 .inhalt p, .inhalt li { max-width: 75ch; }
-.inhalt [data-schritt] { position: relative; }
-.inhalt [data-schritt]::before { content: attr(data-schritt); position: absolute; left: -1.6em; top: -.12em; font-size: var(--text-xxl); font-weight: 700; color: var(--orange-text); }
+/* Abschnitte der Schritte (Anmeldeseite): Überzeile „Schritt 1 von 3“ über der Überschrift, aus data-schritt im Text */
+.inhalt [data-schritt]::before { content: "Schritt " attr(data-schritt); display: block; margin-bottom: var(--space-1); font-size: var(--text-s); font-weight: 700; line-height: 1.5; color: var(--orange-text); }
 .inhalt h2.hinweis, .inhalt h3.hinweis { border-left: var(--border-nav) solid var(--orange); padding-left: var(--space-4); }
 .klein { font-size: var(--text-s); color: var(--stone); }
 .kasten { border: 1px solid var(--orange); padding: var(--space-3) var(--space-4); font-weight: 700; }
+.kasten--text { font-weight: 400; margin-bottom: var(--space-4); }  /* Kasten um mehrere Absätze (Shortcode zeitraum) */
+.kasten--text > :first-child { margin-top: 0; }
+.kasten--text > :last-child { margin-bottom: 0; }
+/* Termine mit Datum vorn (Shortcode zeitleiste); „vorbei“ und „läuft“ stehen als Text da, nicht nur als Farbe */
+.zeitleiste { list-style: none; margin: 0 0 var(--space-4); padding: 0; border-left: 3px solid var(--orange); max-width: 75ch; }
+.zeitleiste__eintrag { display: grid; grid-template-columns: minmax(10em, 14em) minmax(0, 1fr); gap: 0 var(--space-4); padding: var(--space-2) 0 var(--space-2) var(--space-3); }
+.zeitleiste__wann { font-weight: 700; }
+.zeitleiste__wer { color: var(--stone); font-size: var(--text-s); }
+.zeitleiste__stand { font-size: var(--text-s); font-weight: 700; }
+.zeitleiste__stand:empty { display: none; }
+.zeitleiste__eintrag--vorbei { color: var(--stone); }
+.zeitleiste__eintrag--vorbei .zeitleiste__wann { font-weight: 400; }
+.zeitleiste__eintrag--laeuft { background: var(--surface-alt); box-shadow: inset 3px 0 0 var(--ink); }
+.zeitleiste__eintrag--laeuft .zeitleiste__stand { color: var(--orange-text); }
+/* Formate auf der CfP-Seite (Shortcode formate): wie die Aufklapper, Dauer und Ticket in einer zweiten Zeile */
+.formate { max-width: 75ch; margin-bottom: var(--space-4); }
+.formate__eckdaten { display: block; font-weight: 400; }
+.formate__eckdaten > span { white-space: nowrap; }  /* Dauer und „Ticket: …“ bleiben je in einer Zeile */
+/* Liste in Spalten, wenn Platz ist (Markdown: {.spalten} unter der Liste) */
+.inhalt ul.spalten { columns: 2 16em; column-gap: var(--space-5); max-width: none; }
+.inhalt ul.spalten li { break-inside: avoid; }
 .eckdaten dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); margin: 0 0 var(--space-4); }
 .eckdaten dl > div { padding: var(--space-3); border-left: 3px solid var(--orange); padding-left: var(--space-2); }
 .eckdaten dd { margin: 2px 0 0; font-size: var(--text-s); color: var(--stone); }
 .eckdaten dd.kern { font-size: var(--text-xl); font-weight: 700; line-height: 1.25; color: var(--ink); }
 .eckdaten__status { margin: 0 0 var(--space-4); }
-.wegweiser { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); list-style: none; margin: 0; padding: 0; counter-reset: weg; }
-.wegweiser li { counter-increment: weg; display: grid; grid-template-columns: 2.2em 1fr; grid-template-rows: auto 1fr; column-gap: var(--space-2); align-items: start; }
-.wegweiser li > a { grid-column: 2; grid-row: 1; }
-.wegweiser li > span { grid-column: 2; grid-row: 2; font-size: var(--text-s); color: var(--stone); max-width: none; }
-.wegweiser li::before { content: counter(weg); grid-column: 1; grid-row: 1 / 3; display: flex; align-items: center; justify-content: center; width: 2em; height: 2em; border-radius: 50%; background: var(--orange); font-weight: 700; }
+/* Wegweiser (Anmeldeseite): nummerierte Schritte, der ganze Eintrag ist ein Link. Der Kreis sitzt mittig an der
+   Titelzeile, die Erläuterung läuft darunter; Spalten nach Inhaltsbreite, damit große Schrift von selbst stapelt */
+.wegweiser { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr)); gap: var(--space-3) var(--space-4); list-style: none; margin: 0; padding: 0; counter-reset: weg; }
+.wegweiser li { counter-increment: weg; }
+.wegweiser a { display: grid; grid-template-columns: var(--schritt-kreis) minmax(0, 1fr); column-gap: var(--space-3); color: var(--ink); text-decoration: none; }
+.wegweiser a::before { content: counter(weg); grid-column: 1; grid-row: 1; align-self: center; display: inline-flex; align-items: center; justify-content: center; width: var(--schritt-kreis); height: var(--schritt-kreis); border-radius: 50%; background: var(--orange); color: var(--auf-orange); font-size: var(--text-m); font-weight: 700; line-height: 1; }
+.wegweiser__titel { grid-column: 2; grid-row: 1; align-self: center; text-decoration: underline; }
+.wegweiser a:hover .wegweiser__titel { color: var(--orange-text); }
+.wegweiser__text { grid-column: 2; grid-row: 2; font-size: var(--text-s); color: var(--stone); }
 .tabelle-rahmen { overflow-x: auto;
 	/* Schatten an der Kante, hinter der die Tabelle weitergeht (verschwindet am Ende; ohne JavaScript) */
 	background:
@@ -192,6 +272,7 @@ table.vergleich { width: 100%; border-collapse: collapse; }
 .vergleich thead th { border-bottom: 2px solid var(--orange); text-align: center; }
 .vergleich td { text-align: center; }
 .vergleich tbody th { font-weight: 400; }
+.vergleich .ticket th { font-weight: 700; }  /* Ticketname fett, damit die Zeile neben dem großen Preis klar benannt ist; Hinweis darunter bleibt normal */
 .vergleich caption { text-align: left; font-weight: 700; padding-bottom: var(--space-2); }
 .vergleich caption small { font-size: var(--text-s); font-weight: 400; color: var(--stone); }
 .vergleich td small { display: block; white-space: normal; font-size: var(--text-xs); color: var(--stone); font-weight: 400; }
@@ -200,6 +281,18 @@ p.hinweis { font-size: var(--text-s); color: var(--stone); }
 .vergleich th small { display: block; font-size: var(--text-xs); color: var(--stone); font-weight: 400; }
 .vergleich .preis { font-weight: 700; font-size: var(--text-l); white-space: nowrap; }
 .vergleich .gruppe th { background: var(--surface-alt); font-weight: 700; }
+/* Preise als Karten je Ticket, nur auf schmalen Handys (statt der Tabelle, layouts/shortcodes/preise.html) */
+.preiskarten { display: none; }
+.preiskarten__titel { font-weight: 700; margin: var(--space-4) 0 var(--space-2); }
+.preiskarten__titel small { font-size: var(--text-s); font-weight: 400; color: var(--stone); }
+.preiskarten__liste { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--orange); }
+.preiskarte { padding: var(--space-2) 0; border-bottom: 1px solid var(--break); }
+.preiskarte__name { margin: 0; font-weight: 700; }
+.preiskarte__hinweis { margin: 0; font-size: var(--text-s); color: var(--stone); }
+.preiskarte dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 var(--space-3); margin: var(--space-1) 0 0; }
+.preiskarte dt { color: var(--stone); }
+.preiskarte dd { margin: 0; }
+.preiskarte dd small { font-size: var(--text-s); color: var(--stone); }
 .extras { display: block; border-top: 1px solid var(--pavement); }
 .extra { display: grid; grid-template-columns: 1fr auto; column-gap: var(--space-4); border-bottom: 1px solid var(--pavement); padding: var(--space-2) 0; }
 .extra h3 { font-size: var(--text-l); grid-column: 1; margin: 0; }
@@ -232,9 +325,11 @@ details.frage .antwort > :first-child { margin-top: 0; }
 .fragen-werkzeug .suchfeld__leeren { position: absolute; right: 0; top: 0; bottom: 0; width: 44px; min-height: 0; padding: 0; border: 0; background: none; color: var(--stone); font-size: var(--text-xxl); line-height: 1; cursor: pointer; }
 .fragen-werkzeug .suchfeld__leeren:hover { color: var(--ink); }
 .fragen-werkzeug .suchfeld__leeren:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
-.fragen-werkzeug .suchfeld__leeren[hidden] { display: none; }
 .fragen-status { flex-basis: 100%; margin: 0; font-size: var(--text-s); color: var(--stone); }
 .fragen-status:empty { display: none; }
+.fragen-leer { flex-basis: 100%; }
+.fragen-leer p { margin: 0; }
+.fragen-leer ul { margin: var(--space-1) 0 var(--space-2); }
 mark.treffer { background: var(--orange-light); color: inherit; padding: 0 1px; }
 .fragen-werkzeug button { font: inherit; font-weight: 700; padding: var(--space-2) var(--space-3); border: 1px solid var(--ink); background: var(--surface); color: var(--ink); cursor: pointer; min-height: 44px; }
 .tiles { display: flex; flex-wrap: wrap; gap: var(--space-4); list-style: none; padding: 0; margin: var(--space-4) 0; }
@@ -244,25 +339,41 @@ mark.treffer { background: var(--orange-light); color: inherit; padding: 0 1px; 
 .tile.team p { margin: var(--space-1) 0 0; font-weight: 700; }
 .tile.team small { display: block; font-weight: 400; color: var(--stone); font-size: var(--text-xs); }
 .fuss { font-size: var(--text-s); color: var(--stone); padding: var(--space-6) 0 var(--space-4); }
-.fuss ul { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); list-style: none; margin: 0; padding: 0; }
+.fuss ul { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); list-style: none; margin: 0; padding: 0; }
 .fuss a { color: var(--stone); }
+.fuss li a { display: inline-flex; align-items: center; min-height: 32px; }  /* bequem zu treffen, auch mit der Maus */
 .fuss__traeger { margin: 0 0 var(--space-3); hyphens: manual; }  /* Namen nicht trennen (geschützte Leerzeichen: fuss.html) */
+.farbwahl { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); margin: var(--space-3) 0 0; }
+.farbwahl button { font: inherit; min-height: 32px; padding: 0 var(--space-2); background: var(--surface); color: var(--ink); border: 1px solid var(--stone); cursor: pointer; }
+.farbwahl button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); font-weight: 700; }
+.farbwahl button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 
-/* Handy: schmal oder niedrig (Querformat). Schmale Kopfzeile mit Knopf „Menü“, Inhalt sofort darunter (ADR 0029) */
-@media (max-width: 900px), (max-height: 500px) {
-	.inhalt [data-schritt]::before { position: static; margin-right: var(--space-2); }
+/* Umbruchpunkte in em (1em = Grundschrift des Browsers, meist 16 px; 56.25em = 900 px): Wer im Browser eine größere
+   Schrift einstellt, bekommt so früher die schmale Ansicht, statt dass Seitenleiste und Spalten zu eng werden. */
+/* Handy: schmal oder niedrig (Querformat). Schmale Kopfzeile mit Menüknopf, Inhalt sofort darunter (ADR 0029, 0054) */
+@media (max-width: 56.25em), (max-height: 31.25em) {
 	.app { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-	.leiste { position: static; height: auto; overflow: visible; display: block; padding: var(--space-2) var(--space-4); border-right: 0; border-bottom: var(--border-nav) solid var(--orange); }
-	.leiste__extra, .leiste__status, .leiste > .toc, .menue__abschnitte { display: none; }
+	.leiste { position: static; height: auto; overflow: visible; display: block; padding: var(--space-1) var(--space-4); border-right: 0; border-bottom: var(--border-nav) solid var(--orange); }
+	.leiste__extra, .leiste__status, .leiste > .toc { display: none; }
+	/* Abschnitte der Seite im offenen Menü unter dem aktuellen Punkt (wie am Desktop), kleiner und eingerückt; ohne
+	   JavaScript ist das Menü immer offen und stünde sonst zu lang vor dem Inhalt */
+	html:not(.js) .menue__abschnitte { display: none; }
+	.leiste .menue .menue__abschnitte { max-height: none; overflow: visible; padding: 0 0 var(--space-1) var(--space-4); }
+	.leiste .menue .menue__abschnitte a { min-height: 2.25rem; font-size: var(--text-s); }
 	.kopf { position: relative; display: block; }
-	.leiste .marke { display: flex; align-items: center; gap: var(--space-2); min-height: 48px; padding-right: 84px; }  /* rechts Platz für den Knopf */
-	.leiste .marke img { width: 44px; height: 44px; margin: 0; flex: none; }
-	/* zwei feste Zeilen: Name, darunter Ort · Datum; nie trennen (auch bei großer Systemschrift) */
+	.leiste .marke { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; padding-right: 52px; }  /* rechts Platz für den Knopf */
+	.leiste .marke img { width: 36px; height: 36px; margin: 0; flex: none; }
+	/* Name, darunter das Datum; der Ort steht nur am Desktop, damit die mitlaufende Kopfzeile niedrig bleibt (ADR 0031).
+	   Nie mitten im Wort trennen; wird es eng (schmal, große Schrift), bricht der Name nur am Bindestrich um */
 	.marke__text { hyphens: manual; min-width: 0; display: flex; flex-wrap: wrap; column-gap: var(--space-2); align-items: baseline; }
-	.leiste .name { font-size: var(--text-l); white-space: nowrap; flex-basis: 100%; }
-	.leiste .datum { white-space: nowrap; }  /* Umbruch nur zwischen Ort und Datum */
-	.leiste .ort, .leiste .datum { display: inline; font-size: var(--text-s); margin: 0; line-height: 1.3; }
-	html.js .menue__knopf { display: block; position: absolute; top: 2px; right: 0; min-width: 44px; min-height: 44px; padding: 0 var(--space-3); border: 2px solid var(--ink); background: var(--surface); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+	.leiste .name { font-size: var(--text-l); line-height: 1.2; flex-basis: 100%; }
+	.leiste .ort { display: none; }
+	.leiste .datum { display: inline; white-space: nowrap; font-size: var(--text-xs); margin: 0; line-height: 1.2; }
+	/* Knopf mit Hamburger-Symbol, offen ein Kreuz; „Menü“ steht unsichtbar für Screenreader und Sprachsteuerung darin */
+	html.js .menue__knopf { display: flex; align-items: center; justify-content: center; position: absolute; top: 0; right: 0; width: 44px; height: 44px; padding: 0; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+	.menue__knopf svg { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+	.menue__auf, .menue__knopf[aria-expanded="true"] .menue__zu { display: none; }
+	.menue__knopf[aria-expanded="true"] .menue__auf { display: inline; }
 	html.js .menue__knopf[aria-expanded="true"] { background: var(--ink); color: var(--surface); }
 	.menue__knopf:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 	html.js .menue:not(.menue--offen) ul { display: none; }
@@ -288,7 +399,7 @@ mark.treffer { background: var(--orange-light); color: inherit; padding: 0 1px; 
 	.vergleich .preis { font-size: var(--text-m); }
 	.nach-oben a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 	.inhalt-rahmen { padding: var(--space-4); }
-	.wege { grid-template-columns: minmax(0, 1fr); }
+	.karte iframe { height: 320px; }  /* niedriger, damit man an der Karte vorbei scrollen kann */
 	/* Konferenzwoche: Tag und Programm in einer Zeile, Angaben darunter über die ganze Breite */
 	/* Datumsspalte so breit wie das längste Datum (subgrid: gleich für alle Tage), kein Trennen der Wörter */
 	.woche { display: grid; grid-template-columns: max-content minmax(0, 1fr); }
@@ -296,18 +407,38 @@ mark.treffer { background: var(--orange-light); color: inherit; padding: 0 1px; 
 	.woche li > b { hyphens: manual; }
 	.woche li > span { grid-column: 1 / -1; }
 	/* Seitentitel etwas kleiner, damit lange Titel nicht drei Zeilen brauchen (gleiche Variable, kleinerer Wert) */
-	:root { --text-xxxl: 30px; }
+	:root { --text-xxxl: 2rem; }
 	/* Fußzeile: Links groß genug zum Tippen */
 	.fuss li a { display: inline-flex; align-items: center; min-height: 44px; }
+	.farbwahl button { min-height: 44px; }
 	.fuss ul { gap: 0 var(--space-4); }
 }
-@media (max-width: 359px) {
+
+/* Handy im Hochformat: Kopfzeile läuft mit, damit das Menü auf langen Seiten erreichbar bleibt (ADR 0031).
+	Nur mit JavaScript, denn ohne JavaScript ist das Menü immer offen und würde dauerhaft den halben Bildschirm belegen.
+	Bedingung ist das Hochformat, keine Höhenschwelle: Große Systemschrift vergrößert auf dem Handy die ganze Seite, der Bildschirm
+	ist dann in CSS-Pixeln niedrig; die Kopfzeile soll aber gerade dann stehen bleiben. Im Querformat scrollt sie weg.
+	--kopf-h misst das Script in leiste.html (Höhe der geschlossenen Kopfzeile); 4rem ist nur der Ersatzwert. */
+@media (max-width: 56.25em) and (orientation: portrait) {
+	:root { --kopf-h: 4rem; }
+	html.js { scroll-padding-top: calc(var(--kopf-h) + var(--space-2)); }  /* Sprungziele und Tastaturfokus nicht unter dem Kopf */
+	html.js .leiste { position: sticky; top: 0; z-index: 5; background: var(--surface); }
+	html.js #hauptmenue { max-height: calc(100vh - var(--kopf-h)); max-height: calc(100dvh - var(--kopf-h)); overflow-y: auto; overscroll-behavior: contain; }
+	html.js .inhalt .teil { scroll-margin-top: 0; }  /* der Abstand kommt hier aus scroll-padding-top, sonst doppelt */
+	html.js .nach-oben { display: none; }  /* „Nach oben zum Menü“: das Menü ist ja immer sichtbar */
+}
+@media (max-width: 30em) {
+	.preise-tabelle { display: none; }
+	.preiskarten { display: block; }
+}
+@media (max-width: 22.4375em) {
 	.leiste .marke img { display: none; }  /* sehr schmal oder große Systemschrift: Platz für den Namen */
 }
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
+	.zeitleiste__eintrag { grid-template-columns: minmax(0, 1fr); }
 	.eintrag { grid-template-columns: minmax(0, 1fr); }
 	.eintrag > *, .eintrag .zeit { grid-column: 1; grid-row: auto; }
-	.eckdaten dl, .wegweiser { grid-template-columns: minmax(0, 1fr); }
+	.eckdaten dl { grid-template-columns: minmax(0, 1fr); }
 	/* Logos auf dem Handy zu dritt nebeneinander, damit Veranstalter und Sponsoren nicht mehrere Bildschirmhöhen füllen */
 	.logoband__reihe { gap: var(--space-3); }
 	.logoband img { height: 48px; max-width: 130px; }
@@ -339,16 +470,22 @@ mark.treffer { background: var(--orange-light); color: inherit; padding: 0 1px; 
 .auftritt .label { display: block; }
 .auftritt ul { margin: var(--space-1) 0 0; padding-left: 1.2em; }
 .auftritt ul.auftritt__vortraege { list-style: none; padding-left: 0; display: grid; gap: var(--space-2); }
+.auftritt__mehr { margin-top: var(--space-2); }
+.auftritt__mehr summary { cursor: pointer; display: inline-flex; align-items: center; min-height: 32px; font-weight: 700; color: var(--orange-text); }
+.auftritt__mehr[open] summary { margin-bottom: var(--space-2); }
+.auftritt__mehr summary::-webkit-details-marker { display: none; }
+.auftritt__mehr summary::before { content: "+"; display: inline-block; width: 1em; }
+.auftritt__mehr[open] summary::before { content: "–"; }
 .quelle { font-size: var(--text-s); color: var(--stone); }
 .blaettern { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--space-3); align-items: end; margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--pavement); }
 .blaettern a:not(.blaettern__mitte) { text-decoration: none; font-weight: 700; }
 .blaettern .label { display: block; font-weight: 700; }
 .blaettern__nach { text-align: right; }
-@media (max-width: 1000px) {
+@media (max-width: 62.5em) {
 	.profil { grid-template-columns: minmax(0, 1fr); }
 	.steckbrief { position: static; grid-row: 1; }
 }
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
 	.blaettern { grid-template-columns: 1fr 1fr; }
 	.blaettern__mitte { grid-column: 1 / -1; grid-row: 2; }
 }

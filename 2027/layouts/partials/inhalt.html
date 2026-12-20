@@ -5,9 +5,8 @@
 {{- $a := partial "aufbereiten.html" (dict "html" .Content "suche" (ne $s nil)) -}}
 <h1 class="seitenkopf">{{ .Title }}</h1>
 <div class="inhalt {{ $a.typ }}">
-	{{- if eq $a.typ "seite-fragen" }}
-	{{ partial "fragen-werkzeug.html" $s }}
-	{{- end }}
-	{{ $a.html }}
+	{{- /* Suchfeld erst nach der Einleitung: erst wird klar, worum es geht, dann wird gesucht */ -}}
+	{{- $werkzeug := "" }}{{ if eq $a.typ "seite-fragen" }}{{ $werkzeug = partial "fragen-werkzeug.html" (merge $s (dict "seite" .)) }}{{ end }}
+	{{ replace $a.html "<!--nach-einleitung-->" $werkzeug | safeHTML }}
 </div>
 {{- if eq $a.typ "seite-fragen" }}{{ partial "fragen-suche.html" . }}{{ end -}}

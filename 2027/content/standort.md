@@ -11,13 +11,31 @@ audiMAX Uni Heidelberg\
 Im Neuenheimer Feld 289\
 69120 Heidelberg
 
-<div class="einbettung">
-<iframe loading="lazy" allow="geolocation" allowfullscreen="" src="https://umap.openstreetmap.de/en/map/fossgis-2027_136954?scaleControl=false&amp;miniMap=false&amp;scrollWheelZoom=false&amp;zoomControl=true&amp;editMode=disabled&amp;moreControl=true&amp;searchControl=null&amp;tilelayersControl=null&amp;embedControl=null&amp;datalayersControl=true&amp;onLoadPanel=none&amp;captionBar=false&amp;captionMenus=true" title="Karte mit den Konferenzorten"></iframe>
-</div>
+{{< karte titel="Karte mit den Konferenzorten" adresse="https://umap.openstreetmap.de/de/map/fossgis-2027_136954?scaleControl=false&miniMap=false&scrollWheelZoom=true&zoomControl=true&editMode=disabled&moreControl=true&searchControl=null&tilelayersControl=null&embedControl=null&datalayersControl=true&onLoadPanel=none&captionBar=false&captionMenus=true" >}}
 
-[Karte in voller Größe öffnen](https://umap.openstreetmap.de/en/map/fossgis-2027_136954?scaleControl=false&miniMap=false&scrollWheelZoom=true&zoomControl=true&editMode=disabled&moreControl=true&searchControl=null&tilelayersControl=null&embedControl=null&datalayersControl=true&onLoadPanel=none&captionBar=false&captionMenus=true)
+Die Konferenz findet hauptsächlich im audiMAX der Uni Heidelberg statt. Die Workshops, der OSM-Samstag und der Community Sprint finden im Mathematikon (205) statt. Hinweise zu Barrierefreiheit, WLAN und Garderobe stehen unter [Vor Ort](#vor-ort).
 
-Die Konferenz findet hauptsächlich im audiMAX der Uni Heidelberg statt. Die Workshops, der OSM-Samstag und der Community Sprint finden im Mathematikon (205) statt. Die Räumlichkeiten sind weitestgehend barrierefrei zugänglich. Bei Fragen zum Erreichen der Räume zögern Sie nicht, das Konferenz-Team anzusprechen.
+### Vor Ort {#vor-ort}
+
+#### Hilfe und Anlaufstellen {#hilfe}
+
+- **Welcome Desk:** Hier checken Sie in die Konferenz ein, holen am ersten Tag Ihr Badge ab und geben Ihre Kleidung an der Garderobe ab.
+- **Help Desk:** Hier sind Mitglieder aus Verein und Community jederzeit für alle Fragen rund um die Konferenz für Sie da. Auch Fundsachen können Sie hier abgeben oder nachfragen.
+- **In den Hörsälen:** die Saalhelfer:innen.
+- **Als Vortragende:r:** die Sessionleitung.
+- **In den Workshops:** die Workshop-Helfer:innen.
+
+#### Garderobe {#garderobe}
+
+Kleidungsstücke können Sie am Welcome Desk abgeben. Die Garderobe ist von 9 bis 18 Uhr geöffnet.
+
+#### WLAN {#wlan}
+
+Informationen zum WLAN folgen.
+
+#### Barrierefreiheit {#barrierefreiheit}
+
+Die Räumlichkeiten sind weitestgehend barrierefrei zugänglich. Bei Fragen zum Erreichen der Räume zögern Sie nicht, das Konferenz-Team anzusprechen.
 
 ### Anreise {#Anreise}
 

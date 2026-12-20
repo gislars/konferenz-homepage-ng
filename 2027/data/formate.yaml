@@ -1,0 +1,89 @@
+# Formate für den Call for Participation. Die Website führt: Beschreibung, Dauer und Ticket nur hier ändern.
+# Daraus entstehen die aufklappbare Liste auf /callforpapers/#formate, die Aufzählung {{% formate-mit-ticket %}}
+# (CfP, Anmeldung) und der Text für pretalx (make pretalx-text).
+# make pruefen vergleicht die Formate mit den Einreichungsarten in pretalx und meldet Unterschiede.
+#
+# Felder eines Eintrags:
+#   name:    Name des Formats
+#   anker:   Kurzname für Links, z. B. /callforpapers/#workshop (klein, Bindestriche, nicht mehr ändern)
+#   pretalx: Name der Einreichungsart in pretalx; eine Liste, wenn es dort mehrere sind (z. B. zwei Workshop-Längen);
+#            fehlt das Feld, muss die Art in pretalx genauso heißen wie "name"
+#   minuten: Dauer in Minuten (wie die Standarddauer in pretalx); bei mehreren Arten eine Liste, z. B. [90, 180]
+#   ticket:  "ja" = Gutscheincode fürs Ticket, "nein", oder ein kurzer Text wie "für Studierende"
+#   text:    Beschreibung in Markdown, mehrzeilig nach "|"; Dauer und Ticket nicht wiederholen, Zeit für Fragen hier nennen
+# Einreichungsarten mit Zugangscode in pretalx (z. B. "Sonstiges") werden nicht verglichen.
+
+- name: "Vortrag"
+  anker: "vortrag"
+  minuten: 20
+  ticket: "ja"
+  text: |
+    Vorträge bilden den Hauptteil der Konferenz. Danach sind 5 Minuten Zeit für Fragen.
+- name: "Vortrag mit Paper im Academic Track"
+  anker: "academic-track"
+  minuten: 20
+  ticket: "ja"
+  text: |
+    Der Vortrag läuft ab wie ein normaler [Vortrag](#vortrag), dazu kommt ein Full Paper. Begutachtung im Peer-Review-Verfahren (Fachleute aus dem Academic-Track-Komitee prüfen den Beitrag) mit dem Ziel einer zitierfähigen Veröffentlichung eines Full Papers (vollständiger Fachartikel mit 6–8 Seiten). Der einzureichende Abstract sollte ca. 3.000 Zeichen umfassen.
+
+    Einreichungen – bzw. die Full Paper – im Academic Track werden zusätzlich nach gängigen wissenschaftlichen Kriterien *single blind* bewertet: Die Begutachtenden kennen die Namen der Einreichenden, die Einreichenden die der Begutachtenden nicht.
+
+    So läuft es ab (Termine unter [Termine und Fristen](#termine)):
+
+    1. Abstract einreichen.
+    2. Nach der Zulassung das Full Paper einreichen.
+    3. Rückmeldung der Begutachtenden abwarten.
+    4. Die überarbeitete Fassung für den Tagungsband einreichen.
+- name: "Workshop"
+  anker: "workshop"
+  pretalx: ["Workshop (Präsenz)", "Langer Workshop am Dienstag"]
+  minuten: [90, 180]
+  ticket: "ja"
+  text: |
+    Workshops dienen der Vertiefung eines Themas, z. B. mit praktischen Übungen oder Fallbeispielen. Das gehört in Ihre Beschreibung:
+
+    - Inhalte und Ziele
+    - Anteile von Praxis und Theorie
+    - konkrete Anforderungen an Teilnehmende
+    - Zielgruppe: Einsteiger:innen, Fortgeschrittene oder Expert:innen
+
+    Die Teilnahme am Workshop ist für Teilnehmende kostenpflichtig, die Zahl der Teilnehmenden ist begrenzt. Workshops zu aktuellen und nachgefragten Themen werden bevorzugt.
+
+    Die kürzeren Workshops laufen von Mittwoch bis Freitag parallel zu den Vorträgen. Die langen Workshops für umfangreichere Themen finden am Dienstag statt (Vortag der Konferenz); wegen des positiven Feedbacks im letzten Jahr bleibt dieses Format erhalten.
+- name: "Lightning Talk"
+  anker: "lightning-talk"
+  pretalx: "Lightning-Talk"
+  minuten: 5
+  ticket: "nein"
+  text: |
+    Ein Lightning Talk bietet Gelegenheit, neue Software, neue Projekte oder neue Ideen kurz zu präsentieren. Es ist möglich, noch kurz vor und während der Konferenz einen Lightning Talk einzureichen, sofern Kapazitäten im Programm verfügbar sind.
+- name: "Demo-Session"
+  anker: "demo-session"
+  minuten: 45
+  ticket: "nein"
+  text: |
+    Die Demo-Session dient der Vorführung von Software oder Prozessen („Live-Hacking“). Danach sind 10 Minuten Zeit für Fragen.
+- name: "Community-Session"
+  anker: "community-session"
+  minuten: 60
+  ticket: "nein"
+  text: |
+    Eine Community-Session kann in Form von Anwender:innentreffen oder „Birds of a Feather“-Sessions (BoF) stattfinden. Sie ermöglicht Gleichgesinnten und Interessierten, sich konzentriert und selbstorganisiert zu einem bestimmten Thema auszutauschen. Online-Teilnehmende können sich beteiligen.
+- name: "Expert:innenfragestunde"
+  anker: "expertinnenfragestunde"
+  minuten: 60
+  ticket: "nein"
+  text: |
+    Expert:innen stehen für Fragen von Teilnehmenden zur Verfügung. Online-Teilnehmende können sich beteiligen.
+- name: "Studi- und Azubi-Session"
+  anker: "studi-session"
+  minuten: 20
+  ticket: "für Studierende"
+  text: |
+    Auszubildende und Studierende können eine Abschluss-, Seminar- oder Projektarbeit vorstellen. Ausführliche Informationen stehen im [Call for Students (PDF)](https://files.fossgis.de/Konferenz/2027/CallforStudents_FOSSGIS-2027.pdf).
+- name: "Poster-Session"
+  anker: "poster-session"
+  minuten: 10
+  ticket: "nein"
+  text: |
+    Die Poster-Session bietet eine Plattform, um innovative Ideen, laufende (Forschungs-)Projekte und Studienarbeiten in einem interaktiven Format vorzustellen. Das Posterformat kann zwischen A0 und A2 gewählt werden. Zusätzlich besteht die Option, einen Kurzbeitrag (max. 3 Seiten) einzureichen, der im Tagungsband veröffentlicht wird.

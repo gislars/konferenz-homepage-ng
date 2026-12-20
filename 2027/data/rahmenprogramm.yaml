@@ -1,6 +1,7 @@
 # Rahmenprogramm: alle Termine neben Vorträgen und Workshops, auch die Exkursionen.
 # Nur diese Datei ändern. Daraus entstehen /rahmenprogramm/ (nach Tag und Uhrzeit sortiert)
-# und /rahmenprogramm/exkursionen/ (alle Einträge mit "exkursion:", ausführlich).
+# und /rahmenprogramm/exkursionen/ (alle Einträge mit "exkursion:", ausführlich), dazu eine Kalenderdatei (iCal) mit allen Terminen
+# zum Abonnieren; das Ende eines Termins kommt dort aus "zeitangabe", wenn sie einen Bereich nennt ("19–22 Uhr").
 #
 # Felder eines Eintrags:
 #   titel:      Überschrift

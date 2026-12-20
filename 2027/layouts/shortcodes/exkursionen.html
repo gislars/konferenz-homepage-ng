@@ -8,10 +8,10 @@
 	{{- $md = printf "%s\n### %s%s {#%s}\n\n" $md $e.titel (cond (eq $e.abgesagt true) " – abgesagt" "") $e.anker -}}
 	{{- if eq $e.abgesagt true }}{{ $md = printf "%s**Abgesagt:** Diese Exkursion findet nicht statt.\n\n" $md }}{{ end -}}
 	{{- if eq (len $e.termine) 1 -}}
-		{{- $md = printf "%s- Termin: <span class=\"zeit\">%s</span>\n" $md (partial "termin.html" (index $e.termine 0)) -}}
+		{{- $md = printf "%s- Termin: <time class=\"zeit\" datetime=\"%s\">%s</time>\n" $md (replace (index $e.termine 0) " " "T") (partial "termin.html" (index $e.termine 0)) -}}
 	{{- else -}}
 		{{- $md = printf "%s- Termine:\n" $md -}}
-		{{- range $e.termine }}{{ $md = printf "%s    - <span class=\"zeit\">%s</span>\n" $md (partial "termin.html" .) }}{{ end -}}
+		{{- range $e.termine }}{{ $md = printf "%s    - <time class=\"zeit\" datetime=\"%s\">%s</time>\n" $md (replace . " " "T") (partial "termin.html" .) }}{{ end -}}
 	{{- end -}}
 	{{- with $x.treffpunkt }}{{ $md = printf "%s- Treffpunkt: %s\n" $md . }}{{ end -}}
 	{{- with $x.betreuung }}{{ $md = printf "%s- Betreuung: %s\n" $md . }}{{ end -}}

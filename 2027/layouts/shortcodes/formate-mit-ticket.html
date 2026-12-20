@@ -1,0 +1,7 @@
+{{- /*
+	Die Namen aller Formate mit ticket: "ja" aus data/formate.yaml, z. B. „Vortrag, Workshop und Poster“.
+	Aufruf im Text: {{% formate-mit-ticket %}}
+*/ -}}
+{{- $namen := slice }}{{ range hugo.Data.formate }}{{ if eq .ticket "ja" }}{{ $namen = $namen | append .name }}{{ end }}{{ end -}}
+{{- if not $namen }}{{ errorf "{{%% formate-mit-ticket %%}} in %s: in data/formate.yaml hat kein Format ticket: \"ja\"" .Position }}{{ end -}}
+{{- delimit $namen ", " " und " -}}

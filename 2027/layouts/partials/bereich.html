@@ -1,0 +1,9 @@
+{{- /* Menüpunkt, zu dem eine Seite gehört (gleiches nav:), als dict mit seite und text; leer, wenn keiner passt.
+	Aufruf: partial "bereich.html" . */ -}}
+{{- $seite := . -}}
+{{- $treffer := dict -}}
+{{- range (partialCached "konferenz.html" "k").menue }}
+	{{- $text := .text }}
+	{{- with site.GetPage .seite }}{{ if and .RelPermalink (eq .Params.nav $seite.Params.nav) }}{{ $treffer = dict "seite" . "text" $text }}{{ end }}{{ end }}
+{{- end }}
+{{- return $treffer -}}

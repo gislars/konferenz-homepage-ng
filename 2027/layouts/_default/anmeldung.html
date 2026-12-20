@@ -13,11 +13,12 @@
 		</dl>
 		<div class="nur-phase" data-phase="vor"><p class="eckdaten__status">Ticketverkauf ab <b>{{ $k.shop_start_text }}</b>.</p></div>
 		<div class="nur-phase" data-phase="shop woche"><p class="eckdaten__status"><a class="knopf" href="#Anmeldeformular">Zum Ticketshop</a></p></div>
-		<div class="nur-phase" data-phase="nach"><p class="eckdaten__status">Die FOSSGIS-Konferenz {{ $k.jahr }} hat stattgefunden, der Ticketshop ist geschlossen. <a href="{{ $k.links.videos }}">Vortragsaufzeichnungen ansehen</a></p></div>
-		<ol class="wegweiser" aria-label="In drei Schritten zum Ticket">
-			<li><a href="#Tickets"><b>Ticket aussuchen</b></a><span>vor Ort oder online</span></li>
-			<li><a href="#Extras"><b>Extras wählen</b></a><span>Workshops, Mittagessen, Exkursionen</span></li>
-			<li><a href="#Anmeldeformular"><b>Bestellen und bezahlen</b></a><span>im Ticketshop auf dieser Seite</span></li>
+		<div class="nur-phase" data-phase="nach"><p class="eckdaten__status">Die FOSSGIS-Konferenz {{ $k.jahr }} hat stattgefunden, der Ticketshop ist geschlossen. {{ if $k.videos_online }}<a href="{{ $k.links.videos }}">Vortragsaufzeichnungen ansehen</a>{{ else }}Die Aufzeichnungen erscheinen nach und nach.{{ end }}</p></div>
+		{{- /* role="list": Safari nimmt Listen ohne Aufzählungszeichen sonst die Listenansage */}}
+		<ol class="wegweiser" role="list" aria-label="In drei Schritten zum Ticket">
+			<li><a href="#Tickets"><b class="wegweiser__titel">Ticket aussuchen</b><span class="wegweiser__text">vor Ort oder online</span></a></li>
+			<li><a href="#Extras"><b class="wegweiser__titel">Extras wählen</b><span class="wegweiser__text">Workshops, Mittagessen, Exkursionen</span></a></li>
+			<li><a href="#Anmeldeformular"><b class="wegweiser__titel">Bestellen und bezahlen</b><span class="wegweiser__text">im Ticketshop auf dieser Seite</span></a></li>
 		</ol>
 	</section>
 	{{ .Content }}
