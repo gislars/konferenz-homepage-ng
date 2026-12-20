@@ -34,8 +34,8 @@
   termine: ["2027-03-10 15:30"]
   exkursion:
     treffpunkt: "Brückenstraße 26, 69120 Heidelberg"
-    betreuung: "Lisa"
-    dauer: ""  # Dauer noch offen, bei der Orga erfragen
+    betreuung: "Lisa Shkredova"
+    dauer: "90 Minuten"
     anmeldung: "Anmeldung erforderlich, Schutzgebühr: 5 EUR"
   kurz: "Die Tour folgt der Geschichte der Heidelberger Mapping-Community und ihrer Rolle in der OSM-Forschung …"
   text: |
@@ -56,7 +56,7 @@
 - titel: "Abendveranstaltung"
   anker: abendveranstaltung
   termine: ["2027-03-10 19:00"]
-  zeitangabe: "19–22 Uhr"
+  zeitangabe: "19–24 Uhr"
   text: |
     Traditionell findet am ersten Abend der FOSSGIS-Konferenz die Abendveranstaltung statt, auch Social Event genannt. Der Eintritt ist im FOSSGIS-Konferenz-Ticket enthalten. Eine Anmeldung ist erforderlich sowie eine finanzielle Beteiligung an den Kosten erwünscht ist.
 

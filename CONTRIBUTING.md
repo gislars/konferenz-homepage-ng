@@ -29,6 +29,7 @@ Die Website wird von einem ehrenamtlichen Orgateam gepflegt. Jede Änderung muss
 - **Automatik schlägt vor, Menschen schalten frei** (ADR 0008).
 - **Jede Regel ist eine Prüfung** (ADR 0009): Neue Regeln bekommen in `werkzeug/pruefen.py` eine Prüfung mit einer Meldung, die sagt, was zu tun ist.
 - **Inhalt statt Darstellung in `data/`** (ADR 0016).
+- **Bauen und Prüfen ohne Internet** (ADR 0058): Kein Skript und keine Vorlage fragt beim Bauen oder Prüfen einen fremden Server ab. Was Daten von einem Dienst holt oder mit ihm abgleicht, ist ein eigener `make`-Befehl, der nur auf Aufruf läuft und sagt, dass er Internet braucht (z. B. `make fahrplan`, `make pretalx-abgleich`); geholte Daten liegen als Kopie im Repository.
 - **Barrierefrei** (Ziel WCAG 2.2 AA) und auf dem Handy bedienbar; `make pruefen` misst beides mit Chromium.
 
 ## Gestaltung

@@ -150,7 +150,7 @@ Die Website führt: Den Text des Call for Participation nur auf der Website änd
 3. In pretalx unter Einstellungen → Call for Participation → Text den alten Text ganz ersetzen durch den Inhalt von `pretalx-cfp.md`, speichern.
 4. Ein neues Format oder eine andere Dauer: zuerst in `data/formate.yaml` eintragen, dann in pretalx unter Call for Participation → Einreichungsarten genauso anlegen (Name wie im Feld `pretalx:`, Standarddauer wie `minuten:`).
 
-`make pruefen` vergleicht (mit Internet) Text und Einreichungsarten in pretalx mit der Website und gibt einen Hinweis, solange etwas abweicht. Einreichungsarten mit Zugangscode (z. B. „Sonstiges“) zählen nicht mit.
+`make pretalx-abgleich` (braucht Internet) vergleicht danach Text und Einreichungsarten in pretalx mit der Website und gibt einen Hinweis, solange etwas abweicht. `make pruefen` geht nie ins Netz und prüft pretalx nicht. Einreichungsarten mit Zugangscode (z. B. „Sonstiges“) zählen nicht mit.
 
 ## Vorträge von Sponsoren zuordnen
 

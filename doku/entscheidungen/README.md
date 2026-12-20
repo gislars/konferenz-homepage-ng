@@ -68,7 +68,7 @@ Was erst mit dem Redesign entschieden wird, steht in [`doku/redesign.md`](../red
 | [0042](0042-make-python-und-chromium.md) | make als Bedienung, Python und Chromium für die Werkzeuge | angenommen |
 | [0043](0043-cfp-als-menuepunkt-waehrend-der-einreichung.md) | Call for Participation als Menüpunkt während der Einreichungszeit | angenommen, löst 0020 teilweise ab |
 | [0044](0044-jede-angabe-nur-einmal-pflegen.md) | Jede Angabe nur an einer Stelle pflegen, mehrfach anzeigen erlaubt | angenommen, löst 0004 teilweise ab, ergänzt durch 0045, 0048 |
-| [0045](0045-website-fuehrt-beim-cfp.md) | Website führt beim Call for Participation, pretalx bekommt eine Kopie | angenommen, ergänzt 0044 |
+| [0045](0045-website-fuehrt-beim-cfp.md) | Website führt beim Call for Participation, pretalx bekommt eine Kopie | angenommen, ergänzt 0044, teilweise abgelöst durch 0058 |
 | [0046](0046-testparameter-nur-lokal-und-in-der-beta.md) | Testparameter und Test-Umschalter nur lokal und in der Beta | angenommen, löst 0006 teilweise ab, ergänzt 0012, 0023 |
 | [0047](0047-dunkelmodus.md) | Dunkelmodus folgt dem Gerät, mit Umschalter | angenommen |
 | [0048](0048-kalender-abo-fuer-das-rahmenprogramm.md) | Kalenderdatei zum Abonnieren für das Rahmenprogramm | angenommen, ergänzt 0044 |
@@ -81,3 +81,4 @@ Was erst mit dem Redesign entschieden wird, steht in [`doku/redesign.md`](../red
 | [0055](0055-abschnitte-im-handy-menue.md) | Offenes Menü auf dem Handy zeigt die Abschnitte der Seite | angenommen, löst 0030 teilweise ab |
 | [0056](0056-call-for-participation-als-zustand.md) | Call for Participation als eigener Zustand neben den Phasen | angenommen, ergänzt 0006, 0023, 0024 |
 | [0057](0057-unterseiten-ohne-hugo-menues.md) | Unterseiten aus dem Feld nav, ohne Hugo-Menüs | angenommen, löst 0019 teilweise ab |
+| [0058](0058-bauen-und-pruefen-ohne-internet.md) | Bauen und Prüfen ohne Internet, Abfragen bei fremden Diensten nur auf ausdrücklichen Aufruf | angenommen, löst 0045 teilweise ab |
