@@ -7,7 +7,7 @@ X-WR-CALNAME:FOSSGIS 2027 Rahmenprogramm
 X-WR-TIMEZONE:Europe/Berlin
 BEGIN:VEVENT
 UID:geochicas-2027@gislars.github.io
-DTSTAMP:20261220T122518Z
+DTSTAMP:20261220T130137Z
 DTSTART:20270309T163000Z
 SUMMARY:Geochicas-Treffen
 DESCRIPTION:Das Treffen ist mittlerweile Tradition und richtet sich an Teil
@@ -19,7 +19,7 @@ URL:https://gislars.github.io/konferenz-homepage-ng/rahmenprogramm/#geochic
 END:VEVENT
 BEGIN:VEVENT
 UID:inoffizieller-start-2027@gislars.github.io
-DTSTAMP:20261220T122518Z
+DTSTAMP:20261220T130137Z
 DTSTART:20270309T173000Z
 SUMMARY:Inoffizieller Start
 DESCRIPTION:ab 18:30 Uhr\n\nAm Abend vor der FOSSGIS-Konferenz besteht die 
@@ -33,7 +33,7 @@ URL:https://gislars.github.io/konferenz-homepage-ng/rahmenprogramm/#inoffiz
 END:VEVENT
 BEGIN:VEVENT
 UID:karten-menschen-wandel-2027@gislars.github.io
-DTSTAMP:20261220T122518Z
+DTSTAMP:20261220T130137Z
 DTSTART:20270310T143000Z
 SUMMARY:Exkursion – Karten\, Menschen und Wandel in Heidelberg
 DESCRIPTION:Die Tour folgt der Geschichte der Heidelberger Mapping-Communit
@@ -44,7 +44,7 @@ LOCATION:Brückenstraße 26\, 69120 Heidelberg
 END:VEVENT
 BEGIN:VEVENT
 UID:geographische-stadtfuehrung-2027@gislars.github.io
-DTSTAMP:20261220T122518Z
+DTSTAMP:20261220T130137Z
 DTSTART:20270310T143000Z
 SUMMARY:Geographische Stadtführung durch Heidelberg
 DESCRIPTION:Auf der geographischen Stadtexkursion werfen wir einen Blick au
@@ -55,7 +55,7 @@ LOCATION:Bismarckplatz an der Spaghettisäule
 END:VEVENT
 BEGIN:VEVENT
 UID:abendveranstaltung-2027@gislars.github.io
-DTSTAMP:20261220T122518Z
+DTSTAMP:20261220T130137Z
 DTSTART:20270310T180000Z
 DTEND:20270310T210000Z
 SUMMARY:Abendveranstaltung
@@ -70,7 +70,7 @@ URL:https://gislars.github.io/konferenz-homepage-ng/rahmenprogramm/#abendve
 END:VEVENT
 BEGIN:VEVENT
 UID:kartensammlung-2027@gislars.github.io
-DTSTAMP:20261220T122518Z
+DTSTAMP:20261220T130137Z
 DTSTART:20270311T080000Z
 SUMMARY:Besuch der Kartensammlung
 DESCRIPTION:Beschreibung für TN folgt.
@@ -80,7 +80,7 @@ LOCATION:Südausgang audiMAX
 END:VEVENT
 BEGIN:VEVENT
 UID:kartensammlung-2-2027@gislars.github.io
-DTSTAMP:20261220T122518Z
+DTSTAMP:20261220T130137Z
 DTSTART:20270312T160000Z
 SUMMARY:Besuch der Kartensammlung
 DESCRIPTION:Beschreibung für TN folgt.
@@ -90,7 +90,7 @@ LOCATION:Südausgang audiMAX
 END:VEVENT
 BEGIN:VEVENT
 UID:gruppenfoto-2027@gislars.github.io
-DTSTAMP:20261220T122518Z
+DTSTAMP:20261220T130137Z
 DTSTART:20270311T143000Z
 SUMMARY:Gruppenfoto
 DESCRIPTION:Nachmittagspause\n\nAuch in diesem Jahr wollen wir uns das Grup
@@ -101,7 +101,7 @@ URL:https://gislars.github.io/konferenz-homepage-ng/rahmenprogramm/#gruppen
 END:VEVENT
 BEGIN:VEVENT
 UID:mapathon-2027@gislars.github.io
-DTSTAMP:20261220T122518Z
+DTSTAMP:20261220T130137Z
 DTSTART:20270311T160000Z
 SUMMARY:Mapathon
 DESCRIPTION:OpenStreetMap-Daten sind die Grundlage vieler Anwendungen …
@@ -111,7 +111,7 @@ LOCATION:TBD
 END:VEVENT
 BEGIN:VEVENT
 UID:mitgliederversammlung-2027@gislars.github.io
-DTSTAMP:20261220T122518Z
+DTSTAMP:20261220T130137Z
 DTSTART:20270311T180000Z
 SUMMARY:FOSSGIS e.V. Mitgliederversammlung
 DESCRIPTION:ab 19:00 Uhr\n\nAlle Mitglieder und Gäste sind herzlich eingel
@@ -124,7 +124,7 @@ URL:https://gislars.github.io/konferenz-homepage-ng/rahmenprogramm/#mitglie
 END:VEVENT
 BEGIN:VEVENT
 UID:schlossfuehrung-2027@gislars.github.io
-DTSTAMP:20261220T122518Z
+DTSTAMP:20261220T130137Z
 DTSTART:20270312T083000Z
 SUMMARY:Schlossführung Heidelberg
 DESCRIPTION:Inbegriff deutscher Romantik: Wer diese Führung durch die Inne
@@ -135,7 +135,7 @@ LOCATION:Kornmarkt Heidelberg
 END:VEVENT
 BEGIN:VEVENT
 UID:sektempfang-2027@gislars.github.io
-DTSTAMP:20261220T122518Z
+DTSTAMP:20261220T130137Z
 DTSTART:20270312T150000Z
 SUMMARY:Sektempfang am FOSSGIS-Stand
 DESCRIPTION:ab 16:00 Uhr\n\nAlle FOSSGIS-Mitglieder\, Freunde und Interessi
@@ -146,7 +146,7 @@ URL:https://gislars.github.io/konferenz-homepage-ng/rahmenprogramm/#sektemp
 END:VEVENT
 BEGIN:VEVENT
 UID:wanderung-2027@gislars.github.io
-DTSTAMP:20261220T122518Z
+DTSTAMP:20261220T130137Z
 DTSTART:20270312T154500Z
 SUMMARY:Wanderung zum Schriesheimer Steinbruch
 DESCRIPTION:Die Wanderung führt über die Dossenheimer Schauenburg auf die
@@ -157,7 +157,7 @@ LOCATION:audiMAX Treppe Südausgang
 END:VEVENT
 BEGIN:VEVENT
 UID:osm-freitag-2027@gislars.github.io
-DTSTAMP:20261220T122518Z
+DTSTAMP:20261220T130137Z
 DTSTART:20270312T173000Z
 SUMMARY:OSM-Event am Freitagabend
 DESCRIPTION:ab 18:30 Uhr\n\nFür alle\, die am Freitagabend Lust auf Gesell
@@ -170,7 +170,7 @@ URL:https://gislars.github.io/konferenz-homepage-ng/rahmenprogramm/#osm-fre
 END:VEVENT
 BEGIN:VEVENT
 UID:osm-samstag-2027@gislars.github.io
-DTSTAMP:20261220T122518Z
+DTSTAMP:20261220T130137Z
 DTSTART:20270313T080000Z
 DTEND:20270313T163000Z
 SUMMARY:OSM-Samstag
@@ -184,7 +184,7 @@ URL:https://gislars.github.io/konferenz-homepage-ng/rahmenprogramm/#osm-sam
 END:VEVENT
 BEGIN:VEVENT
 UID:community-sprint-2027@gislars.github.io
-DTSTAMP:20261220T122518Z
+DTSTAMP:20261220T130137Z
 DTSTART:20270313T080000Z
 SUMMARY:Community Sprint
 DESCRIPTION:Beim Community Sprint wird gemeinsam an OpenSource Projekten ge
