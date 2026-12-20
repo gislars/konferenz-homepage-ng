@@ -12,13 +12,40 @@
           "type": "string",
           "description": "Stadt; steht in der Seitenleiste, der Preistabelle und für Suchmaschinen."
         },
-        "adresse": {
-          "type": "string",
-          "description": "Vollständige Adresse für Suchmaschinen."
-        },
         "detail": {
           "type": "string",
           "description": "Kurz, welche Gebäude; steht oben auf der Anmeldeseite. Markdown erlaubt."
+        },
+        "gebaeude": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Gebäude mit Adresse; das erste ist der Hauptort. Für die Standortseite und Suchmaschinen.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "strasse",
+              "plz"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Name des Gebäudes, z. B. „audiMAX der Universität Beispielstadt“."
+              },
+              "strasse": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Straße und Hausnummer."
+              },
+              "plz": {
+                "type": "string",
+                "pattern": "^[0-9]{5}$",
+                "description": "Postleitzahl, fünf Ziffern in Anführungszeichen."
+              }
+            }
+          }
         }
       },
       "required": [

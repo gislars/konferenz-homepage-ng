@@ -1,6 +1,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if eq hugo.Environment "vorschau" }}[Beta] {{ end }}{{ if .IsHome }}FOSSGIS-Konferenz {{ (partialCached "konferenz.html" "k").jahr }}{{ else }}{{ .Title }} · FOSSGIS {{ (partialCached "konferenz.html" "k").jahr }}{{ end }}</title>
+{{- $k := partialCached "konferenz.html" "k" -}}
+{{- /* Titel für Browser-Tab und Teilen: Startseite mit Datum und Ort, Unterseiten mit Marke */ -}}
+{{- $titel := printf "%s · FOSSGIS %v" (cond (eq .Kind "404") "Seite nicht gefunden" .Title) $k.jahr -}}
+{{- if .IsHome }}{{ $titel = printf "FOSSGIS-Konferenz %v · %s in %s" $k.jahr (strings.TrimSuffix (printf " %v" $k.jahr) $k.datum) $k.ort.name }}{{ end }}
+<title>{{ if eq hugo.Environment "vorschau" }}[Beta] {{ end }}{{ $titel }}</title>
 {{- /* Symbol im Browser-Tab: Kompass des Vereins (SVG); für Startbildschirme das Konferenzlogo als PNG */}}
 <link rel="icon" href="{{ "img/fossgis-kompass.svg" | relURL }}" type="image/svg+xml">
 {{- with resources.Get (printf "static/%s" (partialCached "konferenz.html" "k").logo) }}{{ if in (slice "jpeg" "png" "webp") .MediaType.SubType }}
@@ -52,7 +56,7 @@
 })();
 </script>
 {{- /* Suchmaschinen und Vorschau beim Teilen. Beschreibung: description: im Seitenkopf, bei Sponsoren automatisch, sonst beschreibung aus data/konferenz.yaml */ -}}
-{{- $k := partialCached "konferenz.html" "k" -}}
+
 {{- $beschreibung := .Description -}}
 {{- if and (not $beschreibung) (eq .Section "sponsor") (not .IsSection) -}}
 	{{- $stufe := .Params.stufe | default "" -}}
@@ -69,18 +73,42 @@
 {{- if not $beschreibung }}{{ $beschreibung = $k.beschreibung }}{{ end -}}
 <meta name="description" content="{{ $beschreibung }}">
 <link rel="canonical" href="{{ .Permalink }}">
-{{- if ne hugo.Environment "production" }}
-<meta name="robots" content="noindex">{{/* Vorschau und lokale Entwicklung nicht in Suchmaschinen */}}
+{{- if or (ne hugo.Environment "production") (eq .Kind "404") }}
+<meta name="robots" content="noindex">{{/* Vorschau, lokale Entwicklung und die Fehlerseite nicht in Suchmaschinen */}}
 {{- end }}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="FOSSGIS-Konferenz {{ $k.jahr }}">
-<meta property="og:title" content="{{ if .IsHome }}FOSSGIS-Konferenz {{ $k.jahr }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:title" content="{{ $titel }}">
 <meta property="og:description" content="{{ $beschreibung }}">
 <meta property="og:url" content="{{ .Permalink }}">
-<meta property="og:image" content="{{ strings.TrimPrefix "/" $k.foto.datei | absURL }}">
+{{- /* Bild beim Teilen: Titelfoto auf 1200×630 zugeschnitten (übliches Format der Vorschaukarten) */ -}}
+{{- $bild := strings.TrimPrefix "/" $k.foto.datei | absURL -}}
+{{- $bild_b := 0 }}{{ $bild_h := 0 -}}
+{{- with resources.Get (printf "static/%s" (strings.TrimPrefix "/" $k.foto.datei)) }}{{ if in (slice "jpeg" "png" "webp") .MediaType.SubType }}
+	{{- with .Fill "1200x630 Center jpg q80" }}{{ $bild = .Permalink }}{{ $bild_b = .Width }}{{ $bild_h = .Height }}{{ end -}}
+{{- end }}{{ end }}
+<meta property="og:image" content="{{ $bild }}">
+{{- if $bild_b }}
+<meta property="og:image:width" content="{{ $bild_b }}">
+<meta property="og:image:height" content="{{ $bild_h }}">
+{{- end }}
+<meta property="og:image:alt" content="{{ $k.foto.alt }}">
 <meta name="twitter:card" content="summary_large_image">
 {{- if .IsHome }}
+{{- /* Strukturierte Daten für Suchmaschinen: Gebäude aus ort.gebaeude, Angebote aus dem regulären Ticket (vor Ort und online) */ -}}
+{{- $orte := slice -}}
+{{- range $k.ort.gebaeude }}
+	{{- $orte = $orte | append (dict "@type" "Place" "name" .name "address" (dict "@type" "PostalAddress" "streetAddress" .strasse "postalCode" .plz "addressLocality" $k.ort.name "addressCountry" "DE")) -}}
+{{- end -}}
+{{- $angebote := slice -}}
+{{- range $art := slice "vor_ort" "online" }}
+	{{- $preis := index $k.regulaer $art | default "" | replaceRE `[^0-9,]` "" | replaceRE "," "." -}}
+	{{- if $preis }}
+		{{- $frei := cond (eq $art "vor_ort") (not $k.vor_ort_ausgebucht) true -}}
+		{{- $angebote = $angebote | append (dict "@type" "Offer" "name" (cond (eq $art "vor_ort") (printf "Ticket vor Ort in %s" $k.ort.name) "Online-Ticket") "url" (absURL "anmeldung/") "price" $preis "priceCurrency" "EUR" "availability" (cond $frei "https://schema.org/InStock" "https://schema.org/SoldOut") "validFrom" $k.shop_start) -}}
+	{{- end -}}
+{{- end }}
 <script type="application/ld+json">
 {{ dict
 	"@context" "https://schema.org"
@@ -91,11 +119,25 @@
 	"endDate" $k.konferenz_ende
 	"eventAttendanceMode" "https://schema.org/MixedEventAttendanceMode"
 	"eventStatus" "https://schema.org/EventScheduled"
-	"location" (slice (dict "@type" "Place" "name" $k.ort.name "address" $k.ort.adresse) (dict "@type" "VirtualLocation" "url" .Permalink))
-	"image" (slice (strings.TrimPrefix "/" $k.foto.datei | absURL))
+	"location" ($orte | append (dict "@type" "VirtualLocation" "url" (absURL "anmeldung/")))
+	"image" (slice $bild (strings.TrimPrefix "/" $k.foto.datei | absURL) | uniq)
 	"organizer" (dict "@type" "Organization" "name" "FOSSGIS e.V." "url" "https://www.fossgis.de/")
-	"offers" (dict "@type" "Offer" "url" (absURL "anmeldung/") "price" (replaceRE `[^0-9,]` "" $k.preis_vor_ort) "priceCurrency" "EUR" "validFrom" $k.shop_start)
+	"offers" $angebote
 	"url" .Permalink
 	| jsonify (dict "indent" "  ") | safeJS }}
 </script>
 {{- end }}
+{{- /* Unterseite eines Bereichs: Brotkrümel (wie über dem Titel) auch für Suchmaschinen, Startseite › Bereich › Seite */ -}}
+{{- $bereich := partial "bereich.html" . }}
+{{- with $bereich.seite }}{{ if ne .RelPermalink $.RelPermalink }}
+<script type="application/ld+json">
+{{ dict
+	"@context" "https://schema.org"
+	"@type" "BreadcrumbList"
+	"itemListElement" (slice
+		(dict "@type" "ListItem" "position" 1 "name" (printf "FOSSGIS-Konferenz %v" $k.jahr) "item" site.Home.Permalink)
+		(dict "@type" "ListItem" "position" 2 "name" $bereich.text "item" .Permalink)
+		(dict "@type" "ListItem" "position" 3 "name" $.Title "item" $.Permalink))
+	| jsonify (dict "indent" "  ") | safeJS }}
+</script>
+{{- end }}{{ end }}

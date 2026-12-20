@@ -69,6 +69,8 @@ Keine persönlichen Daten eintragen (siehe Regel in `LIESMICH.md`).
 
 - [ ] **Wie oft Fahrplan und Dienstleisterliste aktualisieren?** `data/fahrplan.json` (pretalx) und `data/dienstleister.json` (Dienstleisterliste) sind Kopien, die nur beim Bauen gebraucht werden. Heute liegen sie im Repository und werden von Hand mit `make fahrplan` bzw. `make dienstleister` erneuert. Wie oft höchstens: nur von Hand vor dem Veröffentlichen, täglich, oder bei jedem Bau auf GitHub frisch geholt (dann nicht mehr im Repository, Vorschau zeigt den Stand der Quellen statt des Repositorys)? Bis zur Entscheidung bleiben beide Dateien im Repository.
 
+- [ ] **Sitemap bei Suchmaschinen bekannt machen:** `https://fossgis-konferenz.de/robots.txt` gibt es nicht (Stand 2026-12-20). Wer den Webserver betreut: eine `robots.txt` im Wurzelverzeichnis mit der Zeile `Sitemap: https://fossgis-konferenz.de/2027/sitemap.xml` anlegen (jedes Jahr ergänzen), oder die Sitemap in der Google Search Console eintragen. Außerdem prüfen, ob der Server bei unbekannten Adressen unter `/2027/` die Seite `/2027/404.html` mit Status 404 ausliefert.
+
 ## Hinweise zur Pflege
 
 - Reisekostenbeihilfe und Konferenzsprache stehen im Call for Papers (`content/callforpapers.md`) und in der FAQ. Bei Änderungen beide Stellen anpassen.
