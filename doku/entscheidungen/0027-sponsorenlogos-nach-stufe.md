@@ -1,6 +1,6 @@
 # 0027: Sponsorenlogos auf der Startseite ohne Namen, Größe nach Stufe
 
-- **Status:** angenommen
+- **Status:** angenommen, ergänzt durch [0059](0059-sponsorenreihenfolge-je-stufe.md)
 - **Datum:** 2026-12-18
 - **Überprüfen bei:** Antwort der Orga zu Logogröße je Stufe (`OFFENE-FRAGEN.md`)
 

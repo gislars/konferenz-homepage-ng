@@ -38,6 +38,7 @@ Gleicher Text an mehreren Stellen: Jede Angabe wird nur an einer Stelle gepflegt
 |---|---|
 | `{{% baustein "gutschein-beitragende" %}}` | den Text aus `content/bausteine/gutschein-beitragende.md`; in der Datei steht oben, wo er erscheint. Neue Bausteine: eine Datei mehr in `content/bausteine/`, Seitenkopf wie bei den vorhandenen |
 | `{{< formate >}}` | die Formate aus `data/formate.yaml` als aufklappbare Liste (CfP-Seite) |
+| `{{% bildungszeit "anerkannt" %}}` | die Bundesländer mit diesem Stand aus `data/bildungszeit.yaml` als Liste, anerkannte mit Link zum Bescheid; ebenso `"beantragt"`, `"abgelehnt"`, `"kein_antrag"` |
 | `{{% formate-mit-ticket %}}` | die Namen der Formate mit `ticket: "ja"`, z. B. „Vortrag, Vortrag mit Paper im Academic Track und Workshop“ |
 
 ## Fristen im Text
@@ -102,8 +103,10 @@ Grundregeln (`title`, `description`, `nav`, `###`, `####`): [Aufgaben, Neue Seit
 Jeder Sponsor, Medienpartner, Veranstalter und Kooperationspartner ist genau eine Datei `content/sponsor/KURZNAME.md`. Die Felder erklärt `archetypes/sponsor.md`.
 
 - **Stufen:** `Platin`, `Gold`, `Silber`, `Bronze`, `Medienpartner`, `Veranstalter`, `Kooperation`.
+- **Logos** liegen in `static/img/s/` und heißen wie die Sponsorendatei (`img/s/beispiel-gmbh.png`); `make sponsor … LOGO=…` legt sie so an. Die Nummern vor älteren Logos (z. B. `204-…`, erste Ziffer die Stufe) stammen von der alten Website und haben keine Wirkung mehr: Stufe und Reihenfolge kommen nur aus `stufe:` und `weight:`. Neue Logos bekommen keine Nummer, vorhandene müssen nicht umbenannt werden.
+- **Reihenfolge** (Startseite, Sponsorenseite, Seitenleiste, Blättern auf den Profilseiten): nach Stufe, innerhalb der Stufe nach `weight`, kleinere Zahl zuerst. `weight` ist freiwillig und zählt nur innerhalb der Stufe: Jede Stufe kann bei 10 beginnen, ein neuer Sponsor bekommt die nächste Zehnerzahl seiner Stufe oder eine Zahl dazwischen. Ohne `weight` (oder `weight: 0`) steht ein Sponsor hinter denen mit Zahl, nach Namen; bei gleicher Zahl entscheidet ebenfalls der Name. Die Tabelle „Ausstellung“ sortiert innerhalb der Stufe immer nach Namen.
 - **Listen mit zwei Feldern** (`links`, `social`, `jobs`): beide ausfüllen oder beide leer lassen; für jeden weiteren Eintrag die zwei Zeilen kopieren.
-- **Wo ein Sponsor erscheint:** Startseite (Logo, Größe nach Stufe), Seitenleiste (nur Platin), Sponsorenseite (Logo; in der Tabelle mit Standnummer). Die Profilseite zeigt Logo, Stufe, Kontakt, „Auf der FOSSGIS“ (Stand, Vorträge, Stellen) und das Blättern nach `weight`.
+- **Wo ein Sponsor erscheint:** Startseite (Logo, Größe nach Stufe), Seitenleiste (nur Platin), Sponsorenseite (Logo; in der Tabelle mit Standnummer). Die Profilseite zeigt Logo, Stufe, Kontakt, „Auf der FOSSGIS“ (Stand, Vorträge, Stellen) und das Blättern in der Reihenfolge oben.
 - **Veranstalter und Kooperationspartner** stehen auf der Startseite direkt nach der Einleitung („Wer die Konferenz ausrichtet“). Der Satz darüber ist `veranstalter` in `data/konferenz.yaml`, die Fußzeile `veranstalter_kurz`; die Kooperationspartner hängt die Website selbst an.
 - **Ohne eigene Profilseite** (meist Medienpartner, Veranstalter, Kooperationspartner): `build: render: never`, siehe [Aufgaben](AUFGABEN.md#medienpartner-veranstalter-oder-kooperationspartner-aufnehmen).
 
@@ -113,7 +116,7 @@ Jeder Sponsor, Medienpartner, Veranstalter und Kooperationspartner ist genau ein
 - `{{< stellen >}}`: alle Stellenangebote, nach Firmennamen.
 - `{{< sponsorlogos >}}`: die Logos nach Stufe, wie auf der Startseite.
 
-`make pruefen` meldet unbekannte Felder, eine falsche Stufe, ein fehlendes Logo, doppelte `weight`, Links ohne `https://`, falsch geformte Listen und aktive Vorträge, die nicht mehr im Fahrplan stehen.
+`make pruefen` meldet unbekannte Felder, eine falsche Stufe, ein fehlendes Logo, eine `weight`, die keine ganze Zahl ist, Links ohne `https://`, falsch geformte Listen und aktive Vorträge, die nicht mehr im Fahrplan stehen.
 
 ## Bilder
 
@@ -132,7 +135,7 @@ Dateinamen nur mit Kleinbuchstaben, Ziffern und Bindestrichen. Fotos als JPEG, L
 ## Was `make pruefen` prüft
 
 - **Bau:** Hugo baut ohne Warnung; die Hugo-Version passt zu `.hugo-version`.
-- **Regeln:** Felder in `data/` und im Seitenkopf (Pflichtfelder, Tippfehler, Datumsformat), doppelte Felder, Dateinamen, Menü und Seiten, Sponsoren mit Logo und Profilseite, Fristen, Freischalten nur von Hand.
+- **Regeln:** Felder in `data/` und im Seitenkopf (Pflichtfelder, Tippfehler, Datumsformat), doppelte Felder, Dateinamen, Menü und Seiten, Sponsoren mit Logo und Profilseite, Fristen (auch ihre Reihenfolge: Call for Participation vor Voting vor Benachrichtigung), Freischalten nur von Hand.
 - **Doppelte Angaben:** Werte aus `konferenz.yaml`, die noch fest im Text stehen; Jahr in `hugo.toml`, Ordnername und Datumsangaben passen zusammen.
 - **Links:** alle internen Links, Sprungmarken und Bilder; kein `target="_blank"`.
 - **Barrierefreiheit:** Alternativtexte, Überschriftenebenen, Linktexte, Link „Zum Inhalt“, Titel von Einbettungen, Sprache.
@@ -141,6 +144,8 @@ Dateinamen nur mit Kleinbuchstaben, Ziffern und Bindestrichen. Fotos als JPEG, L
 - **E-Mail:** Adressen aus `kontakt:` dürfen nicht fest im Text stehen, nur über `{{< mail >}}`.
 - **Kalender:** die Kalenderdatei des Rahmenprogramms (Zeilenform, Pflichtangaben je Termin, keine doppelten Termine).
 - **Ohne Netz** (ADR 0058): `make pruefen` lädt nichts aus dem Internet und meldet einen Fehler, wenn eine Vorlage beim Bau etwas aus dem Netz laden würde. Den Abgleich mit pretalx (Einreichungsarten und Standarddauer gegen `data/formate.yaml`, CfP-Text gegen die CfP-Seite der Website) macht `make pretalx-abgleich`.
+- **Bildungszeit:** jedes Bundesland genau einmal, nur bekannte Status, Bescheid vorhanden und nur bei „anerkannt“.
+- **Sponsorentexte:** Warnung, wenn noch der Platzhalter der Vorlage dasteht oder der Text länger ist als für die Stufe vorgesehen (Platin 2000, Gold 1050, Silber 700, Bronze 300 Zeichen mit Leerzeichen, ohne Markdown-Zeichen und Link-Adressen; `SPONSOR_TEXT_LAENGE` in `werkzeug/pruefen.py`).
 - **Hinweise:** wo noch das Vorjahr steht, offene Entwürfe, unbenutzte Dateien in `static/`.
 
 Fremde Widgets und Videos stehen in `<div class="einbettung"> … </div>`, sonst verbreitern sie die Seite.

@@ -1,6 +1,6 @@
 # 0044: Jede Angabe wird nur an einer Stelle gepflegt, anzeigen darf man sie mehrfach
 
-- **Status:** angenommen
+- **Status:** angenommen, ergänzt durch [0045](0045-website-fuehrt-beim-cfp.md), [0048](0048-kalender-abo-fuer-das-rahmenprogramm.md) und [0061](0061-bildungszeit-als-daten.md)
 - **Datum:** 2026-12-20
 - **Entschieden von:** Orgateam
 - **Ergänzt / löst ab:** löst [0004](0004-eckdaten-nur-an-einer-stelle.md) teilweise ab (Punkt: Ausnahme für Reisekostenbeihilfe und Konferenzsprache) und erweitert es auf alle Angaben

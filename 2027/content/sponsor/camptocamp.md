@@ -1,9 +1,9 @@
 ---
 title: camptocamp
 name: ""  # kurzer Name unter dem Logo; leer = title
-stufe: Gold  # Platin, Gold, Silber, Bronze, Medienpartner oder Veranstalter
+stufe: Gold  # Platin, Gold, Silber, Bronze, Medienpartner, Veranstalter oder Kooperation
 logo: img/s/103-camptocamp.png
-weight: 50  # Reihenfolge, kleinere Zahl weiter vorn
+weight: 50  # freiwillig: Reihenfolge innerhalb der Stufe, kleinere Zahl weiter vorn; 0 oder leer = hinter denen mit Zahl, nach Namen
 nav: sponsoren
 kurz: ""  # ein Satz, der groß unter dem Namen steht
 website: https://www.camptocamp.com/
@@ -48,7 +48,7 @@ vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den V
   aktiv: true  # Vorschlag: Papierlos ins Feld mit QGIS und Mergin Maps
 - code: ZPBVZE
   aktiv: true  # Vorschlag: Virtual Ocean: eine neue Perspektive auf die Ozeane eröffnen
-dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; aktiv: true zeigt das Open-Source-Engagement
+dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; make dienstleister schlägt vor, aktiv: true zeigt das Open-Source-Engagement
   name: camptocamp
   aktiv: false  # Vorschlag von make dienstleister: Camptocamp
 ---

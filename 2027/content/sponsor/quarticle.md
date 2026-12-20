@@ -1,9 +1,9 @@
 ---
 title: Quarticle
 name: ""  # kurzer Name unter dem Logo; leer = title
-stufe: Silber  # Platin, Gold, Silber, Bronze, Medienpartner oder Veranstalter
+stufe: Silber  # Platin, Gold, Silber, Bronze, Medienpartner, Veranstalter oder Kooperation
 logo: img/s/202-quarticle.png
-weight: 80  # Reihenfolge, kleinere Zahl weiter vorn
+weight: 80  # freiwillig: Reihenfolge innerhalb der Stufe, kleinere Zahl weiter vorn; 0 oder leer = hinter denen mit Zahl, nach Namen
 nav: sponsoren
 kurz: ""  # ein Satz, der groß unter dem Namen steht
 website: https://quarticle.ch/

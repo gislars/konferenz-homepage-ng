@@ -1,5 +1,5 @@
 # Befehle für die Konferenz-Website. Aufruf im Jahrgangsordner (z. B. 2027): make pruefen
-.PHONY: hilfe vorschau vorschau-entwuerfe pruefen bilder sponsor fahrplan fahrplan-ansehen dienstleister dienstleister-ansehen pretalx-text pretalx-abgleich bauen hugo-version hugo-installieren code-pruefen code-formatieren
+.PHONY: hilfe vorschau vorschau-entwuerfe pruefen bilder sponsor bildungszeit team logo finden fahrplan fahrplan-ansehen dienstleister dienstleister-ansehen pretalx-text pretalx-abgleich bauen hugo-version hugo-installieren code-pruefen code-formatieren
 
 # Pfad des Jahrgangs aus hugo.toml, z. B. /2027/
 PFAD := $(shell sed -nE 's|^baseURL = "https?://[^/]+(/[^"]*)"|\1|p' hugo.toml)
@@ -24,11 +24,20 @@ pruefen:          ## alle Prüfungen: Regeln, Links, Handy, Kontrast, Barrierefr
 bilder:           ## Bilder in static/ auf die Bildregeln bringen (verkleinern, umbenennen)
 	python3 werkzeug/bild.py static
 
-sponsor:          ## neue Sponsorendatei mit allen Feldern anlegen: make sponsor NAME=beispiel
-	@test -n "$(NAME)" || { echo "Bitte den Namen angeben, z. B.: make sponsor NAME=beispiel"; exit 1; }
-	@test ! -e content/sponsor/$(NAME).md || { echo "content/sponsor/$(NAME).md gibt es schon"; exit 1; }
-	hugo new content --kind sponsor sponsor/$(NAME).md
-	@echo "Jetzt content/sponsor/$(NAME).md ausfüllen, dann: make pruefen"
+sponsor:          ## neue Sponsorendatei anlegen, auf Wunsch mit Logo: make sponsor NAME="Beispiel GmbH" LOGO=~/Downloads/logo.png
+	@python3 werkzeug/sponsor.py '$(subst ','\'',$(NAME))' --logo '$(subst ','\'',$(LOGO))' --kurz '$(subst ','\'',$(KURZ))'
+
+bildungszeit:     ## Stand der Bildungszeit eintragen: make bildungszeit LAND=Thüringen BESCHEID=~/Downloads/bescheid.pdf (oder STATUS=abgelehnt)
+	@python3 werkzeug/bildungszeit.py '$(subst ','\'',$(LAND))' --bescheid '$(subst ','\'',$(BESCHEID))' $(if $(STATUS),--status '$(STATUS)')
+
+team:             ## Person ins Team eintragen, mit Foto: make team NAME="Vorname Nachname" ROLLE="LOC" FOTO=~/Downloads/foto.jpg
+	@python3 werkzeug/team.py '$(subst ','\'',$(NAME))' --rolle '$(subst ','\'',$(ROLLE))' --foto '$(subst ','\'',$(FOTO))' --link '$(subst ','\'',$(LINK))'
+
+logo:             ## Logo eines Sponsors tauschen: make logo KURZ=beispiel-gmbh LOGO=~/Downloads/logo-neu.png
+	@python3 werkzeug/logo.py '$(subst ','\'',$(KURZ))' --logo '$(subst ','\'',$(LOGO))'
+
+finden:           ## Datei zu einem Text der Website finden: make finden TEXT="ein paar Wörter"
+	@python3 werkzeug/finden.py '$(subst ','\'',$(TEXT))'
 
 fahrplan:         ## Fahrplan aus pretalx holen, Vorträge von Sponsoren vorschlagen (aktiv: false)
 	python3 werkzeug/fahrplan.py

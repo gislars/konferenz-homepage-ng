@@ -1,9 +1,9 @@
 ---
 title: OPENGIS.ch GmbH
 name: OPENGIS.ch  # kurzer Name unter dem Logo; leer = title
-stufe: Gold  # Platin, Gold, Silber, Bronze, Medienpartner oder Veranstalter
+stufe: Gold  # Platin, Gold, Silber, Bronze, Medienpartner, Veranstalter oder Kooperation
 logo: img/s/102-qfieldcloud.png
-weight: 40  # Reihenfolge, kleinere Zahl weiter vorn
+weight: 40  # freiwillig: Reihenfolge innerhalb der Stufe, kleinere Zahl weiter vorn; 0 oder leer = hinter denen mit Zahl, nach Namen
 nav: sponsoren
 kurz: ""  # ein Satz, der groß unter dem Namen steht
 website: https://www.opengis.ch/
@@ -40,7 +40,7 @@ vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den V
   aktiv: true  # Vorschlag: Ask me anything QGIS/QField
 - code: WHUZBL
   aktiv: true  # Vorschlag: Nach 3 folgt 4: Die Neuesten Features von QField und Anwendungsfälle
-dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; aktiv: true zeigt das Open-Source-Engagement
+dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; make dienstleister schlägt vor, aktiv: true zeigt das Open-Source-Engagement
   name: opengis
   aktiv: false  # Vorschlag von make dienstleister: OPENGIS.ch
 ---

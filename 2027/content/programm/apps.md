@@ -12,7 +12,7 @@ Hier ein paar Ansichten, probieren Sie es einfach selbst aus.
 
 Die App funktioniert auch auf dem Tablet wunderbar und Sie haben alles in der Übersicht.
 
-Sie helfen auf der FOSSGIS und haben eine [Helferschicht gebucht](https://helfen.fossgis.de/)?\
+Sie helfen auf der FOSSGIS und haben eine [Helferschicht gebucht]({{% wert "links.helfersystem" %}})?\
 Dann integrieren Sie es in die App und behalten den Überblick.
 
 ### QField-FOSSGIS-App {#QFieldAPP}

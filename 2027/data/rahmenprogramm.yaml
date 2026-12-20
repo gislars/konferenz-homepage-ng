@@ -5,12 +5,14 @@
 #
 # Felder eines Eintrags:
 #   titel:      Überschrift
-#   anker:      Kurzname für Links, z. B. /rahmenprogramm/#mapathon (klein, Bindestriche, nicht mehr ändern)
+#   anker:      Kurzname für Links, z. B. /rahmenprogramm/#mapathon (klein, Bindestriche, nicht mehr ändern,
+#               auch nicht beim Verschieben eines Termins)
 #   termine:    Liste mit "JJJJ-MM-TT SS:MM" oder nur "JJJJ-MM-TT"; mehrere Termine = erscheint an jedem Tag
 #   zeitangabe: (optional) Text statt der Uhrzeit, z. B. "19–22 Uhr" oder "Nachmittagspause"
 #   kurz:       (optional) kurzer Text für die Übersicht; fehlt er, steht dort "text"
 #   text:       Beschreibung in Markdown; mehrzeilig nach "|"
-#   exkursion:  (optional) macht den Eintrag zur Exkursion, mit treffpunkt, betreuung, dauer, anmeldung
+#   exkursion:  (optional) macht den Eintrag zur Exkursion, mit treffpunkt und anmeldung (Pflicht), betreuung und
+#               dauer (freiwillig); Plätze und Kosten in anmeldung, z. B. "im Ticketshop unter Extras, 15 Plätze"
 #   abgesagt:   true = bleibt sichtbar, mit dem Hinweis „Abgesagt“
 # Eintrag entfernen: den ganzen Block ab "- titel:" löschen.
 
@@ -29,7 +31,7 @@
     Am Abend vor der FOSSGIS-Konferenz besteht die Möglichkeit bei einem gemeinsamen Abendessen alte Gesichter wiederzusehen und neue Bekanntschaften zu machen. Alle schon angereisten Konferenzteilnehmenden sind willkommen im [Café Extrablatt Heidelberg](https://www.openstreetmap.org/node/1537481833), Hauptstraße 53, 69117 Heidelberg-Altstadt. Jeder bezahlt seine Rechnung selbst.\
     [Speisekarte des Cafés (PDF)](https://cafe-extrablatt.de/fileadmin/pdf/Speisekarten/Cafe-Extrablatt-Heidelberg-Speisekarte-Web.pdf?1780560283)
 
-- titel: "Exkursion – Karten, Menschen und Wandel in Heidelberg"
+- titel: "Karten, Menschen und Wandel in Heidelberg"
   anker: karten-menschen-wandel
   termine: ["2027-03-10 15:30"]
   exkursion:
@@ -58,7 +60,7 @@
   termine: ["2027-03-10 19:00"]
   zeitangabe: "19–24 Uhr"
   text: |
-    Traditionell findet am ersten Abend der FOSSGIS-Konferenz die Abendveranstaltung statt, auch Social Event genannt. Der Eintritt ist im FOSSGIS-Konferenz-Ticket enthalten. Eine Anmeldung ist erforderlich sowie eine finanzielle Beteiligung an den Kosten erwünscht ist.
+    Traditionell findet am ersten Abend der FOSSGIS-Konferenz die Abendveranstaltung statt, auch Social Event genannt. Die Teilnahme buchen Sie beim Ticketkauf im Ticketshop mit (unter Extras). Der FOSSGIS e.V. trägt pro Person rund 83 € Kosten; wie viel Sie beitragen, entscheiden Sie selbst.
 
     - Ort: Karlstorbahnhof
     - Adresse: Marlene-Dietrich-Platz 3, 69126 Heidelberg

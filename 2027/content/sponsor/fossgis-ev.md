@@ -1,9 +1,9 @@
 ---
 title: FOSSGIS e.V.
 name: ""  # kurzer Name unter dem Logo; leer = title
-stufe: Veranstalter  # Platin, Gold, Silber, Bronze, Medienpartner oder Veranstalter
+stufe: Veranstalter  # Platin, Gold, Silber, Bronze, Medienpartner, Veranstalter oder Kooperation
 logo: img/fossgisev-ohneverlauf.png
-weight: 150  # Reihenfolge, kleinere Zahl weiter vorn
+weight: 150  # freiwillig: Reihenfolge innerhalb der Stufe, kleinere Zahl weiter vorn; 0 oder leer = hinter denen mit Zahl, nach Namen
 nav: sponsoren
 kurz: ""  # ein Satz, der groß unter dem Namen steht
 website: https://fossgis.de/
@@ -27,7 +27,7 @@ social:  # Social-Media-Kanäle (z. B. Mastodon, LinkedIn); keine? dann "" stehe
   url: https://www.instagram.com/fossgis_ev/
 - name: OpenStreetMap
   url: https://openstreetmap.de/
-stand: "1"  # Standnummer in der Firmenausstellung, z. B. "12"
+stand: "9"  # Standnummer in der Firmenausstellung, z. B. "12"
 jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
 - titel: ""
   url: ""

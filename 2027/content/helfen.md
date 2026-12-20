@@ -1,6 +1,6 @@
 ---
 title: "Helfen"
-description: "Bei der FOSSGIS-Konferenz helfen: Aufgaben vor und während der Konferenz, ab 10 Stunden Mithilfe mit kostenfreiem Ticket."
+description: "Bei der FOSSGIS-Konferenz helfen: Aufgaben vor und während der Konferenz, Helfende nehmen kostenfrei teil."
 nav: helfen
 ---
 
@@ -16,11 +16,13 @@ Diese Seite enthält einen Einblick in die Aufgaben, die das Konferenzorganisati
 ### Schritte, die zu tun sind, um Helfer:in zu werden {#Helfer:inwerden}
 
 - Diese Seite lesen.
+- Ab {{% frist "helfen_registrierung" %}} im [Helfer:innensystem]({{% wert "links.helfersystem" %}}) registrieren und Schichten buchen.
+- Fragen und Absprachen im [Chat für Helfende]({{% wert "links.helferchat" %}}).
 
 ### Wie kannst Du bei der Durchführung der Konferenz unterstützen? {#HelfenvorOrt}
 
-{{< frage "Freiwillig Helfende (ab 10 h helfen gibt es ein kostenfreies Helfer:innenticket)" >}}
-Die Konferenz wird vorwiegend durch ehrenamtliches Engagement getragen.
+{{< frage "Freiwillig Helfende (mit kostenfreiem Helfer:innenticket)" >}}
+Die Konferenz wird vorwiegend durch ehrenamtliches Engagement getragen. Ab {{% wert "helfen_stunden" %}} Stunden Mithilfe gibt es ein kostenfreies Helfer:innenticket.
 {{< /frage >}}
 
 {{< frage "Bezahlt Helfende (Aufwandsentschädigung über FOSSGIS e.V.)" >}}

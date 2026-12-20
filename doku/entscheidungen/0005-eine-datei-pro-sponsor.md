@@ -1,6 +1,6 @@
 # 0005: Eine Datei pro Sponsor mit vorausgefüllten Feldern
 
-- **Status:** angenommen
+- **Status:** angenommen, ergänzt durch [0059](0059-sponsorenreihenfolge-je-stufe.md)
 - **Datum:** vor 2026-12-18, nachgetragen am 2026-12-18
 
 ## Kontext

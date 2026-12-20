@@ -33,9 +33,9 @@ Für einige Länder gibt es Vordrucke für die Beantragung und Abrechnung beim A
 
 Folgende Bundesländer erkennen die FOSSGIS-Konferenz als Bildungsurlaub an:
 
-- **Thüringen** - [Download Anerkennungsbescheid](/data/2026-05-20-aenderungsbescheid-thueringen-anerkennung-bildungszeit-fossgis2027.pdf)
-- **Sachsen-Anhalt** - [Download Anerkennungsbescheid](/data/2024-12-03-bescheid-anerkennung-bildungsveranstaltung-sachsen-anhalt.pdf)
-- weitere folgen, sobald Anerkennung da ist
+{{% bildungszeit "anerkannt" %}}
+
+Weitere folgen, sobald die Anerkennung da ist.
 
 Nutzen Sie für Ihre Beantragung Ihrer Bildungsfreistellung beim Arbeitgeber den jeweils verlinkten Anerkennungsbescheid. Ihre Teilnahmebestätigung ist nach der Konferenz in Ihrer Bestellung downloadbar.
 
@@ -43,31 +43,19 @@ Nutzen Sie für Ihre Beantragung Ihrer Bildungsfreistellung beim Arbeitgeber den
 
 Für folgende Bundesländer läuft die Beantragung für die Anerkennung der FOSSGIS-Konferenz als Bildungszeit:
 
-- **Thüringen**
-- **Niedersachsen**
-- **Rheinland-Pfalz**
-- **Sachsen-Anhalt**
-- **Schleswig-Holstein**
-- **Sachsen**
+{{% bildungszeit "beantragt" %}}
 
 ### Ablehnung {#Ablehnung}
 
 Folgende Bundesländer haben die FOSSGIS-Konferenz leider nicht als Bildungszeit anerkannt, von einem erneuten Antrag wird abgesehen:
 
-- **Bremen**
-- **Saarland**
-- **Brandenburg**
-- **Berlin**
-- **Hessen**
+{{% bildungszeit "abgelehnt" %}}
 
 ### kein Antrag {#keinAntrag}
 
 Für folgende Bundesländer ist die Anerkennung der FOSSGIS-Konferenz als Bildungszeit zu teuer, zu kompliziert oder gar nicht möglich
 
-- **Baden-Württemberg**
-- **Bayern**
-- **Mecklenburg-Vorpommern**
-- **Nordrhein-Westfalen**
+{{% bildungszeit "kein_antrag" %}}
 
 Kontakt\
 Webseite:\

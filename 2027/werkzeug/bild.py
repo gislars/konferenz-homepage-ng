@@ -3,7 +3,11 @@
 Bringt Bilder auf die Bildregeln der Website: Größe, Dateigröße, Dateiname.
 
 Neues Bild aufnehmen (verkleinern, sauber benennen, ablegen):
-    python3 werkzeug/bild.py ~/Downloads/Foto Max.JPG --nach static/team/img
+    python3 werkzeug/bild.py ~/Downloads/Foto.JPG --nach static/team/img
+    Mit Leerzeichen im Namen den Pfad in Anführungszeichen setzen: "~/Downloads/Foto 1.JPG"
+Mit eigenem Dateinamen (sonst wird der Name der Datei übernommen, z. B. img-20270112-093011.jpg):
+    python3 werkzeug/bild.py ~/Downloads/IMG_2041.JPG --nach static/team/img --name "Vorname Nachname"
+    ergibt static/team/img/vorname-nachname.jpg; die Endung bleibt die des Bildes
 Alle Bilder unter static/ prüfen und anpassen (make bilder):
     python3 werkzeug/bild.py static
 Nur anzeigen, was passieren würde:
@@ -51,15 +55,19 @@ def regel(rel):
     return REGELN[-1][1:]
 
 
+def kurzname(text):
+    """Text als Dateiname ohne Endung: klein, ohne Umlaute, Leer- und Sonderzeichen werden zu Bindestrichen."""
+    text = text.lower()
+    for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss"), ("é", "e"), ("è", "e")):
+        text = text.replace(a, b)
+    return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
+
+
 def sauberer_name(name):
     """Dateiname nach den Bildregeln: klein, ohne Umlaute und Sonderzeichen."""
     stamm, endung = os.path.splitext(name)
-    stamm = stamm.lower()
-    for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss"), ("é", "e"), ("è", "e")):
-        stamm = stamm.replace(a, b)
-    stamm = re.sub(r"[^a-z0-9]+", "-", stamm).strip("-") or "bild"
     endung = endung.lower().replace(".jpeg", ".jpg")
-    return stamm + endung
+    return (kurzname(stamm) or "bild") + endung
 
 
 def ist_foto(img):
@@ -72,8 +80,13 @@ def ist_foto(img):
     return farben is None or len(farben) > 4000
 
 
-def bearbeiten(quelle, ziel_rel, probe):
-    """Verkleinert quelle und speichert nach static/ziel_rel. Gibt den tatsächlichen relativen Pfad zurück."""
+def bearbeiten(quelle, ziel_rel, probe, neu=False):
+    """
+    Verkleinert quelle und speichert nach static/ziel_rel. Gibt den tatsächlichen relativen Pfad zurück.
+
+    neu: Bild kommt von außerhalb (--nach) und wird immer gespeichert, auch wenn es klein genug ist,
+    damit es in static/ landet und die Metadaten entfernt sind.
+    """
     px, art = regel(ziel_rel)
     img = Image.open(quelle)
     img = ImageOps.exif_transpose(img)
@@ -98,14 +111,18 @@ def bearbeiten(quelle, ziel_rel, probe):
     neu_rel = stamm + endung
     alt_kb = os.path.getsize(quelle) // 1024
     neu_kb = puffer.tell() // 1024
-    # nicht verkleinert und kaum kleiner: Datei unverändert lassen (höchstens umbenennen)
+    # schon in static/, nicht verkleinert und kaum kleiner: Datei unverändert lassen (höchstens umbenennen)
     if (
-        not groesser
+        not neu
+        and not groesser
         and neu_kb >= alt_kb * 0.9
         and endung == os.path.splitext(quelle)[1].lower().replace(".jpeg", ".jpg")
     ):
         return ziel_rel, None
     bericht = f"{art}: {img.size[0]}×{img.size[1]} px, {alt_kb} → {neu_kb} KB"
+    if neu and os.path.exists(f"{PROJEKT}/static/{neu_rel}"):
+        # z. B. Logo-Tausch mit --name: gewollt, aber nie unbemerkt (zweites Teamfoto mit gleichem Namen)
+        bericht += f"; {'würde ersetzen' if probe else 'ersetzt'}: das vorhandene static/{neu_rel}"
     if not probe:
         os.makedirs(os.path.dirname(f"{PROJEKT}/static/{neu_rel}"), exist_ok=True)
         Path(f"{PROJEKT}/static/{neu_rel}").write_bytes(puffer.getvalue())
@@ -130,20 +147,33 @@ def verweise_ersetzen(alt_rel, neu_rel, probe):
 
 def main():
     """Bilder auf die Bildregeln bringen; Aufruf über make bilder."""
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("pfade", nargs="+", help="Bilddateien oder Ordner")
     ap.add_argument("--nach", help="Zielordner unter static/ für neue Bilder, z. B. static/team/img")
+    ap.add_argument("--name", help='Dateiname für ein neues Bild (nur mit --nach), z. B. "Vorname Nachname"')
     ap.add_argument("--probe", action="store_true", help="nur anzeigen, nichts ändern")
     a = ap.parse_args()
 
+    # "~" auch auflösen, wenn der Pfad in Anführungszeichen steht (dann macht es die Shell nicht)
+    pfade = [os.path.expanduser(p) for p in a.pfade]
     dateien = []
-    for p in a.pfade:
+    for p in pfade:
         if os.path.isdir(p):
             dateien += [f for f in glob.glob(f"{p}/**/*", recursive=True) if f.lower().endswith(BILDENDUNGEN)]
+        elif not os.path.exists(p):
+            if len(pfade) > 1 and os.path.exists(" ".join(pfade)):
+                sys.exit(
+                    "Der Dateiname enthält Leerzeichen und wurde deshalb in mehrere Teile zerlegt. "
+                    "Den ganzen Pfad in Anführungszeichen setzen, z. B.:\n"
+                    f'  python3 werkzeug/bild.py "{" ".join(a.pfade)}" --nach static/…'
+                )
+            sys.exit(f"Datei nicht gefunden: {p}")
         elif p.lower().endswith(BILDENDUNGEN):
             dateien.append(p)
         else:
-            sys.exit(f"Kein Bild: {p}")
+            sys.exit(f"Kein Bild: {p} (erlaubt: {', '.join(BILDENDUNGEN)})")
+    if a.name and (not a.nach or len(dateien) != 1):
+        sys.exit("--name geht nur mit --nach und genau einem Bild")
     static = os.path.join(PROJEKT, "static")
     for datei in sorted(dateien):
         quelle = os.path.abspath(datei)
@@ -157,7 +187,8 @@ def main():
             alt_rel = os.path.relpath(quelle, static)
         else:
             sys.exit(f"{quelle} liegt nicht unter static/; mit --nach einen Zielordner angeben")
-        ziel_rel = os.path.join(ziel_ordner, sauberer_name(os.path.basename(quelle))).lstrip("./")
+        name = a.name + os.path.splitext(quelle)[1] if a.name else os.path.basename(quelle)
+        ziel_rel = os.path.join(ziel_ordner, sauberer_name(name)).lstrip("./")
         if (
             alt_rel != ziel_rel
             and os.path.exists(f"{static}/{ziel_rel}")
@@ -167,7 +198,7 @@ def main():
         ):
             print(f"ÜBERSPRUNGEN {alt_rel}: {ziel_rel} gibt es schon")
             continue
-        neu_rel, bericht = bearbeiten(quelle, ziel_rel, a.probe)
+        neu_rel, bericht = bearbeiten(quelle, ziel_rel, a.probe, neu=alt_rel is None)
         umbenannt = alt_rel is not None and neu_rel != alt_rel
         if not bericht and not umbenannt:
             continue

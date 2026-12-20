@@ -1,9 +1,9 @@
 ---
 title: Geoinformatikbüro Dassau GmbH
 name: Geoinformatikbüro Dassau  # kurzer Name unter dem Logo; leer = title
-stufe: Silber  # Platin, Gold, Silber, Bronze, Medienpartner oder Veranstalter
+stufe: Silber  # Platin, Gold, Silber, Bronze, Medienpartner, Veranstalter oder Kooperation
 logo: img/s/204-gbd.png
-weight: 100  # Reihenfolge, kleinere Zahl weiter vorn
+weight: 100  # freiwillig: Reihenfolge innerhalb der Stufe, kleinere Zahl weiter vorn; 0 oder leer = hinter denen mit Zahl, nach Namen
 nav: sponsoren
 kurz: ""  # ein Satz, der groß unter dem Namen steht
 website: https://www.gbd-consult.de/
@@ -34,7 +34,7 @@ vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den V
   aktiv: true  # Vorschlag: Glückauf, Open Source: das digitale Rissarchiv der Bergbehörde NRW zieht um
 - code: X8NDKP
   aktiv: true  # Vorschlag: KI-Agent für QGIS mit lokalem Sprachmodell – GBD SpatialAgents live auf dem Notebook
-dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; aktiv: true zeigt das Open-Source-Engagement
+dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; make dienstleister schlägt vor, aktiv: true zeigt das Open-Source-Engagement
   name: gbd
   aktiv: false  # Vorschlag von make dienstleister: Geoinformatikbüro Dassau GmbH
 ---

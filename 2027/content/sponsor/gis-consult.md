@@ -1,9 +1,9 @@
 ---
 title: GIS Consult
 name: GIS-Consult  # kurzer Name unter dem Logo; leer = title
-stufe: Silber  # Platin, Gold, Silber, Bronze, Medienpartner oder Veranstalter
+stufe: Silber  # Platin, Gold, Silber, Bronze, Medienpartner, Veranstalter oder Kooperation
 logo: img/s/206-gis-consult-logo.png
-weight: 120  # Reihenfolge, kleinere Zahl weiter vorn
+weight: 120  # freiwillig: Reihenfolge innerhalb der Stufe, kleinere Zahl weiter vorn; 0 oder leer = hinter denen mit Zahl, nach Namen
 nav: sponsoren
 kurz: ""  # ein Satz, der groß unter dem Namen steht
 website: https://www.gis-consult.de/

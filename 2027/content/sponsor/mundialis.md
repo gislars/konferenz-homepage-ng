@@ -1,9 +1,9 @@
 ---
 title: mundialis GmbH & Co. KG
 name: mundialis  # kurzer Name unter dem Logo; leer = title
-stufe: Gold  # Platin, Gold, Silber, Bronze, Medienpartner oder Veranstalter
+stufe: Gold  # Platin, Gold, Silber, Bronze, Medienpartner, Veranstalter oder Kooperation
 logo: img/s/101-mundialis.png
-weight: 30  # Reihenfolge, kleinere Zahl weiter vorn
+weight: 30  # freiwillig: Reihenfolge innerhalb der Stufe, kleinere Zahl weiter vorn; 0 oder leer = hinter denen mit Zahl, nach Namen
 nav: sponsoren
 kurz: ""  # ein Satz, der groß unter dem Namen steht
 website: https://www.mundialis.de/
@@ -42,7 +42,7 @@ vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den V
   aktiv: true  # Vorschlag: Homogenisierte OpenData-Beschaffung für ganz Deutschland
 - code: THRESC
   aktiv: true  # Vorschlag: Bodenbewegungen aus dem All – InSAR-Monitoring mit Open-Source-Software
-dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; aktiv: true zeigt das Open-Source-Engagement
+dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; make dienstleister schlägt vor, aktiv: true zeigt das Open-Source-Engagement
   name: mundialis
   aktiv: false  # Vorschlag von make dienstleister: mundialis GmbH & Co. KG
 ---

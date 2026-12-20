@@ -1,18 +1,23 @@
-{{- /* Hinweise aus data/hinweise.yaml; Seitenauswahl über ausser/nur, Zeitraum über ab/bis (beim Bauen und im Browser) */ -}}
+{{- /* Hinweise aus data/hinweise.yaml; Seitenauswahl über ausser/nur, Zeitraum über ab/bis oder phase (beim Bauen und im Browser) */ -}}
 {{- $seite := . -}}
 {{- $heute := now.Format "2006-01-02" -}}
 {{- $liste := slice -}}
 {{- range hugo.Data.hinweise -}}
+	{{- /* ohne bis und ohne phase endet ein Hinweis mit der Konferenz (ADR 0060), damit alte Jahrgänge sauber bleiben */ -}}
+	{{- $h := . -}}
+	{{- if not (or .bis .phase) }}{{ $h = merge . (dict "bis" (string hugo.Data.konferenz.konferenz_ende)) }}{{ end -}}
 	{{- $zeigen := true -}}
 	{{- range .ausser }}{{ if findRE (printf "^%s$" (replace (replace . "." `\.`) "*" "[^/]*")) $seite.Path }}{{ $zeigen = false }}{{ end }}{{ end -}}
 	{{- with .nur }}{{ $treffer := false }}{{ range . }}{{ if findRE (printf "^%s$" (replace (replace . "." `\.`) "*" "[^/]*")) $seite.Path }}{{ $treffer = true }}{{ end }}{{ end }}{{ if not $treffer }}{{ $zeigen = false }}{{ end }}{{ end -}}
-	{{- with .bis }}{{ if lt (string .) $heute }}{{ $zeigen = false }}{{ end }}{{ end -}}
-	{{- if $zeigen }}{{ $liste = $liste | append . }}{{ end -}}
+	{{- with $h.bis }}{{ if lt (string .) $heute }}{{ $zeigen = false }}{{ end }}{{ end -}}
+	{{- /* phase: nach der Konferenz kommt keine frühere Phase wieder, das HTML alter Jahrgänge bleibt so sauber */ -}}
+	{{- with .phase }}{{ if and (gt $heute (string hugo.Data.konferenz.konferenz_ende)) (not (in (slice | append .) "nach")) }}{{ $zeigen = false }}{{ end }}{{ end -}}
+	{{- if $zeigen }}{{ $liste = $liste | append $h }}{{ end -}}
 {{- end -}}
 {{- with $liste }}
 <div class="hinweise">
 	{{- range . }}
-	<a class="hinweis-box" href="{{ .link }}"{{ with .ab }} data-ab="{{ . }}"{{ end }}{{ with .bis }} data-bis="{{ . }}"{{ end }}>
+	<a class="hinweis-box" href="{{ cond (hasPrefix .link "/") (strings.TrimPrefix "/" .link | relURL) .link }}"{{ with .ab }} data-ab="{{ . }}"{{ end }}{{ with .bis }} data-bis="{{ . }}"{{ end }}{{ with .phase }} data-phase="{{ delimit (slice | append .) " " }}"{{ end }}>
 		{{- /* Bild in der ersten Zeile: neben dem Absender, ohne Absender neben dem Titel */}}
 		{{- $bild := "" }}{{ with .bild }}{{ $bild = printf "<img src=\"%s\" width=\"22\" height=\"22\" alt=\"\">" ((printf "%s" .) | relURL) }}{{ end }}
 		{{- with .absender }}<span class="label hinweis-box__kopf">{{ $bild | safeHTML }}{{ . }}</span>{{ $bild = "" }}{{ end }}
@@ -24,9 +29,11 @@
 </div>
 <script>
 (function () {
-	var d = new Date(), heute = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+	var heute = document.documentElement.dataset.heute;  /* aus kopf.html: heutiges Datum, im Testmodus ?heute= */
+	var phase = document.documentElement.dataset.phase;  /* aus kopf.html: vor, shop, woche oder nach */
 	document.querySelectorAll(".hinweis-box").forEach(function (h) {
 		if ((h.dataset.ab && heute < h.dataset.ab) || (h.dataset.bis && heute > h.dataset.bis)) h.hidden = true;
+		if (h.dataset.phase && h.dataset.phase.split(" ").indexOf(phase) === -1) h.hidden = true;
 	});
 })();
 </script>

@@ -17,7 +17,7 @@ Für die Konferenz von {{% wert "haupttage_text" %}} gibt es keine Tagestickets.
 Wer zur Konferenz beiträgt, kann kostenfrei vor Ort teilnehmen. Ein kostenfreies Onlineticket gibt es nur als Community-Ticket.
 
 - **Beitrag im Programm:** {{% baustein "gutschein-beitragende" %}} Mehr zu den Formaten im [Call for Participation](/callforpapers/#formate).
-- **Mindestens 10 Stunden Helfen:** ab {{% frist "helfen_registrierung" %}} im Helfer:innensystem registrieren (siehe [Helfen](/helfen/)) und den Gutscheincode per {{< mail an="helfen" betreff="Anfrage_Gutscheincode_Helferticket" text="E-Mail an das Helfer:innenteam" >}} anfordern.
+- **Mindestens {{% wert "helfen_stunden" %}} Stunden Helfen:** ab {{% frist "helfen_registrierung" %}} im [Helfer:innensystem]({{% wert "links.helfersystem" %}}) registrieren (siehe [Helfen](/helfen/)) und den Gutscheincode per {{< mail an="helfen" betreff="Anfrage_Gutscheincode_Helferticket" text="E-Mail an das Helfer:innenteam" >}} anfordern.
 - **Anderer Beitrag zur Community**, zum Beispiel aktives Mapping bei OpenStreetMap ([mindestens 42 Mappingtage in den letzten 365 Tagen](https://blog.openstreetmap.org/2020/08/20/active-osm-contributor-membership-program/)) oder Entwicklung freier GIS-Software: im Ticketshop das Community-Ticket bestellen und Ihren Beitrag in der Begründung beschreiben. Das Orgateam prüft die Bestellung und gibt das Ticket erst danach frei. Sie erhalten eine Zusage oder Absage.
 
 {{% baustein "gutschein-einloesen" %}}
@@ -71,4 +71,4 @@ Der Ticketshop ist geschlossen. Rechnung und Bestellung finden Sie weiterhin üb
 Sie möchten Bildungszeit (Bildungsurlaub) für die Konferenz nehmen? Alles dazu steht auf der Seite [Bildungszeit](/anmeldung/bildungszeit/).
 {#Bildungszeit}
 
-Antworten zu Rechnung, Umbuchung, Barrierefreiheit und mehr finden Sie in der [FAQ](/faq/). Außerdem erreichen Sie uns per E-Mail an {{< mail an="orga" betreff="Konferenzorganisationsteam_erreichen" >}} oder im Matrix-Raum [#FOSSGIS2027:matrix.org](https://matrix.to/#/!XajsOFLRhsznebfosT:matrix.org). Fragen zum Programm beantwortet das {{< mail an="programm" betreff="Programmkomitee_erreichen" text="Programmkomitee" >}}.
+Antworten zu Rechnung, Umbuchung, Barrierefreiheit und mehr finden Sie in der [FAQ](/faq/). Außerdem erreichen Sie uns per E-Mail an {{< mail an="orga" betreff="Konferenzorganisationsteam_erreichen" >}} oder im [Matrix-Raum der Konferenz]({{% wert "links.matrix" %}}). Fragen zum Programm beantwortet das {{< mail an="programm" betreff="Programmkomitee_erreichen" text="Programmkomitee" >}}.

@@ -1,14 +1,25 @@
 # Hinweise in der Seitenleiste (auf dem Handy nach dem Inhalt), z. B. auf Angebote des FOSSGIS e.V.
-# Mehrere Einträge möglich, sie erscheinen in dieser Reihenfolge. Hinweis abschalten: Eintrag löschen.
+# Mehrere Einträge möglich, sie erscheinen in dieser Reihenfolge. Hinweis abschalten: Eintrag löschen, oder vor jede
+# seiner Zeilen ein # setzen (auskommentieren); dann lässt er sich später durch Entfernen der # wieder einschalten.
 #
 # Felder:
 #   titel     Pflicht: fette Hauptzeile
-#   link      Pflicht: Ziel des Hinweises (die ganze Box ist der Link)
+#   link      Pflicht: Ziel des Hinweises (die ganze Box ist der Link): "https://…" oder eine Seite der Website wie "/anmeldung/"
 #   absender  kleine Zeile darüber, z. B. "Neu vom FOSSGIS e.V."
 #   text      kurze Zeile darunter
 #   linktext  sichtbare Adresse; fehlt sie, wird sie aus link gebildet
 #   bild      Symbol aus static/, wird 22 px groß in der ersten Zeile gezeigt (vor absender, sonst vor titel)
-#   ab, bis   "JJJJ-MM-TT": Hinweis nur in diesem Zeitraum (beide Tage eingeschlossen)
+#   ab, bis   "JJJJ-MM-TT": Hinweis nur in diesem Zeitraum (beide Tage eingeschlossen); erscheint und verschwindet
+#             von selbst, Auskommentieren ist dann nicht nötig. Vorab ansehen: make vorschau, Kasten „Test“, Datum
+#   phase     statt ab/bis: Hinweis nur in einem Abschnitt des Konferenzjahres; passt jedes Jahr von selbst,
+#             weil die Daten aus data/konferenz.yaml kommen. Mehrere als Liste, z. B. phase: [shop, woche]
+#               vor    bis zum Start des Ticketverkaufs (shop_start)
+#               shop   Ticketverkauf bis zum Tag vor konferenz_beginn
+#               woche  von konferenz_beginn bis konferenz_ende
+#               nach   ab dem Tag nach konferenz_ende, auch auf der alten Website in späteren Jahren
+#             Vorab ansehen: make vorschau, Kasten „Test“, Phase
+#   Ohne bis und ohne phase endet ein Hinweis mit konferenz_ende, damit er nicht für immer auf der alten Website
+#   stehen bleibt. Soll er auch danach erscheinen: phase: nach (bleibt dann für immer) oder ein bis-Datum.
 #   ausser    Seiten ohne den Hinweis, als Pfad wie unter content/ ohne .md:
 #               "/sponsor/*"  alle einzelnen Sponsorenseiten (die Übersicht /sponsoren/ zeigt ihn weiter)
 #               "/faq"        nur die FAQ

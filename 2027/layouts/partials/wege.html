@@ -18,7 +18,7 @@
 	</div>
 	<div>
 		<h3>Helfen</h3>
-		<p>Ab 10 Stunden Mithilfe ist die Teilnahme kostenfrei. Registrierung ab {{ partial "frist-text.html" (dict "name" "helfen_registrierung" "ort" "layouts/partials/wege.html") }}.</p>
+		<p>Ab {{ $k.helfen_stunden }} Stunden Mithilfe ist die Teilnahme kostenfrei. Registrierung ab {{ partial "frist-text.html" (dict "name" "helfen_registrierung" "ort" "layouts/partials/wege.html") }}.</p>
 		{{- with (site.GetPage "helfen").RelPermalink }}<a href="{{ . }}">Aufgaben und Ablauf</a>{{ end }}
 	</div>
 	<div>

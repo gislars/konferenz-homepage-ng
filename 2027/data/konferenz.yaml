@@ -59,6 +59,8 @@ fristen:
   helfen_einfuehrungen: "2027-01"           # ab dann Online-Einführungen für Helfende
   # Teilnehmende
   infos_teilnehmende: "2027-03-04"          # Versand der Infos zur Teilnahme
+  # Nach der Konferenz
+  # feedback_ende: "JJJJ-MM-TT"            # letzter Tag der Umfrage (links.feedback); danach verschwindet die Karte „Feedback geben“. Zum Eintragen das # vorn entfernen
 
 # Für Suchmaschinen. Davor steht automatisch „FOSSGIS-Konferenz 9.–13. März 2027 in Heidelberg.“
 # Zusammen höchstens etwa 160 Zeichen. Einzelne Seiten haben im Kopf eine eigene „description:“.
@@ -99,6 +101,8 @@ woche:
 # Anmeldeseite: Preistabelle, Leistungen und Extras.
 # vor_ort_ausgebucht: true zeigt auf der Anmeldeseite den Hinweis auf Onlinetickets und Warteliste.
 vor_ort_ausgebucht: false
+# Ab so vielen Stunden Mithilfe gibt es ein kostenfreies Ticket; im Text {{% wert "helfen_stunden" %}}
+helfen_stunden: 10
 
 # tickets: eine Zeile der Preistabelle je Ticket, in dieser Reihenfolge.
 #   Preise immer als Text in Anführungszeichen ("385 €", "0 €"); leer oder fehlend = „–“ (gibt es nicht).
@@ -122,19 +126,20 @@ tickets:
     seite: anmeldung
     anker: Kostenfrei
     vor_ort_frei_waehlbar: true
+    vor_ort_hinweis: "mit Gutscheincode"
     online: "0 €"
     online_hinweis: "nur Community-Ticket"
   - name: Samstagticket
     hinweis: "nur für den OSM-Samstag und Community Sprint"
     vor_ort: "0 €"
-    online: ""
+    online: "0 €"
 
 # leistungen: was im Ticket enthalten ist.
 #   vor_ort, online  true = enthalten (✓), false = nicht enthalten (–), Text = steht so in der Zelle
 #   seite, anker     verlinken den text der Zeile
 leistungen:
   - text: "Vorträge"
-    vor_ort: "im audiMAX und als Stream"
+    vor_ort: "im audiMAX und als Livestream"
     online: "als Livestream"
   - text: "Chat und Fragenfunktion"
     vor_ort: true
@@ -145,11 +150,11 @@ leistungen:
   - text: "Pausensnacks, Konferenztasche"
     vor_ort: true
     online: false
-  - text: "Abendveranstaltung, Tagungsband, T-Shirt"
+  - text: "Abendveranstaltung, gedruckter Tagungsband, T-Shirt"
     seite: anmeldung
     anker: Extras
-    vor_ort: "ohne Aufpreis, bitte mitbestellen"
-    online: false
+    vor_ort: "bitte unter Extras mitbestellen"
+    online: "Tagungsband per Versand"
 
 # extras: hinzubuchbare Extras, in dieser Reihenfolge.
 #   name, preis  Pflicht; Preis als Text ("130 €")
@@ -165,18 +170,25 @@ extras:
     preis: "130 €"
     hinweis: "nur mit Konferenzticket vor Ort, keine Ermäßigung, begrenzte Plätze"
   - name: "Mittagessen in der Mensa"
-    wann: "tageweise"
+    wann: "Dienstag bis Freitag"
     preis: "8,50 € pro Essen"
-    hinweis: "Vollzeitstudierende 5 € pro Essen"
+    hinweis: "jeder Tag einzeln, vegan oder Fleisch/Fisch; Vollzeitstudierende 5 € pro Essen"
   - name: Exkursionen
     seite: rahmenprogramm/exkursionen
     preis: "je nach Angebot"
-    hinweis: "begrenzte Plätze"
-  - name: "Abendveranstaltung, Tagungsband, T-Shirt"
+    hinweis: "begrenzte Plätze, je Tag eine Exkursion"
+  - name: "Abendveranstaltung"
+    wann: "Mittwoch, 10.03."
     seite: rahmenprogramm
     anker: abendveranstaltung
+    preis: "Ihr Beitrag"
+    hinweis: "Der FOSSGIS e.V. trägt pro Person rund 83 € Kosten. Wie viel Sie beitragen, entscheiden Sie selbst. Nur mit Konferenzticket vor Ort."
+  - name: "Konferenz-T-Shirt"
+    preis: "Ihr Beitrag"
+    hinweis: "Herstellung rund 10 € pro Stück. Wie viel Sie beitragen, entscheiden Sie selbst. Tailliert oder gerade geschnitten, solange der Vorrat reicht; nur mit Konferenzticket vor Ort."
+  - name: "Gedruckter Tagungsband"
     preis: "0 €"
-    hinweis: "nur mit Konferenzticket vor Ort, solange der Vorrat reicht, über eine [Spende](https://fossgis.de/verein/spenden/) freuen wir uns"
+    hinweis: "vor Ort am Welcome Desk; mit Onlineticket per Post für 35 €; als PDF ab März für alle auf der Website"
 
 # seite = Dateiname in content/ ohne Endung. Die Beschriftung ist nur die Navigation.
 # nur_cfp: true = Menüpunkt nur von fristen.cfp_start bis cfp_ende (auf der Seite selbst steht er immer).
@@ -211,8 +223,14 @@ links:
   videos_youtube: "https://www.youtube.com/user/fossgis"
   # Tagungsband als PDF; leer lassen, bis er veröffentlicht ist
   tagungsband: ""
-  # Umfrage nach der Konferenz; erscheint als Karte auf der Startseite (Phase „nach“), leer = keine Karte
+  # Umfrage nach der Konferenz; erscheint als Karte auf der Startseite (Phase „nach“), leer = keine Karte.
+  # Endet die Umfrage, unter fristen: feedback_ende eintragen; dann verschwindet die Karte von selbst.
   feedback: ""
+  # Für Helfende: Schichten buchen und Chat; stehen auf Helfen, Anmeldung, Apps und in der FAQ
+  helfersystem: "https://helfen.fossgis.de/"
+  helferchat: "https://matrix.to/#/#fossgis_helfen:matrix.org"
+  # Matrix-Raum für Fragen an das Orgateam (Anmeldung, FAQ)
+  matrix: "https://matrix.to/#/!XajsOFLRhsznebfosT:matrix.org"
   sponsoring_pdf: "https://files.fossgis.de/Konferenz/2027/Informationen_finanzielle_Unterstuetzung_FOSSGIS2027.pdf"
 
 # Nach der Konferenz (Phase „nach“)
