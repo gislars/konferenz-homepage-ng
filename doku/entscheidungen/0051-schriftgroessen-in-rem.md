@@ -1,6 +1,6 @@
 # 0051: Schriftgrößen in rem mit festem Verhältnis zwischen den Stufen
 
-- **Status:** vorgeschlagen (Branch `redesign`, im Code umgesetzt; wird beim Merge nach `main` angenommen)
+- **Status:** angenommen
 - **Datum:** 2026-12-20
 - **Entschieden von:** Orgateam
 

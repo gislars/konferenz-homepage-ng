@@ -1,6 +1,6 @@
 # 0045: Die Website führt beim Call for Participation, pretalx bekommt eine Kopie
 
-- **Status:** vorgeschlagen (Branch `redesign`, im Code umgesetzt; wird beim Merge nach `main` angenommen)
+- **Status:** angenommen
 - **Datum:** 2026-12-20
 - **Entschieden von:** Orgateam
 - **Ergänzt / löst ab:** ergänzt [0044](0044-jede-angabe-nur-einmal-pflegen.md) (eine Stelle je Angabe)

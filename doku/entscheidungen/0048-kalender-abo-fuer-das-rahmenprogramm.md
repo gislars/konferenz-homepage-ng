@@ -1,6 +1,6 @@
 # 0048: Kalenderdatei zum Abonnieren nur für das Rahmenprogramm
 
-- **Status:** vorgeschlagen (Branch `redesign`, im Code umgesetzt; wird beim Merge nach `main` angenommen)
+- **Status:** angenommen
 - **Datum:** 2026-12-20
 - **Entschieden von:** Orgateam
 - **Ergänzt / löst ab:** ergänzt [0044](0044-jede-angabe-nur-einmal-pflegen.md) (Termine aus einer Quelle)

@@ -1,6 +1,6 @@
 # 0046: Testparameter und Test-Umschalter gibt es nur lokal und in der Beta-Vorschau
 
-- **Status:** vorgeschlagen (Branch `redesign`, im Code umgesetzt; wird beim Merge nach `main` angenommen)
+- **Status:** angenommen
 - **Datum:** 2026-12-20
 - **Entschieden von:** Orgateam
 - **Ergänzt / löst ab:** löst [0006](0006-zeitabhaengiges-im-browser.md) teilweise ab (Punkt: `?phase=` zum Testen gilt nicht mehr auf der echten Website); ergänzt [0023](0023-phase-konferenzwoche.md) (`?phase=woche`) und [0012](0012-oeffentliche-beta-vorschau.md) (Beta-Vorschau)

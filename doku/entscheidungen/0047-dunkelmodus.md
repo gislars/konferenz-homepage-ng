@@ -1,6 +1,6 @@
 # 0047: Dunkelmodus folgt dem Gerät, mit Umschalter in der Fußzeile
 
-- **Status:** vorgeschlagen (Branch `redesign`, im Code umgesetzt; wird beim Merge nach `main` angenommen)
+- **Status:** angenommen
 - **Datum:** 2026-12-20
 - **Entschieden von:** Orgateam
 

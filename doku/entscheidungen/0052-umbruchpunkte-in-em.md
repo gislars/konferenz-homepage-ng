@@ -1,6 +1,6 @@
 # 0052: Umbruchpunkte des Layouts in em statt Pixeln
 
-- **Status:** vorgeschlagen (Branch `redesign`, im Code umgesetzt; wird beim Merge nach `main` angenommen)
+- **Status:** angenommen
 - **Datum:** 2026-12-20
 - **Entschieden von:** Orgateam
 - **Ergänzt / löst ab:** ergänzt [0029](0029-handy-kopfzeile-und-menue.md) (Umbruchpunkte der Handy-Ansicht) und [0051](0051-schriftgroessen-in-rem.md)

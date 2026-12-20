@@ -1,6 +1,6 @@
 # 0029: Auf dem Handy schmale Kopfzeile mit Knopf „Menü“, Seitenleiste nach dem Inhalt
 
-- **Status:** angenommen, ergänzt durch [0036](0036-kein-ticketknopf-in-der-handy-kopfzeile.md) (kein Ticketknopf in der Kopfzeile)
+- **Status:** angenommen, ergänzt durch [0036](0036-kein-ticketknopf-in-der-handy-kopfzeile.md) (kein Ticketknopf in der Kopfzeile), [0052](0052-umbruchpunkte-in-em.md) (Umbruchpunkte in em) und [0055](0055-abschnitte-im-handy-menue.md) (Abschnitte im Handy-Menü), teilweise abgelöst durch [0031](0031-mitlaufende-kopfzeile-auf-dem-handy.md) (Punkte: nicht mitlaufende Kopfzeile, Ort in der Kopfzeile) und [0054](0054-menueknopf-mit-symbol.md) (Punkte: Beschriftung „Menü“, Knopf per `hidden`)
 - **Datum:** 2026-12-19
 
 ## Kontext

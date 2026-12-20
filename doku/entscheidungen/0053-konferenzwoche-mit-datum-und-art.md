@@ -1,6 +1,6 @@
 # 0053: Tage der Konferenzwoche mit Datum und Art statt Reihenfolge und Ja/Nein
 
-- **Status:** vorgeschlagen (Branch `redesign`, im Code umgesetzt; wird beim Merge nach `main` angenommen)
+- **Status:** angenommen
 - **Datum:** 2026-12-20
 - **Entschieden von:** Orgateam
 - **Ergänzt / löst ab:** ergänzt [0016](0016-konferenzdaten-ohne-darstellung.md) (Konferenzdaten ohne Darstellung)

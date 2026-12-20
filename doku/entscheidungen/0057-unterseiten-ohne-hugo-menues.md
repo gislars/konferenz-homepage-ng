@@ -1,6 +1,6 @@
 # 0057: Unterseiten ergeben sich aus dem Feld `nav`, ohne Hugo-Menüs
 
-- **Status:** vorgeschlagen (Branch `redesign`, im Code umgesetzt; wird beim Merge nach `main` angenommen)
+- **Status:** angenommen
 - **Datum:** 2026-12-20
 - **Entschieden von:** Orgateam
 - **Ergänzt / löst ab:** löst [0019](0019-schema-und-aufteilung-der-konferenzdaten.md) teilweise ab (Punkt: Hugo-Menüs für das Redesign vorgemerkt); ergänzt [0014](0014-schrittweise-freischalten.md) und [0025](0025-menue-und-raeume-bleiben.md)

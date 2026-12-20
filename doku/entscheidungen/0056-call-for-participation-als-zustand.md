@@ -1,6 +1,6 @@
 # 0056: Der Call for Participation ist ein eigener Zustand neben den Phasen
 
-- **Status:** vorgeschlagen (Branch `redesign`, im Code umgesetzt; wird beim Merge nach `main` angenommen)
+- **Status:** angenommen
 - **Datum:** 2026-12-20
 - **Entschieden von:** Orgateam
 - **Ergänzt / löst ab:** ergänzt [0006](0006-zeitabhaengiges-im-browser.md) (Umschalten im Browser), [0023](0023-phase-konferenzwoche.md) (vier Phasen) und [0024](0024-fristen-als-daten.md) (Fristen als Daten)

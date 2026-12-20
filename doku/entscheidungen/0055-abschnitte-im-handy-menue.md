@@ -1,6 +1,6 @@
 # 0055: Das offene Menü auf dem Handy zeigt die Abschnitte der aktuellen Seite
 
-- **Status:** vorgeschlagen (Branch `redesign`, im Code umgesetzt; wird beim Merge nach `main` angenommen)
+- **Status:** angenommen
 - **Datum:** 2026-12-20
 - **Entschieden von:** Orgateam
 - **Ergänzt / löst ab:** löst [0030](0030-seitenleiste-desktop.md) teilweise ab (Punkt: „die Abschnitte erscheinen nicht im Menü“ auf dem Handy); ergänzt [0029](0029-handy-kopfzeile-und-menue.md)

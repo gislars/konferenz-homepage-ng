@@ -1,6 +1,6 @@
 # 0044: Jede Angabe wird nur an einer Stelle gepflegt, anzeigen darf man sie mehrfach
 
-- **Status:** vorgeschlagen (Branch `redesign`, im Code umgesetzt; wird beim Merge nach `main` angenommen)
+- **Status:** angenommen
 - **Datum:** 2026-12-20
 - **Entschieden von:** Orgateam
 - **Ergänzt / löst ab:** löst [0004](0004-eckdaten-nur-an-einer-stelle.md) teilweise ab (Punkt: Ausnahme für Reisekostenbeihilfe und Konferenzsprache) und erweitert es auf alle Angaben

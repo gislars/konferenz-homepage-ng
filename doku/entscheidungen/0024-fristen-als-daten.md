@@ -1,6 +1,6 @@
 # 0024: Fristen als Daten in konferenz.yaml
 
-- **Status:** angenommen, ergänzt durch [0037](0037-stornofrist-berechnet.md) (`storno_ende`)
+- **Status:** angenommen, ergänzt durch [0037](0037-stornofrist-berechnet.md) (`storno_ende`) und [0056](0056-call-for-participation-als-zustand.md) (Zustand Call for Participation)
 - **Datum:** 2026-12-18
 
 ## Kontext

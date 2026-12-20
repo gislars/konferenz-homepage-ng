@@ -1,6 +1,6 @@
 # 0050: Fremde Dienste nur geprüft und erst nach Zutun der Besuchenden
 
-- **Status:** vorgeschlagen (Branch `redesign`, im Code umgesetzt; wird beim Merge nach `main` angenommen)
+- **Status:** angenommen
 - **Datum:** 2026-12-20
 - **Entschieden von:** Orgateam
 

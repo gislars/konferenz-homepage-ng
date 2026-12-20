@@ -1,6 +1,6 @@
 # 0004: Eckdaten nur an einer Stelle
 
-- **Status:** angenommen
+- **Status:** angenommen, teilweise abgelöst durch [0044](0044-jede-angabe-nur-einmal-pflegen.md) (Punkt: Ausnahme für Reisekosten und Sprache)
 - **Datum:** vor 2026-12-18, nachgetragen am 2026-12-18
 
 ## Kontext

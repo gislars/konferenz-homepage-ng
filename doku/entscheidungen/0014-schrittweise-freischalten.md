@@ -1,6 +1,6 @@
 # 0014: Menüpunkte und Seiten werden schrittweise nach Planungsstand freigeschaltet
 
-- **Status:** angenommen
+- **Status:** angenommen, ergänzt durch [0057](0057-unterseiten-ohne-hugo-menues.md) (Unterseiten aus dem Feld `nav`)
 - **Datum:** 2026-12-18
 
 ## Kontext

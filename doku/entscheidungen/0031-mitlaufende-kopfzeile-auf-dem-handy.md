@@ -1,6 +1,6 @@
 # 0031: Auf dem Handy bleibt die Kopfzeile im Hochformat beim Scrollen oben stehen
 
-- **Status:** vorgeschlagen (Branch `redesign`, im Code umgesetzt; wird beim Merge nach `main` angenommen)
+- **Status:** angenommen
 - **Datum:** 2026-12-20
 - **Entschieden von:** Orgateam
 - **Ergänzt / löst ab:** löst [0029](0029-handy-kopfzeile-und-menue.md) teilweise ab (Punkte: nicht mitlaufende Kopfzeile, Ort in der Kopfzeile; verworfene Möglichkeit „mitlaufende Kopfzeile“)

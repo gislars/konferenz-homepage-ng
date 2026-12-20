@@ -1,6 +1,6 @@
 # 0043: Call for Participation als eigener Menüpunkt, genau während der Einreichungszeit
 
-- **Status:** vorgeschlagen (Branch `redesign`, im Code umgesetzt; wird beim Merge nach `main` angenommen)
+- **Status:** angenommen
 - **Datum:** 2026-12-20
 - **Entschieden von:** Orgateam
 - **Ergänzt / löst ab:** löst [0020](0020-menue-in-allen-phasen-gleich.md) teilweise ab (Menü in allen Phasen gleich); nutzt [0056](0056-call-for-participation-als-zustand.md) (Zustand aus den Fristen, [0024](0024-fristen-als-daten.md))

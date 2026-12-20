@@ -1,6 +1,6 @@
 # 0030: Seitenleiste am Desktop: Abschnitte im Menü, Ticketstatus darunter, Werbezone unten
 
-- **Status:** angenommen
+- **Status:** angenommen, teilweise abgelöst durch [0055](0055-abschnitte-im-handy-menue.md) (Punkt: Abschnitte der Seite nur am Desktop im Menü)
 - **Datum:** 2026-12-19
 - **Überprüfen bei:** Redesign (Farbe der Hinweis-Boxen, Größe des Kopfs)
 

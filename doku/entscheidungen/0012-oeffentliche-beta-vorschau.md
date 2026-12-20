@@ -1,6 +1,6 @@
 # 0012: Öffentliche Beta-Vorschau auf GitHub Pages
 
-- **Status:** angenommen, ergänzt durch [0039](0039-vorschau-fuer-fremde-pull-requests-nur-mit-label.md) (Vorschau für Pull Requests von außen)
+- **Status:** angenommen, ergänzt durch [0039](0039-vorschau-fuer-fremde-pull-requests-nur-mit-label.md) (Vorschau für Pull Requests von außen) und [0046](0046-testparameter-nur-lokal-und-in-der-beta.md) (Testparameter nur lokal und in der Beta)
 - **Datum:** 2026-12-18
 
 ## Kontext

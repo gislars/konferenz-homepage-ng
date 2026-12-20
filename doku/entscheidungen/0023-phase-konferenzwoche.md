@@ -1,6 +1,6 @@
 # 0023: Eigene Phase für die Konferenzwoche
 
-- **Status:** angenommen
+- **Status:** angenommen, ergänzt durch [0046](0046-testparameter-nur-lokal-und-in-der-beta.md) (Testparameter nur lokal und in der Beta) und [0056](0056-call-for-participation-als-zustand.md) (Zustand Call for Participation)
 - **Datum:** 2026-12-18
 - **Ergänzt / löst ab:** ergänzt [0006](0006-zeitabhaengiges-im-browser.md), [0015](0015-veroeffentlichen-von-hand.md) und [0020](0020-menue-in-allen-phasen-gleich.md) (vierte Phase `woche`)
 

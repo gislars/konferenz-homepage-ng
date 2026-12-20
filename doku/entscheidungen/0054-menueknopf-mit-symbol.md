@@ -1,6 +1,6 @@
 # 0054: Der Menüknopf auf dem Handy zeigt drei Striche ohne sichtbare Beschriftung
 
-- **Status:** vorgeschlagen (Branch `redesign`, im Code umgesetzt; wird beim Merge nach `main` angenommen)
+- **Status:** angenommen
 - **Datum:** 2026-12-20
 - **Entschieden von:** Orgateam
 - **Ergänzt / löst ab:** löst [0029](0029-handy-kopfzeile-und-menue.md) teilweise ab (Punkte: Beschriftung „Menü“, Attribut `hidden` am Knopf)
