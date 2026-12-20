@@ -1,5 +1,5 @@
 # Befehle für die Konferenz-Website. Aufruf im Jahrgangsordner (z. B. 2027): make pruefen
-.PHONY: hilfe vorschau vorschau-entwuerfe pruefen bilder sponsor fahrplan fahrplan-ansehen dienstleister dienstleister-ansehen bauen hugo-version hugo-installieren
+.PHONY: hilfe vorschau vorschau-entwuerfe pruefen bilder sponsor fahrplan fahrplan-ansehen dienstleister dienstleister-ansehen pretalx-text bauen hugo-version hugo-installieren
 
 # Pfad des Jahrgangs aus hugo.toml, z. B. /2027/
 PFAD := $(shell sed -nE 's|^baseURL = "https?://[^/]+(/[^"]*)"|\1|p' hugo.toml)
@@ -42,8 +42,11 @@ dienstleister:    ## Open-Source-Engagement aus dem Dienstleisterverzeichnis hol
 dienstleister-ansehen: ## wie dienstleister, zeigt die Vorschläge nur an und ändert nichts
 	python3 werkzeug/dienstleister.py --ansehen
 
+pretalx-text:     ## CfP-Text für pretalx aus der Website erzeugen (pretalx-cfp.md), dann in pretalx einfügen
+	python3 werkzeug/pretalx_text.py
+
 bauen: hugo-version ## fertige Seite nach public/ bauen (alte Dateien dort werden entfernt)
-	hugo --minify --noBuildLock --cleanDestinationDir
+	hugo --minify --noBuildLock --cleanDestinationDir --environment production
 
 hugo-version:     ## prüfen, ob die richtige Hugo-Version installiert ist
 	@if [ "$(HUGO_IST)" != "$(HUGO_SOLL)" ]; then \

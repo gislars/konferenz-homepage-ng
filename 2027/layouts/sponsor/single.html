@@ -21,7 +21,7 @@
 </header>
 <div class="profil">
 	<div class="inhalt seite-text profil__text">
-		{{ .Content }}
+		{{- /* Erst „Auf der FOSSGIS“ (Stand, Vorträge, Stellen): das suchen Besucher hier; danach der Firmentext */ -}}
 		{{- /* nur bestätigte Vorträge (aktiv: true), die im Fahrplan stehen */ -}}
 		{{- $fahrplan := (index hugo.Data "fahrplan").vortraege -}}
 		{{- $vortraege := slice -}}
@@ -31,12 +31,21 @@
 		<ul class="auftritt">
 			{{- with $p.stand }}<li><span class="label">Firmenausstellung</span><strong>Stand {{ . }}</strong></li>{{ end }}
 			{{- with $vortraege }}
-			<li><span class="label">Im Programm</span>
+			{{- /* Bei vielen Programmpunkten die ersten drei zeigen, den Rest aufklappbar (ohne JavaScript) */ -}}
+			{{- $alle := sort . "beginn" }}{{ $sofort := 3 -}}
+			{{- if eq (len $alle) 4 }}{{ $sofort = 4 }}{{ end -}}
+			<li><span class="label">Im Programm ({{ len $alle }})</span>
 				<ul class="auftritt__vortraege">
-					{{- range sort . "beginn" }}
-					<li><span class="zeit">{{ partial "termin.html" .beginn }}</span> · {{ .raum }} · {{ .art }}<br><a href="{{ .url }}">{{ .titel }}</a></li>
-					{{- end }}
+					{{- range first $sofort $alle }}{{ partial "sponsor-vortrag.html" . }}{{ end }}
 				</ul>
+				{{- with after $sofort $alle }}
+				<details class="auftritt__mehr">
+					<summary>{{ len . }} weitere Programmpunkte</summary>
+					<ul class="auftritt__vortraege">
+						{{- range . }}{{ partial "sponsor-vortrag.html" . }}{{ end }}
+					</ul>
+				</details>
+				{{- end }}
 			</li>
 			{{- end }}
 			{{- with $jobs }}
@@ -45,7 +54,11 @@
 			</li>
 			{{- end }}
 		</ul>
+		{{- with .Content }}
+		<h2 id="firma">Über {{ $s.e.name }}</h2>
 		{{- end }}
+		{{- end }}
+		{{ .Content }}
 		{{- /* Open-Source-Engagement aus dem Dienstleisterverzeichnis, nur wenn die Orga es bestätigt hat (aktiv: true) */ -}}
 		{{- with $p.dienstleister }}{{ if and .name (eq .aktiv true) }}{{ with index ((index hugo.Data "dienstleister").firmen | default dict) .name }}
 		{{- $betreut := where .projekte "rolle" "betreut" }}{{ $unterstuetzt := where .projekte "rolle" "unterstuetzt" -}}
@@ -68,7 +81,7 @@
 		{{- end }}{{ end }}{{ end }}
 	</div>
 	<aside class="steckbrief" aria-label="Auf einen Blick">
-		<div class="steckbrief__logo">{{ with $s.e.logo }}<img src="{{ partial "logo-src.html" . }}" alt="Logo {{ $s.e.name }}"{{ partial "bildmasse.html" . | safeHTMLAttr }}>{{ end }}</div>
+		<div class="steckbrief__logo">{{ with $s.e.logo }}<img {{ partial "bild.html" (dict "pfad" . "b" 320 "h" 110) | safeHTMLAttr }} alt="Logo {{ $s.e.name }}">{{ end }}</div>
 		{{- with $p.website }}<a class="knopf" href="{{ . }}">Zur Website</a>{{ end }}
 		<dl>
 			{{- range $links }}<dt>{{ .text }}</dt><dd><a href="{{ .url }}">{{ replaceRE `^https?://(www\.)?` "" .url | strings.TrimSuffix "/" }}</a></dd>{{ end }}

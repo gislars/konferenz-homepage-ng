@@ -29,3 +29,15 @@ block = true
 [module.hugoVersion]
 extended = true
 min = "0.156.0"
+
+# Bilder aus static/ stehen Hugo zusätzlich als assets/static/ zur Verfügung, damit layouts/partials/bild.html
+# sie passend zur Anzeigegröße verkleinern kann. Die beiden ersten Einträge sind Hugos Standard und müssen bleiben.
+[[module.mounts]]
+source = "assets"
+target = "assets"
+[[module.mounts]]
+source = "static"
+target = "static"
+[[module.mounts]]
+source = "static"
+target = "assets/static"

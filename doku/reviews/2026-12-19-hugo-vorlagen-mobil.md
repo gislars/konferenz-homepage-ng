@@ -65,7 +65,7 @@ Wenn die Orga es trotzdem will: als Textlink „Tickets“ statt Knopf, nur in `
 ### Kleinere Anregungen
 
 - **Sponsorenseite (Event-Theme):** ein Logo je Zeile in einem Rahmen, Überschrift je Gruppe. Einfach, aber ohne Größenabstufung; unsere Lösung nach 0027 und 0028 geht weiter.
-- **Hugo Book:** Codeblöcke und lange Wörter lösen seitlichen Überlauf aus (bei uns: Preistabelle, R2; im Redesign als Karten vorgemerkt).
+- **Hugo Book:** Codeblöcke und lange Wörter lösen seitlichen Überlauf aus (bei uns: Preistabelle, R2; gelöst durch Silbentrennung und seitliches Scrollen mit Schatten, Karten verworfen).
 
 ## 5. Empfehlung
 

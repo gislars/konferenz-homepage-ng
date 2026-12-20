@@ -5,7 +5,7 @@ nav: faq
 layout: faq
 ---
 
-Sollte ihre Frage in diesem Text nicht beantwortet werden, senden Sie bitte eine E-Mail an [konferenz-orga@fossgis.de](mailto:konferenz-orga@fossgis.de?subject=Fragen_zur_FOSSGIS-Konferenz).
+Sollte Ihre Frage in diesem Text nicht beantwortet werden, senden Sie bitte eine E-Mail an {{< mail an="orga" betreff="Fragen_zur_FOSSGIS-Konferenz" >}}.
 
 ## Allgemeines
 
@@ -15,7 +15,7 @@ Für alle, die mit freier und Open-Source-Software für Geoinformation arbeiten 
 
 ### In welcher Sprache finden die Vorträge statt?
 
-Die Konferenzsprache ist Deutsch. In Ausnahmefällen gibt es Beiträge auf Englisch.
+Die Konferenzsprache ist {{% wert "sprache" %}}.
 
 ### Wie bekomme ich den Fahrplan in meinen Kalender oder aufs Handy?
 
@@ -23,7 +23,7 @@ Den ganzen Fahrplan gibt es als [Kalenderdatei (iCal)]({{% wert "links.pretalx" 
 
 ### Gibt es Unterstützung bei den Reisekosten?
 
-Ja. Um möglichst vielen Menschen die Teilnahme zu ermöglichen, kann der FOSSGIS e.V. auf Antrag Teile der Anreise und/oder Übernachtung bezahlen. Alles Weitere steht bei der [Reisekostenbeihilfe des FOSSGIS e.V.](https://fossgis.de/f%c3%b6rderungen/reisekostenbeihilfe-beantragen/).
+Ja. {{% baustein "reisekosten" %}}
 
 ### Bekomme ich eine Teilnahmebescheinigung?
 
@@ -69,49 +69,45 @@ Nein.
 
 Ja, Sie arbeiten mindestens 10 Stunden für ein Ticket! Informationen finden Sie unter [Helfen](/helfen/).
 
-### Ich brauche mein Ticket nicht.
+### Kann ich mein Ticket stornieren?
 
-Sie können Ihr Ticket bis {{% frist "storno_ende" %}} ({{% wert "storno_tage" %}} Tage vor der Konferenz) stornieren. In der Bestellbestätigung, die Sie per E-Mail erhalten, finden Sie einen Link, über den Sie Ihre Bestellung ändern oder stornieren können. Ansonsten können Sie uns auch einfach eine E-Mail an [konferenz-orga@fossgis.de](mailto:konferenz-orga@fossgis.de?subject=Bestellung_FOSSGIS-Konferenz_aendern) schreiben. Ab dem Zeitpunkt des Versandes der Informationen für Teilnehmende ist keine kostenfreie Stornierung mehr möglich.
+Sie können Ihr Ticket bis {{% frist "storno_ende" %}} ({{% wert "storno_tage" %}} Tage vor der Konferenz) stornieren. In der Bestellbestätigung, die Sie per E-Mail erhalten, finden Sie einen Link, über den Sie Ihre Bestellung ändern oder stornieren können. Ansonsten können Sie uns auch einfach eine E-Mail an {{< mail an="orga" betreff="Bestellung_FOSSGIS-Konferenz_aendern" >}} schreiben. Ab dem Zeitpunkt des Versandes der Informationen für Teilnehmende ist keine kostenfreie Stornierung mehr möglich.
 
 ### Wo finde ich mein Konferenzticket?
 
 Sie finden das PDF/Passbook/Wallet in Ihrer Bestellung, nachdem die Bestellung auf bezahlt gesetzt ist. Den Link zur Bestellung finden Sie in jeder Mail, die das System Ihnen sendet. Wenn die Bestellung auf bezahlt steht, ist der Downloadlink aktiv.
 
-### Mein Ticket steht noch auf unbezahlt
+### Mein Ticket steht noch auf unbezahlt. Was tun?
 
 Bitte bezahlen Sie Ihre Bestellung umgehend.
 
-Wenn Sie bereits bezahlt haben, senden Sie den verwendeten Verwendungszweck, Bestellnummer, Betrag und Zahldatum an [konferenz-orga@fossgis.de](mailto:konferenz-orga@fossgis.de?subject=mein_Zahlungsnachweis_FOSSGIS-Konferenz), dann suchen wir anhand dieser Angaben nach der Zahlung.
+Wenn Sie bereits bezahlt haben, senden Sie den verwendeten Verwendungszweck, Bestellnummer, Betrag und Zahldatum an {{< mail an="orga" betreff="mein_Zahlungsnachweis_FOSSGIS-Konferenz" >}}, dann suchen wir anhand dieser Angaben nach der Zahlung.
 
-### Ich bin aktiv im Open-Source-Bereich oder bei OpenStreetMap. Bekomme ich ein kostenfreies Ticket?
+### Ich halte einen Vortrag, leite einen Workshop, helfe oder bin bei OpenStreetMap oder Open Source aktiv. Bekomme ich ein kostenfreies Ticket?
 
-Das kostenfreie Ticket ist an Bedingungen geknüpft. Grundsätzlich gilt, wer etwas zur FOSSGIS-Konferenz beiträgt, kann ein kostenfreies Konferenzticket erhalten. Ein adäquater Beitrag ist z.B. ein Vortrag (LT zählt nicht), Workshop, mind. 10 h helfen oder nach den Richtlinien der OSMF-OpenStreetMap Foundation aktiv mappend (42 Mappingtage in den letzten 365 Tagen). Beachten Sie hierzu auch die Informationen unter Anmeldung.
-
-### Ich bin Vortragende:r oder Workshopleiter:in. Bekomme ich ein kostenfreies Ticket?
-
-Das kostenfreie Ticket ist an Bedingungen geknüpft. Grundsätzlich gilt, wer etwas zur FOSSGIS-Konferenz beiträgt, kann ein kostenfreies Konferenzticket erhalten. Ein adäquater Beitrag ist z.B. ein Vortrag (LT, Poster zählen nicht), Workshop, mind. 10 h helfen oder nach den Richtlinien der OSMF-OpenStreetMap Foundation aktiv mappend (42 Mappingtage in den letzten 365 Tagen). Beachten Sie hierzu auch die Informationen unter Anmeldung.
+Ja, wer etwas zur Konferenz beiträgt, kann kostenfrei teilnehmen. Was zählt und wie Sie das Ticket bekommen, steht unter [Anmeldung: Kostenfreies Ticket für Beitragende](/anmeldung/#Kostenfrei).
 
 ### Ich arbeite für eine Forschungseinrichtung. Gibt es einen Rabatt?
 
 Nein. Es gibt Konferenztickets zum reduzierten Preis für u.a. Studierende, Rentner:innen, Freiwilligendienstleistende.
 
-### Ich brauche eine ordentliche Rechnung
+### Wie bekomme ich eine Rechnung?
 
 Sie erhalten eine Rechnung mit Abschluss Ihrer Buchung, diese steht in der Bestellung zum Download bereit, den Link zur Bestellung finden Sie in jeder Mail, die Ihnen vom Bestellsystem gesendet wird.
 
-### Ich möchte meine Rechnungsadresse ändern.
+### Wie ändere ich meine Rechnungsadresse?
 
-Ändern Sie Ihre Rechnungsadresse bitte im Webinterface Ihrer Bestellung (unter "Ihre Informationen" "Details bearbeiten") und geben uns einen Hinweis [per E-Mail](mailto:konferenz-orga@fossgis.de?subject=Rechnung_neu_generieren), damit wir die Rechnung neu generieren.
+Ändern Sie Ihre Rechnungsadresse bitte im Webinterface Ihrer Bestellung (unter "Ihre Informationen" "Details bearbeiten") und geben uns einen Hinweis {{< mail an="orga" betreff="Rechnung_neu_generieren" text="per E-Mail" >}}, damit wir die Rechnung neu generieren.
 
 ### Welche Zahlungsmöglichkeiten gibt es?
 
 Zahlung per Überweisung sowie Zahlung per Paypal.
 
-### Ich bestelle aus der EU, möchte meine USt-ID angeben und eine Rechnung mit 0% Umsatzsteuer bekommen.
+### Ich bestelle aus der EU. Bekomme ich mit meiner USt-ID eine Rechnung ohne Umsatzsteuer?
 
 Nur bei Online-Konferenztickets wenden wir Reverse Charge an. Bitte wählen Sie im Bestellprozess das entsprechende EU-Land aus und geben Ihre Umsatzsteuer-Identifikationsnummer (USt-ID-Nr.) an.
 
-### Ich möchte meine Bestellung ändern.
+### Wie ändere ich meine Bestellung?
 
 Sie können Ihre Bestellung ändern, indem Sie unter *Bestellung stornieren oder umbuchen* die entsprechende Änderung vornehmen.
 
@@ -141,24 +137,42 @@ Nein, jeder Workshop wird einzeln gebucht und berechnet. Die Workshops werden au
 
 Nein.
 
-### Ich habe schon ein Ticket und möchte doch noch einen Workshop buchen.
+### Kann ich nachträglich einen Workshop buchen?
 
 - Wenn Ihre Bestellung noch nicht bezahlt ist, können Sie unter *Bestellung stornieren oder umbuchen* die entsprechende Änderung vornehmen und Workshops hinzubuchen. Eine neue Rechnung wird erstellt.
-- Wenn Ihre Bestellung schon bezahlt ist, schreiben Sie, um einen Workshop nachzubuchen, eine [E-Mail](mailto:konferenz-orga@fossgis.de?subject=Workshop_nachbuchen) mit folgenden Angaben: Bestellnummer Ticketbuchung; Name Teilnehmer:in; E-Mail-Adresse Teilnehmer:in; welcher Workshop. Eine Gebühr von 130 bzw. 180 EUR wird pro Workshop in Rechnung gestellt.
+- Wenn Ihre Bestellung schon bezahlt ist, schreiben Sie, um einen Workshop nachzubuchen, eine {{< mail an="orga" betreff="Workshop_nachbuchen" text="E-Mail" >}} mit folgenden Angaben: Bestellnummer Ticketbuchung; Name Teilnehmer:in; E-Mail-Adresse Teilnehmer:in; welcher Workshop. Eine Gebühr von 130 bzw. 180 EUR wird pro Workshop in Rechnung gestellt.
 
 ### Bekomme ich eine Bestätigung für meinen Workshop?
 
 Ja, wenn Sie am Workshop teilgenommen haben; die Anwesenheit wird vor Ort kontrolliert. Beantragen müssen Sie die Bestätigung nicht. Sie finden die Teilnahmebestätigung für den Workshop über den persönlichen Link zu Ihrer Bestellung, dort, wo auch Ihre Rechnung und die [Teilnahmebescheinigung](#bekomme-ich-eine-teilnahmebescheinigung) liegen.
 
-## Zugang
+## Vor Ort {#vor-ort}
 
 ### Sind die Zugänge zur Veranstaltung barrierefrei?
 
-Ja alle Veranstaltungsräume sind weitestgehend barrierefrei zugänglich.
+Ja, alle Veranstaltungsräume sind weitestgehend barrierefrei zugänglich. Mehr unter [Standort: Barrierefreiheit](/standort/#barrierefreiheit).
 
 ### Gibt es eine Hausordnung?
 
-Ja die Hausordnung ist [hier als PDF](https://backend.uni-heidelberg.de/de/dokumente/hausordnung/download) verfügbar und von allen Teilnehmenden einzuhalten.
+Ja, die Hausordnung ist [hier als PDF](https://backend.uni-heidelberg.de/de/dokumente/hausordnung/download) verfügbar und von allen Teilnehmenden einzuhalten.
+
+### Gibt es WLAN?
+
+Siehe [Standort: WLAN](/standort/#wlan).
+
+### Gibt es eine Garderobe?
+
+Ja, am Welcome Desk. Öffnungszeiten unter [Standort: Garderobe](/standort/#garderobe).
+
+### Wo bekomme ich vor Ort Hilfe?
+
+Am Help Desk, außerdem bei den Saalhelfer:innen, der Sessionleitung und den Workshop-Helfer:innen. Alle Anlaufstellen unter [Standort: Hilfe](/standort/#hilfe).
+
+### Ich habe etwas verloren oder gefunden. An wen wende ich mich?
+
+Fundsachen können Sie am Help Desk abgeben. Wenn Sie etwas verloren haben, fragen Sie dort bitte nach ([Standort: Hilfe](/standort/#hilfe)).
+
+## Online teilnehmen {#online}
 
 ### Wie komme ich auf die Online-Veranstaltung?
 
@@ -172,81 +186,39 @@ Wir nutzen die Online-Plattform Venueless, dafür ist jeweils ein aktueller Brow
 
 Nein. Sie brauchen einen aktuellen Browser sowie Zugang zum Internet. Die Vorträge werden als Livestream gesendet. Für Diskussionen und Netzwerken benötigen Sie ein Mikrofon und gegebenenfalls eine Kamera. Testen Sie die Onlineplattform gerne mit dieser [Demoanwendung](https://demo-de.venueless.events/rooms/547982e8-daae-4050-ada5-4dda9aa44d70).
 
-### WLAN
-
-comming soon
-
-### Gibt es eine Garderobe?
-
-Ja. Kleidungsstücke können Sie am Welcome Desk abgeben. Die Garderobe ist von 9 bis 18 Uhr geöffnet.
-
-### Wo bekomme ich vor Ort Hilfe?
-
-- **Welcome Desk:** Hier checken Sie in die Konferenz ein, holen am ersten Tag Ihr Badge ab und geben Ihre Kleidung an der Garderobe ab.
-- **Help Desk:** Hier sind Mitglieder aus Verein und Community jederzeit für alle Fragen rund um die Konferenz für Sie da.
-- **In den Hörsälen:** die Saalhelfer:innen.
-- **Als Vortragende:r:** die Sessionleitung.
-- **In den Workshops:** die Workshop-Helfer:innen.
-
-### Ich habe etwas verloren oder gefunden.
-
-Fundsachen können Sie am Help Desk abgeben. Wenn Sie etwas verloren haben, fragen Sie dort bitte nach.
-
-## Sponsor
-
-### Ich möchte Sponsor werden.
-
-Hier finden Sie die [Sponsoringbroschüre]({{% wert "links.sponsoring_pdf" %}}).
+## Sponsoring und Ausstellung {#sponsoring}
 
 ### Wie werde ich Sponsor?
 
-Bitte senden Sie eine Email mit Angabe der gewünschten Sponsoringkategorie sowie Ihr Logo, Kontakt, Social Media und Text per E-Mail an [konferenz-orga@fossgis.de](mailto:konferenz-orga@fossgis.de?subject=Sponsoring).
+Pakete, Preise und Leistungen stehen in der [Sponsoringbroschüre]({{% wert "links.sponsoring_pdf" %}}). Wie Sie eine Vereinbarung treffen, steht unter [Sponsoren: Sponsor werden](/sponsoren/#sponsor-werden).
 
 ### Bis wann müssen Textbeitrag und Logo für die Drucksachen vorliegen?
 
-Textbeitrag und Logo für Programmheft und Tagungsband bitte bis {{% frist "sponsoren_drucksachen" %}} an [{{% wert "links.mail" %}}](mailto:{{% wert "links.mail" %}}?subject=Sponsoring).
+Bis {{% frist "sponsoren_drucksachen" %}}. Alle Fristen für Sponsoren stehen unter [Sponsoren: Fristen](/sponsoren/#fristen).
 
 ### Gibt es Sponsorentickets?
 
-Nein.
+Nein. Zu einem Stand in der Ausstellung gehören aber zwei Konferenztickets.
 
-### Wo finde ich weitere Informationen?
+### Wie bekomme ich einen Stand in der Ausstellung, und wie ist er ausgestattet?
 
-In der [Sponsoringbroschüre 2027]({{% wert "links.sponsoring_pdf" %}}) sowie auf der [Konferenzhomepage](/sponsoren/).
-
-## Aussteller
-
-### Ich möchte einen Ausstellerstand.
-
-Generell ist ein Sponsoring in einer der Kategorien Platin, Gold oder Silber notwendig, um auch einen Ausstellerstand betreiben zu können.
-
-### Wie ist der Stand ausgestattet?
-
-Es gibt es einen Tisch, zwei Stühle und eine Pinnwand, sowie Stromanschluss und WLAN.
-
-### Gibt es Ausstellerticket?
-
-Im Ausstellerpaket sind zwei Konferenz-Tickets enthalten. Diese werden rechtzeitig als Vouchercodes gesendet.
-
-### Wo finde ich weitere Informationen?
-
-In der [Sponsoringbroschüre 2027]({{% wert "links.sponsoring_pdf" %}}) sowie auf der [Konferenzhomepage](/sponsoren/).
+Ein Stand ist im Platin-, Gold- und Silberpaket als Option enthalten. Größe, Ausstattung und Anmeldefrist stehen unter [Sponsoren: Stand in der Ausstellung](/sponsoren/#ausstellerstand).
 
 ## Medienpartnerschaft
 
 ### Wie werde ich Medienpartner?
 
-Wenn Sie die Konferenz unterstützen wollen oder eine gute Idee mitbringen, wenden Sie sich gern per E-Mail an das [Konferenzorgateam](mailto:konferenz-orga@fossgis.de?subject=Medienpartner).
+Wenn Sie die Konferenz unterstützen wollen oder eine gute Idee mitbringen, wenden Sie sich gern per E-Mail an das {{< mail an="orga" betreff="Medienpartner" text="Konferenzorgateam" >}}.
 
 ## Presse
 
 ### Wie läuft die Presseakreditierung für die FOSSGIS-Konferenz?
 
-siehe Beschreibung im [Wiki](https://www.fossgis.de/wiki/Konferenz_2027/Presse), Rückfragen per Mail an das [Konferenzorgateam](mailto:konferenz-orga@fossgis.de?subject=Rueckfrage_Presseakkreditierung).
+siehe Beschreibung im [Wiki](https://www.fossgis.de/wiki/Konferenz_2027/Presse), Rückfragen per Mail an das {{< mail an="orga" betreff="Rueckfrage_Presseakkreditierung" text="Konferenzorgateam" >}}.
 
 ## Helfen {#Helfen}
 
-### Ich möchte bei der Veranstaltung helfen.
+### Wie kann ich bei der Konferenz helfen?
 
 Das freut uns und wir unterstützen das mit einer kostenfreien Konferenz-Teilnahme. Bitte informieren Sie sich auf der [Konferenzhomepage/helfen](/helfen/).
 
@@ -265,5 +237,5 @@ Wir benötigen Helfer:innen für Videoaufzeichnung, an der Technik, Sessionleitu
 ## Kontakt zum Konferenzorgateam
 
 - Matrixkanal: [#FOSSGIS2027:matrix.org](https://matrix.to/#/#fossgis_helfen:matrix.org)
-- Fragen an das Konferenzorgateam bitte per E-Mail an [konferenz-orga@fossgis.de](mailto:konferenz-orga@fossgis.de?subject=Konferenzorganisationsteam_erreichen)
-- Fragen an das Programmkomitee bitte per Mail an [programm@fossgis.de](mailto:Programm@fossgis.de?subject=Programmkomitee_erreichen)
+- Fragen an das Konferenzorgateam bitte per E-Mail an {{< mail an="orga" betreff="Konferenzorganisationsteam_erreichen" >}}
+- Fragen an das Programmkomitee bitte per Mail an {{< mail an="programm" betreff="Programmkomitee_erreichen" >}}

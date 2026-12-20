@@ -1,0 +1,6 @@
+{{- /* Testmodus: nur lokal (hugo server, also make vorschau und make vorschau-entwuerfe) und in der Beta-Vorschau
+	(HUGO_ENVIRONMENT=vorschau). Nur dann stehen die Testparameter ?phase=, ?cfp=, ?heute= und der Test-Umschalter
+	überhaupt im HTML; auf der echten Website (make bauen, Umgebung production) fehlt der Code ganz.
+	make pruefen baut wie die echte Website und meldet einen Fehler, wenn dort URL-Parameter ausgewertet werden.
+	Aufruf: if partial "testmodus.html" . */ -}}
+{{- return (or hugo.IsServer (eq hugo.Environment "vorschau")) -}}

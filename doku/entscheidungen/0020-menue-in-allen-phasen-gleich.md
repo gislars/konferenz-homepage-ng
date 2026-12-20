@@ -1,6 +1,6 @@
 # 0020: Das Menü sieht in allen Phasen gleich aus
 
-- **Status:** angenommen, ergänzt durch [0023](0023-phase-konferenzwoche.md) (vierte Phase `woche`)
+- **Status:** angenommen, ergänzt durch [0023](0023-phase-konferenzwoche.md) (vierte Phase `woche`), teilweise abgelöst durch [0043](0043-cfp-als-menuepunkt-waehrend-der-einreichung.md) (Punkt: Menüpunkt Call for Participation nur während der Einreichung)
 - **Datum:** 2026-12-18
 
 ## Kontext

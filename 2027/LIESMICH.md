@@ -103,6 +103,10 @@ Texte liegen in `content/SEITE.md`, bei Bereichen mit Unterseiten in `content/BE
 | Vorträge von Sponsoren zuordnen | `make fahrplan` | [Sponsorenvorträge](AUFGABEN.md#vorträge-von-sponsoren-zuordnen) |
 | das Open-Source-Engagement eines Sponsors zeigen | `make dienstleister` | [Open Source](AUFGABEN.md#open-source-engagement-eines-sponsors-zeigen) |
 | Datum, Ort, Preise, Links ändern | `data/konferenz.yaml` | [Eckdaten](AUFGABEN.md#eckdaten-und-werte-im-text) |
+| ein Format des Call for Participation (Dauer, Ticket, Beschreibung) | `data/formate.yaml` | [CfP und pretalx](AUFGABEN.md#call-for-participation-und-pretalx-abgleichen) |
+| den CfP-Text in pretalx auf den Stand der Website bringen | `make pretalx-text` | [CfP und pretalx](AUFGABEN.md#call-for-participation-und-pretalx-abgleichen) |
+| einen Text, der auf mehreren Seiten steht (z. B. Gutscheincode für Beitragende) | `content/bausteine/` | [Werte im Text](REFERENZ.md#werte-im-text) |
+| eine E-Mail-Adresse ändern oder im Text verlinken | `data/konferenz.yaml` `kontakt:`, im Text `{{< mail an="orga" >}}` | [Werte im Text](REFERENZ.md#werte-im-text) |
 | eine Seite oder einen Bereich verbergen, freischalten oder vorab ansehen | Seitenkopf bzw. `_index.md` | [Freischalten](AUFGABEN.md#seite-oder-bereich-verbergen-oder-freischalten) |
 | einen aufklappbaren Eintrag (z. B. auf Helfen) | `content/SEITE.md` | [Aufklappbare Einträge](AUFGABEN.md#aufklappbare-einträge) |
 | einen Termin im Rahmenprogramm oder eine Exkursion | `data/rahmenprogramm.yaml` | [Rahmenprogramm](AUFGABEN.md#rahmenprogramm-und-exkursionen) |
@@ -111,7 +115,7 @@ Texte liegen in `content/SEITE.md`, bei Bereichen mit Unterseiten in `content/BE
 | die Jobbörse auf der Startseite zeigen | `content/jobboerse.md` | [Jobbörse](AUFGABEN.md#jobbörse-zeigen) |
 | Ticketverkauf starten, „vor Ort ausgebucht“ melden | `data/konferenz.yaml` | [Tickets](AUFGABEN.md#ticketverkauf-und-anmeldeseite) |
 | eine neue Seite oder einen Menüpunkt | `content/`, `data/konferenz.yaml` `menue:` | [Neue Seite](AUFGABEN.md#neue-seite) |
-| nach der Konferenz Videos und Tagungsband zeigen | `data/konferenz.yaml`, `links:` | [Nach der Konferenz](AUFGABEN.md#nach-der-konferenz) |
+| nach der Konferenz Videos, Tagungsband, Umfrage und nächste Konferenz zeigen | `data/konferenz.yaml`, `links:`, `videos_online`, `naechste_konferenz` | [Nach der Konferenz](AUFGABEN.md#nach-der-konferenz) |
 | das Aussehen oder ein Werkzeug ändern | `assets/css/site.css`, `layouts/`, `werkzeug/` | [CONTRIBUTING.md](../CONTRIBUTING.md) |
 
 Die Dateien in `data/` und die Sponsorenvorlage erklären jedes Feld in Kommentaren.

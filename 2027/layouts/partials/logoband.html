@@ -7,7 +7,7 @@
 	{{- with where $eintraege "stufe" . }}
 	<div class="logoband__reihe{{ if le (len .) 2 }} logoband__reihe--wenige{{ end }}">{{/* bis zu zwei Logos: je die halbe Breite */}}
 		{{- range . }}
-		<a href="{{ partial "ziel.html" .url }}"><img src="{{ partial "logo-src.html" .logo }}" alt="{{ .name }}"{{ partial "bildmasse.html" .logo | safeHTMLAttr }} loading="lazy"></a>
+		<a href="{{ partial "ziel.html" .url }}"><img {{ partial "bild.html" (dict "pfad" .logo "b" 400 "h" 160 "sizes" "(max-width: 700px) 130px, 400px") | safeHTMLAttr }} alt="{{ .name }}" loading="lazy"></a>
 		{{- end }}
 	</div>
 	{{- end }}

@@ -1,6 +1,6 @@
 # 0016: Konferenzdaten beschreiben Inhalt, nicht Darstellung
 
-- **Status:** angenommen
+- **Status:** angenommen, ergänzt durch [0053](0053-konferenzwoche-mit-datum-und-art.md) (Tage mit Datum und Art)
 - **Datum:** 2026-12-18
 
 ## Kontext

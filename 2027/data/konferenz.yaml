@@ -7,7 +7,8 @@ ort:
   name: Heidelberg                     # Stadt; steht in der Seitenleiste, der Preistabelle und für Suchmaschinen
   adresse: "audiMAX der Universität Heidelberg, Im Neuenheimer Feld 289, 69120 Heidelberg"  # für Suchmaschinen
   detail: "Universität, audiMAX und Mathematikon"  # kurz, welche Gebäude; steht oben auf der Anmeldeseite unter dem Ort
-logo: img/fossgis-logo-2027.png
+logo: img/fossgis-logo-2027.png  # quadratisch, mindestens 512×512 px; daraus entstehen auch das Symbol für den Startbildschirm und das Web-Manifest
+sprache: "Deutsch, in Ausnahmefällen Englisch"  # Konferenzsprache; steht im Call for Participation und in der FAQ
 foto:
   datei: img/heigit-audimax-201-1-hp.jpg   # großes Bild oben auf der Startseite, Pfad in static/
   alt: "Das audiMAX der Universität Heidelberg"  # was auf dem Bild zu sehen ist (für Screenreader), ohne Formatierung
@@ -59,27 +60,34 @@ beschreibung: "Freie Software für Geoinformationssysteme, Open Data und OpenStr
 # Texte in woche, tickets, leistungen und extras (und dank, veranstalter) dürfen Markdown enthalten:
 # **fett**, *kursiv*, [Link](https://…). Ausnahme: Texte, die selbst ein Link werden (mit seite:), und menue: dort keine Links.
 
-# Ein Eintrag pro Tag, der erste ist konferenz_beginn. Wochentag und Datum werden berechnet.
-#   was     Pflicht: Art des Tages; gleiche Tage hintereinander werden zusammengefasst („Mi–Fr Konferenz“)
+# Ein Eintrag pro Programmtag, nach Datum geordnet. Der erste Tag ist konferenz_beginn, der letzte konferenz_ende;
+# Tage ohne Programm dazwischen einfach weglassen. Der Wochentag wird berechnet.
+#   datum   Pflicht: "JJJJ-MM-TT"
+#   art     Pflicht: konferenz (Haupttag mit Vorträgen), workshops oder community. Haupttage sind auf der
+#           Startseite hervorgehoben und ergeben {{% wert "haupttage_text" %}} („Mittwoch bis Freitag“)
+#   was     Pflicht: Name des Tages; gleiche Namen an aufeinanderfolgenden Tagen werden zusammengefasst („Mi–Fr Konferenz“)
 #   detail  kurze Zeile dazu
-#   haupt   true = Haupttag der Konferenz (Vorträge): auf der Startseite hervorgehoben und Grundlage für
-#           {{% wert "haupttage_text" %}} („Mittwoch bis Freitag“)
 woche:
-  - was: Workshops
+  - datum: "2027-03-09"
+    art: workshops
+    was: Workshops
     detail: "180 Minuten, Mathematikon"
-    haupt: false
-  - was: Konferenz
+  - datum: "2027-03-10"
+    art: konferenz
+    was: Konferenz
     detail: "Vorträge im audiMAX, Workshops 90 Min., Abendveranstaltung"
-    haupt: true
-  - was: Konferenz
+  - datum: "2027-03-11"
+    art: konferenz
+    was: Konferenz
     detail: "Vorträge im audiMAX, Workshops 90 Min., Mitgliederversammlung"
-    haupt: true
-  - was: Konferenz
+  - datum: "2027-03-12"
+    art: konferenz
+    was: Konferenz
     detail: "Vorträge im audiMAX, Workshops 90 Min."
-    haupt: true
-  - was: OSM-Samstag
+  - datum: "2027-03-13"
+    art: community
+    was: OSM-Samstag
     detail: "und Community Sprint, Mathematikon, kostenfrei"
-    haupt: false
 
 # Anmeldeseite: Preistabelle, Leistungen und Extras.
 # vor_ort_ausgebucht: true zeigt auf der Anmeldeseite den Hinweis auf Onlinetickets und Warteliste.
@@ -164,7 +172,11 @@ extras:
     hinweis: "nur mit Konferenzticket vor Ort, solange der Vorrat reicht, über eine [Spende](https://fossgis.de/verein/spenden/) freuen wir uns"
 
 # seite = Dateiname in content/ ohne Endung. Die Beschriftung ist nur die Navigation.
+# nur_cfp: true = Menüpunkt nur von fristen.cfp_start bis cfp_ende (auf der Seite selbst steht er immer).
 menue:
+  - seite: callforpapers
+    text: Call for Participation
+    nur_cfp: true
   - seite: programm
     text: Programm
   - seite: rahmenprogramm
@@ -192,8 +204,22 @@ links:
   videos_youtube: "https://www.youtube.com/user/fossgis"
   # Tagungsband als PDF; leer lassen, bis er veröffentlicht ist
   tagungsband: ""
+  # Umfrage nach der Konferenz; erscheint als Karte auf der Startseite (Phase „nach“), leer = keine Karte
+  feedback: ""
   sponsoring_pdf: "https://files.fossgis.de/Konferenz/2027/Informationen_finanzielle_Unterstuetzung_FOSSGIS2027.pdf"
-  mail: "konferenz-orga@fossgis.de"
+
+# Nach der Konferenz (Phase „nach“)
+videos_online: false   # auf true setzen, sobald die Aufzeichnungen bei media.ccc.de stehen; bis dahin heißt es „erscheinen nach und nach“
+naechste_konferenz:    # Ausblick auf der Startseite; leer = kein Hinweis
+  text: ""             # z. B. "Die FOSSGIS-Konferenz 2028 findet vom … in … statt."
+  link: ""             # z. B. "https://www.fossgis-konferenz.de/2028/"
+
+# E-Mail-Adressen. Im Text: {{< mail an="orga" >}}, mit Betreff {{< mail an="orga" betreff="Rechnung" >}},
+# mit eigenem Linktext {{< mail an="programm" text="E-Mail an das Programmkomitee" >}}. orga steht auch in der Fußzeile.
+kontakt:
+  orga: "konferenz-orga@fossgis.de"       # Orgateam
+  programm: "programm@fossgis.de"         # Programmkomitee
+  helfen: "helfen@fossgis.de"             # Helfer:innenteam
 
 dank: "Die FOSSGIS-Konferenz wird durch die freundliche Unterstützung dieser Sponsoren möglich."
 # veranstalter: Satz über den Logos von Veranstaltern und Kooperationspartnern (Startseite oben, Sponsorenseite).

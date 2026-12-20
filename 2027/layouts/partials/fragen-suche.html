@@ -5,13 +5,16 @@
 	- Abschnitte ohne Treffer und die Einleitung werden ausgeblendet, darüber steht die Zahl der Treffer
 	- Suche leeren (mit dem × im Feld oder Esc): alles wie vor der Suche, auch was vorher auf- oder zugeklappt war
 	- „Alle aufklappen“ wirkt auf die gerade sichtbaren Einträge
+	- ohne Treffer: Verweise auf andere Seiten und die Adresse der Orga (aus fragen-werkzeug.html)
 */
 (function () {
 	var feld = document.getElementById("fragensuche");
 	var knopf = document.getElementById("alleauf");
 	var status = document.getElementById("fragenstatus");
 	var leeren = document.getElementById("suchleeren");
+	var leer = document.getElementById("fragenleer");
 	if (!feld || !knopf) return;
+	feld.closest(".fragen-werkzeug").hidden = false;   // ohne JavaScript bleibt die Suchleiste verborgen
 	var eintraege = Array.prototype.slice.call(document.querySelectorAll(".frage-eintrag"));
 	var abschnitte = Array.prototype.slice.call(document.querySelectorAll("section.teil"));
 	var einleitung = document.querySelector(".inhalt .einleitung");
@@ -49,8 +52,10 @@
 		});
 	}
 	function knopfText() {
-		var offen = eintraege.filter(sichtbar).every(function (li) { return li.querySelector("details").open; });
+		var sichtbare = eintraege.filter(sichtbar);
+		var offen = sichtbare.every(function (li) { return li.querySelector("details").open; });
 		knopf.textContent = offen ? "Alle zuklappen" : "Alle aufklappen";
+		knopf.hidden = !sichtbare.length;  /* ohne Treffer gibt es nichts zu klappen */
 	}
 
 	function suchen() {
@@ -63,6 +68,7 @@
 			if (einleitung) zeige(einleitung, true);
 			if (vorher) { eintraege.forEach(function (li, n) { li.querySelector("details").open = vorher[n]; }); vorher = null; }
 			status.textContent = q.length === 1 ? "Bitte mindestens 2 Zeichen eingeben." : "";
+			if (leer) leer.hidden = true;
 			knopfText();
 			return;
 		}
@@ -85,6 +91,7 @@
 			}
 		});
 		if (einleitung) zeige(einleitung, false);
+		if (leer) leer.hidden = treffer !== 0;
 		status.textContent = treffer === 0 ? "Keine Treffer für „" + feld.value.trim() + "“. Ein anderes Wort probieren?"
 			: treffer === 1 ? "1 Treffer" : treffer + " Treffer";
 		knopfText();
@@ -101,12 +108,5 @@
 		knopfText();
 	});
 	document.querySelectorAll("details.frage").forEach(function (d) { d.addEventListener("toggle", knopfText); });
-
-	function zeigeZiel() {
-		var ziel = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-		if (ziel && ziel.matches("details.frage")) { ziel.open = true; ziel.scrollIntoView(); }
-	}
-	zeigeZiel();
-	window.addEventListener("hashchange", zeigeZiel);
 })();
 </script>

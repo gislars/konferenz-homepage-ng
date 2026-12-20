@@ -1,6 +1,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ if eq hugo.Environment "vorschau" }}[Beta] {{ end }}{{ if .IsHome }}FOSSGIS-Konferenz {{ (partialCached "konferenz.html" "k").jahr }}{{ else }}{{ .Title }} · FOSSGIS {{ (partialCached "konferenz.html" "k").jahr }}{{ end }}</title>
+{{- /* Symbol im Browser-Tab: Kompass des Vereins (SVG); für Startbildschirme das Konferenzlogo als PNG */}}
+<link rel="icon" href="{{ "img/fossgis-kompass.svg" | relURL }}" type="image/svg+xml">
+{{- with resources.Get (printf "static/%s" (partialCached "konferenz.html" "k").logo) }}{{ if in (slice "jpeg" "png" "webp") .MediaType.SubType }}
+<link rel="apple-touch-icon" href="{{ (.Fill "180x180 png #ffffff").RelPermalink }}">
+{{- end }}{{ end }}
+{{- partialCached "manifest.html" "m" }}
 {{- $css := resources.Get "css/site.css" | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 <script>
@@ -8,15 +14,41 @@
 	var start = {{ (partialCached "konferenz.html" "k").shop_start | jsonify | safeJS }};
 	var beginn = {{ (partialCached "konferenz.html" "k").konferenz_beginn | jsonify | safeJS }};
 	var ende = {{ (partialCached "konferenz.html" "k").konferenz_ende | jsonify | safeJS }};
-	var q = new URLSearchParams(location.search).get("phase");
+	var cfpStart = {{ (hugo.Data.konferenz.fristen | default dict).cfp_start | default "" | string | jsonify | safeJS }};
+	var cfpEnde = {{ (hugo.Data.konferenz.fristen | default dict).cfp_ende | default "" | string | jsonify | safeJS }};
+{{- if partial "testmodus.html" . }}
+	/* Nur lokal und in der Beta-Vorschau (testmodus.html): ?phase=, ?cfp=, ?heute= zum Ansehen anderer Zustände */
+	var param = new URLSearchParams(location.search);
+	var q = param.get("phase"), qc = param.get("cfp"), qh = param.get("heute");
+{{- else }}
+	var q = "", qc = "", qh = "";  /* echte Website: keine Testparameter (testmodus.html) */
+{{- end }}
+	var d = new Date();
+	var heute = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+	if (/^\d{4}-\d{2}-\d{2}$/.test(qh || "")) heute = qh;  // zum Testen: so tun, als wäre heute dieser Tag
+	document.documentElement.dataset.heute = heute;
 	var phase = (q === "vor" || q === "shop" || q === "woche" || q === "nach") ? q : "";
 	if (!phase) {
-		var d = new Date();
-		var heute = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 		phase = (start.length === 7 || heute < start) ? "vor" : (heute < beginn ? "shop" : (heute <= ende ? "woche" : "nach"));  // nur Monat bekannt: noch kein Verkauf
 	}
+	// Call for Participation offen (nur mit vollständigem Datum); im Testmodus zum Ansehen ?cfp=offen bzw. ?cfp=zu
+	var cfp = (qc === "offen" || qc === "zu") ? qc : ((cfpStart.length === 10 && cfpEnde.length === 10 && heute >= cfpStart && heute <= cfpEnde) ? "offen" : "zu");
 	document.documentElement.dataset.phase = phase;
+	document.documentElement.dataset.cfp = cfp;
 	document.documentElement.classList.add("js");  // Handy-Menü: erst mit JavaScript zuklappen (leiste.html)
+	// Dunkelmodus (site.css): gespeicherte Wahl aus der Fußzeile („hell“, „dunkel“) oder sonst die Einstellung des Geräts
+	var dunkel = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+	var farbe = window.fossgisFarbe = {
+		wahl: function () { try { return localStorage.getItem("farbe") || "auto"; } catch (e) { return "auto"; } },
+		setze: function (w) {
+			try { if (w === "hell" || w === "dunkel") localStorage.setItem("farbe", w); else if (w) localStorage.removeItem("farbe"); } catch (e) {}
+			var f = farbe.wahl();
+			if (f === "auto") f = (dunkel && dunkel.matches) ? "dunkel" : "hell";
+			document.documentElement.dataset.farbe = f;
+		}
+	};
+	farbe.setze();
+	if (dunkel && dunkel.addEventListener) dunkel.addEventListener("change", function () { farbe.setze(); });
 })();
 </script>
 {{- /* Suchmaschinen und Vorschau beim Teilen. Beschreibung: description: im Seitenkopf, bei Sponsoren automatisch, sonst beschreibung aus data/konferenz.yaml */ -}}

@@ -9,7 +9,7 @@
 	<h3 class="label">{{ $stufe }}</h3>
 	<div class="sponsorlogos__reihe sponsorlogos--{{ lower $stufe }}">
 		{{- range . }}
-		<a href="{{ partial "ziel.html" .url }}"><img src="{{ partial "logo-src.html" .logo }}" alt="{{ .name }}"{{ partial "bildmasse.html" .logo | safeHTMLAttr }} loading="lazy"></a>
+		<a href="{{ partial "ziel.html" .url }}"><img {{ partial "bild.html" (dict "pfad" .logo "b" 270 "h" 135) | safeHTMLAttr }} alt="{{ .name }}" loading="lazy"></a>
 		{{- end }}
 	</div>
 </div>

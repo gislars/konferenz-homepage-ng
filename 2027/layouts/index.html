@@ -1,7 +1,16 @@
 {{ define "main" }}
 {{- $k := partialCached "konferenz.html" "k" -}}
 <figure class="foto">
-	<img src="{{ partial "logo-src.html" $k.foto.datei }}" alt="{{ $k.foto.alt }}"{{ partial "bildmasse.html" $k.foto.datei | safeHTMLAttr }}>
+	{{- /* Startfoto in mehreren Breiten; der Browser wählt nach Bildschirm (Inhaltsspalte höchstens 840 px breit). Es wird zuerst geladen. */}}
+	{{- $foto := "" }}{{ if not (hasPrefix $k.foto.datei "http") }}{{ $foto = resources.Get (printf "static/%s" (strings.TrimPrefix "/" $k.foto.datei)) }}{{ end }}
+	{{- if and $foto (in (slice "jpeg" "png" "webp") $foto.MediaType.SubType) }}
+	{{- $breiten := slice }}{{ range slice 480 840 1260 1680 }}{{ if lt . $foto.Width }}{{ $breiten = $breiten | append ($foto.Resize (printf "%dx" .)) }}{{ end }}{{ end }}
+	{{- $breiten = $breiten | append $foto }}
+	{{- $src := index $breiten (cond (gt (len $breiten) 1) 1 0) }}
+	<img src="{{ $src.RelPermalink }}" srcset="{{ range $i, $f := $breiten }}{{ if $i }}, {{ end }}{{ $f.RelPermalink }} {{ $f.Width }}w{{ end }}" sizes="(max-width: 900px) 100vw, 840px" width="{{ $foto.Width }}" height="{{ $foto.Height }}" alt="{{ $k.foto.alt }}" fetchpriority="high">
+	{{- else }}
+	<img src="{{ partial "logo-src.html" $k.foto.datei }}" alt="{{ $k.foto.alt }}"{{ partial "bildmasse.html" $k.foto.datei | safeHTMLAttr }} fetchpriority="high">
+	{{- end }}
 	<figcaption class="foto-nachweis">{{ $k.foto.nachweis }}</figcaption>
 </figure>
 <h1>{{ .Title }}</h1>
@@ -19,7 +28,7 @@
 	</h2>
 	<ul class="woche">
 		{{- range $k.woche }}
-		<li{{ if .haupt }} class="haupt"{{ end }}><b class="zeit">{{ .tag }} {{ .datum }}</b><b>{{ .was | markdownify }}</b><span>{{/* an den Kommas aufgeteilt; jede Angabe bricht nicht in sich um */}}{{ $teile := split .detail ", " }}{{ range $i, $t := $teile }}{{ if $i }} {{ end }}<span class="woche__teil">{{ $t | markdownify }}{{ if lt (add $i 1) (len $teile) }},{{ end }}</span>{{ end }}</span></li>
+		<li{{ if eq .art "konferenz" }} class="haupt"{{ end }}><b class="zeit"><time datetime="{{ .datum }}">{{ .wochentag }} {{ .datum_kurz }}</time></b><b>{{ .was | markdownify }}</b><span>{{/* an den Kommas aufgeteilt; jede Angabe bricht nicht in sich um */}}{{ $teile := split .detail ", " }}{{ range $i, $t := $teile }}{{ if $i }} {{ end }}<span class="woche__teil">{{ $t | markdownify }}{{ if lt (add $i 1) (len $teile) }},{{ end }}</span>{{ end }}</span></li>
 		{{- end }}
 	</ul>
 </section>
@@ -30,7 +39,7 @@
 	</div>
 	<div class="nur-phase" data-phase="woche">
 		<h2>Während der Konferenz</h2>
-		<div class="wege">
+		<div class="wege wege--vier">
 			<div>
 				<h3>Fahrplan</h3>
 				<p>Alle Vorträge und Workshops mit Zeit und Raum.</p>
@@ -38,8 +47,8 @@
 			</div>
 			<div>
 				<h3>Vor Ort</h3>
-				<p>Anreise, Gebäude und Karte.</p>
-				<a href="{{ (site.GetPage "standort").RelPermalink }}">Zum Standort</a>
+				<p>Hilfe, WLAN, Garderobe, Gebäude und Karte.</p>
+				<a href="{{ (site.GetPage "standort").RelPermalink }}#vor-ort">Hinweise für vor Ort</a>
 			</div>
 			{{- $rahmen := "" }}{{ with site.GetPage "rahmenprogramm" }}{{ $rahmen = .RelPermalink }}{{ end }}
 			{{- if $rahmen }}{{/* nur, wenn das Rahmenprogramm freigeschaltet ist; sonst die FAQ */}}
@@ -55,6 +64,11 @@
 				<a href="{{ (site.GetPage "faq").RelPermalink }}">Zu den häufigen Fragen</a>
 			</div>
 			{{- end }}
+			<div>
+				<h3>Online dabei?</h3>
+				<p>Den Zugang zum Livestream finden Sie in Ihrer Bestellung; der Link steht in jeder E-Mail des Bestellsystems.</p>
+				<a href="{{ (site.GetPage "faq").RelPermalink }}#online">Online teilnehmen</a>
+			</div>
 		</div>
 	</div>
 	<div class="nur-phase" data-phase="nach">
@@ -62,14 +76,35 @@
 		<div class="wege">
 			<div>
 				<h3>Vorträge ansehen</h3>
+				{{- /* videos_online in data/konferenz.yaml: erst true, wenn die Aufzeichnungen wirklich da sind */}}
+				{{- if $k.videos_online }}
 				<p>Die Aufzeichnungen der Vorträge sind online.</p>
 				<a href="{{ $k.links.videos }}">Zu den Videos</a>
+				{{- else }}
+				<p>Die Aufzeichnungen erscheinen nach und nach in den Wochen nach der Konferenz.</p>
+				{{- end }}
 			</div>
 			<div>
 				<h3>Programm nachlesen</h3>
 				<p>Alle Vorträge, Workshops und Vortragenden im Fahrplan.</p>
 				<a href="{{ $k.links.fahrplan }}">Zum Fahrplan</a>
 			</div>
+			{{- with $k.links.feedback }}
+			<div>
+				<h3>Feedback geben</h3>
+				<p>Wie war die Konferenz? Ihre Rückmeldung hilft bei der Planung des nächsten Jahres.</p>
+				<a href="{{ . }}">Zur Umfrage</a>
+			</div>
+			{{- end }}
+			{{- with $k.naechste_konferenz }}{{ with .text }}
+			<div>
+				<h3>Nächste Konferenz</h3>
+				<p>{{ . | markdownify }}</p>
+				{{- with $k.naechste_konferenz.link }}
+				<a href="{{ . }}">Zur nächsten Konferenz</a>
+				{{- end }}
+			</div>
+			{{- end }}{{ end }}
 			<div>
 				<h3>Danke</h3>
 				<p>An alle Helfenden, Vortragenden, Sponsoren und Teilnehmenden.</p>

@@ -1,13 +1,15 @@
-{{- /* Preistabelle aus data/konferenz.yaml (tickets, leistungen); Texte als Markdown, Links über seite/anker */ -}}
+{{- /* Preistabelle aus data/konferenz.yaml (tickets, leistungen); Texte als Markdown, Links über seite/anker.
+	Zwei Fassungen im HTML, je eine per CSS ausgeblendet (wie bei ADR 0029): die Tabelle und für schmale Handys
+	(bis 480 px) Karten je Ticket, damit nichts seitlich scrollt. */ -}}
 {{- $k := partialCached "konferenz.html" "k" -}}
-<div class="tabelle-rahmen" role="region" aria-label="Preise und Leistungen" tabindex="0">{{/* scrollt auf dem Handy waagerecht, daher per Tastatur erreichbar */}}
+<div class="tabelle-rahmen preise-tabelle" role="region" aria-label="Preise und Leistungen" tabindex="0">{{/* scrollt auf dem Handy waagerecht, daher per Tastatur erreichbar */}}
 	<table class="vergleich">
 		<caption>Preise und Leistungen <small>(alle Preise inkl. MwSt.)</small></caption>
 		<thead><tr><td></td><th scope="col">Vor Ort in {{ $k.ort.name }}</th><th scope="col">Online</th></tr></thead>
 		<tbody>
 			{{- range $k.tickets }}
 			{{- $ziel := partial "seite-anker.html" . }}
-			<tr>
+			<tr class="ticket">
 				<th scope="row">{{ .name | markdownify }}{{ with .hinweis }}<small>{{ if $ziel }}<a href="{{ $ziel }}">{{ . | markdownify }}</a>{{ else }}{{ . | markdownify }}{{ end }}</small>{{ end }}</th>
 				<td class="preis">{{ with .vor_ort }}{{ . | markdownify }}{{ else }}{{ partial "ja-nein.html" false }}{{ end }}{{ with .vor_ort_hinweis }}<small>{{ . | markdownify }}</small>{{ end }}</td>
 				<td class="preis">{{ with .online }}{{ . | markdownify }}{{ else }}{{ partial "ja-nein.html" false }}{{ end }}{{ with .online_hinweis }}<small>{{ . | markdownify }}</small>{{ end }}</td>
@@ -27,4 +29,33 @@
 			{{- end }}
 		</tbody>
 	</table>
+</div>
+<div class="preiskarten">
+	<p class="preiskarten__titel">Preise und Leistungen <small>(alle Preise inkl. MwSt.)</small></p>
+	<ul class="preiskarten__liste">
+		{{- range $k.tickets }}
+		{{- $ziel := partial "seite-anker.html" . }}
+		<li class="preiskarte">
+			<p class="preiskarte__name">{{ .name | markdownify }}</p>
+			{{- with .hinweis }}<p class="preiskarte__hinweis">{{ if $ziel }}<a href="{{ $ziel }}">{{ . | markdownify }}</a>{{ else }}{{ . | markdownify }}{{ end }}</p>{{ end }}
+			<dl>
+				<dt>Vor Ort in {{ $k.ort.name }}</dt><dd>{{ with .vor_ort }}<b>{{ . | markdownify }}</b>{{ else }}{{ partial "ja-nein.html" false }}{{ end }}{{ with .vor_ort_hinweis }} <small>{{ . | markdownify }}</small>{{ end }}</dd>
+				<dt>Online</dt><dd>{{ with .online }}<b>{{ . | markdownify }}</b>{{ else }}{{ partial "ja-nein.html" false }}{{ end }}{{ with .online_hinweis }} <small>{{ . | markdownify }}</small>{{ end }}</dd>
+			</dl>
+		</li>
+		{{- end }}
+	</ul>
+	<p class="preiskarten__titel">Enthalten</p>
+	<ul class="preiskarten__liste">
+		{{- range $k.leistungen }}
+		{{- $ziel := partial "seite-anker.html" . }}
+		<li class="preiskarte">
+			<p class="preiskarte__name">{{ if $ziel }}<a href="{{ $ziel }}">{{ .text | markdownify }}</a>{{ else }}{{ .text | markdownify }}{{ end }}</p>
+			<dl>
+				<dt>Vor Ort</dt><dd>{{ if eq (printf "%T" .vor_ort) "string" }}{{ .vor_ort | markdownify }}{{ else }}{{ partial "ja-nein.html" .vor_ort }}{{ end }}</dd>
+				<dt>Online</dt><dd>{{ if eq (printf "%T" .online) "string" }}{{ .online | markdownify }}{{ else }}{{ partial "ja-nein.html" .online }}{{ end }}</dd>
+			</dl>
+		</li>
+		{{- end }}
+	</ul>
 </div>

@@ -3,11 +3,15 @@
 <div class="status">
 	<div class="nur-phase" data-phase="vor">
 		<p class="status__kopf">Ticketverkauf ab {{ $k.shop_start_text }}</p>
-		<a class="knopf" href="{{ (site.GetPage "anmeldung").RelPermalink }}">Preise und Bedingungen</a>
+		{{- with (site.GetPage "anmeldung").RelPermalink }}{{/* nur, wenn die Anmeldung schon freigeschaltet ist */}}
+		<a class="knopf" href="{{ . }}">Preise und Bedingungen</a>
+		{{- end }}
 	</div>
 	<div class="nur-phase" data-phase="shop">
 		<p class="status__kopf">Ticketshop offen</p>
-		<a class="knopf" href="{{ (site.GetPage "anmeldung").RelPermalink }}#Anmeldeformular">Jetzt anmelden</a>
+		{{- with (site.GetPage "anmeldung").RelPermalink }}
+		<a class="knopf" href="{{ . }}#Anmeldeformular">Jetzt anmelden</a>
+		{{- end }}
 	</div>
 	<div class="nur-phase" data-phase="woche">
 		<p class="status__kopf">Die Konferenz läuft</p>
@@ -15,6 +19,15 @@
 	</div>
 	<div class="nur-phase" data-phase="nach">
 		<p class="status__kopf">Die Konferenz hat stattgefunden</p>
+		{{- if $k.videos_online }}
 		<a class="knopf" href="{{ $k.links.videos }}">Vorträge ansehen</a>
+		{{- else }}
+		<p>Die Aufzeichnungen erscheinen nach und nach.</p>
+		{{- end }}
+	</div>
+	{{- /* zweite Aufgabe, nur von fristen.cfp_start bis cfp_ende */}}
+	<div class="nur-cfp status__cfp">
+		<p class="status__kopf">Einreichen bis {{ partial "frist-text.html" (dict "name" "cfp_ende" "ort" "layouts/partials/status.html") }}</p>
+		<a class="knopf knopf--zweit" href="{{ $k.links.pretalx }}cfp">Vortrag einreichen</a>
 	</div>
 </div>

@@ -8,10 +8,14 @@
 		{{- $zeit := cond (gt (len $t) 10) (substr $t 11 5) "" -}}{{/* "09:00" sortiert richtig, angezeigt wird "9:00" */}}
 		{{- $anker := cond (eq $i 0) $e.anker (printf "%s-%d" $e.anker (add $i 1)) -}}
 		{{- $liste := index $tage $tag | default slice -}}
-		{{- $tage = merge $tage (dict $tag ($liste | append (dict "e" $e "zeit" $zeit "anker" $anker))) -}}
+		{{- $tage = merge $tage (dict $tag ($liste | append (dict "e" $e "zeit" $zeit "anker" $anker "termin" $t))) -}}
 	{{- end -}}
 {{- end -}}
 {{- $md := "" -}}
+{{- /* Kalenderdatei mit allen Terminen (layouts/partials/rahmenprogramm-ics.html); webcal:// öffnet das Abonnieren im Kalenderprogramm */ -}}
+{{- with partialCached "rahmenprogramm-ics.html" "r" -}}
+	{{- $md = printf "<p class=\"kalender\">Alle Termine im eigenen Kalender (iCal): <a href=\"%s\">abonnieren</a> oder <a href=\"%s\" download>herunterladen</a></p>\n" (replaceRE `^https?://` "webcal://" .Permalink) .RelPermalink -}}
+{{- end -}}
 {{- range $tag, $liste := $tage -}}
 	{{- $md = printf "%s\n### %s\n\n" $md (time.AsTime $tag | time.Format "Monday, 2. January 2006") -}}
 	{{- $html := "" -}}
@@ -27,7 +31,7 @@
 			{{- $text = printf "%s%s" $text $e.text -}}
 		{{- end -}}
 		{{- $html = printf "%s<article class=\"eintrag\" id=\"%s\">%s<h4 class=\"eintrag__titel\">%s%s</h4>\n%s</article>\n" $html .anker
-			(cond (ne $zeit "") (printf `<span class="zeit">%s</span>` $zeit) "")
+			(cond (ne $zeit "") (printf `<time class="zeit" datetime="%s">%s</time>` (replace .termin " " "T") $zeit) "")
 			($e.titel | $seite.RenderString) (cond (eq $e.abgesagt true) " – abgesagt" "")
 			($text | $seite.RenderString (dict "display" "block")) -}}
 	{{- end -}}

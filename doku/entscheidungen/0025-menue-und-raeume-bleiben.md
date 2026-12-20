@@ -1,6 +1,6 @@
 # 0025: Menübenennung bleibt, Räume vorerst nicht als Daten
 
-- **Status:** angenommen
+- **Status:** angenommen, ergänzt durch [0057](0057-unterseiten-ohne-hugo-menues.md) (Unterseiten aus dem Feld `nav`)
 - **Datum:** 2026-12-18
 
 ## Kontext

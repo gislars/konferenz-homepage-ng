@@ -7,7 +7,7 @@
 		{{- range hugo.Data.team }}
 		<li class="tile team">
 			{{- with .link }}<a href="{{ . }}">{{ end }}
-			<img src="{{ .foto | default (partialCached "konferenz.html" "k").logo | relURL }}" alt="" width="180" height="180" loading="lazy">
+			<img {{ partial "bild.html" (dict "pfad" (.foto | default (partialCached "konferenz.html" "k").logo) "b" 180 "fuellen" true) | safeHTMLAttr }} alt="" loading="lazy">
 			<p>{{ .name }}<small>{{ .rolle }}</small></p>
 			{{- with .link }}</a>{{ end }}
 		</li>

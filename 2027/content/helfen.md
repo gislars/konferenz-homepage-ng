@@ -65,12 +65,12 @@ Der Abbau startet nach dem Sektempfang am Freitag.
 ### Schritte, die zu tun sind, um Vor-Ort-Helfer:in zu werden
 
 - Diese Seite gelesen haben.
-- Um Interesse zu bekunden sowie einen Gutscheincode für Helfer:innenticket zu erhalten, eine [Mail](mailto:helfen@fossgis.de?subject=Anfrage_Gutscheincode_Helferticket) ans Helfer:innenteam schreiben.
+- Um Interesse zu bekunden sowie einen Gutscheincode für Helfer:innenticket zu erhalten, eine {{< mail an="helfen" betreff="Anfrage_Gutscheincode_Helferticket" text="Mail" >}} ans Helfer:innenteam schreiben.
 
 ### Wo kannst Du bei der Vorbereitung und Organisation der Konferenz unterstützen?
 
 {{< frage "Programmkomitee" >}}
-Call for Participation formulieren, Einreichungen reviewen, Programm gestalten, bei Umsetzung des Programms unterstützen. Bei Interesse bitte bis {{% frist "programmkomitee_melden" %}} an [E-Mail an das Programmkomitee](mailto:programm@fossgis.de?subject=Fragen_zum_PKO). Das Programmkomitee FOSSGIS 2027 trifft sich {{% frist "programmkomitee_treffen" "am" %}} in einem [Online-Treffen](https://fossgis.de/aktivit%C3%A4ten/termine/).
+Call for Participation formulieren, Einreichungen reviewen, Programm gestalten, bei Umsetzung des Programms unterstützen. Bei Interesse bitte bis {{% frist "programmkomitee_melden" %}} an {{< mail an="programm" betreff="Fragen_zum_PKO" text="E-Mail an das Programmkomitee" >}}. Das Programmkomitee FOSSGIS 2027 trifft sich {{% frist "programmkomitee_treffen" "am" %}} in einem [Online-Treffen](https://fossgis.de/aktivit%C3%A4ten/termine/).
 {{< /frage >}}
 
 {{< frage "Presse- und Öffentlichkeitsarbeit" >}}
@@ -110,7 +110,7 @@ Onlinebefragung für Konferenz und Workshops + Auswertung.
 Die Konferenz als Bildungszeit zu bewerben, kann es für viele Arbeitnehmer:innen attraktiver machen. Es muss für alle Bundesländer ein Antrag gestellt werden. Im ersten Schritt die kostenfreien, bei entsprechendem Bedarf können auch die kostenpflichtigen beantragt werden. TN bekommen im Ticketsystem die Frage, ob sie Bildungsurlaub in Anspruch nehmen möchten, es wird nach Bundesland gefragt. Am Ende muss es gegenüber dem genehmigenden Bundesland abgerechnet werden.
 {{< /frage >}}
 
-Bei Interesse mitzumachen oder Fragen, freuen wir uns über eine [E-Mail](mailto:konferenz-orga@fossgis.de?subject=Anfrage_Konferenz_vorbereiten) .
+Bei Interesse mitzumachen oder Fragen, freuen wir uns über eine {{< mail an="orga" betreff="Anfrage_Konferenz_vorbereiten" text="E-Mail" >}}.
 
 Zusätzlich zu den vorbereitenden Aufgaben, gibt es verschiedene Helfer:innenaufgaben, die während der Konferenz zu erledigen sind, siehe [Helfen vor Ort](#HelfenvorOrt). Die Schichten werden über das Helfer:innensystem gemanagt.
 

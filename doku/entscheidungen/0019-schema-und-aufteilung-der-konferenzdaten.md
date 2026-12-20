@@ -1,6 +1,6 @@
 # 0019: Schema für konferenz.yaml, feste Adressen in hugo.toml, Jobbörse als Datei
 
-- **Status:** angenommen
+- **Status:** angenommen, teilweise abgelöst durch [0057](0057-unterseiten-ohne-hugo-menues.md) (Punkt: Hugo-Menüs für das Redesign vorgemerkt)
 - **Datum:** 2026-12-18
 
 ## Kontext

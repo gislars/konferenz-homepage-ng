@@ -1,9 +1,25 @@
-{{- /* Suchleiste über aufklappbaren Einträgen (FAQ, Helfen). Aufruf: partial "fragen-werkzeug.html" (dict "label" "…" "beispiel" "…") */ -}}
-<div class="fragen-werkzeug" role="search">
+{{- /* Suchleiste über aufklappbaren Einträgen (FAQ, Helfen). Aufruf: partial "fragen-werkzeug.html" (dict "label" "…" "beispiel" "…")
+	Kommt mit hidden; erst das Script in fragen-suche.html blendet sie ein, denn ohne JavaScript tut sie nichts.
+	Findet die Suche nichts, zeigt sie Verweise auf andere Seiten (nur freigeschaltete) und die Adresse der Orga. */ -}}
+<div class="fragen-werkzeug" role="search" hidden>
 	<div class="suchgruppe">
 		<label for="fragensuche">{{ .label }}</label>
-		<span class="suchfeld"><input type="search" id="fragensuche" placeholder="{{ .beispiel }}" autocomplete="off"><button type="button" class="suchfeld__leeren" id="suchleeren" aria-label="Suche löschen" hidden>×</button></span>
+		<span class="suchfeld"><input type="search" id="fragensuche" placeholder="{{ .beispiel }}" autocomplete="off" enterkeyhint="search"><button type="button" class="suchfeld__leeren" id="suchleeren" aria-label="Suche löschen" hidden>×</button></span>
 	</div>
 	<button type="button" id="alleauf">Alle aufklappen</button>
 	<p class="fragen-status" id="fragenstatus" aria-live="polite"></p>
+	<div class="fragen-leer" id="fragenleer" hidden>
+		<p>Vielleicht steht es auf einer dieser Seiten:</p>
+		<ul>
+			{{- range slice (slice "standort" "Anreise, Unterkunft und Konferenzort") (slice "anmeldung" "Tickets und Preise") (slice "programm" "Programm") (slice "faq" "Häufige Fragen") (slice "helfen" "Helfen") }}
+			{{- $seite := site.GetPage (index . 0) }}
+			{{- if and $seite $seite.RelPermalink (ne $seite.RelPermalink $.seite.RelPermalink) }}
+			<li><a href="{{ $seite.RelPermalink }}">{{ index . 1 }}</a></li>
+			{{- end }}
+			{{- end }}
+		</ul>
+		{{- with hugo.Data.konferenz.kontakt.orga }}
+		<p>Oder fragen Sie das Orgateam: <a href="mailto:{{ . }}">{{ . }}</a></p>
+		{{- end }}
+	</div>
 </div>

@@ -11,7 +11,7 @@ Damit eine Angabe nur in `data/konferenz.yaml` steht, schreibt man im Text `{{% 
 | `{{% wert "datum" %}}` | 9.–13. März 2027 |
 | `{{% wert "beginn_text" %}}`, `{{% wert "ende_text" %}}` | 09.03.2027, 13.03.2027 |
 | `{{% wert "shop_start_text" %}}` | Donnerstag, 07.01.2027 (steht nur der Monat fest: Januar 2027; im Text mit „ab“ davor) |
-| `{{% wert "haupttage_text" %}}` | Mittwoch bis Freitag (die Tage mit `haupt: true` in `woche`) |
+| `{{% wert "haupttage_text" %}}` | Mittwoch bis Freitag (die Tage mit `art: konferenz` in `woche`) |
 | `{{% wert "ende_wochentag" %}}` | Samstag |
 | `{{% wert "ende_kurz" %}}` | 13.03. |
 | `{{% wert "woche_text" %}}` | Di Workshops, Mi–Fr Konferenz, Sa OSM-Samstag |
@@ -19,6 +19,24 @@ Damit eine Angabe nur in `data/konferenz.yaml` steht, schreibt man im Text `{{% 
 | `{{% wert "preis_vor_ort" %}}` | 385 € |
 | `{{% wert "jahr" %}}` | 2027 |
 | `[Ticketshop]({{% wert "links.shop" %}})` | Link auf den Ticketshop; ebenso `links.pretalx`, `links.sponsoring_pdf` … |
+
+E-Mail-Adressen stehen unter `kontakt:` in `data/konferenz.yaml` (`orga`, `programm`, `helfen`) und kommen per Shortcode in den Text, nicht als `mailto:`:
+
+| Schreibweise | ergibt |
+|---|---|
+| `{{< mail an="orga" >}}` | Link mit der Adresse als Text |
+| `{{< mail an="orga" betreff="Rechnung_aendern" >}}` | ebenso, mit vorausgefülltem Betreff |
+| `{{< mail an="programm" text="E-Mail an das Programmkomitee" >}}` | Link mit eigenem Text |
+
+Die Adresse `orga` steht außerdem in der Fußzeile und bei einer Suche ohne Treffer (FAQ, Helfen).
+
+Gleicher Text an mehreren Stellen: Jede Angabe wird nur an einer Stelle gepflegt, darf aber auf mehreren Seiten erscheinen.
+
+| Schreibweise | ergibt |
+|---|---|
+| `{{% baustein "gutschein-beitragende" %}}` | den Text aus `content/bausteine/gutschein-beitragende.md`; in der Datei steht oben, wo er erscheint. Neue Bausteine: eine Datei mehr in `content/bausteine/`, Seitenkopf wie bei den vorhandenen |
+| `{{< formate >}}` | die Formate aus `data/formate.yaml` als aufklappbare Liste (CfP-Seite) |
+| `{{% formate-mit-ticket %}}` | die Namen der Formate mit `ticket: "ja"`, z. B. „Vortrag, Vortrag mit Paper im Academic Track und Workshop“ |
 
 ## Fristen im Text
 
@@ -40,7 +58,19 @@ Damit eine Angabe nur in `data/konferenz.yaml` steht, schreibt man im Text `{{% 
 Was die Website zeigt, hängt vom Datum ab. Es gibt vier Phasen: `vor` (vor `shop_start`), `shop` (Ticketverkauf bis zum Tag vor der Konferenz), `woche` (von `konferenz_beginn` bis `konferenz_ende`) und `nach`.
 
 - Im Text: `{{% phase "shop" %}} … {{% /phase %}}`, für mehrere Phasen `{{% phase "shop" "woche" %}}`.
-- Zum Testen die Phase an die Adresse hängen: `http://localhost:1313/2027/anmeldung/?phase=shop`.
+- Zum Testen die Phase an die Adresse hängen: `http://localhost:1313/2027/anmeldung/?phase=shop`, ebenso `?cfp=offen` und `?heute=2027-03-10`. Das wirkt nur lokal (`make vorschau`) und in der Beta-Vorschau, nie auf der echten Website; `make pruefen` meldet einen Fehler, wenn es dort doch Code dafür gibt.
+- Inhalt nur in einem Zeitraum nach den Fristen: `{{% zeitraum ab="voting_start" bis="voting_ende" %}} … {{% /zeitraum %}}`; außerdem `vor="voting_start"` (nur vorher), `nach="cfp_ende"` (erst danach) und `kasten="ja"` (mit Rahmen). Keine Überschriften hineinschreiben, sonst stehen sie auch verborgen unter „Auf dieser Seite“. Zum Testen `?heute=2026-11-05` an die Adresse hängen; das Datum gilt dann auch für Phase und CfP.
+- Termine als Liste mit Datum vorn, vergangene als „vorbei“, laufende als „läuft“ markiert (Beispiel auf der CfP-Seite):
+  ```
+  {{< zeitleiste >}}
+  vom cfp_start bis cfp_ende | Einreichen bei pretalx
+  bis academic_fullpaper | Full Paper einreichen | Academic Track
+  ab shop_start | Ticketverkauf
+  {{< /zeitleiste >}}
+  ```
+  Je Zeile Zeitangabe (`vom … bis …`, `bis …`, `ab …`, `am …` mit Namen aus `fristen:`), `|`, Text und wahlweise `|` Für wen. Im Text gehen Links, aber keine Shortcodes.
+- Einfacher: In `make vorschau` und in der Beta-Vorschau steht unten rechts der Kasten „Test“. Er schaltet Phase und Call for Participation um und kann ein anderes Datum vorgeben („auto“ heißt: nach dem heutigen Datum); die Auswahl bleibt beim Klicken durch die Seiten erhalten. Mit `make bauen` erscheint er nie.
+- Quer zu den Phasen: Von `fristen.cfp_start` bis `fristen.cfp_ende` (beide mit Tag) zeigen Startseite und Ticketstatus zusätzlich „Vortrag einreichen“. Steht nur der Monat fest, erscheint nichts. Zum Testen `?cfp=offen` oder `?cfp=zu` an die Adresse hängen (auch zusammen mit `?phase=`).
 
 ## Worauf man in `data/konferenz.yaml` achten muss
 
@@ -51,7 +81,7 @@ Die Kommentare in der Datei erklären jedes Feld; `make pruefen` meldet Fehler m
 - **`vor_ort_frei_waehlbar: true`** statt eines Preises ergibt „0–385 €“; die obere Grenze kommt aus dem regulären Ticket.
 - **Links auf eine Stelle der Website** mit `seite:` und `anker:` statt `[Text](#marke)`. Dann prüft `make pruefen` das Ziel, und solange die Seite nicht veröffentlicht ist, erscheint der Text ohne Link.
 - **Markdown** geht in allen Texten von `woche`, `tickets`, `leistungen` und `extras`, außer in Texten, die selbst ein Link werden, und im Menü.
-- **`woche`:** ein Eintrag pro Tag ab `konferenz_beginn`; `haupt: true` markiert die Tage mit Vorträgen. Gleiche `was` hintereinander werden zu „Mi–Fr Konferenz“ zusammengefasst.
+- **`woche`:** ein Eintrag pro Programmtag mit `datum` („JJJJ-MM-TT“), nach Datum geordnet; der erste Tag ist `konferenz_beginn`, der letzte `konferenz_ende`, Tage ohne Programm dazwischen fehlen einfach. `art: konferenz` markiert die Tage mit Vorträgen (sonst `workshops` oder `community`). Gleiche `was` an aufeinanderfolgenden Tagen werden zu „Mi–Fr Konferenz“ zusammengefasst. `make pruefen` meldet ein Datum außerhalb der Konferenzwoche (meist noch vom Vorjahr).
 - **`extras.wann`** mit Datum („Dienstag, 09.03.“): `make pruefen` meldet, wenn Wochentag oder Konferenzwoche nicht passen.
 
 **Tipp:** VS Code mit der Erweiterung „YAML“ (und andere Editoren mit YAML-Schemas) zeigt dank der ersten Zeile von `konferenz.yaml` schon beim Schreiben erlaubte Felder und Tippfehler an.
@@ -62,6 +92,7 @@ Grundregeln (`title`, `description`, `nav`, `###`, `####`): [Aufgaben, Neue Seit
 
 - `##` steht über mehreren Abschnitten und erscheint so, wie es in der Datei steht. Gibt es nur ein `##`, zeigt „Auf dieser Seite“ die `###`-Abschnitte, sonst die `##`.
 - Eigene Sprungmarke: `#### Mit dem Auto {#anreise-auto}`.
+- Unterseiten: Jede veröffentlichte Seite mit demselben `nav` wie ein Menüpunkt erscheint unter diesem Menüpunkt, sobald er aktiv ist, und in der Liste „Weitere Seiten zu …“ am Ende seiner Seite (mit `description`). Über ihrem Titel steht ein Verweis zurück auf den Bereich; „Zurück zu …“-Links im Text sind nicht nötig. Reihenfolge über `weight:` (kleiner zuerst), sonst nach Titel; kürzerer Menütext über `linkTitle:`.
 - Datumsfelder wie `publishDate` oder `expiryDate` wirken nicht; freigeschaltet wird nur von Hand (`draft`).
 
 ## Sponsoren
@@ -103,7 +134,15 @@ Dateinamen nur mit Kleinbuchstaben, Ziffern und Bindestrichen. Fotos als JPEG, L
 - **Doppelte Angaben:** Werte aus `konferenz.yaml`, die noch fest im Text stehen; Jahr in `hugo.toml`, Ordnername und Datumsangaben passen zusammen.
 - **Links:** alle internen Links, Sprungmarken und Bilder; kein `target="_blank"`.
 - **Barrierefreiheit:** Alternativtexte, Überschriftenebenen, Linktexte, Link „Zum Inhalt“, Titel von Einbettungen, Sprache.
-- **Mit Chromium zusätzlich:** jede Seite bei 320 und 375 px Breite und im Querformat (nichts steht seitlich über, Inhalt beginnt oben), Farbkontrast (WCAG AA), Tippziele mindestens 24 px, Schriftgrößen und Farben auf den fertigen Seiten.
+- **Mit Chromium zusätzlich:** jede Seite bei 320 und 375 px Breite und im Querformat (nichts steht seitlich über, Inhalt beginnt oben), Farbkontrast (WCAG AA) hell und im Dunkelmodus, mitlaufende Kopfzeile im Hochformat (Knopf sichtbar, Sprungziele frei), Tippziele mindestens 24 px, Schriftgrößen und Farben auf den fertigen Seiten.
+- **Testmodus:** Auf der echten Website wertet keine Seite URL-Parameter aus (`?phase=`, `?cfp=`, `?heute=` nur lokal und in der Beta).
+- **E-Mail:** Adressen aus `kontakt:` dürfen nicht fest im Text stehen, nur über `{{< mail >}}`.
+- **Kalender:** die Kalenderdatei des Rahmenprogramms (Zeilenform, Pflichtangaben je Termin, keine doppelten Termine).
+- **pretalx** (mit Internet): Einreichungsarten und Standarddauer in pretalx gegen `data/formate.yaml`, der CfP-Text in pretalx gegen die CfP-Seite der Website (Hinweis, solange etwas abweicht; ohne Netz übersprungen).
 - **Hinweise:** wo noch das Vorjahr steht, offene Entwürfe, unbenutzte Dateien in `static/`.
 
-Fremde Widgets, Karten und Videos stehen in `<div class="einbettung"> … </div>`, sonst verbreitern sie die Seite.
+Fremde Widgets und Videos stehen in `<div class="einbettung"> … </div>`, sonst verbreitern sie die Seite.
+
+Laden darf die Website nur von den Diensten in `FREMDE_HOSTS` in `werkzeug/pruefen.py` (pretalx, pretix, uMap, files.fossgis.de); jeder lädt dabei die IP-Adresse der Besuchenden mit. Ein Video, Bild oder Skript von woanders meldet `make pruefen` als Fehler. Soll ein neuer Dienst dazukommen, muss er vorher in die Datenschutzerklärung; dann den Host in `FREMDE_HOSTS` eintragen. Links auf andere Seiten sind davon nicht betroffen.
+
+Karten (z. B. uMap) kommen über `{{< karte titel="Karte mit den Konferenzorten" adresse="https://…" >}}` in den Text. Die Karte lädt erst, wenn jemand auf „Karte hier anzeigen“ klickt; bis dahin erfährt der fremde Dienst nichts. Als `adresse` die Adresse nehmen, die der Dienst zum Teilen anbietet.

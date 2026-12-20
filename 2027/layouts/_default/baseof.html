@@ -7,7 +7,12 @@
 {{- /* Steht beim Ticketstart nur der Monat fest ("JJJJ-MM"), bleibt es bei „vor“, bis der Tag eingetragen ist. */ -}}
 {{- $vor := or (eq (len $k.shop_start) 7) (lt $heute $k.shop_start) -}}
 {{- $phase := cond $vor "vor" (cond (lt $heute $k.konferenz_beginn) "shop" (cond (le $heute $k.konferenz_ende) "woche" "nach")) }}
-<html lang="de" data-phase="{{ $phase }}">
+{{- /* Call for Participation offen: von fristen.cfp_start bis fristen.cfp_ende (beide mit Tag); quer zu den Phasen.
+	Blöcke mit class="nur-cfp" erscheinen nur dann; das Script in kopf.html rechnet mit dem heutigen Tag nach. */ -}}
+{{- $fristen := hugo.Data.konferenz.fristen | default dict -}}
+{{- $cs := string ($fristen.cfp_start | default "") }}{{ $ce := string ($fristen.cfp_ende | default "") -}}
+{{- $cfp := cond (and (eq (len $cs) 10) (eq (len $ce) 10) (ge $heute $cs) (le $heute $ce)) "offen" "zu" }}
+<html lang="de" data-phase="{{ $phase }}" data-cfp="{{ $cfp }}">
 <head>
 	{{ partial "kopf.html" . }}
 </head>
@@ -21,7 +26,22 @@
 			{{- if .IsHome }}<div class="nur-handy status--handy">{{ partial "status.html" . }}</div>{{ end }}
 			{{- partial "toc.html" (dict "seite" . "art" "handy") }}
 			<main id="inhalt" tabindex="-1">
+				{{- /* Unterseite: Verweis auf den Bereich über dem Titel; Seite eines Menüpunkts: Liste der Unterseiten am Ende */}}
+				{{- $bereich := partial "bereich.html" . }}
+				{{- with $bereich.seite }}{{ if ne .RelPermalink $.RelPermalink }}
+				<nav class="brotkruemel" aria-label="Bereich"><a href="{{ .RelPermalink }}">{{ $bereich.text }}</a></nav>
+				{{- end }}{{ end }}
 				{{ block "main" . }}{{ end }}
+				{{- with $bereich.seite }}{{ if eq .RelPermalink $.RelPermalink }}{{ with partial "unterseiten.html" . }}
+				<nav class="unterseiten" aria-labelledby="unterseiten-titel">
+					<h2 id="unterseiten-titel">Weitere Seiten zu „{{ $bereich.text }}“</h2>
+					<ul>
+						{{- range . }}
+						<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ with .Description }}<span>{{ . }}</span>{{ end }}</li>
+						{{- end }}
+					</ul>
+				</nav>
+				{{- end }}{{ end }}{{ end }}
 			</main>
 			{{- /* Nur auf dem Handy: was am Desktop in der Seitenleiste steht, folgt hier nach dem Inhalt */}}
 			<aside class="nur-handy nach-inhalt" aria-label="Hinweise und Sponsoren">
@@ -34,5 +54,6 @@
 		</div>
 	</div>
 	{{ partial "phase-links.html" . }}
+	{{ partial "test-umschalter.html" . }}
 </body>
 </html>

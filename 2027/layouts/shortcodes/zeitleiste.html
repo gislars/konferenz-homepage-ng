@@ -1,0 +1,58 @@
+{{- /*
+	Termine als Liste mit Datum vorn; vergangene sind als „vorbei“ markiert, laufende als „läuft“.
+	Eine Zeile je Termin: Zeitangabe | Was | Für wen (Für wen darf fehlen). Zeitangaben mit Namen aus
+	data/konferenz.yaml (fristen:, shop_start, konferenz_beginn, konferenz_ende):
+	  vom cfp_start bis cfp_ende | Einreichen bei pretalx | alle
+	  bis academic_fullpaper | Full Paper einreichen | Academic Track
+	  ab shop_start | Ticketverkauf
+	  am infos_teilnehmende | Infos zur Teilnahme
+	Was und Für wen dürfen Markdown enthalten (Links), aber keine Shortcodes.
+	{{< zeitleiste >}}
+	vom cfp_start bis cfp_ende | Einreichen
+	{{< /zeitleiste >}}
+	Entschieden wird beim Bau; das Script in phase-links.html rechnet mit dem heutigen Tag nach.
+*/ -}}
+{{- $ort := string .Position -}}
+{{- $heute := now.Format "2006-01-02" -}}
+<ol class="zeitleiste">
+{{- range split (trim .Inner "\n ") "\n" }}
+	{{- $zeile := trim . " \t" }}
+	{{- if not $zeile }}{{ continue }}{{ end }}
+	{{- $teile := split $zeile "|" }}
+	{{- $wann := split (trim (index $teile 0) " ") " " }}
+	{{- $art := index $wann 0 }}
+	{{- $ab := "" }}{{ $bis := "" }}{{ $text := "" }}
+	{{- if and (eq $art "vom") (eq (len $wann) 4) (eq (index $wann 2) "bis") }}
+		{{- $von := index $wann 1 }}{{ $zu := index $wann 3 }}
+		{{- $ab = partial "frist-datum.html" (dict "name" $von "ende" false "ort" $ort) }}
+		{{- $bis = partial "frist-datum.html" (dict "name" $zu "ende" true "ort" $ort) }}
+		{{- $t1 := partial "frist-text.html" (dict "name" $von "form" "" "ort" $ort) }}
+		{{- $t2 := partial "frist-text.html" (dict "name" $zu "form" "" "ort" $ort) }}
+		{{- $j := printf " %s" (substr $ab 0 4) }}
+		{{- $text = printf "%s – %s" $t1 $t2 }}
+		{{- if and (eq (substr $ab 0 4) (substr $bis 0 4)) (strings.HasSuffix $t1 $j) (strings.HasSuffix $t2 $j) }}
+			{{- $t1 = strings.TrimSuffix $j $t1 }}
+			{{- $text = printf "%s – %s" $t1 $t2 }}
+			{{- $tag1 := index (split $t1 " ") 0 }}{{ $rest1 := strings.TrimPrefix (printf "%s " $tag1) $t1 }}
+			{{- if and (eq (substr $ab 0 7) (substr $bis 0 7)) (strings.HasSuffix $tag1 ".") (strings.HasPrefix $t2 (printf "%s " (index (split $t2 " ") 0))) (strings.Contains $t2 $rest1) }}
+				{{- $text = printf "%s–%s" $tag1 $t2 }}
+			{{- end }}
+		{{- end }}
+	{{- else if and (in (slice "bis" "ab" "am") $art) (eq (len $wann) 2) }}
+		{{- $n := index $wann 1 }}
+		{{- if ne $art "bis" }}{{ $ab = partial "frist-datum.html" (dict "name" $n "ende" false "ort" $ort) }}{{ end }}
+		{{- if ne $art "ab" }}{{ $bis = partial "frist-datum.html" (dict "name" $n "ende" true "ort" $ort) }}{{ end }}
+		{{- $text = printf "%s %s" (cond (eq $art "am") "" $art) (partial "frist-text.html" (dict "name" $n "form" "" "ort" $ort)) | strings.TrimLeft " " }}
+	{{- else }}
+		{{- errorf "{{< zeitleiste >}} in %s: „%s“ verstehe ich nicht; so schreiben: „vom name bis name | Text“, „bis name | Text“, „ab name | Text“ oder „am name | Text“" $ort $zeile }}
+	{{- end }}
+	{{- if lt (len $teile) 2 }}{{ errorf "{{< zeitleiste >}} in %s: in „%s“ fehlt nach der Zeitangabe „| Text“" $ort $zeile }}{{ end }}
+	{{- $stand := "" }}
+	{{- if and $bis (gt $heute $bis) }}{{ $stand = "vorbei" }}{{ else if and $ab (ge $heute $ab) }}{{ $stand = "läuft" }}{{ end }}
+	<li class="zeitleiste__eintrag{{ with $stand }} zeitleiste__eintrag--{{ cond (eq . "vorbei") "vorbei" "laeuft" }}{{ end }}"{{ with $ab }} data-ab="{{ . }}"{{ end }}{{ with $bis }} data-bis="{{ . }}"{{ end }}>
+		<span class="zeitleiste__wann">{{ $text }}</span>
+		<span class="zeitleiste__was">{{ trim (index $teile 1) " " | markdownify }}{{ with and (ge (len $teile) 3) (trim (index $teile 2) " ") }} <span class="zeitleiste__wer">({{ . | markdownify }})</span>{{ end }}
+			<span class="zeitleiste__stand">{{ $stand }}</span></span>
+	</li>
+{{- end }}
+</ol>

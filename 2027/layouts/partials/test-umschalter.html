@@ -1,0 +1,42 @@
+{{- /* Umschalter für Phase und Call for Participation, nur zum Testen: in der lokalen Vorschau (make vorschau,
+	hugo server) und in der Beta-Vorschau, nie in make bauen. Setzt ?phase=, ?cfp= und ?heute= in der Adresse; „auto“
+	entfernt sie wieder. Ein Datum wirkt auf alles (Phase, CfP, Zeiträume), solange Phase und CfP auf „auto“ stehen. Interne Links behalten die Auswahl (phase-links.html). */ -}}
+{{- if partial "testmodus.html" . }}
+<details class="test-umschalter">
+	<summary>Test: <span data-test-anzeige>Phase</span></summary>
+	<div>
+		<p>Phase</p>
+		<p>{{ range slice "auto" "vor" "shop" "woche" "nach" }}<button type="button" data-test-name="phase" data-test-wert="{{ . }}">{{ . }}</button>{{ end }}</p>
+		<p>Call for Participation</p>
+		<p>{{ range slice "auto" "offen" "zu" }}<button type="button" data-test-name="cfp" data-test-wert="{{ . }}">{{ . }}</button>{{ end }}</p>
+		<p><label for="test-heute">So tun, als wäre heute</label></p>
+		<p><input type="date" id="test-heute"> <button type="button" data-test-name="heute" data-test-wert="">setzen</button><button type="button" data-test-name="heute" data-test-wert="auto">auto</button></p>
+	</div>
+</details>
+<script>
+(function () {
+	var param = new URLSearchParams(location.search), html = document.documentElement;
+	var anzeige = document.querySelector("[data-test-anzeige]");
+	// bleibt nach dem Umschalten und beim Seitenwechsel offen, solange der Tab offen ist
+	var kasten = document.querySelector(".test-umschalter");
+	if (sessionStorage.getItem("test-umschalter") === "offen") kasten.open = true;
+	kasten.addEventListener("toggle", function () { sessionStorage.setItem("test-umschalter", kasten.open ? "offen" : "zu"); });
+	anzeige.textContent = html.dataset.phase + (param.get("phase") ? "" : " (auto)") + " · CfP " + html.dataset.cfp + (param.get("cfp") ? "" : " (auto)") + (param.get("heute") ? " · " + html.dataset.heute : "");
+	var datum = document.getElementById("test-heute");
+	datum.value = html.dataset.heute;
+	document.querySelectorAll(".test-umschalter button").forEach(function (b) {
+		var name = b.dataset.testName, wert = b.dataset.testWert;
+		if (name !== "heute" && (param.get(name) || "auto") === wert) b.setAttribute("aria-pressed", "true");
+		if (name === "heute" && wert === "auto" && !param.get("heute")) b.setAttribute("aria-pressed", "true");
+		b.addEventListener("click", function () {
+			var w = (name === "heute" && wert === "") ? datum.value : wert;
+			if (!w) return;
+			var p = new URLSearchParams(location.search);
+			if (w === "auto") p.delete(name); else p.set(name, w);
+			var q = p.toString();
+			location.href = location.pathname + (q ? "?" + q : "") + location.hash;
+		});
+	});
+})();
+</script>
+{{- end }}

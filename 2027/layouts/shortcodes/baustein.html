@@ -1,0 +1,11 @@
+{{- /*
+	Ein Textbaustein aus content/bausteine/, damit derselbe Text an mehreren Stellen erscheint, aber nur einmal
+	gepflegt wird. Aufruf: {{% baustein "gutschein-beitragende" %}} (Dateiname ohne .md, mit Prozentzeichen).
+	Im Baustein sind alle Shortcodes erlaubt ({{% wert %}}, {{% frist %}} …).
+*/ -}}
+{{- $name := .Get 0 -}}
+{{- with site.GetPage (printf "/bausteine/%s" $name) -}}
+{{ .RenderShortcodes }}
+{{- else -}}
+{{ errorf "{{%% baustein %q %%}} in %s: content/bausteine/%s.md gibt es nicht" $name $.Position $name }}
+{{- end -}}

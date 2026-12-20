@@ -141,6 +141,17 @@ Den Plan der Firmenausstellung erstellt die Orga als Bild (PNG oder SVG).
 
 Die Nummern im Plan müssen zu `stand:` in den Sponsorendateien passen; die Tabelle darunter zeigt, wer an welchem Stand steht.
 
+## Call for Participation und pretalx abgleichen
+
+Die Website führt: Den Text des Call for Participation nur auf der Website ändern (`content/callforpapers.md`, Formate in `data/formate.yaml`, Ticketregel in `content/bausteine/`). pretalx bekommt eine Kopie.
+
+1. Text auf der Website ändern, `make pruefen`.
+2. `make pretalx-text` schreibt den Text als `pretalx-cfp.md` (im Jahrgangsordner, wird nicht committet).
+3. In pretalx unter Einstellungen → Call for Participation → Text den alten Text ganz ersetzen durch den Inhalt von `pretalx-cfp.md`, speichern.
+4. Ein neues Format oder eine andere Dauer: zuerst in `data/formate.yaml` eintragen, dann in pretalx unter Call for Participation → Einreichungsarten genauso anlegen (Name wie im Feld `pretalx:`, Standarddauer wie `minuten:`).
+
+`make pruefen` vergleicht (mit Internet) Text und Einreichungsarten in pretalx mit der Website und gibt einen Hinweis, solange etwas abweicht. Einreichungsarten mit Zugangscode (z. B. „Sonstiges“) zählen nicht mit.
+
 ## Vorträge von Sponsoren zuordnen
 
 1. `make fahrplan` (braucht Internet) lädt den Fahrplan aus pretalx und schlägt Vorträge vor, deren Vortragende laut Biografie beim Sponsor arbeiten. Die Vorschläge stehen in der Sponsorendatei, immer mit `aktiv: false` und Beleg als Kommentar.
@@ -329,6 +340,8 @@ Text der Seite.
     text: Barrierefreiheit
 ```
 
+Mit `nur_cfp: true` steht ein Menüpunkt nur während des Call for Participation im Menü (von `cfp_start` bis `cfp_ende` unter `fristen:`), so wie „Call for Participation“.
+
 **Seite entfernen:** Datei löschen; `make pruefen` meldet Links, die ins Leere führen.
 
 ## Bild hinzufügen
@@ -343,8 +356,17 @@ Das Skript verkleinert, entfernt Metadaten (z. B. GPS-Ort) und benennt die Datei
 
 In `data/konferenz.yaml` unter `links:` die Adressen für `videos` (und gegebenenfalls `videos_tib`, `videos_youtube`, `tagungsband`) eintragen. Sie erscheinen nach Konferenzende automatisch auf der Programmseite; `tagungsband` leer heißt ohne Tagungsband.
 
+Bis die Aufzeichnungen wirklich da sind, steht `videos_online: false`; die Website sagt dann „Die Aufzeichnungen erscheinen nach und nach“ und zeigt noch keinen Knopf „Vorträge ansehen“. Sind die Videos online, auf `true` setzen und veröffentlichen.
+
+Für die Startseite außerdem, wenn vorhanden: `links.feedback` (Umfrage, zeigt die Karte „Feedback geben“; wieder leeren, wenn die Umfrage endet) und `naechste_konferenz` (Termin und Ort des nächsten Jahres, zeigt die Karte „Nächste Konferenz“).
+
 ```yaml
+videos_online: true
+naechste_konferenz:
+  text: "Die FOSSGIS-Konferenz JJJJ findet vom … in … statt."
+  link: "https://www.beispiel.de/"
 links:
   videos: "https://media.ccc.de/c/fossgis2027"
+  feedback: "https://www.beispiel.de/umfrage"
   tagungsband: "https://www.beispiel.de/tagungsband-2027.pdf"
 ```

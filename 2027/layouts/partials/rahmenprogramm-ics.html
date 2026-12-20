@@ -1,0 +1,61 @@
+{{- /* Rahmenprogramm als Kalenderdatei (iCal, RFC 5545) zum Abonnieren, aus data/rahmenprogramm.yaml.
+	Aufruf: partialCached "rahmenprogramm-ics.html" "r" → die Datei (Resource) oder nichts, wenn es keine Termine gibt.
+	Entsteht nur, wenn die Rahmenprogramm-Seite gebaut wird (Shortcode rahmenprogramm), ist also mit ihr freigeschaltet.
+	- Uhrzeit aus termine:, Ende aus zeitangabe:, wenn dort ein Bereich steht („19–22 Uhr“, „9–17:30 Uhr“); sonst ohne Ende.
+	- Termin nur mit Datum: ganztägig. abgesagt: true bleibt drin, als abgesagt markiert (so sehen es auch Abonnierende).
+	- Ort ist bei Exkursionen der Treffpunkt, sonst leer (steht im Text). */ -}}
+{{- $k := partialCached "konferenz.html" "k" -}}
+{{- $seite := site.GetPage "/rahmenprogramm" -}}
+{{- $host := (urls.Parse site.BaseURL).Hostname -}}
+{{- $jetzt := now.UTC.Format "20060102T150405Z" -}}
+{{- $zeilen := slice "BEGIN:VCALENDAR" "VERSION:2.0" "PRODID:-//FOSSGIS e.V.//Konferenz-Website//DE" "CALSCALE:GREGORIAN" "METHOD:PUBLISH"
+	(printf "X-WR-CALNAME:FOSSGIS %v Rahmenprogramm" $k.jahr) "X-WR-TIMEZONE:Europe/Berlin" -}}
+{{- $anzahl := 0 -}}
+{{- range $e := hugo.Data.rahmenprogramm -}}
+	{{- range $i, $t := $e.termine -}}
+		{{- $anzahl = add $anzahl 1 -}}
+		{{- $anker := cond (eq $i 0) $e.anker (printf "%s-%d" $e.anker (add $i 1)) -}}
+		{{- $ev := slice "BEGIN:VEVENT" (printf "UID:%s-%v@%s" $anker $k.jahr $host) (printf "DTSTAMP:%s" $jetzt) -}}
+		{{- if gt (len $t) 10 -}}
+			{{- $start := time.AsTime (printf "%s:00" (replace $t " " "T")) "Europe/Berlin" -}}
+			{{- $ev = $ev | append (printf "DTSTART:%s" ($start.UTC.Format "20060102T150405Z")) -}}
+			{{- with findRESubmatch `[–-]\s*(\d{1,2})(?::(\d\d))?\s*Uhr` ($e.zeitangabe | default "") 1 -}}
+				{{- $m := index . 0 -}}
+				{{- $stunde := int (replaceRE `^0(\d)` "$1" (index $m 1)) -}}
+				{{- $ende := time.AsTime (printf "%sT%02d:%s:00" (substr $t 0 10) $stunde (index $m 2 | default "00")) "Europe/Berlin" -}}
+				{{- if $ende.After $start }}{{ $ev = $ev | append (printf "DTEND:%s" ($ende.UTC.Format "20060102T150405Z")) }}{{ end -}}
+			{{- end -}}
+		{{- else -}}
+			{{- $tag := time.AsTime $t -}}
+			{{- $ev = $ev | append (printf "DTSTART;VALUE=DATE:%s" ($tag.Format "20060102")) (printf "DTEND;VALUE=DATE:%s" (($tag.AddDate 0 0 1).Format "20060102")) -}}
+		{{- end -}}
+		{{- $titel := $e.titel | markdownify | plainify | htmlUnescape -}}
+		{{- $text := ($e.kurz | default $e.text) | markdownify | plainify | htmlUnescape | strings.TrimSpace -}}
+		{{- with $e.zeitangabe }}{{ $text = printf "%s\n\n%s" . $text }}{{ end -}}
+		{{- $ev = $ev | append (printf "SUMMARY:%s" (partial "ics-text.html" $titel)) (printf "DESCRIPTION:%s" (partial "ics-text.html" $text))
+			(printf "URL:%s#%s" $seite.Permalink $anker) -}}
+		{{- with and $e.exkursion $e.exkursion.treffpunkt }}{{ $ev = $ev | append (printf "LOCATION:%s" (partial "ics-text.html" (. | markdownify | plainify | htmlUnescape))) }}{{ end -}}
+		{{- if eq $e.abgesagt true }}{{ $ev = $ev | append "STATUS:CANCELLED" }}{{ end -}}
+		{{- $zeilen = $zeilen | append $ev | append "END:VEVENT" -}}
+	{{- end -}}
+{{- end -}}
+{{- $zeilen = $zeilen | append "END:VCALENDAR" -}}
+{{- /* Zeilen über 75 Byte falten (RFC 5545): nach Bytes, ohne ein Zeichen zu teilen; Fortsetzung beginnt mit einem Leerzeichen */ -}}
+{{- $gefaltet := slice -}}
+{{- range $zeile := $zeilen -}}
+	{{- if le (len $zeile) 75 -}}
+		{{- $gefaltet = $gefaltet | append $zeile -}}
+	{{- else -}}
+		{{- $teile := slice }}{{ $akt := "" }}{{ $grenze := 75 -}}
+		{{- range $z := split $zeile "" -}}
+			{{- if gt (add (len $akt) (len $z)) $grenze }}{{ $teile = $teile | append $akt }}{{ $akt = "" }}{{ $grenze = 74 }}{{ end -}}
+			{{- $akt = printf "%s%s" $akt $z -}}
+		{{- end -}}
+		{{- $gefaltet = $gefaltet | append (delimit ($teile | append $akt) "\r\n ") -}}
+	{{- end -}}
+{{- end -}}
+{{- $datei := "" -}}
+{{- if $anzahl -}}
+	{{- $datei = resources.FromString (printf "rahmenprogramm/fossgis-%v-rahmenprogramm.ics" $k.jahr) (printf "%s\r\n" (delimit $gefaltet "\r\n")) -}}
+{{- end -}}
+{{- return $datei -}}

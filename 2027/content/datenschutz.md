@@ -10,7 +10,7 @@ Die verantwortliche Stelle für die Datenverarbeitung der mit Pretix/FOSSGIS-Kon
 FOSSGIS e.V.\
 Bundesallee 23\
 10717 Berlin\
-E-Mail: konferenz-orga@fossgis.de
+E-Mail: {{< mail an="orga" >}}
 
 Ein Datenschutzbeauftragter ist für den Verein nicht bestellt.
 
