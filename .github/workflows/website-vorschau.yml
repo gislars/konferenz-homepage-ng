@@ -37,7 +37,7 @@ jobs:
       ERGEBNIS: ${{ github.event.workflow_run.conclusion }}
     steps:
       - name: Vorschau herunterladen
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: website-vorschau
           path: vorschau
@@ -121,8 +121,6 @@ jobs:
           if [ "$ERGEBNIS" = "success" ]; then PRUEFUNG="bestanden ✅"; else PRUEFUNG="mit Fehlern ❌ (Details im Lauf „Website prüfen“)"; fi
           BODY="<!-- website-vorschau -->
           **Vorschau der Website:** $URL
-
-          Zeitpunkte testen: [vor dem Ticketverkauf](${URL}?phase=vor) · [Shop offen](${URL}anmeldung/?phase=shop) · [nach der Konferenz](${URL}?phase=nach)
 
           Stand ${HEAD_SHA:0:7}, Prüfung $PRUEFUNG. Nach einem neuen Commit dauert es 1–2 Minuten, bis die Vorschau aktuell ist."
           BODY=$(sed 's/^          //' <<< "$BODY")
