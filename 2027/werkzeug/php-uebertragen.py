@@ -2,23 +2,47 @@
 """
 Überträgt die PHP-Seiten des Jahrgangs 2027 (Ordner 2027/ im alten Repository, Stand upstream/master) nach content/.
 
-Aufruf im Jahrgangsordner:
+Aufruf im Jahrgangsordner (drei Angaben: altes Repository, Stand, Zielordner):
   python3 werkzeug/php-uebertragen.py <Pfad zum alten Repository> upstream/master content [kopieren]
 Ohne "kopieren" werden fehlende Bilder und PDFs nur angezeigt, nicht nach static/ kopiert.
-Die Kopfdaten (front matter) der vorhandenen Markdown-Dateien bleiben erhalten.
+Die Kopfdaten (front matter) der vorhandenen Markdown-Dateien bleiben erhalten, der Text wird ersetzt.
+Viele Seiten sind inzwischen für Hugo umgebaut (Shortcodes, Daten wie bei der Bildungszeit); nach dem Lauf
+mit git diff nur die gewünschten Änderungen behalten. Ist content/ nicht committet, bricht das Skript ab.
+Ein anderer Zielordner als content/ (z. B. /tmp/php) lässt content/ unberührt, zum Vergleichen.
+Braucht pandoc und beautifulsoup4 mit lxml. Wird gelöscht, sobald die Hugo-Seite live ist.
 """
 
+import argparse
 import os
 from pathlib import Path
 import re
 import subprocess
 import sys
 
-from bs4 import BeautifulSoup, Comment
+try:
+    from bs4 import BeautifulSoup, Comment
+except ImportError:
+    sys.exit("Das Skript braucht beautifulsoup4 und lxml (z. B. pip install beautifulsoup4 lxml) und pandoc.")
 
-REPO, REF, ZIEL = sys.argv[1:4]  # REPO: altes Repository mit den PHP-Seiten
+_ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+_ap.add_argument("repo", help="Pfad zum alten Repository mit den PHP-Seiten")
+_ap.add_argument("ref", help="Stand im alten Repository, z. B. upstream/master")
+_ap.add_argument("ziel", help="Zielordner für die Markdown-Dateien, z. B. content")
+_ap.add_argument("kopieren", nargs="?", choices=["kopieren"], help="fehlende Bilder und PDFs nach static/ kopieren")
+_args = _ap.parse_args()
+REPO, REF, ZIEL = _args.repo, _args.ref, _args.ziel
+KOPIEREN = _args.kopieren is not None
 PROJEKT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = os.path.join(PROJEKT, "content")
+if os.path.abspath(ZIEL) == CONTENT:
+    _offen = subprocess.run(
+        ["git", "-C", PROJEKT, "status", "--porcelain", "--", "content"], capture_output=True, text=True, check=False
+    )
+    if _offen.returncode or _offen.stdout.strip():
+        sys.exit(
+            "content/ hat Änderungen, die nicht committet sind (oder Git fehlt). Das Skript überschreibt die "
+            "Seiten; erst committen, damit git diff danach zeigt, was es geändert hat."
+        )
 
 SPONSOR = {
     "104_bkg": "bkg",
@@ -298,7 +322,7 @@ for alt, neu in sorted(dateien_gebraucht):
     if daten.returncode:
         print("FEHLT IM ORIGINAL:", alt)
         continue
-    print("kopiert:", neu) if len(sys.argv) > 4 else print("würde kopieren:", neu)
-    if len(sys.argv) > 4:
+    print("kopiert:", neu) if KOPIEREN else print("würde kopieren:", neu)
+    if KOPIEREN:
         os.makedirs(os.path.dirname(ziel), exist_ok=True)
         Path(ziel).write_bytes(daten.stdout)

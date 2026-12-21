@@ -132,7 +132,7 @@ Bilder liegen in `static/`. Regeln (geprüft von `make pruefen`):
 
 Darüber warnt `make pruefen`; ein Fehler ist es ab 1000 KB oder doppelter Seitenlänge.
 
-Dateinamen nur mit Kleinbuchstaben, Ziffern und Bindestrichen. Fotos als JPEG, Logos und Grafiken mit Schrift als PNG. `werkzeug/bild.py` erledigt das alles; `--probe` zeigt nur, was es tun würde. Breite und Höhe trägt die Website selbst ins HTML ein.
+Dateinamen nur mit Kleinbuchstaben, Ziffern und Bindestrichen. Fotos als JPEG, Logos und Grafiken mit Schrift als PNG. `make bild` (ein neues Bild) und `make bilder` (alle in `static/`) erledigen das; `make bilder-ansehen` zeigt nur, was sich ändern würde. Breite und Höhe trägt die Website selbst ins HTML ein.
 
 ## Was `make pruefen` prüft
 
@@ -148,11 +148,11 @@ Dateinamen nur mit Kleinbuchstaben, Ziffern und Bindestrichen. Fotos als JPEG, L
 - **Kalender:** die Kalenderdatei des Rahmenprogramms (Zeilenform, Pflichtangaben je Termin, keine doppelten Termine).
 - **Ohne Netz** (ADR 0058): `make pruefen` lädt nichts aus dem Internet und meldet einen Fehler, wenn eine Vorlage beim Bau etwas aus dem Netz laden würde. Den Abgleich mit pretalx (Einreichungsarten und Standarddauer gegen `data/formate.yaml`, CfP-Text gegen die CfP-Seite der Website) macht `make pretalx-abgleich`.
 - **Bildungszeit:** jedes Bundesland genau einmal, nur bekannte Status, Bescheid vorhanden und nur bei „anerkannt“.
-- **Sponsorentexte:** Warnung, wenn noch der Platzhalter der Vorlage dasteht oder der Text länger ist als für die Stufe vorgesehen (Platin 2000, Gold 1050, Silber 700, Bronze 300 Zeichen mit Leerzeichen, ohne Markdown-Zeichen und Link-Adressen; `SPONSOR_TEXT_LAENGE` in `werkzeug/pruefen.py`).
+- **Sponsorentexte:** Warnung, wenn noch der Platzhalter der Vorlage dasteht oder der Text länger ist als für die Stufe vorgesehen (Platin 2000, Gold 1050, Silber 700, Bronze 300 Zeichen mit Leerzeichen, ohne Markdown-Zeichen und Link-Adressen; `SPONSOR_TEXT_LAENGE` in `werkzeug/pruefung/basis.py`).
 - **Hinweise:** wo noch das Vorjahr steht, offene Entwürfe, unbenutzte Dateien in `static/`.
 
 Fremde Widgets und Videos stehen in `<div class="einbettung"> … </div>`, sonst verbreitern sie die Seite.
 
-Laden darf die Website nur von den Diensten in `FREMDE_HOSTS` in `werkzeug/pruefen.py` (pretalx, pretix, uMap, files.fossgis.de); jeder lädt dabei die IP-Adresse der Besuchenden mit. Ein Video, Bild oder Skript von woanders meldet `make pruefen` als Fehler. Soll ein neuer Dienst dazukommen, muss er vorher in die Datenschutzerklärung; dann den Host in `FREMDE_HOSTS` eintragen. Links auf andere Seiten sind davon nicht betroffen.
+Laden darf die Website nur von den Diensten in `FREMDE_HOSTS` in `werkzeug/pruefung/basis.py` (pretalx, pretix, uMap, files.fossgis.de); jeder lädt dabei die IP-Adresse der Besuchenden mit. Ein Video, Bild oder Skript von woanders meldet `make pruefen` als Fehler. Soll ein neuer Dienst dazukommen, muss er vorher in die Datenschutzerklärung; dann den Host in `FREMDE_HOSTS` eintragen. Links auf andere Seiten sind davon nicht betroffen.
 
 Karten (z. B. uMap) kommen über `{{< karte titel="Karte mit den Konferenzorten" adresse="https://…" >}}` in den Text. Die Karte lädt erst, wenn jemand auf „Karte hier anzeigen“ klickt; bis dahin erfährt der fremde Dienst nichts. Als `adresse` die Adresse nehmen, die der Dienst zum Teilen anbietet.

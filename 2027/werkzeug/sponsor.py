@@ -20,22 +20,16 @@ Sponsorendatei nach static/img/s/ gelegt (z. B. img/s/beispiel-gmbh.png) und im 
 import argparse
 import os
 from pathlib import Path
-import re
 import shutil
 import subprocess
 import sys
 
-from bild import bearbeiten, BILDENDUNGEN, kurzname, sauberer_name
+from gemeinsam import feld_setzen, PROJEKT
 
-PROJEKT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from bild import bearbeiten, BILDENDUNGEN, kurzname, lesbar, sauberer_name
+
 LOGO_ORDNER = "img/s"
 LOGO_ENDUNGEN = (*BILDENDUNGEN, ".svg")  # SVG wird unverändert kopiert
-
-
-def feld_setzen(text, feld, wert):
-    """Den Wert eines Feldes im Seitenkopf ersetzen, der Kommentar dahinter bleibt."""
-    wert = wert.replace("\\", "\\\\").replace('"', '\\"')
-    return re.sub(rf'^{feld}: ".*?"', lambda _: f'{feld}: "{wert}"', text, count=1, flags=re.MULTILINE)
 
 
 def logo_pruefen(pfad, kurz):
@@ -45,6 +39,7 @@ def logo_pruefen(pfad, kurz):
         sys.exit(f"Logo nicht gefunden: {quelle}")
     if not quelle.lower().endswith(LOGO_ENDUNGEN):
         sys.exit(f"Das Logo muss ein Bild sein (erlaubt: {', '.join(LOGO_ENDUNGEN)}): {quelle}")
+    lesbar(quelle)
     ziel = f"{LOGO_ORDNER}/{sauberer_name(kurz + os.path.splitext(quelle)[1])}"
     if os.path.exists(os.path.join(PROJEKT, "static", ziel)):
         sys.exit(f"static/{ziel} gibt es schon. Anderen Namen wählen oder das Logo dort von Hand ersetzen.")
@@ -81,14 +76,16 @@ def main():
         sys.exit("Die Datei ließ sich nicht anlegen:\n" + (r.stderr or r.stdout))
 
     # Den Namen genau so eintragen, wie er angegeben wurde (die Vorlage bildet ihn sonst aus dem Dateinamen).
-    text = feld_setzen(datei.read_text(encoding="utf-8"), "title", name)
+    # feld_setzen gibt None, wenn die Zeile fehlt; die Vorlage hat beide Felder, sonst bleibt der Text
+    text = datei.read_text(encoding="utf-8")
+    text = feld_setzen(text, "title", name) or text
     if logo:
         if logo[0].lower().endswith(".svg"):
             logo_rel, bericht = logo[1], "SVG, unverändert kopiert"
             shutil.copyfile(logo[0], os.path.join(PROJEKT, "static", logo_rel))
         else:
             logo_rel, bericht = bearbeiten(logo[0], logo[1], probe=False, neu=True)
-        text = feld_setzen(text, "logo", logo_rel)
+        text = feld_setzen(text, "logo", logo_rel) or text
     datei.write_text(text, encoding="utf-8")
 
     print(f"Angelegt: {rel} (Profilseite /sponsor/{kurz}/)")

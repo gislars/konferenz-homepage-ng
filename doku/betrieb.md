@@ -90,7 +90,7 @@ Solange die Live-Seite noch aus den PHP-Dateien im alten Repository kommt, werde
 python3 werkzeug/php-uebertragen.py PFAD-ZUM-ALTEN-REPOSITORY upstream/master content
 ```
 
-Vorher im alten Repository `git fetch upstream`. Das Skript überschreibt die Markdown-Dateien (der Seitenkopf bleibt), also vorher committen und danach mit `git diff` nur die gewünschten Änderungen behalten. Mit `kopieren` als viertem Argument kopiert es fehlende Bilder und PDFs nach `static/`. Benötigt `pandoc` und `beautifulsoup4` mit `lxml`.
+Vorher im alten Repository `git fetch upstream`. Das Skript überschreibt die Markdown-Dateien (der Seitenkopf bleibt), auch Seiten, die inzwischen für Hugo umgebaut sind (Shortcodes, Bildungszeit aus `data/`). Es bricht ab, solange `content/` nicht committet ist; danach mit `git diff` nur die gewünschten Änderungen behalten. Zum reinen Vergleichen einen anderen Zielordner angeben (z. B. `/tmp/php` statt `content`), dann bleibt `content/` unberührt. Mit `kopieren` als viertem Argument kopiert es fehlende Bilder und PDFs nach `static/`. Benötigt `pandoc` und `beautifulsoup4` mit `lxml`.
 
 Das Script wird nur für die Umstellung von PHP-Version zur Hugo-Version benutz und ist bei erfolgreicher Migration obsolet.
 

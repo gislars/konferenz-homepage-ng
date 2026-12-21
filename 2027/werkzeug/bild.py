@@ -3,15 +3,17 @@
 Bringt Bilder auf die Bildregeln der Website: Größe, Dateigröße, Dateiname.
 
 Neues Bild aufnehmen (verkleinern, sauber benennen, ablegen):
-    python3 werkzeug/bild.py ~/Downloads/Foto.JPG --nach static/team/img
-    Mit Leerzeichen im Namen den Pfad in Anführungszeichen setzen: "~/Downloads/Foto 1.JPG"
+    make bild BILD=~/Downloads/Foto.JPG ORDNER=programm/img
+    (oder: python3 werkzeug/bild.py ~/Downloads/Foto.JPG --nach static/programm/img)
+    Mit Leerzeichen im Namen den Pfad in Anführungszeichen setzen: BILD="~/Downloads/Foto 1.JPG"
 Mit eigenem Dateinamen (sonst wird der Name der Datei übernommen, z. B. img-20270112-093011.jpg):
-    python3 werkzeug/bild.py ~/Downloads/IMG_2041.JPG --nach static/team/img --name "Vorname Nachname"
-    ergibt static/team/img/vorname-nachname.jpg; die Endung bleibt die des Bildes
+    make bild BILD=~/Downloads/IMG_2041.JPG ORDNER=programm/img NAME="Lageplan Foyer"
+    ergibt static/programm/img/lageplan-foyer.jpg; die Endung bleibt die des Bildes
+    Teamfotos und Sponsorenlogos gehen mit make team und make logo, die tragen sie auch gleich ein.
 Alle Bilder unter static/ prüfen und anpassen (make bilder):
     python3 werkzeug/bild.py static
-Nur anzeigen, was passieren würde:
-    python3 werkzeug/bild.py static --probe
+Nur anzeigen, was passieren würde (make bilder-ansehen):
+    python3 werkzeug/bild.py static --ansehen
 
 Was passiert:
   * zu große Bilder werden verkleinert (Grenzen in REGELN), Fotos als JPEG komprimiert
@@ -68,6 +70,17 @@ def sauberer_name(name):
     stamm, endung = os.path.splitext(name)
     endung = endung.lower().replace(".jpeg", ".jpg")
     return (kurzname(stamm) or "bild") + endung
+
+
+def lesbar(quelle):
+    """Lässt sich das Bild öffnen? Sonst mit Meldung enden, bevor ein Skript etwas schreibt."""
+    if quelle.lower().endswith(".svg"):
+        return
+    try:
+        with Image.open(quelle) as img:
+            img.load()
+    except Exception as fehler:
+        sys.exit(f"Das Bild lässt sich nicht öffnen (beschädigt oder kein Bild?): {quelle}\n  {fehler}")
 
 
 def ist_foto(img):
@@ -149,9 +162,10 @@ def main():
     """Bilder auf die Bildregeln bringen; Aufruf über make bilder."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("pfade", nargs="+", help="Bilddateien oder Ordner")
-    ap.add_argument("--nach", help="Zielordner unter static/ für neue Bilder, z. B. static/team/img")
+    ap.add_argument("--nach", help="Zielordner unter static/ für neue Bilder, z. B. static/programm/img")
     ap.add_argument("--name", help='Dateiname für ein neues Bild (nur mit --nach), z. B. "Vorname Nachname"')
-    ap.add_argument("--probe", action="store_true", help="nur anzeigen, nichts ändern")
+    # --ansehen wie bei make fahrplan-ansehen; --probe ist der alte Name und geht weiter
+    ap.add_argument("--ansehen", "--probe", dest="probe", action="store_true", help="nur anzeigen, nichts ändern")
     a = ap.parse_args()
 
     # "~" auch auflösen, wenn der Pfad in Anführungszeichen steht (dann macht es die Shell nicht)
@@ -175,12 +189,18 @@ def main():
     if a.name and (not a.nach or len(dateien) != 1):
         sys.exit("--name geht nur mit --nach und genau einem Bild")
     static = os.path.join(PROJEKT, "static")
+    if a.nach:
+        nach = os.path.expanduser(a.nach)
+        ziel_ordner = os.path.relpath(os.path.abspath(nach), static)
+        if ziel_ordner.startswith(".."):  # auch ohne static/ davor, z. B. ORDNER=programm/img
+            ziel_ordner = os.path.relpath(os.path.abspath(os.path.join(static, nach)), static)
+        if ziel_ordner.startswith(".."):
+            sys.exit(f"Der Zielordner muss unter static/ liegen, z. B. static/programm/img: {a.nach}")
+    neu_rel = None  # Pfad des zuletzt abgelegten Bildes, für den Hinweis am Ende
     for datei in sorted(dateien):
         quelle = os.path.abspath(datei)
+        lesbar(quelle)
         if a.nach:
-            ziel_ordner = os.path.relpath(os.path.abspath(a.nach), static)
-            if ziel_ordner.startswith(".."):
-                sys.exit("--nach muss ein Ordner unter static/ sein")
             alt_rel = None
         elif quelle.startswith(static + os.sep):
             ziel_ordner = os.path.dirname(os.path.relpath(quelle, static))
@@ -188,7 +208,7 @@ def main():
         else:
             sys.exit(f"{quelle} liegt nicht unter static/; mit --nach einen Zielordner angeben")
         name = a.name + os.path.splitext(quelle)[1] if a.name else os.path.basename(quelle)
-        ziel_rel = os.path.join(ziel_ordner, sauberer_name(name)).lstrip("./")
+        ziel_rel = os.path.normpath(os.path.join(ziel_ordner, sauberer_name(name)))  # ohne „./“ vorn
         if (
             alt_rel != ziel_rel
             and os.path.exists(f"{static}/{ziel_rel}")
@@ -213,9 +233,13 @@ def main():
                     shutil.move(quelle, f"{static}/{neu_rel}")
                 else:
                     os.remove(quelle)
-        print(("PROBE " if a.probe else "") + zeile)
-    if a.nach and not a.probe:
-        print("Fertig. Pfad für Markdown oder Daten: der Teil nach static/, z. B. " + neu_rel)
+        print(("NUR ANSEHEN " if a.probe else "") + zeile)
+    if a.nach and not a.probe and neu_rel:
+        print(f"Fertig: static/{neu_rel}. In Markdown einbinden mit ![Beschreibung des Bildes](/{neu_rel})")
+    elif a.nach and not dateien:
+        print(f"Keine Bilder gefunden (erlaubt: {', '.join(BILDENDUNGEN)}).")
+    elif a.probe:
+        print("Nichts geändert (--ansehen).")
 
 
 if __name__ == "__main__":

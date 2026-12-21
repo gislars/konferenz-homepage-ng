@@ -33,20 +33,12 @@ import os
 from pathlib import Path
 import re
 import sys
-import urllib.request
 
+from gemeinsam import laden, PROJEKT, sponsordateien
 import yaml
 import zwischenspeicher
 
-PROJEKT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RECHTSFORM = re.compile(r"\s*(\(.*\)|-\s.*|GmbH.*|e\.\s?V\.|ltd\.?|AG|SA|KG)\s*$", re.IGNORECASE)
-
-
-def laden(url):
-    """JSON von einer Adresse laden (braucht Internet)."""
-    anfrage = urllib.request.Request(url, headers={"User-Agent": "FOSSGIS-Konferenzwebsite (make fahrplan)"})
-    with urllib.request.urlopen(anfrage, timeout=60) as antwort:
-        return json.load(antwort)
 
 
 AUTO = ("titel", "art", "beginn", "raum")  # Felder, die make fahrplan einträgt
@@ -154,13 +146,6 @@ def sponsor_pflegen(text, m, vortraege, neu, heute, meldungen, hinweise):
     return "---\n" + "\n".join(zeilen) + "\n---\n" + text[m.end() :]
 
 
-def seitenkopf(pfad):
-    """Text, Treffer und Felder des Seitenkopfs einer Markdown-Datei."""
-    text = Path(pfad).read_text(encoding="utf-8")
-    m = re.match(r"---\n(.*?\n)---\n", text, re.DOTALL)
-    return text, m, yaml.safe_load(m.group(1)) or {}
-
-
 def namen(kopf):
     """Firmennamen, nach denen gesucht wird: name und title aus dem Seitenkopf, auch ohne Rechtsform."""
     erg = set()
@@ -241,7 +226,7 @@ def main():
     quelle = k["links"]["pretalx"].rstrip("/") + "/schedule/export/schedule.json"
 
     def holen():
-        roh = laden(quelle)
+        roh = laden(quelle, "make fahrplan")
         vortraege, personen = fahrplan_kopie(roh)
         return {"version": str(roh["schedule"].get("version", "")), "vortraege": vortraege, "personen": personen}
 
@@ -279,18 +264,8 @@ def pflegen(vortraege, personen, ansehen):
     k = yaml.safe_load(Path(f"{PROJEKT}/data/konferenz.yaml").read_text(encoding="utf-8"))
     pretalx = k["links"]["pretalx"].rstrip("/")
     summe = offen_summe = 0
-    for d in sorted(os.listdir(f"{PROJEKT}/content/sponsor")):
-        if not d.endswith(".md") or d == "_index.md":
-            continue
-        pfad = f"{PROJEKT}/content/sponsor/{d}"
-        text, m, sk = seitenkopf(pfad)
-        # nur Sponsoren mit eigener Profilseite, nicht Veranstalter und Kooperationspartner, keine Entwürfe
-        if (
-            sk.get("stufe") in ("Veranstalter", "Kooperation")
-            or sk.get("draft")
-            or (sk.get("build") or {}).get("render") == "never"
-        ):
-            continue
+    # nur Sponsoren mit eigener Profilseite: keine Veranstalter, Partner und Entwürfe
+    for pfad, text, m, sk in sponsordateien():
         bekannt = {str(e.get("code")) for e in sk.get("vortraege") or [] if isinstance(e, dict)}
         namen_rx = namen(sk)
         rx = (

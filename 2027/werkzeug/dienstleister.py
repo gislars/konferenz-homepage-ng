@@ -29,12 +29,11 @@ import os
 from pathlib import Path
 import re
 import sys
-import urllib.request
 
+from gemeinsam import laden, PROJEKT, sponsordateien
 import yaml
 import zwischenspeicher
 
-PROJEKT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROLLE = {"maintainer": "betreut", "contributor": "unterstuetzt", None: "unterstuetzt", "": "unterstuetzt"}
 AUTO = ("betreut", "unterstuetzt")  # Felder, die make dienstleister einträgt
 KENNZEICHEN = "make dienstleister"
@@ -44,23 +43,9 @@ KOPF = [  # wie in archetypes/sponsor.md
 ]
 
 
-def laden(url):
-    """JSON von einer Adresse laden (braucht Internet)."""
-    anfrage = urllib.request.Request(url, headers={"User-Agent": "FOSSGIS-Konferenzwebsite (make dienstleister)"})
-    with urllib.request.urlopen(anfrage, timeout=60) as antwort:
-        return json.load(antwort)
-
-
 def domain(url):
     """Domain einer Adresse ohne Schema und „www.“, zum Vergleichen."""
     return re.sub(r"^(https?://)?(www\.)?", "", str(url or "").strip().lower()).split("/")[0]
-
-
-def seitenkopf(pfad):
-    """Text, Treffer und Felder des Seitenkopfs einer Markdown-Datei."""
-    text = Path(pfad).read_text(encoding="utf-8")
-    m = re.match(r"---\n(.*?\n)---\n", text, re.DOTALL)
-    return text, m, yaml.safe_load(m.group(1)) or {}
 
 
 def projekte(firma):
@@ -170,18 +155,8 @@ def pflegen(firmen, ansehen):
     for f in firmen.values():
         nach_domain.setdefault(domain(f.get("link")), []).append(f["name"])
     summe, ohne = 0, []
-    for d in sorted(os.listdir(f"{PROJEKT}/content/sponsor")):
-        if not d.endswith(".md") or d == "_index.md":
-            continue
-        pfad = f"{PROJEKT}/content/sponsor/{d}"
-        text, m, sk = seitenkopf(pfad)
-        # nur Sponsoren mit eigener Profilseite, keine Partner, keine Entwürfe
-        if (
-            sk.get("stufe") in ("Veranstalter", "Kooperation", "Medienpartner")
-            or sk.get("draft")
-            or (sk.get("build") or {}).get("render") == "never"
-        ):
-            continue
+    # nur Sponsoren mit eigener Profilseite: keine Veranstalter, Partner und Entwürfe
+    for pfad, text, m, sk in sponsordateien():
         dl = sk.get("dienstleister") if isinstance(sk.get("dienstleister"), dict) else {}
         vorschlag = None
         if not dl.get("name"):
@@ -229,7 +204,9 @@ def main():
     k = yaml.safe_load(Path(f"{PROJEKT}/data/konferenz.yaml").read_text(encoding="utf-8"))
     quelle = k["links"]["dienstleister"].rstrip("/") + "/api/companies.json"
     try:
-        liste = zwischenspeicher.holen("dienstleister", quelle, lambda: laden(quelle), a.download, "make dienstleister")
+        liste = zwischenspeicher.holen(
+            "dienstleister", quelle, lambda: laden(quelle, "make dienstleister"), a.download, "make dienstleister"
+        )
         firmen = {f["name"]: f for f in liste if f.get("name")}
     except Exception as fehler:
         sys.exit(f"Dienstleisterverzeichnis nicht erreichbar: {fehler}")
