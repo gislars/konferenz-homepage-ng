@@ -82,7 +82,11 @@ def main():
         else:
             os.remove(alt_pfad)
             print(f"Altes Logo static/{alt} gelöscht (Git hebt es auf).")
-    print("Weiter: make pruefen, dann ansehen unter /sponsoren/")
+    stufe = re.search(r'^stufe:[ \t]*"?([^"#\n]*?)"?[ \t]*(#.*)?$', text, flags=re.MULTILINE)
+    if stufe and stufe.group(1).strip() in ("Veranstalter", "Kooperation"):
+        print("Weiter: make pruefen, dann ansehen auf der Startseite (Veranstalter und Partner stehen oben)")
+    else:
+        print("Weiter: make pruefen, dann ansehen unter /sponsoren/")
 
 
 if __name__ == "__main__":

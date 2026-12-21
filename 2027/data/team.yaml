@@ -1,12 +1,9 @@
-# Team: erscheint in dieser Reihenfolge auf /team/. Neue Person am einfachsten mit
-#   make team NAME="Vorname Nachname" ROLLE="LOC" FOTO="~/Downloads/foto.jpg"
-# Von Hand: ans Ende der Personen, vor die Zeile „# Teams“.
-# name:  wie er auf der Seite steht
-# rolle: kurz, mehrere mit Komma
-# foto:  Pfad unter static/; neues Foto mit
-#          python3 werkzeug/bild.py ~/Downloads/foto.jpg --nach static/team/img --name "Vorname Nachname"
-#        ohne "foto:" erscheint das Konferenzlogo
-# link:  (optional) Website oder Profil
+# Team, in dieser Reihenfolge auf /team/. Neue Person: make team NAME=… ROLLE=… FOTO=…
+# Mehr: AUFGABEN.md#team. Übrige Felder optional.
+#   name   Pflicht: wie auf der Seite
+#   rolle  Pflicht: kurz, mehrere mit Komma
+#   foto   Pfad unter static/; ohne foto erscheint das Konferenzlogo
+#   link   Website oder Profil
 
 - name: "Jakob Schnell"
   rolle: "LOC Heidelberg"
@@ -141,7 +138,7 @@
   rolle: "Community Sprint"
   foto: "team/img/jakobmiksch.jpg"
 
-# Teams (bleiben am Ende; make team fügt neue Personen über dieser Zeile ein)
+# Teams (Zeile nicht löschen: make team fügt neue Personen darüber ein; Teams bleiben am Ende)
 - name: "C3VOC"
   rolle: "Videoaufzeichnung durch das großartige Team vom C3VOC"
   foto: "team/img/voc-square.png"

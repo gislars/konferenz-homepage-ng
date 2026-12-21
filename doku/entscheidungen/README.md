@@ -51,7 +51,7 @@ Was erst mit dem Redesign entschieden wird, steht in [`doku/redesign.md`](../red
 | [0025](0025-menue-und-raeume-bleiben.md) | Menübenennung bleibt, Räume vorerst nicht als Daten | angenommen, ergänzt durch 0057 |
 | [0026](0026-veranstalter-prominent.md) | Veranstalter und Kooperationspartner oben auf der Startseite | angenommen, ergänzt durch 0028 |
 | [0027](0027-sponsorenlogos-nach-stufe.md) | Sponsorenlogos auf der Startseite ohne Namen, Größe nach Stufe | angenommen, ergänzt durch 0059 |
-| [0028](0028-sponsorenseite-fuer-firmen.md) | Sponsorenseite für Firmen: Sponsor werden, Ausstellung, Logos | angenommen |
+| [0028](0028-sponsorenseite-fuer-firmen.md) | Sponsorenseite für Firmen: Sponsor werden, Ausstellung, Logos | angenommen, ergänzt durch 0063 |
 | [0029](0029-handy-kopfzeile-und-menue.md) | Auf dem Handy schmale Kopfzeile mit Knopf „Menü“, Seitenleiste nach dem Inhalt | angenommen, ergänzt durch 0036, 0052, 0055, teilweise abgelöst durch 0031, 0054 |
 | [0030](0030-seitenleiste-desktop.md) | Seitenleiste am Desktop: Abschnitte im Menü, Ticketstatus darunter, Werbezone unten | angenommen, teilweise abgelöst durch 0055 |
 | [0031](0031-mitlaufende-kopfzeile-auf-dem-handy.md) | Auf dem Handy bleibt die Kopfzeile im Hochformat oben stehen | angenommen, löst 0029 teilweise ab |
@@ -86,3 +86,4 @@ Was erst mit dem Redesign entschieden wird, steht in [`doku/redesign.md`](../red
 | [0060](0060-hinweise-nach-phase.md) | Hinweise in der Seitenleiste auch nach Phase | angenommen, ergänzt 0006 |
 | [0061](0061-bildungszeit-als-daten.md) | Bildungszeit als Daten je Bundesland | angenommen, ergänzt 0044 |
 | [0062](0062-befehle-fuer-die-haeufigsten-aufgaben.md) | Befehle für die häufigsten Aufgaben | angenommen |
+| [0063](0063-sponsorenangaben-global-schalten.md) | Angaben der Sponsoren für alle auf einmal ein- und ausblenden | angenommen, ergänzt 0014, 0028 |

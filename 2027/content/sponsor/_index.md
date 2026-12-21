@@ -30,9 +30,11 @@ Beispielplan: Die echte Aufteilung folgt. Zum Vergrößern auf den Plan tippen; 
 
 {{< ausstellung >}}
 
+{{% sponsoren-zeigen "stellen" %}}
 ## Offene Stellen {#stellen}
 
 {{< stellen >}}
+{{% /sponsoren-zeigen %}}
 
 ## Unterstützt von {#sponsoren}
 

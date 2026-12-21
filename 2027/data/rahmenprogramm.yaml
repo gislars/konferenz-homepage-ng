@@ -1,21 +1,18 @@
-# Rahmenprogramm: alle Termine neben Vorträgen und Workshops, auch die Exkursionen.
-# Nur diese Datei ändern. Daraus entstehen /rahmenprogramm/ (nach Tag und Uhrzeit sortiert)
-# und /rahmenprogramm/exkursionen/ (alle Einträge mit "exkursion:", ausführlich), dazu eine Kalenderdatei (iCal) mit allen Terminen
-# zum Abonnieren; das Ende eines Termins kommt dort aus "zeitangabe", wenn sie einen Bereich nennt ("19–22 Uhr").
-#
-# Felder eines Eintrags:
-#   titel:      Überschrift
-#   anker:      Kurzname für Links, z. B. /rahmenprogramm/#mapathon (klein, Bindestriche, nicht mehr ändern,
-#               auch nicht beim Verschieben eines Termins)
-#   termine:    Liste mit "JJJJ-MM-TT SS:MM" oder nur "JJJJ-MM-TT"; mehrere Termine = erscheint an jedem Tag
-#   zeitangabe: (optional) Text statt der Uhrzeit, z. B. "19–22 Uhr" oder "Nachmittagspause"
-#   kurz:       (optional) kurzer Text für die Übersicht; fehlt er, steht dort "text"
-#   text:       Beschreibung in Markdown; mehrzeilig nach "|"
-#   exkursion:  (optional) macht den Eintrag zur Exkursion, mit treffpunkt und anmeldung (Pflicht), betreuung und
-#               dauer (freiwillig); erscheinen als Zeilen „Treffpunkt“, „Betreuung“, „Dauer“, „Anmeldung“, also ohne
-#               dieses Wort im Wert, z. B. anmeldung: "erforderlich, Schutzgebühr 5 €" oder "nicht erforderlich"
-#   abgesagt:   true = bleibt sichtbar, mit dem Hinweis „Abgesagt“
-# Eintrag entfernen: den ganzen Block ab "- titel:" löschen.
+# Rahmenprogramm und Exkursionen, für /rahmenprogramm/, /rahmenprogramm/exkursionen/ und den Kalender zum Abonnieren.
+# Mehr (Verschieben, Absagen, Exkursion, Preis): AUFGABEN.md#rahmenprogramm-und-exkursionen. Übrige Felder optional.
+#   titel       Pflicht: Überschrift
+#   anker       Pflicht: für Links, z. B. /rahmenprogramm/#mapathon (klein, Bindestriche, nie ändern)
+#   termine     Pflicht: Liste mit "JJJJ-MM-TT SS:MM" (Uhrzeit zweistellig, "09:30") oder "JJJJ-MM-TT";
+#               mehrere = erscheint an jedem Tag
+#   zeitangabe  Text statt der Uhrzeit, z. B. "19–22 Uhr" (gibt im Kalender auch das Ende)
+#   kurz        Kurzfassung für den Kalender und, bei Exkursionen, für die Übersicht; leer = Anfang von text
+#   text        Pflicht: Markdown, eingerückt in den Zeilen unter text: |
+#   exkursion   macht den Termin zur Exkursion mit eigenem Abschnitt auf /rahmenprogramm/exkursionen/; darunter
+#               treffpunkt und anmeldung (Pflicht), betreuung und dauer; Werte ohne „Treffpunkt:“ davor
+#   abgesagt    true = bleibt sichtbar, mit „Abgesagt“
+#   hoehepunkt  Startseite, „Die Konferenzwoche“: true = titel, sonst kurzer Text; sparsam: bisher nur
+#               Abendveranstaltung und Mitgliederversammlung, sonst wird die Startseite zu voll
+# Preis eines Termins: in data/konferenz.yaml unter extras: mit rahmenprogramm: ANKER
 
 - titel: "Geochicas-Treffen"
   anker: geochicas
@@ -60,8 +57,9 @@
   anker: abendveranstaltung
   termine: ["2027-03-10 19:00"]
   zeitangabe: "19–24 Uhr"
+  hoehepunkt: true
   text: |
-    Traditionell findet am ersten Abend der FOSSGIS-Konferenz die Abendveranstaltung statt, auch Social Event genannt. Die Teilnahme buchen Sie beim Ticketkauf im Ticketshop mit (unter Extras). Der FOSSGIS e.V. trägt pro Person rund 83 € Kosten; wie viel Sie beitragen, entscheiden Sie selbst.
+    Traditionell gibt es während der FOSSGIS-Konferenz eine Abendveranstaltung, auch Social Event genannt. Die Teilnahme buchen Sie beim Ticketkauf im Ticketshop mit (unter Extras).
 
     - Ort: Karlstorbahnhof
     - Adresse: Marlene-Dietrich-Platz 3, 69126 Heidelberg
@@ -101,6 +99,7 @@
   anker: mitgliederversammlung
   termine: ["2027-03-11 19:00"]
   zeitangabe: "ab 19:00 Uhr"
+  hoehepunkt: "Mitgliederversammlung"
   text: |
     Alle Mitglieder und Gäste sind herzlich eingeladen, an der Mitgliederversammlung teilzunehmen und sich zu beteiligen. Der FOSSGIS-Verein lädt ein zum Diskutieren, Kennenlernen, Abstimmen & Wählen. Es gibt Getränke und es wird Pizza für alle bestellt. Der Verein freut sich über zahlreiches Erscheinen.
 

@@ -19,10 +19,8 @@ social:  # Social-Media-Kanäle (z. B. Mastodon, LinkedIn); keine? dann "" stehe
   url: ""
 stand: ""  # Standnummer in der Firmenausstellung, z. B. "12"
 jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
-- titel: "Lorem ipsum dolor (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-9-1/"
-- titel: "Consectetur adipiscing elit (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-9-2/"
+- titel: ""
+  url: ""
 vortraege: []  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
 dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; make dienstleister schlägt vor, aktiv: true zeigt das Open-Source-Engagement
   name: norbit

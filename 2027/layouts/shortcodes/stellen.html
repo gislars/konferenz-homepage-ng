@@ -1,9 +1,12 @@
 {{- /* Offene Stellen: alle Einträge in content/sponsor/*.md mit jobs: (titel, url), nach Namen sortiert, nicht nach Stufe.
-	Wer keine Stellen eingetragen hat, erscheint hier nicht. Aufruf auf der Sponsorenseite: {{< stellen >}} */ -}}
+	Wer keine Stellen eingetragen hat, erscheint hier nicht. Aufruf auf der Sponsorenseite: {{< stellen >}}
+	Mit sponsoren_zeigen: stellen: false in data/konferenz.yaml erscheint keine Stelle. */ -}}
 {{- $liste := slice -}}
+{{- if ne (hugo.Data.konferenz.sponsoren_zeigen | default dict).stellen false -}}
 {{- range $e := partialCached "sponsorenliste.html" "s" -}}
 	{{- $jobs := where ($e.seite.Params.jobs | default slice) "url" "ne" "" -}}
 	{{- if $jobs }}{{ $liste = $liste | append (dict "name" $e.name "url" $e.url "profil" $e.profil "jobs" $jobs) }}{{ end -}}
+{{- end -}}
 {{- end -}}
 {{- with $liste }}
 <ul class="stellen">

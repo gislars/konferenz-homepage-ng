@@ -25,29 +25,27 @@ social:  # Social-Media-Kanäle (z. B. Mastodon, LinkedIn); keine? dann "" stehe
   url: https://www.youtube.com/user/CamptocampOnline
 - name: Facebook
   url: https://www.facebook.com/camptocampsa
-stand: "2"  # Standnummer in der Firmenausstellung, z. B. "12"
+stand: ""  # Standnummer in der Firmenausstellung, z. B. "12"
 jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
-- titel: "Lorem ipsum dolor (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-2-1/"
-- titel: "Consectetur adipiscing elit (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-2-2/"
+- titel: ""
+  url: ""
 vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
 - code: XYJV3R
-  aktiv: true  # Vorschlag: Von QGIS ins Feld und zurück ins Web – mit Mergin Maps
+  aktiv: false  # Vorschlag: Von QGIS ins Feld und zurück ins Web – mit Mergin Maps
 - code: 9ZYEJX
-  aktiv: true  # Vorschlag: PostGIS: Ein Elefantengedächtnis, das räumlich denkt
+  aktiv: false  # Vorschlag: PostGIS: Ein Elefantengedächtnis, das räumlich denkt
 - code: T9SUXG
-  aktiv: true  # Vorschlag: Erstellen Sie ganz einfach Ihren eigenen Datenkatalog mit GeoNetwork
+  aktiv: false  # Vorschlag: Erstellen Sie ganz einfach Ihren eigenen Datenkatalog mit GeoNetwork
 - code: UPMHHA
-  aktiv: true  # Vorschlag: Geoportail.lu: Ein Geoportal im Umbau
+  aktiv: false  # Vorschlag: Geoportail.lu: Ein Geoportal im Umbau
 - code: B7MG8X
-  aktiv: true  # Vorschlag: Geht das nicht auch mit Open Source? FME-Transformer auf dem Prüfstand
+  aktiv: false  # Vorschlag: Geht das nicht auch mit Open Source? FME-Transformer auf dem Prüfstand
 - code: BF93FE
-  aktiv: true  # Vorschlag: Ein weiteres Jahr mit GeoNetwork: gewonnene Erkenntnisse und der Weg nach vorne
+  aktiv: false  # Vorschlag: Ein weiteres Jahr mit GeoNetwork: gewonnene Erkenntnisse und der Weg nach vorne
 - code: 9GRMHS
-  aktiv: true  # Vorschlag: Papierlos ins Feld mit QGIS und Mergin Maps
+  aktiv: false  # Vorschlag: Papierlos ins Feld mit QGIS und Mergin Maps
 - code: ZPBVZE
-  aktiv: true  # Vorschlag: Virtual Ocean: eine neue Perspektive auf die Ozeane eröffnen
+  aktiv: false  # Vorschlag: Virtual Ocean: eine neue Perspektive auf die Ozeane eröffnen
 dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; make dienstleister schlägt vor, aktiv: true zeigt das Open-Source-Engagement
   name: camptocamp
   aktiv: false  # Vorschlag von make dienstleister: Camptocamp

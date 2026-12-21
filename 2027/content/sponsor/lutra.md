@@ -29,12 +29,10 @@ social:  # Social-Media-Kanäle (z. B. Mastodon, LinkedIn); keine? dann "" stehe
   url: https://bsky.app/profile/merginmaps.bsky.social
 - name: Reddit
   url: https://www.reddit.com/r/MerginMaps/
-stand: "7"  # Standnummer in der Firmenausstellung, z. B. "12"
+stand: ""  # Standnummer in der Firmenausstellung, z. B. "12"
 jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
-- titel: "Lorem ipsum dolor (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-7-1/"
-- titel: "Consectetur adipiscing elit (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-7-2/"
+- titel: ""
+  url: ""
 vortraege: []  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
 ---
 

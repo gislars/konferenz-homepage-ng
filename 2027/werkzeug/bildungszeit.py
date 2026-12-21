@@ -74,7 +74,8 @@ def main():
     if bescheid and status != "anerkannt":
         sys.exit("Ein Bescheid gehört nur zu STATUS=anerkannt.")
 
-    zeilen = Path(DATEI).read_text(encoding="utf-8").splitlines(keepends=True)
+    vorher = Path(DATEI).read_text(encoding="utf-8")
+    zeilen = vorher.splitlines(keepends=True)
     von, bis, land = block_finden(zeilen, a.land.strip())
 
     ziel = ""
@@ -99,6 +100,9 @@ def main():
         feld_setzen(zeilen, von, bis, "bescheid", ziel)
     elif status != "anerkannt":
         feld_setzen(zeilen, von, bis, "bescheid", "")
+    if "".join(zeilen) == vorher and not ziel:
+        print(f"{land} steht schon auf „{status}“; nichts geändert.")
+        return
     Path(DATEI).write_text("".join(zeilen), encoding="utf-8")
     neu = ziel or (alt if status == "anerkannt" else "")
     print(f"{land}: {status or '(leer, erscheint nirgends)'}" + (f", Bescheid static/{neu}" if neu else ""))

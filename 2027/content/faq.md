@@ -161,7 +161,7 @@ Siehe [Standort: WLAN](/standort/#wlan).
 
 ### Gibt es eine Garderobe?
 
-Ja, am Welcome Desk. Öffnungszeiten unter [Standort: Garderobe](/standort/#garderobe).
+Ja, Ort und Öffnungszeiten unter [Standort: Garderobe](/standort/#garderobe).
 
 ### Wo bekomme ich vor Ort Hilfe?
 

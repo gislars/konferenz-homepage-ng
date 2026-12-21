@@ -18,7 +18,6 @@ import glob
 import os
 from pathlib import Path
 import re
-import sys
 
 PROJEKT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -39,7 +38,9 @@ def main():
     a = ap.parse_args()
     gesucht = " ".join(a.text.split())
     if len(gesucht) < 3:
-        sys.exit('Bitte ein paar Wörter angeben, z. B.: make finden TEXT="Garderobe"')
+        # kein Fehler: make soll nicht „Fehler 1“ melden, nur weil die Suche zu kurz war
+        print('Bitte ein paar Wörter angeben (mindestens 3 Zeichen), z. B.: make finden TEXT="Garderobe"')
+        return
     # Leerraum und Zeilenumbrüche in der Datei zählen wie ein Leerzeichen
     muster = re.compile(r"\s+".join(re.escape(w) for w in gesucht.split()), re.IGNORECASE)
     dateien = (
@@ -64,11 +65,12 @@ def main():
     if not treffer:
         print(f"„{gesucht}“ steht in keiner Datei in content/, data/ oder layouts/.")
         print("- Weniger Wörter nehmen: ein Link oder **fett** steht in der Datei anders da als auf der Seite.")
+        print("- Einen Wortteil nehmen: „aufge“ findet auch „aufgebaut“, „Aufbau“ findet es nicht.")
         print(
             "- Datum, Preise, Fristen und Zahlen wie die Helferstunden stehen in data/konferenz.yaml "
             "(z. B. 2027-03-09)."
         )
-        sys.exit(1)
+        return
     print(f"{treffer} Treffer. Die Datei bearbeiten, dann: make pruefen")
 
 

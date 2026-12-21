@@ -27,7 +27,7 @@ social:  # Social-Media-Kanäle (z. B. Mastodon, LinkedIn); keine? dann "" stehe
   url: https://www.instagram.com/fossgis_ev/
 - name: OpenStreetMap
   url: https://openstreetmap.de/
-stand: "9"  # Standnummer in der Firmenausstellung, z. B. "12"
+stand: ""  # Standnummer in der Firmenausstellung, z. B. "12"
 jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
 - titel: ""
   url: ""

@@ -23,25 +23,23 @@ social:  # Social-Media-Kanäle (z. B. Mastodon, LinkedIn); keine? dann "" stehe
   url: https://mastodon.online/@sourcepole@fosstodon.org
 - name: LinkedIn
   url: https://www.linkedin.com/company/sourcepole/
-stand: "12"  # Standnummer in der Firmenausstellung, z. B. "12"
+stand: ""  # Standnummer in der Firmenausstellung, z. B. "12"
 jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
-- titel: "Lorem ipsum dolor (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-12-1/"
-- titel: "Consectetur adipiscing elit (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-12-2/"
+- titel: ""
+  url: ""
 vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
 - code: RHKHG3
-  aktiv: true  # Vorschlag: Das QGIS-Authentifizierungssystem
+  aktiv: false  # Vorschlag: Das QGIS-Authentifizierungssystem
 - code: TVGRBX
-  aktiv: true  # Vorschlag: Sichere Plugin-Repositories für QGIS
+  aktiv: false  # Vorschlag: Sichere Plugin-Repositories für QGIS
 - code: DRNVT8
-  aktiv: true  # Vorschlag: QGIS Web Client - Neues aus dem Projekt
+  aktiv: false  # Vorschlag: QGIS Web Client - Neues aus dem Projekt
 - code: 9TDWLS
-  aktiv: true  # Vorschlag: 20 Jahre OSGeo
+  aktiv: false  # Vorschlag: 20 Jahre OSGeo
 - code: LXNENH
-  aktiv: true  # Vorschlag: Cloud-native Geodaten als Ersatz für Geodienste
+  aktiv: false  # Vorschlag: Cloud-native Geodaten als Ersatz für Geodienste
 - code: N9PQVB
-  aktiv: true  # Vorschlag: QGIS Web Client Anwendertreffen
+  aktiv: false  # Vorschlag: QGIS Web Client Anwendertreffen
 dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; make dienstleister schlägt vor, aktiv: true zeigt das Open-Source-Engagement
   name: sourcepole
   aktiv: false  # Vorschlag von make dienstleister: Sourcepole AG

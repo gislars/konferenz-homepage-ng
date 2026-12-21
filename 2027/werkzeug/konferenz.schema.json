@@ -262,6 +262,33 @@
         "additionalProperties": false
       }
     },
+    "sponsoren_zeigen": {
+      "type": "object",
+      "description": "Was von den Sponsoren erscheint, für alle auf einmal; false blendet aus, auch wenn es in content/sponsor/*.md steht. Die Jobbörse betrifft das nicht.",
+      "properties": {
+        "platin_leiste": {
+          "type": "boolean",
+          "description": "Logos der Platinsponsoren unten in der Seitenleiste (Handy: nach dem Inhalt)."
+        },
+        "stellen": {
+          "type": "boolean",
+          "description": "Stellenangebote (jobs:) auf der Seite des Sponsors und unter „Offene Stellen“ auf der Sponsorenseite."
+        },
+        "dienstleister": {
+          "type": "boolean",
+          "description": "Abschnitt „Open Source“ aus der Dienstleisterliste auf der Seite des Sponsors."
+        },
+        "vortraege": {
+          "type": "boolean",
+          "description": "Vorträge mit aktiv: true auf der Seite des Sponsors."
+        },
+        "stand": {
+          "type": "boolean",
+          "description": "Standnummer auf der Seite des Sponsors und Spalte „Stand“ in der Tabelle der Firmenausstellung."
+        }
+      },
+      "additionalProperties": false
+    },
     "extras": {
       "type": "array",
       "description": "Hinzubuchbare Extras, in dieser Reihenfolge.",
@@ -291,6 +318,10 @@
           "anker": {
             "type": "string",
             "description": "Sprungmarke auf dieser Seite (ohne #); braucht seite."
+          },
+          "rahmenprogramm": {
+            "type": "string",
+            "description": "Verknüpft das Extra mit einem Termin in data/rahmenprogramm.yaml (dessen anker): Tag und Link kommen von dort, also ohne wann, seite und anker."
           }
         },
         "required": [

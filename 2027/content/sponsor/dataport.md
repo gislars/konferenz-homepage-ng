@@ -22,15 +22,13 @@ social:  # Social-Media-Kanäle (z. B. Mastodon, LinkedIn); keine? dann "" stehe
   url: https://www.xing.com/companies/dataporta%C3%B6r
 - name: LinkedIn
   url: https://de.linkedin.com/company/dataport-a%C3%B6r
-stand: "3"  # Standnummer in der Firmenausstellung, z. B. "12"
+stand: ""  # Standnummer in der Firmenausstellung, z. B. "12"
 jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
-- titel: "Lorem ipsum dolor (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-3-1/"
-- titel: "Consectetur adipiscing elit (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-3-2/"
+- titel: ""
+  url: ""
 vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
 - code: NZWLGH
-  aktiv: true  # Vorschlag: Das Radverkehrsinformationssystems Schleswig-Holstein auf dem Weg zu Open Source
+  aktiv: false  # Vorschlag: Das Radverkehrsinformationssystems Schleswig-Holstein auf dem Weg zu Open Source
 ---
 
 Dataport ist der IT-Dienstleister für die öffentliche Verwaltung. Als Partner in allen Digitalisierungsvorhaben begleitet das Unternehmen den öffentlichen Sektor von der ersten Idee bis zum sicheren Betrieb. Dataport stellt der Verwaltung alle IT-Services bereit, die sie für ihre Arbeit benötigt. Dazu gehören der Betrieb von Infrastrukturen wie Rechenzentrum, Netze und Clients sowie die Entwicklung und der Betrieb von Software.

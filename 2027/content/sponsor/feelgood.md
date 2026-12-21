@@ -21,15 +21,13 @@ social:  # Social-Media-Kanäle (z. B. Mastodon, LinkedIn); keine? dann "" stehe
   url: https://www.instagram.com/feelgoodgeosolutions/
 - name: LinkedIn
   url: https://www.linkedin.com/company/feelgood-geosolutions-gmbh/
-stand: "4"  # Standnummer in der Firmenausstellung, z. B. "12"
+stand: ""  # Standnummer in der Firmenausstellung, z. B. "12"
 jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
-- titel: "Lorem ipsum dolor (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-4-1/"
-- titel: "Consectetur adipiscing elit (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-4-2/"
+- titel: ""
+  url: ""
 vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
 - code: QLWNXZ
-  aktiv: true  # Vorschlag: Punktlandung mit Open Source – GNSS-Vermessung in der Praxis
+  aktiv: false  # Vorschlag: Punktlandung mit Open Source – GNSS-Vermessung in der Praxis
 dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; make dienstleister schlägt vor, aktiv: true zeigt das Open-Source-Engagement
   name: feelgoodgeosolutions
   aktiv: false  # Vorschlag von make dienstleister: FeelGood GeoSolutions GmbH

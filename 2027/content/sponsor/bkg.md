@@ -28,19 +28,17 @@ social:  # Social-Media-Kanäle (z. B. Mastodon, LinkedIn); keine? dann "" stehe
   url: https://www.youtube.com/user/pressebkg
 - name: X (Twitter)
   url: https://twitter.com/BKG_Bund
-stand: "1"  # Standnummer in der Firmenausstellung, z. B. "12"
+stand: ""  # Standnummer in der Firmenausstellung, z. B. "12"
 jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
-- titel: "Lorem ipsum dolor (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-1-1/"
-- titel: "Consectetur adipiscing elit (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-1-2/"
+- titel: ""
+  url: ""
 vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
 - code: N9TBYE
-  aktiv: true  # Vorschlag: Digitale Souveränität quo vadis? Open Source als strategischer Anker rund um das BKG
+  aktiv: false  # Vorschlag: Digitale Souveränität quo vadis? Open Source als strategischer Anker rund um das BKG
 - code: HNBY7T
-  aktiv: true  # Vorschlag: Projekt RoutingPlus: Vom Verwaltungsbedarf zum Open-Source Mehrwert
+  aktiv: false  # Vorschlag: Projekt RoutingPlus: Vom Verwaltungsbedarf zum Open-Source Mehrwert
 - code: HDU3Y3
-  aktiv: true  # Vorschlag: Demo-Session zur OSM-Qualitätsanalyse mit dem ohsome Dashboard
+  aktiv: false  # Vorschlag: Demo-Session zur OSM-Qualitätsanalyse mit dem ohsome Dashboard
 ---
 
 Das BKG ist eine Behörde im Geschäftsbereich des Bundesministeriums des Innern (BMI). Es fungiert als zentraler Geodienstleister des Bundes. Zu den Aktivitäten des BKG gehören die Erfassung, Analyse, Kombination und Bereitstellung von Geodaten. Die Entwicklung und Verbreitung von Open Source Software liegt ebenfalls im Aufgabenbereich des BKG.

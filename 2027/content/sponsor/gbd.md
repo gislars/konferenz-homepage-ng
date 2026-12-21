@@ -17,23 +17,21 @@ adresse:  # eine Zeile je Adresszeile; keine? dann "" stehen lassen
 social:  # Social-Media-Kanäle (z. B. Mastodon, LinkedIn); keine? dann "" stehen lassen
 - name: ""
   url: ""
-stand: "5"  # Standnummer in der Firmenausstellung, z. B. "12"
+stand: ""  # Standnummer in der Firmenausstellung, z. B. "12"
 jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
-- titel: "Lorem ipsum dolor (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-5-1/"
-- titel: "Consectetur adipiscing elit (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-5-2/"
+- titel: ""
+  url: ""
 vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
 - code: PMWBUA
-  aktiv: true  # Vorschlag: GRASS GIS für QGIS-Anwender – Von der eigenen Datenbank zur Rasteranalyse
+  aktiv: false  # Vorschlag: GRASS GIS für QGIS-Anwender – Von der eigenen Datenbank zur Rasteranalyse
 - code: 9HPVYA
-  aktiv: true  # Vorschlag: GBD WebSuite Anwendertreffen: grafisch konfigurieren, OSM Suche, QField ohne Cloud
+  aktiv: false  # Vorschlag: GBD WebSuite Anwendertreffen: grafisch konfigurieren, OSM Suche, QField ohne Cloud
 - code: 8TJEWU
-  aktiv: true  # Vorschlag: QGIS Grundlagen Workshop
+  aktiv: false  # Vorschlag: QGIS Grundlagen Workshop
 - code: WZYTWK
-  aktiv: true  # Vorschlag: Glückauf, Open Source: das digitale Rissarchiv der Bergbehörde NRW zieht um
+  aktiv: false  # Vorschlag: Glückauf, Open Source: das digitale Rissarchiv der Bergbehörde NRW zieht um
 - code: X8NDKP
-  aktiv: true  # Vorschlag: KI-Agent für QGIS mit lokalem Sprachmodell – GBD SpatialAgents live auf dem Notebook
+  aktiv: false  # Vorschlag: KI-Agent für QGIS mit lokalem Sprachmodell – GBD SpatialAgents live auf dem Notebook
 dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; make dienstleister schlägt vor, aktiv: true zeigt das Open-Source-Engagement
   name: gbd
   aktiv: false  # Vorschlag von make dienstleister: Geoinformatikbüro Dassau GmbH

@@ -1,4 +1,6 @@
-{{- /* Platinsponsoren: am Desktop unten in der Seitenleiste, auf dem Handy nach dem Inhalt */ -}}
+{{- /* Platinsponsoren: am Desktop unten in der Seitenleiste, auf dem Handy nach dem Inhalt;
+	aus mit sponsoren_zeigen: platin_leiste: false in data/konferenz.yaml */ -}}
+{{- if ne (hugo.Data.konferenz.sponsoren_zeigen | default dict).platin_leiste false }}
 {{- with where (partialCached "sponsorenliste.html" "s") "stufe" "Platin" }}
 <div class="platin">
 	<p>Platinsponsoren</p>
@@ -6,4 +8,5 @@
 	<a href="{{ partial "ziel.html" .url }}"><img {{ partial "bild.html" (dict "pfad" .logo "b" 130 "h" 40) | safeHTMLAttr }} alt="{{ .name }}" loading="lazy"></a>
 	{{- end }}
 </div>
+{{- end }}
 {{- end }}

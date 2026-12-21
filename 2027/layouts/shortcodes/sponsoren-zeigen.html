@@ -1,0 +1,3 @@
+{{- /* Inhalt (auch Überschriften) erscheint nur, wenn der Schalter unter sponsoren_zeigen: in data/konferenz.yaml
+	nicht false ist, z. B. {{% sponsoren-zeigen "stellen" %}} … {{% /sponsoren-zeigen %}} (ADR 0063). */ -}}
+{{- if ne (index (hugo.Data.konferenz.sponsoren_zeigen | default dict) (.Get 0)) false }}{{ .Inner }}{{ end -}}

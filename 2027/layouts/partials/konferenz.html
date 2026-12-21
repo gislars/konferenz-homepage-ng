@@ -6,6 +6,8 @@
 	woche_text („Di Workshops, Mi–Fr Konferenz, Sa OSM-Samstag“), haupttage_text („Mittwoch bis Freitag“, aus art: konferenz),
 	regulaer, ermaessigt (Ticket mit art: regulaer bzw. ermaessigt), preis_vor_ort (Preis des regulären Tickets),
 	tickets (mit vor_ort „0–385 €“ bei vor_ort_frei_waehlbar), links.fahrplan, links.pretix_css,
+	woche[].detail (mit den Terminen aus data/rahmenprogramm.yaml, die „hoehepunkt:“ haben),
+	extras (Einträge mit „rahmenprogramm: ANKER“ bekommen Tag und Link aus dem Termin),
 	beschreibung (mit Datum und Ort davor)
 */ -}}
 {{- $k := hugo.Data.konferenz -}}
@@ -20,10 +22,24 @@
 	{{- $datum = printf "%s – %s" ($beginn | time.Format "2. January") ($ende | time.Format "2. January 2006") -}}
 {{- end -}}
 {{- /* Konferenzwoche: Datum je Tag aus den Daten; Wochentag, Kurzdatum und Folgetag (für das Zusammenfassen) berechnet */ -}}
+{{- $rp := hugo.Data.rahmenprogramm | default slice -}}
 {{- $woche := slice -}}
 {{- range $k.woche -}}
 	{{- $tag := time.AsTime .datum -}}
+	{{- $datum_tag := .datum -}}
+	{{- /* Höhepunkte an diesem Tag (hoehepunkt: true = titel, sonst der Text), nach Uhrzeit; abgesagte nicht */ -}}
+	{{- $dazu := slice -}}
+	{{- range $e := $rp -}}
+		{{- if and $e.hoehepunkt (ne $e.abgesagt true) -}}
+			{{- $name := cond (eq $e.hoehepunkt true) $e.titel $e.hoehepunkt -}}
+			{{- range $e.termine }}{{ if eq (substr . 0 10) $datum_tag }}{{ $dazu = $dazu | append (dict "z" . "n" $name) }}{{ end }}{{ end -}}
+		{{- end -}}
+	{{- end -}}
+	{{- $teile_tag := slice -}}
+	{{- with .detail }}{{ $teile_tag = $teile_tag | append . }}{{ end -}}
+	{{- range sort $dazu "z" }}{{ $teile_tag = $teile_tag | append .n }}{{ end -}}
 	{{- $woche = $woche | append (merge . (dict
+		"detail" (delimit $teile_tag ", ")
 		"wochentag" ($tag | time.Format "Monday")
 		"datum_kurz" ($tag | time.Format "02.01.")
 		"folgetag" ($tag.AddDate 0 0 1 | time.Format "2006-01-02"))) -}}
@@ -63,6 +79,23 @@
 	{{- if .vor_ort_frei_waehlbar }}{{ $t = merge . (dict "vor_ort" (printf "0–%s" ($regulaer.vor_ort | default ""))) }}{{ end -}}
 	{{- $tickets = $tickets | append $t -}}
 {{- end -}}
+{{- /* Extras: „rahmenprogramm: ANKER“ holt Tag und Link aus dem Termin, damit der Tag nur dort steht */ -}}
+{{- $extras := slice -}}
+{{- range $x := $k.extras -}}
+	{{- if $x.rahmenprogramm -}}
+		{{- range first 1 (where $rp "anker" $x.rahmenprogramm) -}}
+			{{- $tage := slice -}}
+			{{- range .termine }}{{ $tage = $tage | append (time.AsTime (substr . 0 10) | time.Format "Monday, 02.01.") }}{{ end -}}
+			{{- $extras = $extras | append (merge $x (dict
+				"name" (cond (eq .abgesagt true) (printf "%s (abgesagt)" $x.name) $x.name)
+				"wann" (delimit (uniq $tage) " und ")
+				"seite" "rahmenprogramm"
+				"anker" .anker)) -}}
+		{{- end -}}
+	{{- else -}}
+		{{- $extras = $extras | append $x -}}
+	{{- end -}}
+{{- end -}}
 {{- $links := merge $k.links (dict
 	"fahrplan" (printf "%sschedule/" $k.links.pretalx)
 	"pretix_css" (printf "%swidget/v2.css" $k.links.shop)) -}}
@@ -79,6 +112,7 @@
 	"tickets" $tickets
 	"preis_vor_ort" ($regulaer.vor_ort | default "")
 	"woche" $woche
+	"extras" $extras
 	"woche_text" (delimit $teile ", ")
 	"haupttage_text" $haupttage
 	"links" $links

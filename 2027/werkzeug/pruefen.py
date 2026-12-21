@@ -921,6 +921,59 @@ def pruefe_konferenz_felder(k):
                 )
 
 
+SPONSOREN_ZEIGEN = {
+    "platin_leiste": "Logos der Platinsponsoren in der Seitenleiste",
+    "stellen": "Stellenangebote",
+    "dienstleister": "Open Source aus der Dienstleisterliste",
+    "vortraege": "Vorträge",
+    "stand": "Standnummern",
+}
+
+
+def pruefe_sponsoren_zeigen(k):
+    """sponsoren_zeigen: nur true/false; bei false nennen, was in den Sponsordateien steht und deshalb fehlt."""
+    pd = f"{PROJEKT}/data/konferenz.yaml"
+    zeigen = k.get("sponsoren_zeigen") or {}
+    if not isinstance(zeigen, dict):
+        return
+    for f, wert in zeigen.items():
+        if f in SPONSOREN_ZEIGEN and not isinstance(wert, bool):
+            fund("Fehler", zeile(pd, f"  {f}:"), "daten", f"sponsoren_zeigen: {f}: nur true oder false")
+    aus = [f for f in SPONSOREN_ZEIGEN if zeigen.get(f) is False]
+    if not aus:
+        return
+    betroffen = defaultdict(list)
+    for d in sorted(glob.glob(f"{PROJEKT}/content/sponsor/*.md")):
+        if d.endswith("_index.md"):
+            continue
+        s = kopfdaten(d) or {}
+        name = os.path.splitext(os.path.basename(d))[0]
+        hat = {
+            "platin_leiste": s.get("stufe") == "Platin",
+            "stellen": any(isinstance(j, dict) and j.get("url") for j in s.get("jobs") or []),
+            "dienstleister": isinstance(s.get("dienstleister"), dict)
+            and bool(s["dienstleister"].get("name"))
+            and s["dienstleister"].get("aktiv") is True,
+            "vortraege": any(isinstance(v, dict) and v.get("aktiv") is True for v in s.get("vortraege") or []),
+            "stand": bool(s.get("stand")),
+        }
+        for f in aus:
+            if hat[f]:
+                betroffen[f].append(name)
+    for f in aus:
+        if betroffen[f]:
+            namen = betroffen[f]
+            fund(
+                "Hinweis",
+                zeile(pd, f"  {f}:"),
+                "daten",
+                f"{SPONSOREN_ZEIGEN[f]} ausgeblendet (sponsoren_zeigen: {f}: false), eingetragen bei "
+                f"{len(namen)} {'Sponsor' if len(namen) == 1 else 'Sponsoren'}: "
+                f"{', '.join(namen[:3])}{' …' if len(namen) > 3 else ''}; "
+                "zum Anzeigen auf true setzen",
+            )
+
+
 LINK_IM_TEXT = re.compile(r"\]\(|<a\s", re.IGNORECASE)
 MONATE = [
     "Januar",
@@ -1129,6 +1182,15 @@ def pruefe_konferenz_listen(k, beginn=None, ende=None):
             ort = eintrag_zeile(liste, i)
             if not felder_pruefen(e, ort, liste, pflicht, erlaubt) and not isinstance(e, dict):
                 continue
+            # Extras mit Verknüpfung zu einem Termin: Tag und Link kommen aus dem Rahmenprogramm
+            if liste == "extras" and "rahmenprogramm" in e and set(e) & {"wann", "seite", "anker"}:
+                fund(
+                    "Fehler",
+                    ort,
+                    liste,
+                    "rahmenprogramm: Tag und Link kommen aus dem Termin in data/rahmenprogramm.yaml; "
+                    "bitte löschen: " + ", ".join(sorted(set(e) & {"wann", "seite", "anker"})),
+                )
             # Preise und Texte: keine Zahlen (0 erschiene als „nicht enthalten“),
             # keine Links in Texten, die selbst Link sind
             for f in ("vor_ort", "online", "preis") if liste in ("tickets", "extras") else ():
@@ -1379,7 +1441,17 @@ def pruefe_quellen(daten):
             ort,
             "rahmenprogramm",
             pflicht={"titel", "anker", "termine", "text"},
-            erlaubt={"titel", "anker", "termine", "zeitangabe", "kurz", "text", "exkursion", "abgesagt"},
+            erlaubt={
+                "titel",
+                "anker",
+                "termine",
+                "zeitangabe",
+                "kurz",
+                "text",
+                "exkursion",
+                "abgesagt",
+                "hoehepunkt",
+            },
         ):
             continue
         a = str(e["anker"])
@@ -1444,6 +1516,15 @@ def pruefe_quellen(daten):
                 )
         if "abgesagt" in e and not isinstance(e["abgesagt"], bool):
             fund("Fehler", ort, "rahmenprogramm", "abgesagt: nur true oder false")
+        h = e.get("hoehepunkt")
+        if "hoehepunkt" in e and not (isinstance(h, bool) or (isinstance(h, str) and h.strip())):
+            fund(
+                "Fehler",
+                ort,
+                "rahmenprogramm",
+                "hoehepunkt: true (mit dem Titel) oder ein kurzer Text in Anführungszeichen, "
+                'z. B. hoehepunkt: "Mapathon"',
+            )
         if "exkursion" in e:
             felder_pruefen(
                 e["exkursion"],
@@ -1452,6 +1533,36 @@ def pruefe_quellen(daten):
                 pflicht={"treffpunkt", "anmeldung"},
                 erlaubt={"treffpunkt", "betreuung", "dauer", "anmeldung"},
                 name="exkursion",
+            )
+
+    # Extras, die mit einem Termin verknüpft sind: den Termin muss es geben, abgesagt gehört er nicht mehr dazu
+    termine = {str(e.get("anker")): e for e in daten["rahmenprogramm"] if isinstance(e, dict)}
+    for i, x in enumerate(k.get("extras") or []):
+        if not isinstance(x, dict):
+            continue
+        ziel = x.get("rahmenprogramm")
+        if ziel is not None and str(ziel) not in termine:
+            fund(
+                "Fehler",
+                eintrag_zeile("extras", i),
+                "extras",
+                f"rahmenprogramm: {ziel} gibt es in data/rahmenprogramm.yaml nicht (anker des Termins angeben)",
+            )
+        elif ziel is not None and termine[str(ziel)].get("abgesagt") is True:
+            fund(
+                "Warnung",
+                eintrag_zeile("extras", i),
+                "extras",
+                f"der Termin „{ziel}“ ist abgesagt; das Extra aus der Liste löschen (und im Ticketshop schließen)",
+            )
+        # Von Hand auf einen Termin verlinkt und mit Tag: der Tag steht dann doppelt
+        elif ziel is None and x.get("seite") == "rahmenprogramm" and str(x.get("anker")) in termine and x.get("wann"):
+            fund(
+                "Warnung",
+                eintrag_zeile("extras", i),
+                "extras",
+                f"Tag steht schon beim Termin „{x.get('anker')}“; statt wann, seite und anker "
+                f"„rahmenprogramm: {x.get('anker')}“ schreiben, dann zieht der Tag beim Verschieben mit",
             )
 
     # Bilder im Markdown: Alternativtext
@@ -1504,6 +1615,7 @@ def pruefe_quellen(daten):
             )
 
     pruefe_konferenz_felder(k)
+    pruefe_sponsoren_zeigen(k)
     pruefe_fristen(k)
 
     # Jobbörse: Platzhalter der Vorlage dürfen nicht veröffentlicht werden

@@ -8,7 +8,7 @@ nav: programm
 
 Die Fahrplan-App für das Programm der FOSSGIS {{% wert "jahr" %}} ist für Android Smartphone und Tablet verfügbar und [im Playstore](https://play.google.com/store/apps/details?id=info.metadude.android.fossgis.schedule) und [F-Droid](https://f-droid.org/packages/info.metadude.android.fossgis.schedule/) downloadbar.
 
-Hier ein paar Ansichten, probieren Sie es einfach selbst aus.
+Probieren Sie es einfach selbst aus.
 
 Die App funktioniert auch auf dem Tablet wunderbar und Sie haben alles in der Übersicht.
 

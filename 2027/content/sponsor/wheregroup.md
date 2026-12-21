@@ -21,46 +21,44 @@ social:  # Social-Media-Kanäle (z. B. Mastodon, LinkedIn); keine? dann "" stehe
   url: https://mastodon.social/@wheregroup
 - name: GitHub
   url: https://github.com/wheregroup
-stand: "14"  # Standnummer in der Firmenausstellung, z. B. "12"
+stand: ""  # Standnummer in der Firmenausstellung, z. B. "12"
 jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
-- titel: "Lorem ipsum dolor (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-14-1/"
-- titel: "Consectetur adipiscing elit (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-14-2/"
+- titel: ""
+  url: ""
 vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
 - code: JZE7C8
-  aktiv: true  # Vorschlag: Die OGC-API-Standardfamilie - aktueller Stand und Einsatz mit Open Source Software
+  aktiv: false  # Vorschlag: Die OGC-API-Standardfamilie - aktueller Stand und Einsatz mit Open Source Software
 - code: UTNBAK
-  aktiv: true  # Vorschlag: Einführung in QGIS Server
+  aktiv: false  # Vorschlag: Einführung in QGIS Server
 - code: UAELDN
-  aktiv: true  # Vorschlag: Workshop Einführung Mapbender - WebGIS-Anwendungen einfach erstellen
+  aktiv: false  # Vorschlag: Workshop Einführung Mapbender - WebGIS-Anwendungen einfach erstellen
 - code: BPRY83
-  aktiv: true  # Vorschlag: PostgreSQL-Performance-Audit mit pg_stats_statements
+  aktiv: false  # Vorschlag: PostgreSQL-Performance-Audit mit pg_stats_statements
 - code: GCWVT9
-  aktiv: true  # Vorschlag: PostNAS-Suite Anwendertreffen
+  aktiv: false  # Vorschlag: PostNAS-Suite Anwendertreffen
 - code: VLMTPN
-  aktiv: true  # Vorschlag: 3D-Daten auf der Webkarte mit den three.js- und deck.gl-Paketen von MapComponents
+  aktiv: false  # Vorschlag: 3D-Daten auf der Webkarte mit den three.js- und deck.gl-Paketen von MapComponents
 - code: WJGPQA
-  aktiv: true  # Vorschlag: PostgreSQL / PostGIS Workshop für Einsteiger
+  aktiv: false  # Vorschlag: PostgreSQL / PostGIS Workshop für Einsteiger
 - code: DYWX9F
-  aktiv: true  # Vorschlag: Einführung in den QGIS-Ausdruckseditor
+  aktiv: false  # Vorschlag: Einführung in den QGIS-Ausdruckseditor
 - code: YDGZCG
-  aktiv: true  # Vorschlag: Höhenprofile generieren in Mapbender auf Grundlage von öffentlichen WCS-Anfragen
+  aktiv: false  # Vorschlag: Höhenprofile generieren in Mapbender auf Grundlage von öffentlichen WCS-Anfragen
 - code: YDXU9T
-  aktiv: true  # Vorschlag: Austausch: Praktische QGIS-Plugins
+  aktiv: false  # Vorschlag: Austausch: Praktische QGIS-Plugins
 - code: XZSYDG
-  aktiv: true  # Vorschlag: Vom Datenchaos zur Geodateninfrastruktur – Geodatenmanagement mit Open Source
+  aktiv: false  # Vorschlag: Vom Datenchaos zur Geodateninfrastruktur – Geodatenmanagement mit Open Source
 - code: CS8FHL
-  aktiv: true  # Vorschlag: BIM auf der Webkarte:  BIM/GIS Integration mit Web-IFC und Maplibre
+  aktiv: false  # Vorschlag: BIM auf der Webkarte:  BIM/GIS Integration mit Web-IFC und Maplibre
 - code: SX7KSR
-  aktiv: true  # Vorschlag: Benutzerdefinierte Menüs und Werkzeugleisten mit QGIS 4
+  aktiv: false  # Vorschlag: Benutzerdefinierte Menüs und Werkzeugleisten mit QGIS 4
 - code: A8SCHF
-  aktiv: true  # Vorschlag: 3D im Web-GIS mit MapLibre und deck.gl: hoch performant und Community-getrieben
+  aktiv: false  # Vorschlag: 3D im Web-GIS mit MapLibre und deck.gl: hoch performant und Community-getrieben
 - code: Y3779D
-  aktiv: true  # Vorschlag: Eine länderübergreifende Softwareinitiative zur archäologischen Grabungsdokumentation
+  aktiv: false  # Vorschlag: Eine länderübergreifende Softwareinitiative zur archäologischen Grabungsdokumentation
 dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; make dienstleister schlägt vor, aktiv: true zeigt das Open-Source-Engagement
   name: wheregroup
-  aktiv: true  # Vorschlag von make dienstleister: WhereGroup GmbH
+  aktiv: false  # Vorschlag von make dienstleister: WhereGroup GmbH
 ---
 
 Die **WhereGroup** ist eines der größten Softwareunternehmen in Deutschland, das für die Wirtschaft und die öffentliche Verwaltung GIS-Lösungen mit Open-Source-Software entwickelt. Als mittelständisches Unternehmen mit über 60 Mitarbeitenden an vier Standorten steht die **WhereGroup** aus Überzeugung für Innovation und einen kooperativen Umgang mit ihren Kunden auf Augenhöhe.

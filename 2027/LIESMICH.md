@@ -95,6 +95,7 @@ Texte liegen in `content/SEITE.md`, bei Bereichen mit Unterseiten in `content/BE
 |---|---|---|
 | herausfinden, in welcher Datei ein Text steht (z. B. für einen Tippfehler) | `make finden TEXT="ein paar Wörter"` | [Welche Datei?](AUFGABEN.md#text-ändern-verlinken-bild-einfügen) |
 | einen Text ändern, einen Link oder ein Bild einfügen | `content/…` | [Text](AUFGABEN.md#text-ändern-verlinken-bild-einfügen) |
+| eine App vorstellen | `content/programm/apps.md`, Bild mit `werkzeug/bild.py … --nach static/programm/img` | [Bild hinzufügen](AUFGABEN.md#bild-hinzufügen) |
 | eine Datei (PDF) zum Herunterladen anbieten | `static/data/` | [Datei zum Herunterladen](AUFGABEN.md#datei-zum-herunterladen-pdf) |
 | ein Bundesland bei der Bildungszeit eintragen (anerkannt mit Bescheid, beantragt, abgelehnt) | `make bildungszeit LAND=… BESCHEID=…` | [Bildungszeit](AUFGABEN.md#bildungszeit) |
 | eine FAQ-Frage ergänzen oder ändern | `content/faq.md` | [FAQ](AUFGABEN.md#faq-frage-ergänzen) |
@@ -110,6 +111,7 @@ Texte liegen in `content/SEITE.md`, bei Bereichen mit Unterseiten in `content/BE
 | den CfP-Text in pretalx auf den Stand der Website bringen | `make pretalx-text` | [CfP und pretalx](AUFGABEN.md#call-for-participation-und-pretalx-abgleichen) |
 | einen Text, der auf mehreren Seiten steht (z. B. Gutscheincode für Beitragende) | `content/bausteine/` | [Werte im Text](REFERENZ.md#werte-im-text) |
 | eine E-Mail-Adresse ändern oder im Text verlinken | `data/konferenz.yaml` `kontakt:`, im Text `{{< mail an="orga" >}}` | [Werte im Text](REFERENZ.md#werte-im-text) |
+| die Datenschutzerklärung oder die AGB ändern | `content/datenschutz.md`, `content/agb.md`; nur mit Text, den der Vorstand freigegeben hat (offene Punkte in `OFFENE-FRAGEN.md`) | [Text](AUFGABEN.md#text-ändern-verlinken-bild-einfügen) |
 | eine Seite oder einen Bereich verbergen, freischalten oder vorab ansehen | Seitenkopf bzw. `_index.md` | [Freischalten](AUFGABEN.md#seite-oder-bereich-verbergen-oder-freischalten) |
 | einen aufklappbaren Eintrag (z. B. auf Helfen) | `content/SEITE.md` | [Aufklappbare Einträge](AUFGABEN.md#aufklappbare-einträge) |
 | Hotels, Anreise, WLAN, Adresse oder Karte | `content/standort.md`, Adresse in `data/konferenz.yaml` | [Standort](AUFGABEN.md#standort-anreise-hotels-und-karte) |

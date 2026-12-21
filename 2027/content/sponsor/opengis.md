@@ -27,19 +27,17 @@ social:  # Social-Media-Kanäle (z. B. Mastodon, LinkedIn); keine? dann "" stehe
   url: https://mastodon.online/@qfield@fosstodon.org
 - name: GitHub
   url: https://github.com/opengisch
-stand: "10"  # Standnummer in der Firmenausstellung, z. B. "12"
+stand: ""  # Standnummer in der Firmenausstellung, z. B. "12"
 jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
-- titel: "Lorem ipsum dolor (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-10-1/"
-- titel: "Consectetur adipiscing elit (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-10-2/"
+- titel: ""
+  url: ""
 vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
 - code: 9YZKDK
-  aktiv: true  # Vorschlag: (Einfach) QField: Die Daten sind draußen und wir suchen danach
+  aktiv: false  # Vorschlag: (Einfach) QField: Die Daten sind draußen und wir suchen danach
 - code: VJSUYY
-  aktiv: true  # Vorschlag: Ask me anything QGIS/QField
+  aktiv: false  # Vorschlag: Ask me anything QGIS/QField
 - code: WHUZBL
-  aktiv: true  # Vorschlag: Nach 3 folgt 4: Die Neuesten Features von QField und Anwendungsfälle
+  aktiv: false  # Vorschlag: Nach 3 folgt 4: Die Neuesten Features von QField und Anwendungsfälle
 dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; make dienstleister schlägt vor, aktiv: true zeigt das Open-Source-Engagement
   name: opengis
   aktiv: false  # Vorschlag von make dienstleister: OPENGIS.ch
