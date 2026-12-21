@@ -45,4 +45,4 @@ inline-quotes = "double"
 # Abschnitte stdlib / Drittanbieter / Projekt, darin "import x" und "from x import y" nach Modulnamen gemischt
 force-sort-within-sections = true
 order-by-type = false
-known-first-party = ["bild", "pretalx_text"]
+known-first-party = ["bild", "pretalx_text", "pruefung"]

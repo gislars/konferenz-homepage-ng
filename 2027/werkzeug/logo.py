@@ -20,19 +20,10 @@ import re
 import shutil
 import sys
 
+from gemeinsam import noch_benutzt, PROJEKT
 from sponsor import LOGO_ENDUNGEN, LOGO_ORDNER
 
-from bild import bearbeiten, kurzname, sauberer_name
-
-PROJEKT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
-
-def noch_benutzt(pfad, ausser):
-    """Nennt eine andere Datei in content/ oder data/ den Pfad noch?"""
-    for p in glob.glob(f"{PROJEKT}/content/**/*.md", recursive=True) + glob.glob(f"{PROJEKT}/data/*.yaml"):
-        if os.path.abspath(p) != os.path.abspath(ausser) and pfad in Path(p).read_text(encoding="utf-8"):
-            return os.path.relpath(p, PROJEKT)
-    return None
+from bild import bearbeiten, kurzname, lesbar, sauberer_name
 
 
 def main():
@@ -57,6 +48,7 @@ def main():
         sys.exit(f"Logo nicht gefunden: {quelle}")
     if not quelle.lower().endswith(LOGO_ENDUNGEN):
         sys.exit(f"Das Logo muss ein Bild sein (erlaubt: {', '.join(LOGO_ENDUNGEN)}): {quelle}")
+    lesbar(quelle)
 
     text = datei.read_text(encoding="utf-8")
     # logo: "img/s/x.png"  # Kommentar  – auch ohne Anführungszeichen (ältere Dateien)

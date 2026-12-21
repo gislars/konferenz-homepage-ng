@@ -1,5 +1,5 @@
 # Befehle für die Konferenz-Website. Aufruf im Jahrgangsordner (z. B. 2027): make pruefen
-.PHONY: hilfe vorschau vorschau-entwuerfe pruefen bilder sponsor bildungszeit team logo finden fahrplan fahrplan-ansehen dienstleister dienstleister-ansehen pretalx-text pretalx-abgleich bauen hugo-version hugo-installieren code-pruefen code-formatieren
+.PHONY: hilfe vorschau vorschau-entwuerfe pruefen bild bilder bilder-ansehen sponsor bildungszeit team logo finden fahrplan fahrplan-ansehen dienstleister dienstleister-ansehen pretalx-text pretalx-abgleich bauen hugo-version hugo-installieren code-pruefen code-formatieren
 
 # Pfad des Jahrgangs aus hugo.toml, z. B. /2027/
 PFAD := $(shell sed -nE 's|^baseURL = "https?://[^/]+(/[^"]*)"|\1|p' hugo.toml)
@@ -8,6 +8,10 @@ PFAD := $(shell sed -nE 's|^baseURL = "https?://[^/]+(/[^"]*)"|\1|p' hugo.toml)
 HUGO_SOLL := $(shell cat .hugo-version)
 HUGO_IST := $(shell hugo version 2>/dev/null | sed -nE 's/^hugo v([0-9.]+).*/\1/p')
 HUGO_LADEN := $(HOME)/.cache/hugo-laden
+
+# Befehle für das Orgateam: Bedienfehler (z. B. fehlende Angabe) erklären die Skripte selbst. „|| true“ erspart
+# danach die Zeile „make: *** […] Fehler 1“, die nur verunsichert. pruefen und bauen melden Fehler weiter an make.
+OHNE_MAKE_FEHLER := || true
 
 hilfe:            ## diese Übersicht
 	@grep -E '^[a-z-]+:.*## ' Makefile | sed -E 's/:[^#]*## /\t/'
@@ -21,37 +25,43 @@ vorschau-entwuerfe: hugo-version ## wie vorschau, zeigt auch Verborgenes (draft:
 pruefen:          ## alle Prüfungen: Regeln, Links, Handy, Kontrast, Barrierefreiheit
 	python3 werkzeug/pruefen.py
 
-bilder:           ## Bilder in static/ auf die Bildregeln bringen (verkleinern, umbenennen)
-	python3 werkzeug/bild.py static
+bild:             ## neues Bild aufnehmen: make bild BILD=~/Downloads/Foto.JPG ORDNER=programm/img (NAME="Lageplan Foyer")
+	@$(if $(and $(BILD),$(ORDNER)),python3 werkzeug/bild.py '$(subst ','\'',$(BILD))' --nach '$(subst ','\'',$(ORDNER))' $(if $(NAME),--name '$(subst ','\'',$(NAME))') $(OHNE_MAKE_FEHLER),echo 'Bitte BILD und ORDNER angeben, z. B.: make bild BILD=~/Downloads/Foto.JPG ORDNER=programm/img')
 
-sponsor:          ## neue Sponsorendatei anlegen, auf Wunsch mit Logo: make sponsor NAME="Beispiel GmbH" LOGO=~/Downloads/logo.png
-	@python3 werkzeug/sponsor.py '$(subst ','\'',$(NAME))' --logo '$(subst ','\'',$(LOGO))' --kurz '$(subst ','\'',$(KURZ))'
+bilder:           ## Bilder in static/ auf die Bildregeln bringen (verkleinern, umbenennen)
+	@python3 werkzeug/bild.py static $(OHNE_MAKE_FEHLER)
+
+bilder-ansehen:   ## wie bilder, zeigt nur an, was sich ändern würde
+	@python3 werkzeug/bild.py static --ansehen $(OHNE_MAKE_FEHLER)
+
+sponsor: hugo-version ## neue Sponsorendatei anlegen, auf Wunsch mit Logo: make sponsor NAME="Beispiel GmbH" LOGO=~/Downloads/logo.png
+	@python3 werkzeug/sponsor.py '$(subst ','\'',$(NAME))' --logo '$(subst ','\'',$(LOGO))' --kurz '$(subst ','\'',$(KURZ))' $(OHNE_MAKE_FEHLER)
 
 bildungszeit:     ## Stand der Bildungszeit eintragen: make bildungszeit LAND=Thüringen BESCHEID=~/Downloads/bescheid.pdf (oder STATUS=abgelehnt)
-	@python3 werkzeug/bildungszeit.py '$(subst ','\'',$(LAND))' --bescheid '$(subst ','\'',$(BESCHEID))' $(if $(STATUS),--status '$(STATUS)')
+	@python3 werkzeug/bildungszeit.py '$(subst ','\'',$(LAND))' --bescheid '$(subst ','\'',$(BESCHEID))' $(if $(filter command line,$(origin STATUS)),--status '$(subst ','\'',$(STATUS))') $(OHNE_MAKE_FEHLER)
 
-team:             ## Person ins Team eintragen, mit Foto: make team NAME="Vorname Nachname" ROLLE="LOC" FOTO=~/Downloads/foto.jpg
-	@python3 werkzeug/team.py '$(subst ','\'',$(NAME))' --rolle '$(subst ','\'',$(ROLLE))' --foto '$(subst ','\'',$(FOTO))' --link '$(subst ','\'',$(LINK))'
+team:             ## Person ins Team eintragen, mit Foto: make team NAME="Vorname Nachname" ROLLE="LOC" FOTO=~/Downloads/foto.jpg (ohne ROLLE: Foto tauschen)
+	@python3 werkzeug/team.py '$(subst ','\'',$(NAME))' --rolle '$(subst ','\'',$(ROLLE))' --foto '$(subst ','\'',$(FOTO))' --link '$(subst ','\'',$(LINK))' $(OHNE_MAKE_FEHLER)
 
 logo:             ## Logo eines Sponsors tauschen: make logo KURZ=beispiel-gmbh LOGO=~/Downloads/logo-neu.png
-	@python3 werkzeug/logo.py '$(subst ','\'',$(KURZ))' --logo '$(subst ','\'',$(LOGO))'
+	@python3 werkzeug/logo.py '$(subst ','\'',$(KURZ))' --logo '$(subst ','\'',$(LOGO))' $(OHNE_MAKE_FEHLER)
 
 finden:           ## Datei zu einem Text der Website finden: make finden TEXT="ein paar Wörter"
 	@python3 werkzeug/finden.py '$(subst ','\'',$(TEXT))'
 
 fahrplan:         ## Vorträge von Sponsoren aus pretalx vorschlagen (aktiv: false) und aktuell halten; neu laden: DOWNLOAD=1
-	python3 werkzeug/fahrplan.py $(if $(DOWNLOAD),--download)
+	@python3 werkzeug/fahrplan.py $(if $(DOWNLOAD),--download) $(OHNE_MAKE_FEHLER)
 
 fahrplan-ansehen: ## wie fahrplan, zeigt die Vorschläge nur an und ändert nichts
-	python3 werkzeug/fahrplan.py --ansehen $(if $(DOWNLOAD),--download)
+	@python3 werkzeug/fahrplan.py --ansehen $(if $(DOWNLOAD),--download) $(OHNE_MAKE_FEHLER)
 
 dienstleister:    ## Open-Source-Engagement aus dem Dienstleisterverzeichnis vorschlagen und aktuell halten; neu laden: DOWNLOAD=1
-	python3 werkzeug/dienstleister.py $(if $(DOWNLOAD),--download)
+	@python3 werkzeug/dienstleister.py $(if $(DOWNLOAD),--download) $(OHNE_MAKE_FEHLER)
 
 dienstleister-ansehen: ## wie dienstleister, zeigt die Vorschläge nur an und ändert nichts
-	python3 werkzeug/dienstleister.py --ansehen $(if $(DOWNLOAD),--download)
+	@python3 werkzeug/dienstleister.py --ansehen $(if $(DOWNLOAD),--download) $(OHNE_MAKE_FEHLER)
 
-pretalx-text:     ## CfP-Text für pretalx aus der Website erzeugen (pretalx-cfp.md), dann in pretalx einfügen
+pretalx-text: hugo-version ## CfP-Text für pretalx aus der Website erzeugen (pretalx-cfp.md), dann in pretalx einfügen
 	python3 werkzeug/pretalx_text.py
 
 pretalx-abgleich: ## CfP-Text und Einreichungsarten in pretalx mit der Website vergleichen (braucht Internet)

@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """
 Python-Skripte und GitHub-Workflows prüfen: ruff, actionlint und zizmor (nur für die Entwicklung, optional).
 

@@ -60,7 +60,7 @@ make bildungszeit LAND=Hessen STATUS=beantragt
 make bildungszeit LAND=Hessen STATUS=abgelehnt
 ```
 
-Erlaubt sind `anerkannt`, `beantragt`, `abgelehnt`, `kein_antrag`; Umlaute im Land dürfen auch als `ue` geschrieben werden. Ohne Werkzeug geht es auch von Hand in `data/bildungszeit.yaml` (Felder im Kopf der Datei erklärt). Die Texte zwischen den Listen stehen in `content/anmeldung/bildungszeit.md`.
+Erlaubt sind `anerkannt`, `beantragt`, `abgelehnt`, `kein_antrag` und `leer` (Stand offen, das Land erscheint in keiner Liste); Umlaute im Land dürfen auch als `ue` geschrieben werden. Ohne Werkzeug geht es auch von Hand in `data/bildungszeit.yaml` (Felder im Kopf der Datei erklärt). Die Texte zwischen den Listen stehen in `content/anmeldung/bildungszeit.md`.
 
 ## FAQ-Frage ergänzen
 
@@ -179,10 +179,10 @@ jobs:
 
 Den Plan der Firmenausstellung erstellt die Orga als Bild (PNG oder SVG).
 
-1. Bild hinzufügen. PNG mit dem Skript, SVG einfach als `static/img/standplan.svg` kopieren. Mit `--name` heißt die Datei immer `standplan.png`, egal wie der Anhang heißt:
+1. Bild hinzufügen. PNG mit `make bild`, SVG einfach als `static/img/standplan.svg` kopieren. Mit `NAME` heißt die Datei immer `standplan.png`, egal wie der Anhang heißt:
 
    ```bash
-   python3 werkzeug/bild.py ~/Downloads/Standplan_v2_final.png --nach static/img --name "Standplan"
+   make bild BILD=~/Downloads/Standplan_v2_final.png ORDNER=img NAME="Standplan"
    ```
 
 2. In `content/sponsor/_index.md` unter „Ausstellung“ Dateinamen und Beschreibung ersetzen (auch die Zahl der Stände) und den Satz „Beispielplan …“ anpassen. Der Link um das Bild öffnet es groß, zum Vergrößern auf dem Handy:
@@ -364,13 +364,13 @@ make team NAME="Vorname Nachname" ROLLE="Programmkomitee" FOTO="~/Downloads/IMG_
 
 Das verkleinert das Foto, entfernt Ort und Kameradaten, legt es als `static/team/img/vorname-nachname.jpg` ab und trägt die Person in `data/team.yaml` ein: am Ende der Personen, vor den Teams (Zeile `# Teams`). `LINK="https://…"` fügt eine Website hinzu; ohne `FOTO` erscheint das Konferenzlogo.
 
-Ändern, Reihenfolge, entfernen: von Hand in `data/team.yaml` (die Reihenfolge in der Datei ist die auf der Seite). **Person entfernen:** den Eintrag löschen und ihr Foto in `static/team/img/` ebenfalls (Git hebt es auf). Übernimmt jemand die Rolle, den neuen Eintrag an dieselbe Stelle setzen. Foto später nachtragen oder tauschen:
+Ändern, Reihenfolge, entfernen: von Hand in `data/team.yaml` (die Reihenfolge in der Datei ist die auf der Seite). **Person entfernen:** den Eintrag löschen und ihr Foto in `static/team/img/` ebenfalls (Git hebt es auf). Übernimmt jemand die Rolle, den neuen Eintrag an dieselbe Stelle setzen. Foto später nachtragen oder tauschen, wie bei `make logo`:
 
 ```bash
-python3 werkzeug/bild.py "~/Downloads/foto.jpg" --nach static/team/img --name "Vorname Nachname"
+make team NAME="Vorname Nachname" FOTO="~/Downloads/foto.jpg"
 ```
 
-und beim Eintrag `foto: "team/img/vorname-nachname.jpg"` ergänzen.
+Steht die Person schon in `data/team.yaml`, tauscht das nur das Foto und trägt es im Feld `foto` ein; ein altes Foto wird gelöscht, wenn es sonst niemand nutzt. Den Namen genau so schreiben wie in der Datei.
 
 ## Hinweis in der Seitenleiste
 
@@ -467,10 +467,10 @@ Mit `nur_cfp: true` steht ein Menüpunkt nur während des Call for Participation
 ## Bild hinzufügen
 
 ```bash
-python3 werkzeug/bild.py ~/Downloads/Foto.JPG --nach static/programm/img
+make bild BILD=~/Downloads/Foto.JPG ORDNER=programm/img
 ```
 
-Das Skript verkleinert, entfernt Metadaten (z. B. GPS-Ort) und benennt die Datei nach den Regeln; den Namen übernimmt es aus der Datei, mit `--name "Lageplan Foyer"` wird daraus `lageplan-foyer.jpg`. Screenshots im Hochformat (etwa vom Handy) erscheinen so breit wie die Spalte und damit sehr hoch; besser um ein Bild im Querformat bitten. `make bilder` bringt alle Bilder in `static/` auf diesen Stand. Grenzen je Ordner: [Bilder](REFERENZ.md#bilder).
+`ORDNER` ist der Ordner unter `static/`. Das verkleinert, entfernt Metadaten (z. B. GPS-Ort) und benennt die Datei nach den Regeln; den Namen übernimmt es aus der Datei, mit `NAME="Lageplan Foyer"` wird daraus `lageplan-foyer.jpg`. Am Ende steht, wie man das Bild in Markdown einbindet. Teamfotos und Sponsorenlogos gehen mit `make team` und `make logo`, die tragen sie gleich ein. Screenshots im Hochformat (etwa vom Handy) erscheinen so breit wie die Spalte und damit sehr hoch; besser um ein Bild im Querformat bitten. `make bilder` bringt alle Bilder in `static/` auf diesen Stand, `make bilder-ansehen` zeigt nur, was sich ändern würde. Grenzen je Ordner: [Bilder](REFERENZ.md#bilder).
 
 ## Nach der Konferenz
 

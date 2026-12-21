@@ -12,7 +12,7 @@ Für alle, die Aussehen, Vorlagen, Werkzeuge oder Workflows ändern. Wer nur Inh
 | `2027/assets/css/site.css` | das gesamte CSS |
 | `2027/static/` | Bilder und PDFs; Bilder stehen Hugo zusätzlich als `assets/static/` zur Verfügung (Verkleinern beim Bau) |
 | `2027/archetypes/` | Vorlagen für neue Dateien (`make sponsor`) |
-| `2027/werkzeug/` | Python-Skripte: Prüfung (`pruefen.py`), Bilder (`bild.py`), Fahrplan (`fahrplan.py`), Open-Source-Engagement aus der Dienstleisterliste (`dienstleister.py`), neue Sponsorendatei (`sponsor.py`), Logo tauschen (`logo.py`), Person ins Team (`team.py`), Bildungszeit (`bildungszeit.py`), Datei zu einem Text finden (`finden.py`), CfP-Text für pretalx (`pretalx_text.py`), Prüfung des Codes (`code_pruefen.py`), Schema für `konferenz.yaml` |
+| `2027/werkzeug/` | Python-Skripte: Prüfung (`pruefen.py` ruft die Prüfungen in `pruefung/` auf, siehe [Python-Skripte](#python-skripte)), Bilder (`bild.py`), Fahrplan (`fahrplan.py`), Open-Source-Engagement aus der Dienstleisterliste (`dienstleister.py`), neue Sponsorendatei (`sponsor.py`), Logo tauschen (`logo.py`), Person ins Team (`team.py`), Bildungszeit (`bildungszeit.py`), Datei zu einem Text finden (`finden.py`), CfP-Text für pretalx (`pretalx_text.py`), Prüfung des Codes (`code_pruefen.py`), Gemeinsames wie Seitenkopf lesen und Felder setzen (`gemeinsam.py`), Zwischenspeicher für Downloads (`zwischenspeicher.py`), Schema für `konferenz.yaml` |
 | `.github/workflows/` | Prüfung und Beta-Vorschau auf GitHub ([Betrieb](doku/betrieb.md#beta-vorschau-auf-github)) |
 | `doku/` | Betrieb, Entscheidungen (ADRs), Reviews |
 
@@ -27,7 +27,7 @@ Die Website wird von einem ehrenamtlichen Orgateam gepflegt. Jede Änderung muss
 - **Jede Angabe an einer Stelle** (ADR 0004): Werte kommen aus `data/`, nie fest in Vorlage oder Text.
 - **Eine Datei pro Sache, Felder vorausgefüllt** (ADR 0005): Neue Felder bekommen einen Kommentar und in Vorlagen den Wert `""`.
 - **Automatik schlägt vor, Menschen schalten frei** (ADR 0008).
-- **Jede Regel ist eine Prüfung** (ADR 0009): Neue Regeln bekommen in `werkzeug/pruefen.py` eine Prüfung mit einer Meldung, die sagt, was zu tun ist.
+- **Jede Regel ist eine Prüfung** (ADR 0009): Neue Regeln bekommen in `werkzeug/pruefung/` eine Prüfung mit einer Meldung, die sagt, was zu tun ist.
 - **Inhalt statt Darstellung in `data/`** (ADR 0016).
 - **Bauen und Prüfen ohne Internet** (ADR 0058): Kein Skript und keine Vorlage fragt beim Bauen oder Prüfen einen fremden Server ab. Was Daten von einem Dienst holt oder mit ihm abgleicht, ist ein eigener `make`-Befehl, der nur auf Aufruf läuft und sagt, dass er Internet braucht (z. B. `make fahrplan`, `make pretalx-abgleich`); geholte Daten liegen als Kopie im Repository.
 - **Barrierefrei** (Ziel WCAG 2.2 AA) und auf dem Handy bedienbar; `make pruefen` misst beides mit Chromium.
@@ -61,9 +61,31 @@ Gilt für `data/*.yaml` und `archetypes/sponsor.md`. Die Kommentare beschreiben 
 
 ## Python-Skripte
 
-Die Skripte in `werkzeug/` brauchen nur Python 3.12 mit PyYAML und Pillow; das Orgateam kommt damit ohne weitere Werkzeuge aus. Jedes Skript beschreibt am Anfang, was es tut; `python3 werkzeug/SKRIPT.py --help` zeigt die Optionen.
+Die Skripte in `werkzeug/` brauchen nur Python 3.12 mit PyYAML und Pillow; das Orgateam kommt damit ohne weitere Werkzeuge aus. Ausnahme ist `php-uebertragen.py` (nur bis Hugo live ist, siehe [Betrieb](doku/betrieb.md)), das zusätzlich `pandoc` und `beautifulsoup4` mit `lxml` braucht. Jedes Skript beschreibt am Anfang, was es tut; `python3 werkzeug/SKRIPT.py --help` zeigt die Optionen.
 
-`make pruefen` ruft `werkzeug/pruefen.py` auf. Direkt aufgerufen kennt es diese Optionen:
+Regeln für die Skripte, die das Orgateam aufruft:
+
+- **Erst prüfen, dann schreiben:** Alle Angaben, Dateien und Zeilen prüfen, bevor etwas geschrieben oder kopiert wird, damit bei einem Fehler keine halbe Arbeit liegen bleibt.
+- **Meldungen in Klartext** mit `sys.exit("…")`, nie ein Traceback für einen Bedienfehler. Das `Makefile` hängt an diese Befehle `$(OHNE_MAKE_FEHLER)` an, damit make danach nicht noch „Fehler 1“ meldet.
+- **Gemeinsames aus `gemeinsam.py`:** Seitenkopf lesen (`seitenkopf`), Sponsoren mit Profilseite (`sponsordateien`), ein Feld setzen ohne Kommentar zu verlieren (`feld_setzen`), JSON laden. Dateien werden über Zeilen geändert, nicht über YAML, damit Kommentare bleiben; Einträge daher über YAML erkennen (mit oder ohne Anführungszeichen), nur zum Ändern Zeilen suchen.
+- **Nur ansehen** heißt überall `--ansehen` (`make …-ansehen`).
+
+`make pruefen` ruft `werkzeug/pruefen.py` auf. Das Skript liest nur die Optionen und ruft die Prüfungen in fester Reihenfolge auf; die Prüfungen selbst stehen nach Bereichen im Ordner `werkzeug/pruefung/`:
+
+| Datei | prüft |
+|---|---|
+| `basis.py` | nichts selbst: Projektordner, Regeln an einer Stelle (Dateinamen, Sponsorenstufen, Handygrößen, Kontrast, erlaubte fremde Dienste `FREMDE_HOSTS`), Funde sammeln (`fund`) und ausgeben, Hilfen wie `zeile`, `kopfdaten`, `felder_pruefen` |
+| `inhalte.py` | Texte in `content/` und `site.css`: doppelte Felder, Entwürfe, Überschriften, Freischaltung, Einbettungen, Fragen, E-Mail-Adressen, persönliche Daten in Doku und Code, Schriftbild im CSS |
+| `daten.py` | Dateinamen, Seitenköpfe, Menü und `data/` (Team, Formate, Rahmenprogramm, Hinweise, Bildungszeit) |
+| `konferenz.py` | `data/konferenz.yaml`: Felder nach dem Schema, Sponsorenanzeige, Fristen, Konferenzwoche, Listen |
+| `sponsoren.py` | Sponsorenseiten in `content/sponsor/` |
+| `seiten.py` | Bau mit Hugo, dann die fertigen Seiten: Links, Anker, Bilder, HTML, fremde Dienste, Kalender, Testmodus |
+| `browser.py` | Messungen in Chromium: Handy-Ansicht, Kontrast, Tippziele, Schriftbild, Bildgrößen |
+| `pretalx.py` | Abgleich mit pretalx (nur `--pretalx`) |
+
+Eine neue Prüfung kommt als Funktion `pruefe_…` in das passende Modul, meldet mit `fund(stufe, ort, regel, text)` und wird in `main()` von `pruefen.py` aufgerufen; was mehrere Module brauchen, gehört nach `basis.py`.
+
+Direkt aufgerufen kennt `pruefen.py` diese Optionen:
 
 - `--schnell`: ohne Chromium. Dann fehlen alle Messungen im Browser: Handy-Ansicht (seitliches Verschieben, Kopfzeile, Menüknopf, Sprungziele), Kontrast hell und dunkel, Tippziele, Schriftbild nach der Skala und zu groß ausgelieferte Bilder. Diese Messungen sind der größte Teil der Laufzeit (gemessen im Dezember 2026: rund 1 statt 5 Sekunden). Vor dem Pull Request ohne `--schnell` prüfen.
 - `--streng`: Warnungen zählen wie Fehler.
