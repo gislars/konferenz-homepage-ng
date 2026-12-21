@@ -1,5 +1,6 @@
 # Rahmenprogramm und Exkursionen, für /rahmenprogramm/, /rahmenprogramm/exkursionen/ und den Kalender zum Abonnieren.
-# Mehr (Verschieben, Absagen, Exkursion, Preis): AUFGABEN.md#rahmenprogramm-und-exkursionen. Übrige Felder optional.
+# Mehr (Verschieben, Absagen, Exkursion, Preis): doku/AUFGABEN.md#rahmenprogramm-und-exkursionen.
+# Übrige Felder optional.
 #   titel       Pflicht: Überschrift
 #   anker       Pflicht: für Links, z. B. /rahmenprogramm/#mapathon (klein, Bindestriche, nie ändern)
 #   termine     Pflicht: Liste mit "JJJJ-MM-TT SS:MM" (Uhrzeit zweistellig, "09:30") oder "JJJJ-MM-TT";

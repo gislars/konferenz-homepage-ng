@@ -6,7 +6,7 @@
 
 ## Kontext
 
-Ein Layout-Review des Platzhalter-Layouts (`doku/reviews/2026-12-18-layout-review.md`) fand Punkte, die unabhängig vom künftigen Design stören: unsichtbar entfernte Überschriften, Inhalte, die ohne JavaScript leer bleiben, fehlender Sprunglink, zerrissene Wörter. Alles, was vom Design abhängt, steht in `doku/redesign.md`, Fragen an die Orga in `2027/OFFENE-FRAGEN.md`.
+Ein Layout-Review des Platzhalter-Layouts (Bericht im Git-Verlauf) fand Punkte, die unabhängig vom künftigen Design stören: unsichtbar entfernte Überschriften, Inhalte, die ohne JavaScript leer bleiben, fehlender Sprunglink, zerrissene Wörter. Alles, was vom Design abhängt, steht in `doku/redesign.md` (abgeschlossen, im Git-Verlauf), Fragen an die Orga in `2027/OFFENE-FRAGEN.md`.
 
 ## Möglichkeiten
 

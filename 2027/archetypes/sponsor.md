@@ -2,8 +2,8 @@
 title: "{{ replace .File.ContentBaseName "-" " " | title }}"  # vollständiger Name, z. B. "Beispiel GmbH"
 name: ""  # kurzer Name unter dem Logo; leer = title
 stufe: ""  # Platin, Gold, Silber, Bronze, Medienpartner, Veranstalter oder Kooperation
-logo: ""  # Pfad unter static/, z. B. "img/s/beispiel-gmbh.png" (make sponsor … LOGO=… trägt es selbst ein; Logo tauschen: make logo KURZ=… LOGO=…)
-weight: 0  # freiwillig: Reihenfolge innerhalb der Stufe (10, 20, 30 …), kleinere Zahl weiter vorn; 0 oder leer = hinter denen mit Zahl, nach Namen
+logo: ""  # Pfad unter static/, z. B. "img/s/beispiel-gmbh.png"; trägt make sponsor ein, tauschen: make logo
+weight: 0  # freiwillig: Reihenfolge in der Stufe, kleinere Zahl vorn; 0 = nach Namen (doku/REFERENZ.md#sponsoren)
 nav: sponsoren
 kurz: ""  # ein Satz, der groß unter dem Namen steht
 website: ""  # z. B. "https://www.beispiel.de/"

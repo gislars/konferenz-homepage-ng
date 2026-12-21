@@ -30,6 +30,6 @@ Möglichkeit 2. Skripte und Vorlagen des Projekts fragen fremde Server nie ungef
 
 - Der Abgleich mit pretalx ist jetzt `make pretalx-abgleich` (`werkzeug/pruefen.py --pretalx`). Abweichungen sind Hinweise; ist pretalx nicht erreichbar, meldet der Befehl einen Fehler. Die Anleitung „Call for Participation und pretalx abgleichen“ in `2027/AUFGABEN.md` nennt ihn als letzten Schritt.
 - `make pruefen` meldet einen Fehler, wenn eine Vorlage beim Bau Daten aus dem Netz lädt (`resources.GetRemote`).
-- Chromium darf beim Prüfen nur den eigenen Rechner erreichen (`--host-resolver-rules` in `werkzeug/pruefen.py`).
+- Chromium darf beim Prüfen nur den eigenen Rechner erreichen (`--host-resolver-rules` in `werkzeug/pruefung/browser.py`).
 - Die Regel steht für Entwickelnde in `CONTRIBUTING.md` unter „Grundsätze“.
 - Nachteil: Eine Abweichung zu einem fremden Dienst fällt erst auf, wenn jemand den Abgleich startet.

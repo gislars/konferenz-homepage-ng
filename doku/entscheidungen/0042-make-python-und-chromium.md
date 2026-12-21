@@ -16,7 +16,7 @@ Nicht festgehalten (nachgetragene Entscheidung). Erkennbare Alternativen: Node-b
 
 - **`make`** ist die einzige Bedienoberfläche: `make` zeigt alle Befehle mit Erklärung.
 - Eigene Werkzeuge in `werkzeug/` sind **Python 3** mit wenigen Paketen (PyYAML, Pillow).
-- Handy-, Kontrast- und Tippzielmessung nutzen ein installiertes **Chromium oder Chrome**. Fehlt es, entfallen nur diese Prüfungen, mit Hinweis (`make pruefen-schnell` lässt sie bewusst weg).
+- Handy-, Kontrast- und Tippzielmessung nutzen ein installiertes **Chromium oder Chrome**. Fehlt es, entfallen nur diese Prüfungen, mit Hinweis (`python3 werkzeug/pruefen.py --schnell` lässt sie bewusst weg).
 
 ## Folgen
 

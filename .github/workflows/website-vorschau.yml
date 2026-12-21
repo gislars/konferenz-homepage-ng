@@ -127,7 +127,7 @@ jobs:
           BODY="<!-- website-vorschau -->
           **Vorschau der Website:** $URL
 
-          Stand ${HEAD_SHA:0:7}, Prüfung $PRUEFUNG. Nach einem neuen Commit dauert es 1–2 Minuten, bis die Vorschau aktuell ist."
+          Stand ${HEAD_SHA:0:7}, Prüfung $PRUEFUNG."
           # shellcheck disable=SC2001  # Einrückung jeder Zeile entfernen, das geht nur mit sed
           BODY=$(sed 's/^          //' <<< "$BODY")
           ID=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate --jq '.[] | select(.body | startswith("<!-- website-vorschau -->")) | .id' | head -1)

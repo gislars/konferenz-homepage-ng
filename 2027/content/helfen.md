@@ -59,7 +59,7 @@ Die Pausenversorgung für die Konferenzteilnehmenden ist wichtig und wird von ei
 {{< /frage >}}
 
 {{< frage "Auf- und Abbau (freiwillig / bezahlt)" >}}
-Am Dienstag, den {{% wert "beginn_text" %}}, wird ab 12 Uhr aufgebaut, jede Hilfe ist willkommen. Treffpunkt im Foyer des audiMAX. Der Abbau startet nach dem Sektempfang am Freitag.
+Der Aufbau beginnt am Montag vor der Konferenz mit den Workshops im Mathematikon, weil diese schon am Dienstag früh starten. Am Dienstag, den {{% wert "beginn_text" %}}, geht es ab 12 Uhr weiter, Treffpunkt im Foyer des audiMAX. Jede Hilfe ist willkommen. Der Abbau startet nach dem Sektempfang am Freitag.
 {{< /frage >}}
 
 ### Wo kannst Du bei der Vorbereitung und Organisation der Konferenz unterstützen?

@@ -22,4 +22,4 @@ Möglichkeit 2. Jeder Eintrag in `woche` hat `datum` und `art` (`konferenz`, `wo
 
 - Wochentage, Haupttage und Texte wie „Mittwoch bis Freitag“ berechnet `layouts/partials/konferenz.html`.
 - `make pruefen` prüft Datum und Art (Schema `werkzeug/konferenz.schema.json`).
-- Offen aus 0016 bleibt das Zwei-Spalten-Modell der Tickets (`vor_ort` / `online`); Leistungen je Ticket sind verworfen (`doku/redesign.md`).
+- Offen aus 0016 bleibt das Zwei-Spalten-Modell der Tickets (`vor_ort` / `online`); Leistungen je Ticket sind verworfen (`doku/redesign.md`, abgeschlossen, im Git-Verlauf).

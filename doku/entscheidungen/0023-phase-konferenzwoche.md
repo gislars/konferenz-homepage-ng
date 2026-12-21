@@ -6,7 +6,7 @@
 
 ## Kontext
 
-Bisher kannte die Website drei Phasen ([0006](0006-zeitabhaengiges-im-browser.md)): `vor`, `shop` (bis einschließlich `konferenz_ende`) und `nach`. Während der Konferenz zeigte sie deshalb weiter „Ticketshop offen – Jetzt anmelden“, obwohl dann Fahrplan, Anreise und Räume gesucht werden (UX-Review, Befund S1). Ohne eigene Phase lässt sich auch nicht umsetzen, dass die Startseite die Aufgabe der Phase hervorhebt ([redesign.md](../redesign.md)).
+Bisher kannte die Website drei Phasen ([0006](0006-zeitabhaengiges-im-browser.md)): `vor`, `shop` (bis einschließlich `konferenz_ende`) und `nach`. Während der Konferenz zeigte sie deshalb weiter „Ticketshop offen – Jetzt anmelden“, obwohl dann Fahrplan, Anreise und Räume gesucht werden (UX-Review, Befund S1). Ohne eigene Phase lässt sich auch nicht umsetzen, dass die Startseite die Aufgabe der Phase hervorhebt (`doku/redesign.md` (abgeschlossen, im Git-Verlauf)).
 
 ## Möglichkeiten
 

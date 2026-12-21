@@ -21,5 +21,5 @@ Ausnahme: fremde Widgets wie das pretalx-Fahrplan-Widget ([0013](0013-pretalx-wi
 ## Folgen
 
 - Neue Bausteine werden zuerst ohne JavaScript gebaut.
-- Noch nicht überall umgesetzt: Das Suchfeld auf FAQ und Helfen ist auch ohne JavaScript sichtbar; das Einblenden erst mit JavaScript ist in `doku/redesign.md` vorgemerkt (T5).
+- Noch nicht überall umgesetzt: Das Suchfeld auf FAQ und Helfen ist auch ohne JavaScript sichtbar; das Einblenden erst mit JavaScript ist in `doku/redesign.md` (abgeschlossen, im Git-Verlauf) vorgemerkt (T5).
 - Nachteil: Manche Komfortfunktionen gibt es nicht oder nur doppelt (HTML-Fassung plus Verbesserung).

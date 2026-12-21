@@ -21,7 +21,7 @@ Möglichkeit 3. Der Text wird nur auf der Website geändert (`content/callforpap
 
 ## Folgen
 
-- Werkzeug: `werkzeug/pretalx_text.py`, Anleitung in `2027/AUFGABEN.md` („Call for Participation und pretalx abgleichen“).
+- Werkzeug: `werkzeug/pretalx_text.py`, Anleitung in `doku/AUFGABEN.md` („Call for Participation und pretalx abgleichen“).
 - `make pruefen` vergleicht mit Internet den Text der öffentlichen CfP-Seite von pretalx und die Einreichungsarten (API) mit der Website und gibt Hinweise, solange etwas abweicht.
 - Die erzeugten Links zeigen auf die Hugo-Website; eingefügt wird der Text, sobald diese Website im Betrieb ist ([0002](0002-statische-website-mit-hugo.md)).
 - Nachteil: Das Einfügen in pretalx bleibt ein Schritt von Hand.

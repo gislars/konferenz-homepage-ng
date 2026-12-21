@@ -1,6 +1,6 @@
 # 0062: Befehle für die häufigsten Aufgaben
 
-- **Status:** angenommen
+- **Status:** angenommen; `make finden` am 2026-12-21 wieder entfernt
 - **Datum:** 2026-12-20
 - **Entschieden von:** Orgateam
 - **Ergänzt / löst ab:** –

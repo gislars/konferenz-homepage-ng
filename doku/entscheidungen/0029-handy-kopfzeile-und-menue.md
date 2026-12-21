@@ -5,7 +5,7 @@
 
 ## Kontext
 
-Unter 900 px stand die ganze Desktop-Seitenleiste (Logo, Name, acht Menüpunkte, Hinweis, Ticketstatus) als Block **über** dem Inhalt. Nach jedem Seitenwechsel sah man auf dem Handy nur das Menü; die Überschrift lag erst am Ende des ersten Bildschirms (z. B. 912 von 915 px). Handys im Querformat bekamen die Desktop-Ansicht. Befunde, Messungen und Quellen: `doku/reviews/2026-12-18-mobil-review.md`.
+Unter 900 px stand die ganze Desktop-Seitenleiste (Logo, Name, acht Menüpunkte, Hinweis, Ticketstatus) als Block **über** dem Inhalt. Nach jedem Seitenwechsel sah man auf dem Handy nur das Menü; die Überschrift lag erst am Ende des ersten Bildschirms (z. B. 912 von 915 px). Handys im Querformat bekamen die Desktop-Ansicht. Befunde, Messungen und Quellen: Mobil-Review vom 2026-12-18 (Bericht im Git-Verlauf).
 
 ## Möglichkeiten
 

@@ -23,5 +23,5 @@ Möglichkeit 3. `make dienstleister` (`werkzeug/dienstleister.py`) ordnet Sponso
 
 - Neues Feld `dienstleister:` (`name`, `aktiv`) in `archetypes/sponsor.md`, geprüft von `make pruefen`.
 - Vor dem Veröffentlichen `make dienstleister` laufen lassen, damit die Projekte aktuell sind.
-- Ob die Angaben auf der Konferenzseite gezeigt werden dürfen, ist noch offen (`2027/OFFENE-FRAGEN.md`); bis dahin bleiben alle Einträge auf `aktiv: false`.
+- Ob die Angaben auf der Konferenzseite gezeigt werden dürfen, ist noch offen (`doku/OFFENE-FRAGEN.md`); bis dahin bleiben alle Einträge auf `aktiv: false`.
 - Die Schnittstelle der Liste ist nicht als öffentlich dokumentiert. Ändert sie sich, meldet das Skript einen Fehler; die Website zeigt dann den zuletzt geholten Stand.

@@ -19,7 +19,7 @@ Jeweils umsetzen oder nicht; die abgelehnten bzw. verschobenen Vorschläge stehe
 - **Jobbörse** als eigene Datei `content/jobboerse.md` ohne eigene Seite (`build: render: never`); sichtbar ohne `draft: true`, wie andere Inhalte auch. `dank` und `veranstalter` bleiben in `konferenz.yaml`, weil sie kurz sind.
 - **Zeitzone** `Europe/Berlin` in `hugo.toml`, damit Datumsangaben ohne Uhrzeit auch beim Bau auf GitHub (UTC) eindeutig sind.
 - **Nicht umgesetzt:** `fahrplan.json` nach `assets/` (klein und von mehreren Vorlagen gebraucht); Preise als Zahl und Mehrjahres-Projekt (siehe 0016 und 0003).
-- **Für das Redesign vorgemerkt** (`doku/redesign.md`): Hugo-Menüs statt `menue` in den Daten; `config/vorschau/` statt `hugo.Environment` in den Vorlagen.
+- **Für das Redesign vorgemerkt** (`doku/redesign.md`, abgeschlossen, im Git-Verlauf): Hugo-Menüs statt `menue` in den Daten; `config/vorschau/` statt `hugo.Environment` in den Vorlagen.
 
 ## Folgen
 

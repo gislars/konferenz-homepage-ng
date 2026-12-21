@@ -1,5 +1,5 @@
 # Befehle für die Konferenz-Website. Aufruf im Jahrgangsordner (z. B. 2027): make pruefen
-.PHONY: hilfe vorschau vorschau-entwuerfe pruefen bild bilder bilder-ansehen sponsor bildungszeit team logo finden fahrplan fahrplan-ansehen dienstleister dienstleister-ansehen pretalx-text pretalx-abgleich bauen hugo-version hugo-installieren code-pruefen code-formatieren
+.PHONY: hilfe vorschau vorschau-entwuerfe pruefen bild bilder bilder-ansehen sponsor bildungszeit team logo fahrplan fahrplan-ansehen dienstleister dienstleister-ansehen pretalx-text pretalx-abgleich bauen hugo-version hugo-installieren code-pruefen code-formatieren
 
 # Pfad des Jahrgangs aus hugo.toml, z. B. /2027/
 PFAD := $(shell sed -nE 's|^baseURL = "https?://[^/]+(/[^"]*)"|\1|p' hugo.toml)
@@ -14,7 +14,10 @@ HUGO_LADEN := $(HOME)/.cache/hugo-laden
 OHNE_MAKE_FEHLER := || true
 
 hilfe:            ## diese Übersicht
-	@grep -E '^[a-z-]+:.*## ' Makefile | sed -E 's/:[^#]*## /\t/'
+	@awk 'BEGIN { FS = ":.*## " } /^##@ / { printf "\n%s\n", substr($$0, 5); next } \
+		/^[a-z-]+:.*## / { printf "  %-23s%s\n", $$1, $$2 }' Makefile
+
+##@ Alltag
 
 vorschau: hugo-version ## Vorschau unter http://localhost:1313/<jahr>/, aktualisiert sich beim Speichern
 	hugo server --baseURL http://localhost:1313$(PFAD) --appendPort=false --noBuildLock
@@ -28,34 +31,29 @@ pruefen:          ## alle Prüfungen: Regeln, Links, Handy, Kontrast, Barrierefr
 bild:             ## neues Bild aufnehmen: make bild BILD=~/Downloads/Foto.JPG ORDNER=programm/img (NAME="Lageplan Foyer")
 	@$(if $(and $(BILD),$(ORDNER)),python3 werkzeug/bild.py '$(subst ','\'',$(BILD))' --nach '$(subst ','\'',$(ORDNER))' $(if $(NAME),--name '$(subst ','\'',$(NAME))') $(OHNE_MAKE_FEHLER),echo 'Bitte BILD und ORDNER angeben, z. B.: make bild BILD=~/Downloads/Foto.JPG ORDNER=programm/img')
 
-bilder:           ## Bilder in static/ auf die Bildregeln bringen (verkleinern, umbenennen)
-	@python3 werkzeug/bild.py static $(OHNE_MAKE_FEHLER)
-
-bilder-ansehen:   ## wie bilder, zeigt nur an, was sich ändern würde
-	@python3 werkzeug/bild.py static --ansehen $(OHNE_MAKE_FEHLER)
+##@ Sponsoren, Team, Bildungszeit
 
 sponsor: hugo-version ## neue Sponsorendatei anlegen, auf Wunsch mit Logo: make sponsor NAME="Beispiel GmbH" LOGO=~/Downloads/logo.png
 	@python3 werkzeug/sponsor.py '$(subst ','\'',$(NAME))' --logo '$(subst ','\'',$(LOGO))' --kurz '$(subst ','\'',$(KURZ))' $(OHNE_MAKE_FEHLER)
 
-bildungszeit:     ## Stand der Bildungszeit eintragen: make bildungszeit LAND=Thüringen BESCHEID=~/Downloads/bescheid.pdf (oder STATUS=abgelehnt)
-	@python3 werkzeug/bildungszeit.py '$(subst ','\'',$(LAND))' --bescheid '$(subst ','\'',$(BESCHEID))' $(if $(filter command line,$(origin STATUS)),--status '$(subst ','\'',$(STATUS))') $(OHNE_MAKE_FEHLER)
-
-team:             ## Person ins Team eintragen, mit Foto: make team NAME="Vorname Nachname" ROLLE="LOC" FOTO=~/Downloads/foto.jpg (ohne ROLLE: Foto tauschen)
-	@python3 werkzeug/team.py '$(subst ','\'',$(NAME))' --rolle '$(subst ','\'',$(ROLLE))' --foto '$(subst ','\'',$(FOTO))' --link '$(subst ','\'',$(LINK))' $(OHNE_MAKE_FEHLER)
-
 logo:             ## Logo eines Sponsors tauschen: make logo KURZ=beispiel-gmbh LOGO=~/Downloads/logo-neu.png
 	@python3 werkzeug/logo.py '$(subst ','\'',$(KURZ))' --logo '$(subst ','\'',$(LOGO))' $(OHNE_MAKE_FEHLER)
 
-finden:           ## Datei zu einem Text der Website finden: make finden TEXT="ein paar Wörter"
-	@python3 werkzeug/finden.py '$(subst ','\'',$(TEXT))'
+team:             ## Person ins Team eintragen, mit Foto: make team NAME="Vorname Nachname" ROLLE="Programmkomitee" FOTO=~/Downloads/foto.jpg (ohne ROLLE: Foto tauschen)
+	@python3 werkzeug/team.py '$(subst ','\'',$(NAME))' --rolle '$(subst ','\'',$(ROLLE))' --foto '$(subst ','\'',$(FOTO))' --link '$(subst ','\'',$(LINK))' $(OHNE_MAKE_FEHLER)
 
-fahrplan:         ## Vorträge von Sponsoren aus pretalx vorschlagen (aktiv: false) und aktuell halten; neu laden: DOWNLOAD=1
+bildungszeit:     ## Stand der Bildungszeit eintragen: make bildungszeit LAND=Thüringen BESCHEID=~/Downloads/bescheid.pdf (oder STATUS=abgelehnt)
+	@python3 werkzeug/bildungszeit.py '$(subst ','\'',$(LAND))' --bescheid '$(subst ','\'',$(BESCHEID))' $(if $(filter command line,$(origin STATUS)),--status '$(subst ','\'',$(STATUS))') $(OHNE_MAKE_FEHLER)
+
+##@ Programm und pretalx
+
+fahrplan:         ## Vorträge von Sponsoren aus pretalx vorschlagen (aktiv: false), aktuell halten (braucht Internet; neu laden: DOWNLOAD=1)
 	@python3 werkzeug/fahrplan.py $(if $(DOWNLOAD),--download) $(OHNE_MAKE_FEHLER)
 
 fahrplan-ansehen: ## wie fahrplan, zeigt die Vorschläge nur an und ändert nichts
 	@python3 werkzeug/fahrplan.py --ansehen $(if $(DOWNLOAD),--download) $(OHNE_MAKE_FEHLER)
 
-dienstleister:    ## Open-Source-Engagement aus dem Dienstleisterverzeichnis vorschlagen und aktuell halten; neu laden: DOWNLOAD=1
+dienstleister:    ## Open-Source-Engagement aus der Dienstleisterliste vorschlagen, aktuell halten (braucht Internet; neu laden: DOWNLOAD=1)
 	@python3 werkzeug/dienstleister.py $(if $(DOWNLOAD),--download) $(OHNE_MAKE_FEHLER)
 
 dienstleister-ansehen: ## wie dienstleister, zeigt die Vorschläge nur an und ändert nichts
@@ -66,6 +64,14 @@ pretalx-text: hugo-version ## CfP-Text für pretalx aus der Website erzeugen (pr
 
 pretalx-abgleich: ## CfP-Text und Einreichungsarten in pretalx mit der Website vergleichen (braucht Internet)
 	python3 werkzeug/pruefen.py --pretalx
+
+##@ Seltener
+
+bilder:           ## Bilder in static/ auf die Bildregeln bringen (verkleinern, umbenennen)
+	@python3 werkzeug/bild.py static $(OHNE_MAKE_FEHLER)
+
+bilder-ansehen:   ## wie bilder, zeigt nur an, was sich ändern würde
+	@python3 werkzeug/bild.py static --ansehen $(OHNE_MAKE_FEHLER)
 
 # Im Git-Klon bekommt jede Seite das Datum ihres letzten Commits (lastmod in der Sitemap); ohne Git (z. B. ZIP) fehlt es nur.
 GITINFO := $(if $(shell git rev-parse --is-inside-work-tree 2>/dev/null),--enableGitInfo)
@@ -93,7 +99,7 @@ hugo-installieren: ## Hugo aus .hugo-version nach ~/.local/bin laden (offizielle
 
 # Nur für die Entwicklung (CONTRIBUTING.md), daher ohne „##“ und nicht in der Übersicht.
 # Werkzeuge und Versionen stehen in ../pyproject.toml; fehlen sie, gibt es nur einen Hinweis (kein Fehler).
-code-pruefen:     # Python-Skripte (ruff) und GitHub-Workflows (actionlint, zizmor) prüfen
+code-pruefen:     # Python-Skripte (ruff), GitHub-Workflows (actionlint, zizmor) und Links in der Doku prüfen
 	@python3 werkzeug/code_pruefen.py
 
 code-formatieren: # Python-Skripte mit ruff ordnen und alles automatisch Behebbare beheben

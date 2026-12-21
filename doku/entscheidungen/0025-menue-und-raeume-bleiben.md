@@ -21,5 +21,5 @@ Je Punkt: wie im Kontext vorgeschlagen umbauen, oder beim jetzigen Stand bleiben
 
 ## Folgen
 
-- Die Punkte S3 und O3 sind aus „Vor dem Redesign entscheiden“ in `doku/redesign.md` gestrichen.
-- Inhaltliche Fragen zu den Räumen (z. B. fehlende Adressen) bleiben in `2027/OFFENE-FRAGEN.md`.
+- Die Punkte S3 und O3 sind aus „Vor dem Redesign entscheiden“ in `doku/redesign.md` (abgeschlossen, im Git-Verlauf) gestrichen.
+- Inhaltliche Fragen zu den Räumen (z. B. fehlende Adressen) bleiben in `doku/OFFENE-FRAGEN.md`.
