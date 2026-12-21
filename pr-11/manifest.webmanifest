@@ -1,0 +1,22 @@
+{
+  "background_color": "#ffffff",
+  "display": "minimal-ui",
+  "icons": [
+    {
+      "sizes": "192x192",
+      "src": "/konferenz-homepage-ng/pr-11/static/img/fossgis-logo-2027_hu_95aa1108499466b7.png",
+      "type": "image/png"
+    },
+    {
+      "sizes": "512x512",
+      "src": "/konferenz-homepage-ng/pr-11/static/img/fossgis-logo-2027_hu_78e4fc32efb74ea3.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "de",
+  "name": "FOSSGIS-Konferenz 2027",
+  "scope": "/konferenz-homepage-ng/pr-11/",
+  "short_name": "FOSSGIS 2027",
+  "start_url": "/konferenz-homepage-ng/pr-11/",
+  "theme_color": "#ffffff"
+}
