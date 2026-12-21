@@ -31,7 +31,8 @@ stand: ""  # Standnummer in der Firmenausstellung, z. B. "12"
 jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
 - titel: ""
   url: ""
-vortraege: []  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
+vortraege: []  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag. Mit „# make fahrplan“
+               # hält es den Eintrag aktuell; von Hand ändern: Kennzeichen löschen, zurück: wieder anfügen
 ---
 
 Quarticle delivers cloud-native geo-intelligence solutions for managing, analyzing, and distributing geospatial data at scale. Combining open-source software with proprietary innovation, Quarticle helps organizations maintain control of their data while benefiting from open technologies and standards.

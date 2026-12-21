@@ -234,6 +234,7 @@ links:
   helferchat: "https://matrix.to/#/#fossgis_helfen:matrix.org"
   # Matrix-Raum für Fragen an das Orgateam
   matrix: "https://matrix.to/#/!XajsOFLRhsznebfosT:matrix.org"
+  dienstleister: "https://dienstleister.fossgis.de/"  # Dienstleisterverzeichnis des FOSSGIS e.V. (make dienstleister)
   sponsoring_pdf: "https://files.fossgis.de/Konferenz/2027/Informationen_finanzielle_Unterstuetzung_FOSSGIS2027.pdf"
 
 # Nach der Konferenz. Mehr: AUFGABEN.md#nach-der-konferenz

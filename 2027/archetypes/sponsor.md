@@ -21,9 +21,11 @@ stand: ""  # Standnummer in der Firmenausstellung, z. B. "12"
 jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
 - titel: ""
   url: ""
-vortraege: []  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
-dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; make dienstleister schlägt vor, aktiv: true zeigt das Open-Source-Engagement
-  name: ""
+vortraege: []  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag. Mit „# make fahrplan“
+               # hält es den Eintrag aktuell; von Hand ändern: Kennzeichen löschen, zurück: wieder anfügen
+dienstleister:  # Dienstleisterverzeichnis des FOSSGIS e.V.; aktiv: true zeigt das Open-Source-Engagement. Mit
+                # „# make dienstleister“ hält es make dienstleister aktuell; von Hand ändern: Kennzeichen löschen
+  name: ""  # make dienstleister schlägt vor
   aktiv: false
 ---
 

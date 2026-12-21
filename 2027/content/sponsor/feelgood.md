@@ -25,12 +25,21 @@ stand: ""  # Standnummer in der Firmenausstellung, z. B. "12"
 jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
 - titel: ""
   url: ""
-vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
-- code: QLWNXZ
-  aktiv: false  # Vorschlag: Punktlandung mit Open Source – GNSS-Vermessung in der Praxis
-dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; make dienstleister schlägt vor, aktiv: true zeigt das Open-Source-Engagement
-  name: feelgoodgeosolutions
-  aktiv: false  # Vorschlag von make dienstleister: FeelGood GeoSolutions GmbH
+vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag. Mit „# make fahrplan“
+            # hält es den Eintrag aktuell; von Hand ändern: Kennzeichen löschen, zurück: wieder anfügen
+- code: QLWNXZ  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "Punktlandung mit Open Source – GNSS-Vermessung in der Praxis"
+  art: "Langer Workshop am Dienstag"
+  beginn: "2027-03-09 14:00"
+  raum: "WS3 (Math. SR C)"
+dienstleister:  # Dienstleisterverzeichnis des FOSSGIS e.V.; aktiv: true zeigt das Open-Source-Engagement. Mit
+                # „# make dienstleister“ hält es make dienstleister aktuell; von Hand ändern: Kennzeichen löschen
+  name: feelgoodgeosolutions  # make dienstleister, 2026-12-21
+  aktiv: false  # Vorschlag
+  betreut: []
+  unterstuetzt:
+  - {titel: "QField & QFieldCloud", url: "https://qfield.org/"}
 ---
 
 Die FeelGood GeoSolutions GmbH steht für praxisnahe Open-Source-Lösungen rund um QGIS und QField. Wir begleiten Organisationen von der ersten Idee bis zum produktiven Einsatz – mit Schulungen, Support und individueller Beratung.

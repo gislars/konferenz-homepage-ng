@@ -33,7 +33,8 @@ stand: ""  # Standnummer in der Firmenausstellung, z. B. "12"
 jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
 - titel: ""
   url: ""
-vortraege: []  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
+vortraege: []  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag. Mit „# make fahrplan“
+               # hält es den Eintrag aktuell; von Hand ändern: Kennzeichen löschen, zurück: wieder anfügen
 ---
 
 Mergin Maps is an enterprise field data collection platform built on the open-source QGIS ecosystem, enabling organizations to efficiently capture, store, and synchronize spatial data across teams. It eliminates manual workflows such as paper field notes, photo georeferencing, and GPS coordinate transcription. By connecting QGIS projects to mobile devices and interactive webmaps, Mergin Maps allows field personnel to seamlessly gather spatial data, visualize layers in real time, and synchronize updates back to a central server.

@@ -1,4 +1,4 @@
-{{- /* Ein Programmpunkt auf der Sponsorenseite, aus data/fahrplan.json: kurze Zeit („Mi 10.03., 16:30 Uhr“), Raum, Art, Titel */ -}}
+{{- /* Ein Programmpunkt auf der Sponsorenseite, Eintrag aus vortraege: der Sponsordatei (von make fahrplan), mit url: kurze Zeit („Mi 10.03., 16:30 Uhr“), Raum, Art, Titel */ -}}
 {{- $tag := time.AsTime (substr .beginn 0 10) -}}
 {{- $zeit := printf "%s %s" (substr ($tag | time.Format "Monday") 0 2) ($tag | time.Format "02.01.") -}}
 {{- if gt (len .beginn) 10 }}{{ $zeit = printf "%s, %s Uhr" $zeit (substr .beginn 11 5 | replaceRE `^0` "") }}{{ end }}

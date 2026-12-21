@@ -398,8 +398,7 @@ def pruefe_offline():
                     f"{os.path.relpath(pd, PROJEKT)}:{n}",
                     "offline",
                     "lädt beim Bau Daten aus dem Netz; Bauen muss ohne Internet gehen (ADR 0058). Daten mit einem "
-                    "eigenen "
-                    "make-Befehl holen und als Kopie in data/ ablegen, wie make fahrplan",
+                    "eigenen make-Befehl holen und als Kopie im Repository ablegen, wie make fahrplan",
                 )
 
 
@@ -610,13 +609,83 @@ SPONSOR_FELDER = {
 URL = re.compile(r"^https?://\S+$")
 
 
+VORTRAG_FELDER = {"code", "aktiv", "titel", "art", "beginn", "raum"}  # titel bis raum trägt make fahrplan ein
+DIENSTLEISTER_FELDER = {"name", "aktiv", "betreut", "unterstuetzt"}  # betreut, unterstuetzt: make dienstleister
+
+
+def pruefe_sponsor_vortraege(k, pd):
+    """vortraege: code und aktiv; ein aktiver Vortrag erscheint erst mit titel und beginn (make fahrplan)."""
+    codes = set()
+    for e in k.get("vortraege") or []:
+        if not isinstance(e, dict) or not {"code", "aktiv"} <= set(e) or set(e) - VORTRAG_FELDER:
+            fund(
+                "Fehler",
+                zeile(pd, "vortraege:"),
+                "sponsor",
+                f"vortraege: jeder Eintrag braucht code und aktiv, dazu nur titel, art, beginn, raum; gefunden: {e}",
+            )
+            continue
+        wo = zeile(pd, f"code: {e['code']}")
+        if not isinstance(e["aktiv"], bool):
+            fund("Fehler", wo, "sponsor", f"vortraege: aktiv bei {e['code']} muss true oder false sein")
+        if e["code"] in codes:
+            fund("Fehler", wo, "sponsor", f"vortraege: {e['code']} steht doppelt")
+        codes.add(e["code"])
+        if e.get("beginn") and not re.fullmatch(r"\d{4}-\d\d-\d\d \d\d:\d\d", str(e["beginn"])):
+            fund("Fehler", wo, "sponsor", f'vortraege: beginn bei {e["code"]} als "JJJJ-MM-TT SS:MM"')
+        if e["aktiv"] is True and not (e.get("titel") and e.get("beginn")):
+            fund(
+                "Warnung",
+                wo,
+                "sponsor",
+                f"vortraege: {e['code']} ist aktiv, aber ohne titel und beginn; erscheint erst nach make fahrplan "
+                "(braucht Internet)",
+            )
+
+
+def pruefe_sponsor_dienstleister(k, pd):
+    """dienstleister: name und aktiv; betreut und unterstuetzt sind Listen mit titel und url."""
+    dl = k.get("dienstleister")
+    if dl is None:
+        return
+    wo = zeile(pd, "dienstleister:")
+    if (
+        not isinstance(dl, dict)
+        or not {"name", "aktiv"} <= set(dl)
+        or set(dl) - DIENSTLEISTER_FELDER
+        or not isinstance(dl["aktiv"], bool)
+    ):
+        fund(
+            "Fehler",
+            wo,
+            "sponsor",
+            "dienstleister: braucht name und aktiv (true oder false), dazu nur betreut und unterstuetzt; "
+            f"gefunden: {dl}",
+        )
+        return
+    if dl["aktiv"] and not dl["name"]:
+        fund(
+            "Fehler", wo, "sponsor", "dienstleister: aktiv: true, aber kein name; den Namen aus …/firma/NAME eintragen"
+        )
+    for f in ("betreut", "unterstuetzt"):
+        liste = dl.get(f)
+        if liste is not None and (
+            not isinstance(liste, list) or any(not isinstance(p, dict) or set(p) != {"titel", "url"} for p in liste)
+        ):
+            fund("Fehler", wo, "sponsor", f"dienstleister: {f} ist eine Liste mit je titel und url")
+    if dl["aktiv"] and dl["name"] and "betreut" not in dl and "unterstuetzt" not in dl:
+        fund(
+            "Warnung",
+            wo,
+            "sponsor",
+            "dienstleister: aktiv, aber ohne Projekte; Abschnitt „Open Source“ erscheint erst nach make dienstleister "
+            "(braucht Internet)",
+        )
+
+
 def pruefe_sponsorseiten():
     """Sponsoren, Medienpartner, Veranstalter und Kooperationspartner: je eine Datei content/sponsor/<name>.md."""
-    fp = f"{PROJEKT}/data/fahrplan.json"
-    fahrplan = json.loads(Path(fp).read_text(encoding="utf-8")).get("vortraege", {}) if os.path.exists(fp) else None
-    dp = f"{PROJEKT}/data/dienstleister.json"
     staende = defaultdict(list)
-    verzeichnis = json.loads(Path(dp).read_text(encoding="utf-8")).get("firmen", {}) if os.path.exists(dp) else {}
     for d in sorted(os.listdir(f"{PROJEKT}/content/sponsor")):
         if not d.endswith(".md") or d == "_index.md":
             continue
@@ -730,54 +799,8 @@ def pruefe_sponsorseiten():
                 "buchbar. "
                 'Stufe oder Standnummer prüfen (stand: "" lässt den Stand weg).',
             )
-        codes = set()
-        for e in k.get("vortraege") or []:
-            if not isinstance(e, dict) or set(e) != {"code", "aktiv"}:
-                fund(
-                    "Fehler",
-                    zeile(pd, "vortraege:"),
-                    "sponsor",
-                    f"vortraege: jeder Eintrag braucht genau code und aktiv, gefunden: {e}",
-                )
-                continue
-            wo = zeile(pd, f"code: {e['code']}")
-            if not isinstance(e["aktiv"], bool):
-                fund("Fehler", wo, "sponsor", f"vortraege: aktiv bei {e['code']} muss true oder false sein")
-            if e["code"] in codes:
-                fund("Fehler", wo, "sponsor", f"vortraege: {e['code']} steht doppelt")
-            codes.add(e["code"])
-            if fahrplan is not None and e["aktiv"] is True and str(e["code"]) not in fahrplan:
-                fund(
-                    "Warnung",
-                    wo,
-                    "sponsor",
-                    f"vortraege: {e['code']} ist aktiv, steht aber nicht in data/fahrplan.json (abgesagt? Tippfehler? "
-                    "make fahrplan); erscheint nicht",
-                )
-        dl = k.get("dienstleister")
-        if dl is not None:
-            if not isinstance(dl, dict) or set(dl) != {"name", "aktiv"} or not isinstance(dl["aktiv"], bool):
-                fund(
-                    "Fehler",
-                    zeile(pd, "dienstleister:"),
-                    "sponsor",
-                    f"dienstleister: braucht genau name und aktiv (true oder false), gefunden: {dl}",
-                )
-            elif dl["aktiv"] and not dl["name"]:
-                fund(
-                    "Fehler",
-                    zeile(pd, "dienstleister:"),
-                    "sponsor",
-                    "dienstleister: aktiv: true, aber kein name; den Namen aus …/firma/NAME eintragen",
-                )
-            elif dl["aktiv"] and dl["name"] not in verzeichnis:
-                fund(
-                    "Warnung",
-                    zeile(pd, "dienstleister:"),
-                    "sponsor",
-                    f"dienstleister: „{dl['name']}“ steht nicht in data/dienstleister.json (Tippfehler? make "
-                    "dienstleister); Abschnitt „Open Source“ erscheint nicht",
-                )
+        pruefe_sponsor_vortraege(k, pd)
+        pruefe_sponsor_dienstleister(k, pd)
         for f, teile in (("links", ("text", "url")), ("social", ("name", "url")), ("jobs", ("titel", "url"))):
             if k.get(f) is None:  # Feld gelöscht oder leer gelassen: erscheint einfach nicht
                 continue
@@ -1742,8 +1765,10 @@ def pruefe_quellen(daten):
     zaehler = defaultdict(int)
     for p in glob.glob(f"{PROJEKT}/content/**/*.md", recursive=True) + glob.glob(f"{PROJEKT}/data/*.yaml"):
         for z in zeilen(p):
-            # Jahr am Anfang eines Dateinamens (data/2026-05-20-bescheid….pdf) ist kein veralteter Text
-            zaehler[os.path.relpath(p, PROJEKT)] += len(re.findall(rf"(?<![\d/]){alt}(?!\d)", z))
+            # Jahr am Anfang eines Dateinamens (data/2026-05-20-bescheid….pdf) ist kein veralteter Text,
+            # ebenso das Datum im Kennzeichen „# make fahrplan, 2026-12-21“
+            text = re.sub(r"# make \w+, \d{4}-\d\d-\d\d", "", z)
+            zaehler[os.path.relpath(p, PROJEKT)] += len(re.findall(rf"(?<![\d/]){alt}(?!\d)", text))
     for p, n in sorted(zaehler.items()):
         if n:
             fund("Hinweis", p, "vorjahr", f"{n}× „{alt}“; beim Jahreswechsel prüfen, ob das noch stimmt")

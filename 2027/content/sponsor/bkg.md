@@ -32,13 +32,26 @@ stand: ""  # Standnummer in der Firmenausstellung, z. B. "12"
 jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
 - titel: ""
   url: ""
-vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
-- code: N9TBYE
-  aktiv: false  # Vorschlag: Digitale Souveränität quo vadis? Open Source als strategischer Anker rund um das BKG
-- code: HNBY7T
-  aktiv: false  # Vorschlag: Projekt RoutingPlus: Vom Verwaltungsbedarf zum Open-Source Mehrwert
-- code: HDU3Y3
-  aktiv: false  # Vorschlag: Demo-Session zur OSM-Qualitätsanalyse mit dem ohsome Dashboard
+vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag. Mit „# make fahrplan“
+            # hält es den Eintrag aktuell; von Hand ändern: Kennzeichen löschen, zurück: wieder anfügen
+- code: N9TBYE  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "Digitale Souveränität quo vadis? Open Source als strategischer Anker rund um das BKG"
+  art: "Vortrag"
+  beginn: "2027-03-10 14:15"
+  raum: "HS1 (audiMAX 1)"
+- code: HNBY7T  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "Projekt RoutingPlus: Vom Verwaltungsbedarf zum Open-Source Mehrwert"
+  art: "Vortrag"
+  beginn: "2027-03-10 17:05"
+  raum: "HS3 (audiMAX 3)"
+- code: HDU3Y3  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "Demo-Session zur OSM-Qualitätsanalyse mit dem ohsome Dashboard"
+  art: "Demo-Session"
+  beginn: "2027-03-11 09:35"
+  raum: "HS2 (audiMAX 2)"
 ---
 
 Das BKG ist eine Behörde im Geschäftsbereich des Bundesministeriums des Innern (BMI). Es fungiert als zentraler Geodienstleister des Bundes. Zu den Aktivitäten des BKG gehören die Erfassung, Analyse, Kombination und Bereitstellung von Geodaten. Die Entwicklung und Verbreitung von Open Source Software liegt ebenfalls im Aufgabenbereich des BKG.

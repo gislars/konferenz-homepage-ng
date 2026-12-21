@@ -384,6 +384,10 @@
           "type": "string",
           "description": "Tagungsband als PDF; leer lassen, bis er veröffentlicht ist."
         },
+        "dienstleister": {
+          "type": "string",
+          "description": "Dienstleisterverzeichnis des FOSSGIS e.V.; make dienstleister lädt daraus, Sponsorseiten verlinken den Eintrag der Firma."
+        },
         "sponsoring_pdf": {
           "type": "string",
           "description": "Informationen für Sponsoren als PDF."

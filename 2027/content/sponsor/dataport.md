@@ -26,9 +26,14 @@ stand: ""  # Standnummer in der Firmenausstellung, z. B. "12"
 jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
 - titel: ""
   url: ""
-vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
-- code: NZWLGH
-  aktiv: false  # Vorschlag: Das Radverkehrsinformationssystems Schleswig-Holstein auf dem Weg zu Open Source
+vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag. Mit „# make fahrplan“
+            # hält es den Eintrag aktuell; von Hand ändern: Kennzeichen löschen, zurück: wieder anfügen
+- code: NZWLGH  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "Das Radverkehrsinformationssystems Schleswig-Holstein auf dem Weg zu Open Source"
+  art: "Vortrag"
+  beginn: "2027-03-12 11:10"
+  raum: "HS1 (audiMAX 1)"
 ---
 
 Dataport ist der IT-Dienstleister für die öffentliche Verwaltung. Als Partner in allen Digitalisierungsvorhaben begleitet das Unternehmen den öffentlichen Sektor von der ersten Idee bis zum sicheren Betrieb. Dataport stellt der Verwaltung alle IT-Services bereit, die sie für ihre Arbeit benötigt. Dazu gehören der Betrieb von Infrastrukturen wie Rechenzentrum, Netze und Clients sowie die Entwicklung und der Betrieb von Software.

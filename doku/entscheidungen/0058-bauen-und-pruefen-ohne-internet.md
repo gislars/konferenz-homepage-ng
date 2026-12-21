@@ -1,6 +1,6 @@
 # 0058: Bauen und Prüfen kommen ohne Internet aus, Abfragen bei fremden Diensten nur auf ausdrücklichen Aufruf
 
-- **Status:** angenommen
+- **Status:** angenommen, ergänzt durch [0064](0064-abgeholte-angaben-in-der-sponsordatei.md) (Kopien in der Sponsordatei) und [0065](0065-zwischenspeicher-fuer-downloads.md) (Zwischenspeicher)
 - **Datum:** 2026-12-20
 - **Entschieden von:** Orgateam
 - **Ergänzt / löst ab:** löst [0045](0045-website-fuehrt-beim-cfp.md) teilweise ab (Punkt: `make pruefen` vergleicht mit pretalx)

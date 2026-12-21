@@ -27,22 +27,58 @@ stand: ""  # Standnummer in der Firmenausstellung, z. B. "12"
 jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
 - titel: ""
   url: ""
-vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
-- code: RHKHG3
-  aktiv: false  # Vorschlag: Das QGIS-Authentifizierungssystem
-- code: TVGRBX
-  aktiv: false  # Vorschlag: Sichere Plugin-Repositories für QGIS
-- code: DRNVT8
-  aktiv: false  # Vorschlag: QGIS Web Client - Neues aus dem Projekt
-- code: 9TDWLS
-  aktiv: false  # Vorschlag: 20 Jahre OSGeo
-- code: LXNENH
-  aktiv: false  # Vorschlag: Cloud-native Geodaten als Ersatz für Geodienste
-- code: N9PQVB
-  aktiv: false  # Vorschlag: QGIS Web Client Anwendertreffen
-dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; make dienstleister schlägt vor, aktiv: true zeigt das Open-Source-Engagement
-  name: sourcepole
-  aktiv: false  # Vorschlag von make dienstleister: Sourcepole AG
+vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag. Mit „# make fahrplan“
+            # hält es den Eintrag aktuell; von Hand ändern: Kennzeichen löschen, zurück: wieder anfügen
+- code: RHKHG3  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "Das QGIS-Authentifizierungssystem"
+  art: "Vortrag"
+  beginn: "2027-03-10 11:45"
+  raum: "HS2 (audiMAX 2)"
+- code: TVGRBX  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "Sichere Plugin-Repositories für QGIS"
+  art: "Vortrag"
+  beginn: "2027-03-10 12:20"
+  raum: "HS2 (audiMAX 2)"
+- code: DRNVT8  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "QGIS Web Client - Neues aus dem Projekt"
+  art: "Vortrag"
+  beginn: "2027-03-11 11:45"
+  raum: "HS3 (audiMAX 3)"
+- code: 9TDWLS  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "20 Jahre OSGeo"
+  art: "Vortrag"
+  beginn: "2027-03-11 14:15"
+  raum: "HS1 (audiMAX 1)"
+- code: LXNENH  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "Cloud-native Geodaten als Ersatz für Geodienste"
+  art: "Vortrag"
+  beginn: "2027-03-11 17:20"
+  raum: "HS3 (audiMAX 3)"
+- code: N9PQVB  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "QGIS Web Client Anwendertreffen"
+  art: "Community-Session"
+  beginn: "2027-03-12 11:10"
+  raum: "Comm1 (audiMAX SR 1)"
+dienstleister:  # Dienstleisterverzeichnis des FOSSGIS e.V.; aktiv: true zeigt das Open-Source-Engagement. Mit
+                # „# make dienstleister“ hält es make dienstleister aktuell; von Hand ändern: Kennzeichen löschen
+  name: sourcepole  # make dienstleister, 2026-12-21
+  aktiv: false  # Vorschlag
+  betreut: []
+  unterstuetzt:
+  - {titel: "GDAL/OGR", url: "https://gdal.org/"}
+  - {titel: "MapFishPrint", url: "https://mapfish.github.io/mapfish-print-doc/index.html"}
+  - {titel: "MapServer", url: "https://mapserver.org/"}
+  - {titel: "OpenLayers", url: "https://openlayers.org/"}
+  - {titel: "QGIS", url: "https://qgis.org/"}
+  - {titel: "QGIS Server", url: "https://qgis.org/"}
+  - {titel: "QGIS Web Client", url: "https://github.com/qgis/qwc2"}
+  - {titel: "Tiny OWS", url: "https://mapserver.org/tinyows/"}
 ---
 
 Sourcepole betreibt die leistungsfähige Web-GIS Plattform **QGIS Cloud** zur Publikation von Karten, Daten und Diensten im Internet. Gestalten Sie professionelle Karten mit dem vollen Leistungsumfang von QGIS. Mit nur ein paar Maus-Klicks stellen Sie die Karten ins Internet und teilen Sie Ihre Arbeit einfach über **[qgiscloud.com](https://qgiscloud.com/)** mit einer breiten Öffentlichkeit. Mit QGIS Cloud erhalten Sie eine vollständige Geodateninfrastruktur bestehend aus PostGIS Datawarehouse, QGIS-Server Web Server und QWC2 als Webclient.

@@ -208,33 +208,46 @@ Die Website führt: Den Text des Call for Participation nur auf der Website änd
 
 ## Vorträge von Sponsoren zuordnen
 
-1. `make fahrplan` (braucht Internet) lädt den Fahrplan aus pretalx und schlägt Vorträge vor, deren Vortragende laut Biografie beim Sponsor arbeiten. Die Vorschläge stehen in der Sponsorendatei, immer mit `aktiv: false` und dem Vortragstitel als Kommentar (darf stehen bleiben). Den Beleg (wer, welche Stelle der Biografie) zeigt nur die Ausgabe im Terminal. `make fahrplan` aktualisiert außerdem `data/fahrplan.json`; die Datei gehört mit in den Commit.
-2. Jeden Vorschlag prüfen: Passt er, `aktiv: true` setzen, sonst stehen lassen (er wird nicht noch einmal vorgeschlagen). Achtung, der Beleg kann einen früheren Arbeitgeber nennen.
-3. Fehlt ein Vortrag, selbst eintragen. Der Code steht im pretalx-Link hinter `/talk/`. Aus `vortraege: []` wird:
+1. `make fahrplan` (braucht Internet) lädt den Fahrplan aus pretalx und schlägt Vorträge vor, deren Vortragende laut Biografie beim Sponsor arbeiten. Die Vorschläge stehen in der Sponsorendatei, immer mit `aktiv: false`, dazu Titel, Art, Beginn und Raum. Den Beleg (wer, welche Stelle der Biografie) zeigt nur die Ausgabe im Terminal.
+2. Jeden Vorschlag prüfen: Passt er, `aktiv: true` setzen, sonst stehen lassen (er wird nicht noch einmal vorgeschlagen). Der Kommentar hinter `aktiv:` hilft dabei:
+   - `# Vorschlag, Arbeitgeber laut Biografie`: Die Biografie nennt die Firma ohne Hinweis auf früher; meist passt es.
+   - `# Vorschlag, prüfen: frühere Stelle?`: Im selben Satz steht z. B. „zuvor“ oder „bis 2020“; in pretalx nachlesen.
+   - `# Vorschlag, prüfen: Firma nicht in der Biografie`: Die Firma steht dort (nicht mehr) oder nur in einem Link; in pretalx nachlesen.
+3. Fehlt ein Vortrag, selbst eintragen. Der Code steht im pretalx-Link hinter `/talk/`. Aus `vortraege: []` wird der Eintrag unten, zunächst nur mit `code` und `aktiv`; `make fahrplan` ergänzt den Rest. Erst dann erscheint er (`make pruefen` warnt bis dahin).
+4. Nach Fahrplanänderungen `make fahrplan DOWNLOAD=1`; es hält alle Einträge mit `# make fahrplan` aktuell. Ohne `DOWNLOAD=1` nimmt es den zuletzt heruntergeladenen Fahrplan aus `zwischenspeicher/` (nicht in Git) und sagt, wann er geladen wurde. `make fahrplan-ansehen` zeigt nur an.
 
    ```yaml
    vortraege:
-   - code: ABCDEF
+   - code: ABCDEF  # make fahrplan, 2027-02-10
      aktiv: true
+     titel: "Titel des Vortrags"
+     art: "Vortrag"
+     beginn: "2027-03-10 16:30"
+     raum: "audiMAX"
    ```
 
-4. Nach Fahrplanänderungen erneut `make fahrplan`. `make fahrplan-ansehen` zeigt die Vorschläge nur an.
+**Von Hand berichtigen** (z. B. Raum anders als in pretalx): das Kennzeichen `# make fahrplan, …` hinter dem Code löschen und die Zeile ändern. `make fahrplan` lässt den Eintrag dann, wie er ist, und nennt Abweichungen nur im Terminal. **Zurück zur Automatik:** `# make fahrplan` wieder hinter den Code schreiben (das Datum ergänzt `make fahrplan`) oder die Zeilen `titel` bis `raum` löschen.
 
 ## Open-Source-Engagement eines Sponsors zeigen
 
 Die Profilseite kann im Abschnitt „Open Source“ zeigen, welche Open-Source-Projekte ein Sponsor betreut oder mit entwickelt. Die Angaben stammen aus der [Dienstleisterliste des FOSSGIS e.V.](https://dienstleister.fossgis.de/liste), wo die Firmen sie selbst eintragen.
 
-1. `make dienstleister` (braucht Internet) lädt die Liste und schlägt für jeden Sponsor, dessen `website:` zur selben Domain gehört, den passenden Eintrag vor. Der Vorschlag steht danach in der Sponsorendatei, immer mit `aktiv: false`; das Terminal zeigt die Projekte.
+1. `make dienstleister` (braucht Internet) lädt die Liste und schlägt für jeden Sponsor, dessen `website:` zur selben Domain gehört, den passenden Eintrag vor. Der Vorschlag steht danach in der Sponsorendatei, immer mit `aktiv: false`, dazu die Projekte.
 2. Jeden Vorschlag prüfen: Passt er, `aktiv: true` setzen, sonst stehen lassen (er wird nicht noch einmal vorgeschlagen).
 
    ```yaml
-   dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; …
-     name: beispiel
+   dienstleister:  # …
+     name: beispiel  # make dienstleister, 2027-02-10
      aktiv: true
+     betreut:
+     - {titel: "Projekt A", url: "https://projekt-a.beispiel.de/"}
+     unterstuetzt: []
    ```
 
 3. Wurde ein Sponsor nicht gefunden (andere Domain), aber steht in der Liste: unter `name:` den Namen aus der Adresse `…/firma/NAME` von Hand eintragen, dann erneut `make dienstleister`.
-4. Vor der Veröffentlichung erneut `make dienstleister`, damit die Projekte aktuell sind. `make dienstleister-ansehen` zeigt die Vorschläge nur an.
+4. Vor der Veröffentlichung `make dienstleister DOWNLOAD=1`; es hält alle Blöcke mit `# make dienstleister` aktuell. Ohne `DOWNLOAD=1` nimmt es die zuletzt heruntergeladene Liste aus `zwischenspeicher/`. `make dienstleister-ansehen` zeigt nur an.
+
+Von Hand berichtigen und zurück zur Automatik wie bei den Vorträgen, mit dem Kennzeichen hinter `name:`.
 
 Gezeigt werden nur Projekte, die die Firma betreut (Maintainer) oder mit entwickelt (Contributor); was sie nur einsetzt, nicht.
 

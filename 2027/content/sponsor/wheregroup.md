@@ -25,40 +25,110 @@ stand: ""  # Standnummer in der Firmenausstellung, z. B. "12"
 jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
 - titel: ""
   url: ""
-vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
-- code: JZE7C8
-  aktiv: false  # Vorschlag: Die OGC-API-Standardfamilie - aktueller Stand und Einsatz mit Open Source Software
-- code: UTNBAK
-  aktiv: false  # Vorschlag: Einführung in QGIS Server
-- code: UAELDN
-  aktiv: false  # Vorschlag: Workshop Einführung Mapbender - WebGIS-Anwendungen einfach erstellen
-- code: BPRY83
-  aktiv: false  # Vorschlag: PostgreSQL-Performance-Audit mit pg_stats_statements
-- code: GCWVT9
-  aktiv: false  # Vorschlag: PostNAS-Suite Anwendertreffen
-- code: VLMTPN
-  aktiv: false  # Vorschlag: 3D-Daten auf der Webkarte mit den three.js- und deck.gl-Paketen von MapComponents
-- code: WJGPQA
-  aktiv: false  # Vorschlag: PostgreSQL / PostGIS Workshop für Einsteiger
-- code: DYWX9F
-  aktiv: false  # Vorschlag: Einführung in den QGIS-Ausdruckseditor
-- code: YDGZCG
-  aktiv: false  # Vorschlag: Höhenprofile generieren in Mapbender auf Grundlage von öffentlichen WCS-Anfragen
-- code: YDXU9T
-  aktiv: false  # Vorschlag: Austausch: Praktische QGIS-Plugins
-- code: XZSYDG
-  aktiv: false  # Vorschlag: Vom Datenchaos zur Geodateninfrastruktur – Geodatenmanagement mit Open Source
-- code: CS8FHL
-  aktiv: false  # Vorschlag: BIM auf der Webkarte:  BIM/GIS Integration mit Web-IFC und Maplibre
-- code: SX7KSR
-  aktiv: false  # Vorschlag: Benutzerdefinierte Menüs und Werkzeugleisten mit QGIS 4
-- code: A8SCHF
-  aktiv: false  # Vorschlag: 3D im Web-GIS mit MapLibre und deck.gl: hoch performant und Community-getrieben
-- code: Y3779D
-  aktiv: false  # Vorschlag: Eine länderübergreifende Softwareinitiative zur archäologischen Grabungsdokumentation
-dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; make dienstleister schlägt vor, aktiv: true zeigt das Open-Source-Engagement
-  name: wheregroup
-  aktiv: false  # Vorschlag von make dienstleister: WhereGroup GmbH
+vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag. Mit „# make fahrplan“
+            # hält es den Eintrag aktuell; von Hand ändern: Kennzeichen löschen, zurück: wieder anfügen
+- code: JZE7C8  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "Die OGC-API-Standardfamilie - aktueller Stand und Einsatz mit Open Source Software"
+  art: "Vortrag"
+  beginn: "2027-03-10 16:30"
+  raum: "HS2 (audiMAX 2)"
+- code: UTNBAK  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "Einführung in QGIS Server"
+  art: "Workshop (Präsenz)"
+  beginn: "2027-03-10 16:30"
+  raum: "WS1 (Math. SR A)"
+- code: UAELDN  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "Workshop Einführung Mapbender - WebGIS-Anwendungen einfach erstellen"
+  art: "Workshop (Präsenz)"
+  beginn: "2027-03-11 09:00"
+  raum: "WS3 (Math. SR C)"
+- code: BPRY83  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "PostgreSQL-Performance-Audit mit pg_stats_statements"
+  art: "Lightning-Talk"
+  beginn: "2027-03-11 09:10"
+  raum: "HS2 (audiMAX 2)"
+- code: GCWVT9  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "PostNAS-Suite Anwendertreffen"
+  art: "Community-Session"
+  beginn: "2027-03-11 11:10"
+  raum: "Comm1 (audiMAX SR 1)"
+- code: VLMTPN  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "3D-Daten auf der Webkarte mit den three.js- und deck.gl-Paketen von MapComponents"
+  art: "Workshop (Präsenz)"
+  beginn: "2027-03-11 14:15"
+  raum: "WS3 (Math. SR C)"
+- code: WJGPQA  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "PostgreSQL / PostGIS Workshop für Einsteiger"
+  art: "Workshop (Präsenz)"
+  beginn: "2027-03-11 14:15"
+  raum: "WS2 (Math. SR B)"
+- code: DYWX9F  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "Einführung in den QGIS-Ausdruckseditor"
+  art: "Workshop (Präsenz)"
+  beginn: "2027-03-11 16:45"
+  raum: "WS2 (Math. SR B)"
+- code: YDGZCG  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "Höhenprofile generieren in Mapbender auf Grundlage von öffentlichen WCS-Anfragen"
+  art: "Lightning-Talk"
+  beginn: "2027-03-12 09:00"
+  raum: "HS2 (audiMAX 2)"
+- code: YDXU9T  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "Austausch: Praktische QGIS-Plugins"
+  art: "Community-Session"
+  beginn: "2027-03-12 09:35"
+  raum: "Comm2 (audiMAX SR 2)"
+- code: XZSYDG  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, prüfen: frühere Stelle?
+  titel: "Vom Datenchaos zur Geodateninfrastruktur – Geodatenmanagement mit Open Source"
+  art: "Vortrag"
+  beginn: "2027-03-12 12:20"
+  raum: "HS4 (INF 306 HS 1)"
+- code: CS8FHL  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "BIM auf der Webkarte:  BIM/GIS Integration mit Web-IFC und Maplibre"
+  art: "Vortrag"
+  beginn: "2027-03-12 13:45"
+  raum: "HS4 (INF 306 HS 1)"
+- code: SX7KSR  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "Benutzerdefinierte Menüs und Werkzeugleisten mit QGIS 4"
+  art: "Lightning-Talk"
+  beginn: "2027-03-12 13:50"
+  raum: "HS2 (audiMAX 2)"
+- code: A8SCHF  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "3D im Web-GIS mit MapLibre und deck.gl: hoch performant und Community-getrieben"
+  art: "Vortrag"
+  beginn: "2027-03-12 14:20"
+  raum: "HS4 (INF 306 HS 1)"
+- code: Y3779D  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "Eine länderübergreifende Softwareinitiative zur archäologischen Grabungsdokumentation"
+  art: "Vortrag"
+  beginn: "2027-03-12 14:55"
+  raum: "HS2 (audiMAX 2)"
+dienstleister:  # Dienstleisterverzeichnis des FOSSGIS e.V.; aktiv: true zeigt das Open-Source-Engagement. Mit
+                # „# make dienstleister“ hält es make dienstleister aktuell; von Hand ändern: Kennzeichen löschen
+  name: wheregroup  # make dienstleister, 2026-12-21
+  aktiv: false  # Vorschlag
+  betreut:
+  - {titel: "Mapbender", url: "https://mapbender.org/"}
+  - {titel: "MapComponents", url: "https://mapcomponents.org"}
+  unterstuetzt:
+  - {titel: "MapServer", url: "https://mapserver.org/"}
+  - {titel: "OpenStreetMap", url: "https://www.openstreetmap.org/"}
+  - {titel: "PostNAS", url: "https://postnas-suite.github.io/postnas-suite/"}
+  - {titel: "QGIS", url: "https://qgis.org/"}
 ---
 
 Die **WhereGroup** ist eines der größten Softwareunternehmen in Deutschland, das für die Wirtschaft und die öffentliche Verwaltung GIS-Lösungen mit Open-Source-Software entwickelt. Als mittelständisches Unternehmen mit über 60 Mitarbeitenden an vier Standorten steht die **WhereGroup** aus Überzeugung für Innovation und einen kooperativen Umgang mit ihren Kunden auf Augenhöhe.

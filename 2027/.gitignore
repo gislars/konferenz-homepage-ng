@@ -5,3 +5,4 @@
 /.hugo_build.lock
 /werkzeug/__pycache__/
 /pretalx-cfp.md
+/zwischenspeicher/

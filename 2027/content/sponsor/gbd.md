@@ -21,20 +21,47 @@ stand: ""  # Standnummer in der Firmenausstellung, z. B. "12"
 jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
 - titel: ""
   url: ""
-vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
-- code: PMWBUA
-  aktiv: false  # Vorschlag: GRASS GIS für QGIS-Anwender – Von der eigenen Datenbank zur Rasteranalyse
-- code: 9HPVYA
-  aktiv: false  # Vorschlag: GBD WebSuite Anwendertreffen: grafisch konfigurieren, OSM Suche, QField ohne Cloud
-- code: 8TJEWU
-  aktiv: false  # Vorschlag: QGIS Grundlagen Workshop
-- code: WZYTWK
-  aktiv: false  # Vorschlag: Glückauf, Open Source: das digitale Rissarchiv der Bergbehörde NRW zieht um
-- code: X8NDKP
-  aktiv: false  # Vorschlag: KI-Agent für QGIS mit lokalem Sprachmodell – GBD SpatialAgents live auf dem Notebook
-dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; make dienstleister schlägt vor, aktiv: true zeigt das Open-Source-Engagement
-  name: gbd
-  aktiv: false  # Vorschlag von make dienstleister: Geoinformatikbüro Dassau GmbH
+vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag. Mit „# make fahrplan“
+            # hält es den Eintrag aktuell; von Hand ändern: Kennzeichen löschen, zurück: wieder anfügen
+- code: PMWBUA  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "GRASS GIS für QGIS-Anwender – Von der eigenen Datenbank zur Rasteranalyse"
+  art: "Workshop (Präsenz)"
+  beginn: "2027-03-10 14:15"
+  raum: "WS3 (Math. SR C)"
+- code: 9HPVYA  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "GBD WebSuite Anwendertreffen: grafisch konfigurieren, OSM Suche, QField ohne Cloud"
+  art: "Community-Session"
+  beginn: "2027-03-11 11:10"
+  raum: "Comm2 (audiMAX SR 2)"
+- code: 8TJEWU  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "QGIS Grundlagen Workshop"
+  art: "Workshop (Präsenz)"
+  beginn: "2027-03-11 16:45"
+  raum: "WS1 (Math. SR A)"
+- code: WZYTWK  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "Glückauf, Open Source: das digitale Rissarchiv der Bergbehörde NRW zieht um"
+  art: "Vortrag"
+  beginn: "2027-03-12 10:10"
+  raum: "HS4 (INF 306 HS 1)"
+- code: X8NDKP  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  titel: "KI-Agent für QGIS mit lokalem Sprachmodell – GBD SpatialAgents live auf dem Notebook"
+  art: "Demo-Session"
+  beginn: "2027-03-12 11:45"
+  raum: "HS2 (audiMAX 2)"
+dienstleister:  # Dienstleisterverzeichnis des FOSSGIS e.V.; aktiv: true zeigt das Open-Source-Engagement. Mit
+                # „# make dienstleister“ hält es make dienstleister aktuell; von Hand ändern: Kennzeichen löschen
+  name: gbd  # make dienstleister, 2026-12-21
+  aktiv: false  # Vorschlag
+  betreut:
+  - {titel: "GBD WebSuite", url: "https://gbd-websuite.de/"}
+  unterstuetzt:
+  - {titel: "GRASS", url: "https://grass.osgeo.org/"}
+  - {titel: "QGIS", url: "https://qgis.org/"}
 ---
 
 Seit 2006 bieten wir Expertise für GIS, WebGIS und GDI-Lösungen auf Open-Source-Basis. Von Düsseldorf aus leisten wir umfassende Beratung, Konzeption und Programmierung für Software wie QGIS, PostgreSQL/PostGIS, QField, GBD WebSuite und GRASS GIS.
