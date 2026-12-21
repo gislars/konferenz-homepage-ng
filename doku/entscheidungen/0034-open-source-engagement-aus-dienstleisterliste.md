@@ -1,6 +1,6 @@
 # 0034: Open-Source-Engagement der Sponsoren aus der Dienstleisterliste
 
-- **Status:** angenommen
+- **Status:** angenommen, teilweise abgelöst durch [0064](0064-abgeholte-angaben-in-der-sponsordatei.md) (Projekte in der Sponsordatei statt in `data/dienstleister.json`)
 - **Datum:** 2026-12-19
 - **Entschieden von:** Orgateam
 - **Überprüfen bei:** Klärung der offenen Frage, ob Angaben aus der Dienstleisterliste gezeigt werden dürfen

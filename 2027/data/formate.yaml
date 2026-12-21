@@ -1,17 +1,13 @@
-# Formate für den Call for Participation. Die Website führt: Beschreibung, Dauer und Ticket nur hier ändern.
-# Daraus entstehen die aufklappbare Liste auf /callforpapers/#formate, die Aufzählung {{% formate-mit-ticket %}}
-# (CfP, Anmeldung) und der Text für pretalx (make pretalx-text).
-# make pruefen vergleicht die Formate mit den Einreichungsarten in pretalx und meldet Unterschiede.
-#
-# Felder eines Eintrags:
-#   name:    Name des Formats
-#   anker:   Kurzname für Links, z. B. /callforpapers/#workshop (klein, Bindestriche, nicht mehr ändern)
-#   pretalx: Name der Einreichungsart in pretalx; eine Liste, wenn es dort mehrere sind (z. B. zwei Workshop-Längen);
-#            fehlt das Feld, muss die Art in pretalx genauso heißen wie "name"
-#   minuten: Dauer in Minuten (wie die Standarddauer in pretalx); bei mehreren Arten eine Liste, z. B. [90, 180]
-#   ticket:  "ja" = Gutscheincode fürs Ticket, "nein", oder ein kurzer Text wie "für Studierende"
-#   text:    Beschreibung in Markdown, mehrzeilig nach "|"; Dauer und Ticket nicht wiederholen, Zeit für Fragen hier nennen
-# Einreichungsarten mit Zugangscode in pretalx (z. B. "Sonstiges") werden nicht verglichen.
+# Formate des Call for Participation. Beschreibung, Dauer und Ticket nur hier ändern; pretalx bekommt eine Kopie.
+# Mehr: AUFGABEN.md#call-for-participation-und-pretalx-abgleichen. Übrige Felder optional.
+#   name     Pflicht: Name des Formats
+#   anker    Pflicht: für Links, z. B. /callforpapers/#workshop (klein, Bindestriche, nie ändern)
+#   pretalx  Name der Einreichungsart in pretalx, bei mehreren eine Liste; fehlt es, gilt name
+#   minuten  Pflicht: Dauer als Zahl; bei mehreren Arten eine Liste, Reihenfolge wie pretalx, z. B. [90, 180]
+#   ticket   Pflicht, immer in "": "ja" (kostenfreies Ticket per Gutscheincode), "nein" oder kurzer Text
+#            wie "für Studierende"
+#   text     Pflicht: Markdown, eingerückt in den Zeilen unter text: |
+#            Dauer und Ticket nicht wiederholen, Zeit für Fragen hier nennen
 
 - name: "Vortrag"
   anker: "vortrag"

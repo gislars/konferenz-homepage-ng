@@ -41,6 +41,18 @@ Schriftgrößen, Farben und Schnitte stehen nur in `assets/css/site.css`; die Sk
 - `make pruefen` meldet Werte außerhalb der Skala, in `site.css` und auf den fertigen Seiten. Welche Kombinationen vorkommen: `python3 werkzeug/pruefen.py --stile`.
 - **Bilder** in Vorlagen immer über `layouts/partials/bild.html` einbinden, mit der größten Anzeigegröße (`b`, `h`); Hugo verkleinert sie beim Bau und setzt `srcset`, `width` und `height`. Bilder im Markdown-Text laufen automatisch darüber (`_markup/render-image.html`). `make pruefen` warnt, wenn ein Bild mehr als dreimal so breit ausgeliefert wie angezeigt wird.
 
+## Kommentare in Dateien für das Orgateam
+
+Gilt für `data/*.yaml` und `archetypes/sponsor.md`. Die Kommentare beschreiben die Felder, die Anleitung beschreibt die Abläufe (ADR 0033); Maßstab ist ein neues Orgamitglied ohne Vorwissen.
+
+- **Kopf:** eine Zeile, wofür die Datei da ist, und `Mehr: AUFGABEN.md#…`, wenn es eine Anleitung gibt.
+- **Je Feld eine Zeile:** Bedeutung, Format oder erlaubte Werte, was „leer“ bewirkt. Pflichtfelder beginnen mit „Pflicht:“, der Kopf sagt „Übrige Felder optional.“; was Pflicht ist, bestimmt die Prüfung (`pruefen.py`, Schema), nicht der Kommentar.
+- **Nur, was man dem Wert nicht ansieht**, und Fallen („anker nie ändern“). Nicht, wo der Wert überall erscheint, und keine Abläufe.
+- **Keine Wiederholung:** Was die Doku ausführlich erklärt, bekommt einen Verweis statt einer Kopie.
+- **Sprache:** Deutsch, kurze Satzteile, Feldnamen wie in der Datei, Beispiele mit Platzhaltern (ADR 0010).
+- **Länge:** höchstens 120 Zeichen je Zeile.
+- **Aktuell halten:** Wer ein Feld oder sein Verhalten ändert, ändert den Kommentar mit.
+
 ## Neues Feld in `konferenz.yaml`
 
 1. Feld mit Kommentar in `data/konferenz.yaml` eintragen.

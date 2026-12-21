@@ -25,11 +25,11 @@ Für das Orgateam: Website veröffentlichen, neuen Jahrgang anlegen, Repository 
 
 Der alte Jahrgang bleibt, wie er ist. Im Hauptverzeichnis des Repositorys:
 
-1. `cp -r 2027 2028 && rm -rf 2028/public 2028/resources`, danach nur noch in `2028` arbeiten.
+1. `cp -r 2027 2028 && rm -rf 2028/public 2028/resources 2028/zwischenspeicher`, danach nur noch in `2028` arbeiten.
 2. `.hugo-version`: aktuelle Hugo-Version eintragen (siehe unten), `make hugo-installieren`.
 3. `hugo.toml`: in `baseURL` die Jahreszahl ändern. Feste Adressen, die sich selten ändern (Impressum, Liste aller Konferenzen, Skript des Ticketshops), stehen dort unter `[params]`.
 4. `data/konferenz.yaml` von oben nach unten durchgehen: Ort, Gebäude mit Adressen (`ort.gebaeude`, das erste ist der Hauptort), Logo (quadratisch, mindestens 512 × 512 px; daraus entstehen auch das Symbol für den Startbildschirm und das Web-Manifest), Foto (daraus entsteht auch das Vorschaubild zum Teilen mit 1200 × 630 px, Bildmitte), Ticketstart, Konferenzbeginn und -ende, Fristen, Beschreibung, Woche, Preise, Extras, Menü, Satz `veranstalter`, alle Links. Jahr und Datumstexte rechnet die Website selbst aus.
-5. `data/rahmenprogramm.yaml`, `data/team.yaml` und `data/hinweise.yaml` neu füllen; `data/fahrplan.json` und `data/dienstleister.json` löschen (entstehen mit `make fahrplan` und `make dienstleister` neu).
+5. `data/rahmenprogramm.yaml`, `data/team.yaml` und `data/hinweise.yaml` neu füllen.
 6. `content/sponsor/` und `static/img/s/` leeren und neu befüllen; Veranstalter und Kooperationspartner nicht vergessen.
 7. Texte in `content/` überarbeiten, ebenso die Jahreszahl in `LIESMICH.md`, `REFERENZ.md` und dieser Datei. `make pruefen` zeigt unter `vorjahr`, wo noch das alte Jahr steht, und meldet, wenn Ordner, `baseURL` und Datumsangaben nicht zusammenpassen.
 8. `make pruefen` ohne Fehler, Pull Request, Vorschau ansehen.

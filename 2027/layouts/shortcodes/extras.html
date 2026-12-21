@@ -1,4 +1,4 @@
-{{- /* Liste der hinzubuchbaren Extras aus data/konferenz.yaml (extras) */ -}}
+{{- /* Liste der hinzubuchbaren Extras aus data/konferenz.yaml (extras); Verweise auf das Rahmenprogramm löst partials/konferenz.html auf */ -}}
 <div class="extras">
 	{{- range (partialCached "konferenz.html" "k").extras }}
 	{{- /* Link nur, wenn die Seite veröffentlicht ist; ein noch nicht freigeschalteter Bereich erscheint als Text */ -}}

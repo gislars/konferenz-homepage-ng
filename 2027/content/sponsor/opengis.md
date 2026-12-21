@@ -27,22 +27,41 @@ social:  # Social-Media-Kanäle (z. B. Mastodon, LinkedIn); keine? dann "" stehe
   url: https://mastodon.online/@qfield@fosstodon.org
 - name: GitHub
   url: https://github.com/opengisch
-stand: "10"  # Standnummer in der Firmenausstellung, z. B. "12"
+stand: ""  # Standnummer in der Firmenausstellung, z. B. "12"
 jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
-- titel: "Lorem ipsum dolor (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-10-1/"
-- titel: "Consectetur adipiscing elit (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-10-2/"
-vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
-- code: 9YZKDK
-  aktiv: true  # Vorschlag: (Einfach) QField: Die Daten sind draußen und wir suchen danach
-- code: VJSUYY
-  aktiv: true  # Vorschlag: Ask me anything QGIS/QField
-- code: WHUZBL
-  aktiv: true  # Vorschlag: Nach 3 folgt 4: Die Neuesten Features von QField und Anwendungsfälle
-dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; make dienstleister schlägt vor, aktiv: true zeigt das Open-Source-Engagement
-  name: opengis
-  aktiv: false  # Vorschlag von make dienstleister: OPENGIS.ch
+- titel: ""
+  url: ""
+vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag. Mit „# make fahrplan“
+            # hält es den Eintrag aktuell; von Hand ändern: Kennzeichen löschen, zurück: wieder anfügen
+- code: 9YZKDK  # make fahrplan, 2026-12-21
+  aktiv: true
+  titel: "(Einfach) QField: Die Daten sind draußen und wir suchen danach"
+  art: "Langer Workshop am Dienstag"
+  beginn: "2027-03-09 10:00"
+  raum: "WS2 (Math. SR B)"
+- code: VJSUYY  # make fahrplan, 2026-12-21
+  aktiv: true
+  titel: "Ask me anything QGIS/QField"
+  art: "Expert:innenfragestunde"
+  beginn: "2027-03-11 14:15"
+  raum: "Comm3 (audiMAX SR 3)"
+- code: WHUZBL  # make fahrplan, 2026-12-21
+  aktiv: true
+  titel: "Nach 3 folgt 4: Die Neuesten Features von QField und Anwendungsfälle"
+  art: "Vortrag"
+  beginn: "2027-03-12 09:00"
+  raum: "HS3 (audiMAX 3)"
+dienstleister:  # Dienstleisterverzeichnis des FOSSGIS e.V.; aktiv: true zeigt das Open-Source-Engagement. Mit
+                # „# make dienstleister“ hält es make dienstleister aktuell; von Hand ändern: Kennzeichen löschen
+  name: opengis  # make dienstleister, 2026-12-21
+  aktiv: false  # Vorschlag
+  betreut:
+  - {titel: "QField", url: "https://qfield.org/"}
+  - {titel: "QFieldCloud", url: "https://qfield.cloud/"}
+  - {titel: "QGIS", url: "https://qgis.org/"}
+  - {titel: "QGIS ModelBaker", url: "https://opengisch.github.io/QgisModelBaker/docs/en/index.html"}
+  unterstuetzt:
+  - {titel: "Geogirafe", url: "https://gitlab.com/geogirafe/gg-viewer"}
 ---
 
 Wir sind Software-Entwickler, Architekten mit Full-Stack-Erfahrung und Geodaten-Ninjas! Als Kernentwickler von QField und QFieldCloud bringen wir GIS-Daten direkt ins Feld: präzise mobile Erfassung, auch offline, Echtzeit-Synchronisation und klares Nutzer- und Rollenmanagement.

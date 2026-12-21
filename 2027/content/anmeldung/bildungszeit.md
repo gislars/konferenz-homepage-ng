@@ -11,9 +11,9 @@ Bildungszeit, umgangssprachlich auch Bildungsurlaub ist der gesetzlich verbrieft
 Weiterbildung ist ständig notwendig, da Wissen veraltet oder seine Gültigkeit oder Bedeutsamkeit verlieren kann, neues oder aufbauendes Wissen ist notwendig. Die digitalisierte Arbeitswelt fordert immer wieder neue technische, organisatorische oder kommunikative Kompetenzen.
 
 Eine Anerkennung als Bildungszeit gibt Arbeitnehmenden das Recht, die Veranstaltung während der Arbeitszeit zu besuchen und sich dafür freistellen zu lassen.\
-Der Mehrwert besteht darin, dass der Arbeitnehmer:in pro Jahr bis zu 5 Tage Bildungszeit zustehen, unter Weiterzahlung des Gehalts.
+Der Mehrwert besteht darin, dass Arbeitnehmer:innen pro Jahr bis zu 5 Tage Bildungszeit zustehen, unter Weiterzahlung des Gehalts.
 
-Dass heißt, es ist nicht notwendig für eine Teilnahme an der FOSSGIS-Konferenz den Erholungsurlaub zu beanspruchen, sondern die Konferenz kann als Weiterbildungsveranstaltung genutzt werden.
+Das heißt, für die FOSSGIS-Konferenz müssen Sie keinen Erholungsurlaub nehmen, sondern können sie als Weiterbildungsveranstaltung nutzen.
 
 ### Wie läuft die Beantragung beim Arbeitgeber?
 
@@ -25,7 +25,7 @@ Reichen Sie bei Ihrem Arbeitgeber, am besten dort, wo Sie auch Ihren Antrag auf 
 
 Den inhaltlichen Ablaufplan finden Sie im [Programm](/programm/). Für die notwendige Anmeldebestätigung nutzen Sie entweder die Bestell-Email oder Ihre Rechnung, die Sie bei Konferenzticketbuchung erhalten. Anerkennungsbescheid siehe jeweiliges Bundesland.
 
-Nach dem Bildungsurlaub: Sie laden sich Ihre Teilnahmebescheingung, welche wir Ihnen in Ihrer Bestellung zur Verfügung stellen herunter und geben diese bei Ihrem Arbeitgeber ab.
+Nach dem Bildungsurlaub: Sie laden die Teilnahmebescheinigung, die wir Ihnen in Ihrer Bestellung zur Verfügung stellen, herunter und geben diese bei Ihrem Arbeitgeber ab.
 
 Für einige Länder gibt es Vordrucke für die Beantragung und Abrechnung beim Arbeitgeber. Hierzu informieren Sie sich bitte auf [bildungsurlaub.de](https://www.bildungsurlaub.de/).
 

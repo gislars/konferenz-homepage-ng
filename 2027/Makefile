@@ -39,17 +39,17 @@ logo:             ## Logo eines Sponsors tauschen: make logo KURZ=beispiel-gmbh 
 finden:           ## Datei zu einem Text der Website finden: make finden TEXT="ein paar Wörter"
 	@python3 werkzeug/finden.py '$(subst ','\'',$(TEXT))'
 
-fahrplan:         ## Fahrplan aus pretalx holen, Vorträge von Sponsoren vorschlagen (aktiv: false)
-	python3 werkzeug/fahrplan.py
+fahrplan:         ## Vorträge von Sponsoren aus pretalx vorschlagen (aktiv: false) und aktuell halten; neu laden: DOWNLOAD=1
+	python3 werkzeug/fahrplan.py $(if $(DOWNLOAD),--download)
 
 fahrplan-ansehen: ## wie fahrplan, zeigt die Vorschläge nur an und ändert nichts
-	python3 werkzeug/fahrplan.py --ansehen
+	python3 werkzeug/fahrplan.py --ansehen $(if $(DOWNLOAD),--download)
 
-dienstleister:    ## Open-Source-Engagement aus dem Dienstleisterverzeichnis holen, Sponsoren vorschlagen (aktiv: false)
-	python3 werkzeug/dienstleister.py
+dienstleister:    ## Open-Source-Engagement aus dem Dienstleisterverzeichnis vorschlagen und aktuell halten; neu laden: DOWNLOAD=1
+	python3 werkzeug/dienstleister.py $(if $(DOWNLOAD),--download)
 
 dienstleister-ansehen: ## wie dienstleister, zeigt die Vorschläge nur an und ändert nichts
-	python3 werkzeug/dienstleister.py --ansehen
+	python3 werkzeug/dienstleister.py --ansehen $(if $(DOWNLOAD),--download)
 
 pretalx-text:     ## CfP-Text für pretalx aus der Website erzeugen (pretalx-cfp.md), dann in pretalx einfügen
 	python3 werkzeug/pretalx_text.py

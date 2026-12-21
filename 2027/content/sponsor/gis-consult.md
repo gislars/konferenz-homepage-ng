@@ -27,13 +27,12 @@ social:  # Social-Media-Kanäle (z. B. Mastodon, LinkedIn); keine? dann "" stehe
   url: https://www.xing.com/pages/gis-consult-gmbh
 - name: Facebook
   url: https://www.facebook.com/gisconsultgmbh
-stand: "6"  # Standnummer in der Firmenausstellung, z. B. "12"
+stand: ""  # Standnummer in der Firmenausstellung, z. B. "12"
 jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
-- titel: "Lorem ipsum dolor (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-6-1/"
-- titel: "Consectetur adipiscing elit (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-6-2/"
-vortraege: []  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
+- titel: ""
+  url: ""
+vortraege: []  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag. Mit „# make fahrplan“
+               # hält es den Eintrag aktuell; von Hand ändern: Kennzeichen löschen, zurück: wieder anfügen
 ---
 
 GIS Consult GmbH - Ihr Partner für nachhaltige Geodatenlösungen und anspruchsvolle GIS- und Datenbankprojekte. Ob Standard- oder individuelle Lösungen - beim Thema OpenSource (rund um QGIS, GeoServer und PostGIS) stehen wir für Innovation und Nachhaltigkeit.

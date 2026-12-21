@@ -1,6 +1,6 @@
 # 0028: Sponsorenseite für Firmen: Sponsor werden, Ausstellung, Logos
 
-- **Status:** angenommen
+- **Status:** angenommen, ergänzt durch [0063](0063-sponsorenangaben-global-schalten.md) (Angaben für alle ein- und ausblenden)
 - **Datum:** 2026-12-18
 - **Ergänzt / löst ab:** ergänzt [0026](0026-veranstalter-prominent.md) (kein eigener Abschnitt für Veranstalter auf der Sponsorenseite)
 

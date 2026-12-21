@@ -398,8 +398,7 @@ def pruefe_offline():
                     f"{os.path.relpath(pd, PROJEKT)}:{n}",
                     "offline",
                     "lädt beim Bau Daten aus dem Netz; Bauen muss ohne Internet gehen (ADR 0058). Daten mit einem "
-                    "eigenen "
-                    "make-Befehl holen und als Kopie in data/ ablegen, wie make fahrplan",
+                    "eigenen make-Befehl holen und als Kopie im Repository ablegen, wie make fahrplan",
                 )
 
 
@@ -610,13 +609,83 @@ SPONSOR_FELDER = {
 URL = re.compile(r"^https?://\S+$")
 
 
+VORTRAG_FELDER = {"code", "aktiv", "titel", "art", "beginn", "raum"}  # titel bis raum trägt make fahrplan ein
+DIENSTLEISTER_FELDER = {"name", "aktiv", "betreut", "unterstuetzt"}  # betreut, unterstuetzt: make dienstleister
+
+
+def pruefe_sponsor_vortraege(k, pd):
+    """vortraege: code und aktiv; ein aktiver Vortrag erscheint erst mit titel und beginn (make fahrplan)."""
+    codes = set()
+    for e in k.get("vortraege") or []:
+        if not isinstance(e, dict) or not {"code", "aktiv"} <= set(e) or set(e) - VORTRAG_FELDER:
+            fund(
+                "Fehler",
+                zeile(pd, "vortraege:"),
+                "sponsor",
+                f"vortraege: jeder Eintrag braucht code und aktiv, dazu nur titel, art, beginn, raum; gefunden: {e}",
+            )
+            continue
+        wo = zeile(pd, f"code: {e['code']}")
+        if not isinstance(e["aktiv"], bool):
+            fund("Fehler", wo, "sponsor", f"vortraege: aktiv bei {e['code']} muss true oder false sein")
+        if e["code"] in codes:
+            fund("Fehler", wo, "sponsor", f"vortraege: {e['code']} steht doppelt")
+        codes.add(e["code"])
+        if e.get("beginn") and not re.fullmatch(r"\d{4}-\d\d-\d\d \d\d:\d\d", str(e["beginn"])):
+            fund("Fehler", wo, "sponsor", f'vortraege: beginn bei {e["code"]} als "JJJJ-MM-TT SS:MM"')
+        if e["aktiv"] is True and not (e.get("titel") and e.get("beginn")):
+            fund(
+                "Warnung",
+                wo,
+                "sponsor",
+                f"vortraege: {e['code']} ist aktiv, aber ohne titel und beginn; erscheint erst nach make fahrplan "
+                "(braucht Internet)",
+            )
+
+
+def pruefe_sponsor_dienstleister(k, pd):
+    """dienstleister: name und aktiv; betreut und unterstuetzt sind Listen mit titel und url."""
+    dl = k.get("dienstleister")
+    if dl is None:
+        return
+    wo = zeile(pd, "dienstleister:")
+    if (
+        not isinstance(dl, dict)
+        or not {"name", "aktiv"} <= set(dl)
+        or set(dl) - DIENSTLEISTER_FELDER
+        or not isinstance(dl["aktiv"], bool)
+    ):
+        fund(
+            "Fehler",
+            wo,
+            "sponsor",
+            "dienstleister: braucht name und aktiv (true oder false), dazu nur betreut und unterstuetzt; "
+            f"gefunden: {dl}",
+        )
+        return
+    if dl["aktiv"] and not dl["name"]:
+        fund(
+            "Fehler", wo, "sponsor", "dienstleister: aktiv: true, aber kein name; den Namen aus …/firma/NAME eintragen"
+        )
+    for f in ("betreut", "unterstuetzt"):
+        liste = dl.get(f)
+        if liste is not None and (
+            not isinstance(liste, list) or any(not isinstance(p, dict) or set(p) != {"titel", "url"} for p in liste)
+        ):
+            fund("Fehler", wo, "sponsor", f"dienstleister: {f} ist eine Liste mit je titel und url")
+    if dl["aktiv"] and dl["name"] and "betreut" not in dl and "unterstuetzt" not in dl:
+        fund(
+            "Warnung",
+            wo,
+            "sponsor",
+            "dienstleister: aktiv, aber ohne Projekte; Abschnitt „Open Source“ erscheint erst nach make dienstleister "
+            "(braucht Internet)",
+        )
+
+
 def pruefe_sponsorseiten():
     """Sponsoren, Medienpartner, Veranstalter und Kooperationspartner: je eine Datei content/sponsor/<name>.md."""
-    fp = f"{PROJEKT}/data/fahrplan.json"
-    fahrplan = json.loads(Path(fp).read_text(encoding="utf-8")).get("vortraege", {}) if os.path.exists(fp) else None
-    dp = f"{PROJEKT}/data/dienstleister.json"
     staende = defaultdict(list)
-    verzeichnis = json.loads(Path(dp).read_text(encoding="utf-8")).get("firmen", {}) if os.path.exists(dp) else {}
     for d in sorted(os.listdir(f"{PROJEKT}/content/sponsor")):
         if not d.endswith(".md") or d == "_index.md":
             continue
@@ -730,54 +799,8 @@ def pruefe_sponsorseiten():
                 "buchbar. "
                 'Stufe oder Standnummer prüfen (stand: "" lässt den Stand weg).',
             )
-        codes = set()
-        for e in k.get("vortraege") or []:
-            if not isinstance(e, dict) or set(e) != {"code", "aktiv"}:
-                fund(
-                    "Fehler",
-                    zeile(pd, "vortraege:"),
-                    "sponsor",
-                    f"vortraege: jeder Eintrag braucht genau code und aktiv, gefunden: {e}",
-                )
-                continue
-            wo = zeile(pd, f"code: {e['code']}")
-            if not isinstance(e["aktiv"], bool):
-                fund("Fehler", wo, "sponsor", f"vortraege: aktiv bei {e['code']} muss true oder false sein")
-            if e["code"] in codes:
-                fund("Fehler", wo, "sponsor", f"vortraege: {e['code']} steht doppelt")
-            codes.add(e["code"])
-            if fahrplan is not None and e["aktiv"] is True and str(e["code"]) not in fahrplan:
-                fund(
-                    "Warnung",
-                    wo,
-                    "sponsor",
-                    f"vortraege: {e['code']} ist aktiv, steht aber nicht in data/fahrplan.json (abgesagt? Tippfehler? "
-                    "make fahrplan); erscheint nicht",
-                )
-        dl = k.get("dienstleister")
-        if dl is not None:
-            if not isinstance(dl, dict) or set(dl) != {"name", "aktiv"} or not isinstance(dl["aktiv"], bool):
-                fund(
-                    "Fehler",
-                    zeile(pd, "dienstleister:"),
-                    "sponsor",
-                    f"dienstleister: braucht genau name und aktiv (true oder false), gefunden: {dl}",
-                )
-            elif dl["aktiv"] and not dl["name"]:
-                fund(
-                    "Fehler",
-                    zeile(pd, "dienstleister:"),
-                    "sponsor",
-                    "dienstleister: aktiv: true, aber kein name; den Namen aus …/firma/NAME eintragen",
-                )
-            elif dl["aktiv"] and dl["name"] not in verzeichnis:
-                fund(
-                    "Warnung",
-                    zeile(pd, "dienstleister:"),
-                    "sponsor",
-                    f"dienstleister: „{dl['name']}“ steht nicht in data/dienstleister.json (Tippfehler? make "
-                    "dienstleister); Abschnitt „Open Source“ erscheint nicht",
-                )
+        pruefe_sponsor_vortraege(k, pd)
+        pruefe_sponsor_dienstleister(k, pd)
         for f, teile in (("links", ("text", "url")), ("social", ("name", "url")), ("jobs", ("titel", "url"))):
             if k.get(f) is None:  # Feld gelöscht oder leer gelassen: erscheint einfach nicht
                 continue
@@ -919,6 +942,59 @@ def pruefe_konferenz_felder(k):
                     f"Logo ist {b}×{h} px; für das Symbol auf dem Startbildschirm (Web-Manifest) "
                     "quadratisch und mindestens 512×512 px, sonst wird es beschnitten oder unscharf",
                 )
+
+
+SPONSOREN_ZEIGEN = {
+    "platin_leiste": "Logos der Platinsponsoren in der Seitenleiste",
+    "stellen": "Stellenangebote",
+    "dienstleister": "Open Source aus der Dienstleisterliste",
+    "vortraege": "Vorträge",
+    "stand": "Standnummern",
+}
+
+
+def pruefe_sponsoren_zeigen(k):
+    """sponsoren_zeigen: nur true/false; bei false nennen, was in den Sponsordateien steht und deshalb fehlt."""
+    pd = f"{PROJEKT}/data/konferenz.yaml"
+    zeigen = k.get("sponsoren_zeigen") or {}
+    if not isinstance(zeigen, dict):
+        return
+    for f, wert in zeigen.items():
+        if f in SPONSOREN_ZEIGEN and not isinstance(wert, bool):
+            fund("Fehler", zeile(pd, f"  {f}:"), "daten", f"sponsoren_zeigen: {f}: nur true oder false")
+    aus = [f for f in SPONSOREN_ZEIGEN if zeigen.get(f) is False]
+    if not aus:
+        return
+    betroffen = defaultdict(list)
+    for d in sorted(glob.glob(f"{PROJEKT}/content/sponsor/*.md")):
+        if d.endswith("_index.md"):
+            continue
+        s = kopfdaten(d) or {}
+        name = os.path.splitext(os.path.basename(d))[0]
+        hat = {
+            "platin_leiste": s.get("stufe") == "Platin",
+            "stellen": any(isinstance(j, dict) and j.get("url") for j in s.get("jobs") or []),
+            "dienstleister": isinstance(s.get("dienstleister"), dict)
+            and bool(s["dienstleister"].get("name"))
+            and s["dienstleister"].get("aktiv") is True,
+            "vortraege": any(isinstance(v, dict) and v.get("aktiv") is True for v in s.get("vortraege") or []),
+            "stand": bool(s.get("stand")),
+        }
+        for f in aus:
+            if hat[f]:
+                betroffen[f].append(name)
+    for f in aus:
+        if betroffen[f]:
+            namen = betroffen[f]
+            fund(
+                "Hinweis",
+                zeile(pd, f"  {f}:"),
+                "daten",
+                f"{SPONSOREN_ZEIGEN[f]} ausgeblendet (sponsoren_zeigen: {f}: false), eingetragen bei "
+                f"{len(namen)} {'Sponsor' if len(namen) == 1 else 'Sponsoren'}: "
+                f"{', '.join(namen[:3])}{' …' if len(namen) > 3 else ''}; "
+                "zum Anzeigen auf true setzen",
+            )
 
 
 LINK_IM_TEXT = re.compile(r"\]\(|<a\s", re.IGNORECASE)
@@ -1129,6 +1205,15 @@ def pruefe_konferenz_listen(k, beginn=None, ende=None):
             ort = eintrag_zeile(liste, i)
             if not felder_pruefen(e, ort, liste, pflicht, erlaubt) and not isinstance(e, dict):
                 continue
+            # Extras mit Verknüpfung zu einem Termin: Tag und Link kommen aus dem Rahmenprogramm
+            if liste == "extras" and "rahmenprogramm" in e and set(e) & {"wann", "seite", "anker"}:
+                fund(
+                    "Fehler",
+                    ort,
+                    liste,
+                    "rahmenprogramm: Tag und Link kommen aus dem Termin in data/rahmenprogramm.yaml; "
+                    "bitte löschen: " + ", ".join(sorted(set(e) & {"wann", "seite", "anker"})),
+                )
             # Preise und Texte: keine Zahlen (0 erschiene als „nicht enthalten“),
             # keine Links in Texten, die selbst Link sind
             for f in ("vor_ort", "online", "preis") if liste in ("tickets", "extras") else ():
@@ -1379,7 +1464,17 @@ def pruefe_quellen(daten):
             ort,
             "rahmenprogramm",
             pflicht={"titel", "anker", "termine", "text"},
-            erlaubt={"titel", "anker", "termine", "zeitangabe", "kurz", "text", "exkursion", "abgesagt"},
+            erlaubt={
+                "titel",
+                "anker",
+                "termine",
+                "zeitangabe",
+                "kurz",
+                "text",
+                "exkursion",
+                "abgesagt",
+                "hoehepunkt",
+            },
         ):
             continue
         a = str(e["anker"])
@@ -1444,6 +1539,15 @@ def pruefe_quellen(daten):
                 )
         if "abgesagt" in e and not isinstance(e["abgesagt"], bool):
             fund("Fehler", ort, "rahmenprogramm", "abgesagt: nur true oder false")
+        h = e.get("hoehepunkt")
+        if "hoehepunkt" in e and not (isinstance(h, bool) or (isinstance(h, str) and h.strip())):
+            fund(
+                "Fehler",
+                ort,
+                "rahmenprogramm",
+                "hoehepunkt: true (mit dem Titel) oder ein kurzer Text in Anführungszeichen, "
+                'z. B. hoehepunkt: "Mapathon"',
+            )
         if "exkursion" in e:
             felder_pruefen(
                 e["exkursion"],
@@ -1452,6 +1556,36 @@ def pruefe_quellen(daten):
                 pflicht={"treffpunkt", "anmeldung"},
                 erlaubt={"treffpunkt", "betreuung", "dauer", "anmeldung"},
                 name="exkursion",
+            )
+
+    # Extras, die mit einem Termin verknüpft sind: den Termin muss es geben, abgesagt gehört er nicht mehr dazu
+    termine = {str(e.get("anker")): e for e in daten["rahmenprogramm"] if isinstance(e, dict)}
+    for i, x in enumerate(k.get("extras") or []):
+        if not isinstance(x, dict):
+            continue
+        ziel = x.get("rahmenprogramm")
+        if ziel is not None and str(ziel) not in termine:
+            fund(
+                "Fehler",
+                eintrag_zeile("extras", i),
+                "extras",
+                f"rahmenprogramm: {ziel} gibt es in data/rahmenprogramm.yaml nicht (anker des Termins angeben)",
+            )
+        elif ziel is not None and termine[str(ziel)].get("abgesagt") is True:
+            fund(
+                "Warnung",
+                eintrag_zeile("extras", i),
+                "extras",
+                f"der Termin „{ziel}“ ist abgesagt; das Extra aus der Liste löschen (und im Ticketshop schließen)",
+            )
+        # Von Hand auf einen Termin verlinkt und mit Tag: der Tag steht dann doppelt
+        elif ziel is None and x.get("seite") == "rahmenprogramm" and str(x.get("anker")) in termine and x.get("wann"):
+            fund(
+                "Warnung",
+                eintrag_zeile("extras", i),
+                "extras",
+                f"Tag steht schon beim Termin „{x.get('anker')}“; statt wann, seite und anker "
+                f"„rahmenprogramm: {x.get('anker')}“ schreiben, dann zieht der Tag beim Verschieben mit",
             )
 
     # Bilder im Markdown: Alternativtext
@@ -1504,6 +1638,7 @@ def pruefe_quellen(daten):
             )
 
     pruefe_konferenz_felder(k)
+    pruefe_sponsoren_zeigen(k)
     pruefe_fristen(k)
 
     # Jobbörse: Platzhalter der Vorlage dürfen nicht veröffentlicht werden
@@ -1630,8 +1765,10 @@ def pruefe_quellen(daten):
     zaehler = defaultdict(int)
     for p in glob.glob(f"{PROJEKT}/content/**/*.md", recursive=True) + glob.glob(f"{PROJEKT}/data/*.yaml"):
         for z in zeilen(p):
-            # Jahr am Anfang eines Dateinamens (data/2026-05-20-bescheid….pdf) ist kein veralteter Text
-            zaehler[os.path.relpath(p, PROJEKT)] += len(re.findall(rf"(?<![\d/]){alt}(?!\d)", z))
+            # Jahr am Anfang eines Dateinamens (data/2026-05-20-bescheid….pdf) ist kein veralteter Text,
+            # ebenso das Datum im Kennzeichen „# make fahrplan, 2026-12-21“
+            text = re.sub(r"# make \w+, \d{4}-\d\d-\d\d", "", z)
+            zaehler[os.path.relpath(p, PROJEKT)] += len(re.findall(rf"(?<![\d/]){alt}(?!\d)", text))
     for p, n in sorted(zaehler.items()):
         if n:
             fund("Hinweis", p, "vorjahr", f"{n}× „{alt}“; beim Jahreswechsel prüfen, ob das noch stimmt")

@@ -2,8 +2,9 @@
 	Sponsorenseite. Alle Angaben aus dem Seitenkopf von content/sponsor/<name>.md:
 	stufe, logo, weight (Reihenfolge), name (kurzer Anzeigename), kurz, website, links (text, url), email, telefon, adresse (Zeilen), social (name, url),
 	für den Abschnitt „Auf der FOSSGIS“, alles von der Konferenzorga eingetragen bzw. bestätigt:
-	stand (Standnummer), vortraege (pretalx-Code und aktiv: true; Titel, Zeit und Raum aus data/fahrplan.json), jobs (titel, url).
-	Abschnitt „Open Source“: dienstleister (name und aktiv: true; Projekte aus data/dienstleister.json, make dienstleister).
+	stand (Standnummer), vortraege (code und aktiv: true; titel, art, beginn, raum trägt make fahrplan ein), jobs (titel, url).
+	Abschnitt „Open Source“: dienstleister (name und aktiv: true; betreut, unterstuetzt trägt make dienstleister ein).
+	sponsoren_zeigen in data/konferenz.yaml blendet stand, vortraege, jobs und dienstleister für alle aus (false); fehlt es, erscheint alles.
 */ -}}
 {{ define "main" }}
 {{- $s := partial "sponsor-eintrag.html" . -}}
@@ -12,7 +13,9 @@
 {{- /* leere Platzhalter ("") aus der Datei überspringen */ -}}
 {{- $links := where ($p.links | default slice) "url" "ne" "" -}}
 {{- $social := where ($p.social | default slice) "url" "ne" "" -}}
-{{- $jobs := where ($p.jobs | default slice) "url" "ne" "" -}}
+{{- $zeigen := hugo.Data.konferenz.sponsoren_zeigen | default dict -}}
+{{- $jobs := cond (ne $zeigen.stellen false) (where ($p.jobs | default slice) "url" "ne" "") slice -}}
+{{- $stand := cond (ne $zeigen.stand false) ($p.stand | default "") "" -}}
 {{- $adresse := slice }}{{ range $p.adresse }}{{ if . }}{{ $adresse = $adresse | append . }}{{ end }}{{ end -}}
 <header class="profilkopf">
 	{{- with $s.stufe_text }}<p class="label">{{ . }} der FOSSGIS {{ $k.jahr }}</p>{{ end }}
@@ -22,14 +25,16 @@
 <div class="profil">
 	<div class="inhalt seite-text profil__text">
 		{{- /* Erst „Auf der FOSSGIS“ (Stand, Vorträge, Stellen): das suchen Besucher hier; danach der Firmentext */ -}}
-		{{- /* nur bestätigte Vorträge (aktiv: true), die im Fahrplan stehen */ -}}
-		{{- $fahrplan := (index hugo.Data "fahrplan").vortraege -}}
+		{{- /* nur bestätigte Vorträge (aktiv: true) mit Titel und Beginn; der Link führt zu pretalx */ -}}
+		{{- $pretalx := strings.TrimSuffix "/" hugo.Data.konferenz.links.pretalx -}}
 		{{- $vortraege := slice -}}
-		{{- range $p.vortraege }}{{ if eq .aktiv true }}{{ with index $fahrplan .code }}{{ $vortraege = $vortraege | append . }}{{ end }}{{ end }}{{ end -}}
-		{{- if or $p.stand $vortraege $jobs }}
+		{{- if ne $zeigen.vortraege false }}{{ range $p.vortraege }}{{ if and (eq .aktiv true) .titel .beginn }}
+			{{- $vortraege = $vortraege | append (merge . (dict "url" (printf "%s/talk/%s/" $pretalx .code))) }}
+		{{- end }}{{ end }}{{ end -}}
+		{{- if or $stand $vortraege $jobs }}
 		<h2 id="konferenz">Auf der FOSSGIS {{ $k.jahr }}</h2>
 		<ul class="auftritt">
-			{{- with $p.stand }}<li><span class="label">Firmenausstellung</span><strong>Stand {{ . }}</strong></li>{{ end }}
+			{{- with $stand }}<li><span class="label">Firmenausstellung</span><strong>Stand {{ . }}</strong></li>{{ end }}
 			{{- with $vortraege }}
 			{{- /* Bei vielen Programmpunkten die ersten drei zeigen, den Rest aufklappbar (ohne JavaScript) */ -}}
 			{{- $alle := sort . "beginn" }}{{ $sofort := 3 -}}
@@ -60,8 +65,9 @@
 		{{- end }}
 		{{ .Content }}
 		{{- /* Open-Source-Engagement aus dem Dienstleisterverzeichnis, nur wenn die Orga es bestätigt hat (aktiv: true) */ -}}
-		{{- with $p.dienstleister }}{{ if and .name (eq .aktiv true) }}{{ with index ((index hugo.Data "dienstleister").firmen | default dict) .name }}
-		{{- $betreut := where .projekte "rolle" "betreut" }}{{ $unterstuetzt := where .projekte "rolle" "unterstuetzt" -}}
+		{{- with $p.dienstleister }}{{ if and .name (eq .aktiv true) (ne $zeigen.dienstleister false) }}
+		{{- $url := printf "%s/firma/%s" (strings.TrimSuffix "/" hugo.Data.konferenz.links.dienstleister) .name -}}
+		{{- $betreut := .betreut | default slice }}{{ $unterstuetzt := .unterstuetzt | default slice -}}
 		{{- if or $betreut $unterstuetzt }}
 		<h2 id="open-source">Open Source</h2>
 		<ul class="auftritt">
@@ -76,9 +82,9 @@
 			</li>
 			{{- end }}
 		</ul>
-		<p class="quelle">Angaben der Firma im <a href="{{ .url }}">Dienstleisterverzeichnis des FOSSGIS e.V.</a></p>
+		<p class="quelle">Angaben der Firma im <a href="{{ $url }}">Dienstleisterverzeichnis des FOSSGIS e.V.</a></p>
 		{{- end }}
-		{{- end }}{{ end }}{{ end }}
+		{{- end }}{{ end }}
 	</div>
 	<aside class="steckbrief" aria-label="Auf einen Blick">
 		<div class="steckbrief__logo">{{ with $s.e.logo }}<img {{ partial "bild.html" (dict "pfad" . "b" 320 "h" 110) | safeHTMLAttr }} alt="Logo {{ $s.e.name }}">{{ end }}</div>

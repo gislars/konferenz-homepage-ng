@@ -1,12 +1,11 @@
 # yaml-language-server: $schema=../werkzeug/konferenz.schema.json
 # (Zeile oben: Editoren wie VS Code zeigen damit erlaubte Felder und Tippfehler an; nicht löschen.)
-# Jährliche Eckdaten. Texte der einzelnen Seiten stehen in content/*.md.
-# Jede Angabe steht nur hier. Jahr, „9.–13. März 2027“, Wochentage und der Ticketstart als Text
-# werden aus den Datumsangaben berechnet. In Texten: {{% wert "datum" %}}, siehe REFERENZ.md.
+# Eckdaten des Jahrgangs; jede Angabe steht nur hier. Mehr: AUFGABEN.md#eckdaten-und-werte-im-text
+# Im Text: {{% wert "name" %}} (REFERENZ.md#werte-im-text); Wochentage und „9.–13. März 2027“ berechnet die Website.
 ort:
-  name: Heidelberg                     # Stadt; steht in der Seitenleiste, der Preistabelle und für Suchmaschinen
-  detail: "Universität, audiMAX und Mathematikon"  # kurz, welche Gebäude; steht oben auf der Anmeldeseite unter dem Ort
-  # Gebäude mit Adresse; das erste ist der Hauptort. Steht auf der Standortseite ({{< adresse >}}) und für Suchmaschinen.
+  name: Heidelberg                     # Stadt
+  detail: "Universität, audiMAX und Mathematikon"  # kurz, welche Gebäude
+  # gebaeude: je Gebäude name, strasse, plz; das erste ist der Hauptort
   gebaeude:
     - name: "audiMAX der Universität Heidelberg"
       strasse: "Im Neuenheimer Feld 289"
@@ -14,28 +13,23 @@ ort:
     - name: "Mathematikon"
       strasse: "Im Neuenheimer Feld 205"
       plz: "69120"
-logo: img/fossgis-logo-2027.png  # quadratisch, mindestens 512×512 px; daraus entstehen auch das Symbol für den Startbildschirm und das Web-Manifest
-sprache: "Deutsch, in Ausnahmefällen Englisch"  # Konferenzsprache; steht im Call for Participation und in der FAQ
+logo: img/fossgis-logo-2027.png  # quadratisch, mindestens 512×512 px (auch Symbol für den Startbildschirm)
+sprache: "Deutsch, in Ausnahmefällen Englisch"  # Konferenzsprache
 foto:
-  datei: img/heigit-audimax-201-1-hp.jpg   # großes Bild oben auf der Startseite, Pfad in static/
-  alt: "Das audiMAX der Universität Heidelberg"  # was auf dem Bild zu sehen ist (für Screenreader), ohne Formatierung
+  datei: img/heigit-audimax-201-1-hp.jpg   # großes Bild oben auf der Startseite, Pfad unter static/
+  alt: "Das audiMAX der Universität Heidelberg"  # was zu sehen ist (für Screenreader)
   nachweis: "Foto: HeiGIT"
 
-# Datumsangaben immer als "JJJJ-MM-TT" in Anführungszeichen. Beim Ticketstart geht anfangs auch nur der Monat
-# ("2027-01"); der Verkauf schaltet sich erst ein, wenn der Tag eingetragen ist.
-# Sie schalten die Hinweise um: vor shop_start „vor“, ab shop_start „shop“, ab konferenz_beginn „woche“,
-# nach konferenz_ende „nach“.
+# Datum als "JJJJ-MM-TT"; bestimmen auch die Phasen (REFERENZ.md#phasen).
+# shop_start anfangs auch nur "JJJJ-MM"; der Ticketshop erscheint erst, wenn der Tag eingetragen ist.
 shop_start: "2027-01-07"
 konferenz_beginn: "2027-03-09"
 konferenz_ende: "2027-03-13"
-storno_tage: 14                        # Tickets bis so viele Tage vor konferenz_beginn kostenlos stornierbar; im Text {{% frist "storno_ende" %}}
+storno_tage: 14                        # so viele Tage vor konferenz_beginn kostenlos stornierbar
 
-# Fristen und Termine rund um die Konferenz, nach Thema geordnet. Im Text: {{% frist "cfp_ende" %}} ergibt „1. November 2026“.
-# Datum als "JJJJ-MM-TT". Steht erst der Monat fest: "JJJJ-MM" (ergibt „Januar 2027“); im Text dann „ab …“ oder „bis …“
-# schreiben oder {{% frist "name" "am" %}} („am 4. März 2027“ bzw. „im März 2027“), nicht „Anfang …“ oder „bis zum …“.
-# Außer diesen Namen gehen im Text auch shop_start, konferenz_beginn, konferenz_ende und storno_ende (berechnet).
-# Datum ändern: nur hier. Neue Frist: Zeile mit eigenem Namen ergänzen (Kleinbuchstaben und _), dann im Text verwenden.
-# Fristen in der Vergangenheit dürfen stehen bleiben.
+# Fristen, nach Thema: "JJJJ-MM-TT", solange nur der Monat feststeht "JJJJ-MM". Im Text: {{% frist "cfp_ende" %}}
+# Neue Frist: Zeile mit eigenem Namen (klein, mit _). Vergangene dürfen stehen bleiben.
+# Mehr: AUFGABEN.md#frist-eintragen-oder-ändern, Schreibweisen: REFERENZ.md#fristen-im-text
 fristen:
   # Programmkomitee
   programmkomitee_melden: "2026-07-31"      # bis dann Interesse an der Mitarbeit im Programmkomitee melden
@@ -52,7 +46,7 @@ fristen:
   academic_rueckmeldung: "2027-01-07"       # Reviewer geben Rückmeldung zu den Academic-Track-Einreichungen
   tagungsband_einreichen: "2027-02-02"      # bis dann Beiträge für den Tagungsband einreichen
   # Sponsoren und Aussteller
-  sponsoren_drucksachen: "2027-02-01"       # bis dann liefern Sponsoren Textbeitrag und Logo für Programmheft und Tagungsband
+  sponsoren_drucksachen: "2027-02-01"       # Text und Logo der Sponsoren für Programmheft und Tagungsband
   stand_anmeldung: "2027-02-16"             # bis dann einen Ausstellerstand anmelden
   # Helfende
   helfen_registrierung: "2027-01"           # ab dann im Helfer:innensystem registrieren
@@ -60,22 +54,22 @@ fristen:
   # Teilnehmende
   infos_teilnehmende: "2027-03-04"          # Versand der Infos zur Teilnahme
   # Nach der Konferenz
-  # feedback_ende: "JJJJ-MM-TT"            # letzter Tag der Umfrage (links.feedback); danach verschwindet die Karte „Feedback geben“. Zum Eintragen das # vorn entfernen
+  # feedback_ende: "JJJJ-MM-TT"            # letzter Tag der Umfrage (links.feedback); # vorn entfernen
 
-# Für Suchmaschinen. Davor steht automatisch „FOSSGIS-Konferenz 9.–13. März 2027 in Heidelberg.“
-# Zusammen höchstens etwa 160 Zeichen. Einzelne Seiten haben im Kopf eine eigene „description:“.
+# Für Suchmaschinen, nach „FOSSGIS-Konferenz 9.–13. März 2027 in Heidelberg.“; zusammen höchstens etwa 160 Zeichen.
 beschreibung: "Freie Software für Geoinformationssysteme, Open Data und OpenStreetMap, vor Ort und online."
 
-# Texte in woche, tickets, leistungen und extras (und dank, veranstalter) dürfen Markdown enthalten:
-# **fett**, *kursiv*, [Link](https://…). Ausnahme: Texte, die selbst ein Link werden (mit seite:), und menue: dort keine Links.
+# In woche, tickets, leistungen, extras, dank, veranstalter ist Markdown erlaubt; Text mit seite: wird selbst ein Link,
+# darin also keine Links. Mehr: REFERENZ.md#worauf-man-in-datakonferenzyaml-achten-muss
+# seite (in tickets, leistungen, extras, menue): Pfad unter content/ ohne .md, bei Ordnern nur der Ordner
+#   (sponsor, nicht sponsoren); anker: Marke aus {#…} der Zielseite, Groß-/Kleinschreibung beachten (Kostenfrei)
 
-# Ein Eintrag pro Programmtag, nach Datum geordnet. Der erste Tag ist konferenz_beginn, der letzte konferenz_ende;
-# Tage ohne Programm dazwischen einfach weglassen. Der Wochentag wird berechnet.
+# woche: ein Eintrag je Programmtag, von konferenz_beginn bis konferenz_ende; Tage ohne Programm weglassen.
+#   Übrige Felder optional.
 #   datum   Pflicht: "JJJJ-MM-TT"
-#   art     Pflicht: konferenz (Haupttag mit Vorträgen), workshops oder community. Haupttage sind auf der
-#           Startseite hervorgehoben und ergeben {{% wert "haupttage_text" %}} („Mittwoch bis Freitag“)
-#   was     Pflicht: Name des Tages; gleiche Namen an aufeinanderfolgenden Tagen werden zusammengefasst („Mi–Fr Konferenz“)
-#   detail  kurze Zeile dazu
+#   art     Pflicht: konferenz (Haupttag mit Vorträgen), workshops oder community
+#   was     Pflicht: Name des Tages; gleiche an Folgetagen werden zusammengefasst („Mi–Fr Konferenz“)
+#   detail  kurze Zeile; Termine mit hoehepunkt: aus data/rahmenprogramm.yaml hängt die Website selbst an
 woche:
   - datum: "2027-03-09"
     art: workshops
@@ -84,11 +78,11 @@ woche:
   - datum: "2027-03-10"
     art: konferenz
     was: Konferenz
-    detail: "Vorträge im audiMAX, Workshops 90 Min., Abendveranstaltung"
+    detail: "Vorträge im audiMAX, Workshops 90 Min."
   - datum: "2027-03-11"
     art: konferenz
     was: Konferenz
-    detail: "Vorträge im audiMAX, Workshops 90 Min., Mitgliederversammlung"
+    detail: "Vorträge im audiMAX, Workshops 90 Min."
   - datum: "2027-03-12"
     art: konferenz
     was: Konferenz
@@ -98,19 +92,17 @@ woche:
     was: OSM-Samstag
     detail: "und Community Sprint, Mathematikon, kostenfrei"
 
-# Anmeldeseite: Preistabelle, Leistungen und Extras.
-# vor_ort_ausgebucht: true zeigt auf der Anmeldeseite den Hinweis auf Onlinetickets und Warteliste.
-vor_ort_ausgebucht: false
-# Ab so vielen Stunden Mithilfe gibt es ein kostenfreies Ticket; im Text {{% wert "helfen_stunden" %}}
-helfen_stunden: 10
+# Anmeldeseite. Mehr: AUFGABEN.md#ticketverkauf-und-anmeldeseite
+vor_ort_ausgebucht: false   # true = Hinweis auf Onlinetickets und Warteliste
+helfen_stunden: 10          # ab so vielen Stunden Mithilfe ein kostenfreies Ticket
 
-# tickets: eine Zeile der Preistabelle je Ticket, in dieser Reihenfolge.
-#   Preise immer als Text in Anführungszeichen ("385 €", "0 €"); leer oder fehlend = „–“ (gibt es nicht).
-#   art      regulaer: genau ein Ticket; sein Preis steht oben auf der Anmeldeseite und in {{% wert "preis_vor_ort" %}}
-#            ermaessigt: höchstens ein Ticket; steht oben auf der Anmeldeseite. Bei allen anderen weglassen.
-#   vor_ort_frei_waehlbar  true = Betrag vor Ort frei wählbar von 0 bis zum regulären Preis (statt vor_ort)
+# tickets: eine Zeile der Preistabelle je Ticket, in dieser Reihenfolge. name Pflicht, übrige Felder optional.
+#   vor_ort, online  Preis in Anführungszeichen ("385 €", "0 €"); leer = „–“ (gibt es nicht)
+#   art      nur regulaer (genau ein Ticket) und ermaessigt (höchstens eins), sonst weglassen; ihre Preise stehen
+#            oben auf der Anmeldeseite, der reguläre ist auch die Obergrenze für vor_ort_frei_waehlbar
+#   vor_ort_frei_waehlbar  true statt vor_ort = frei wählbar von 0 bis zum regulären Preis
 #   hinweis, vor_ort_hinweis, online_hinweis  kleine Zeile unter dem Namen bzw. Preis
-#   seite, anker  verlinken den hinweis, z. B. seite: anmeldung, anker: Kostenfrei
+#   seite, anker  verlinken den hinweis, z. B. seite: anmeldung, anker: Kostenfrei (siehe oben)
 tickets:
   - name: Regulär
     art: regulaer
@@ -134,7 +126,7 @@ tickets:
     vor_ort: "0 €"
     online: "0 €"
 
-# leistungen: was im Ticket enthalten ist.
+# leistungen: was im Ticket enthalten ist, eine Zeile je Leistung. text Pflicht, übrige Felder optional.
 #   vor_ort, online  true = enthalten (✓), false = nicht enthalten (–), Text = steht so in der Zelle
 #   seite, anker     verlinken den text der Zeile
 leistungen:
@@ -156,10 +148,23 @@ leistungen:
     vor_ort: "bitte unter Extras mitbestellen"
     online: "Tagungsband per Versand"
 
-# extras: hinzubuchbare Extras, in dieser Reihenfolge.
-#   name, preis  Pflicht; Preis als Text ("130 €")
-#   wann         z. B. "Dienstag, 09.03."; make pruefen prüft Wochentag und Konferenzwoche
-#   seite, anker verlinken den Namen; ist die Seite noch nicht veröffentlicht, erscheint er ohne Link
+# sponsoren_zeigen: false blendet die Angabe bei allen Sponsoren aus, auch wenn sie in der Sponsordatei steht;
+#   fehlt ein Schalter, wird angezeigt. make pruefen nennt die betroffenen Sponsoren.
+#   Mehr: AUFGABEN.md#sponsor-ändern-oder-entfernen
+sponsoren_zeigen:
+  platin_leiste: false    # Platin-Logos unten in der Seitenleiste
+  stellen: false          # Stellen: Seite des Sponsors und „Offene Stellen“ (Jobbörse nicht betroffen)
+  dienstleister: false    # Open-Source-Engagement aus der Dienstleisterliste
+  vortraege: true         # Vorträge auf der Seite des Sponsors
+  stand: true             # Standnummern: Seite des Sponsors und Ausstellungstabelle
+
+# extras: „Extras wählen“ auf der Anmeldeseite, in dieser Reihenfolge. Übrige Felder optional.
+#   name, preis  Pflicht: Preis in Anführungszeichen ("130 €")
+#   hinweis      Zeile unter dem Preis
+#   wann         Tag(e) als Text, z. B. "Dienstag, 09.03."; mit Datum prüft make pruefen den Wochentag
+#   seite, anker verlinken den Namen
+#   rahmenprogramm: ANKER  statt wann, seite und anker: verknüpft mit dem Termin in data/rahmenprogramm.yaml;
+#                Tag und Link kommen von dort, Preis und Hinweis erscheinen auch beim Termin
 extras:
   - name: "Workshop, 180 Minuten"
     wann: "Dienstag, 09.03."
@@ -178,9 +183,7 @@ extras:
     preis: "je nach Angebot"
     hinweis: "begrenzte Plätze"
   - name: "Abendveranstaltung"
-    wann: "Mittwoch, 10.03."
-    seite: rahmenprogramm
-    anker: abendveranstaltung
+    rahmenprogramm: abendveranstaltung
     preis: "Ihr Beitrag"
     hinweis: "Der FOSSGIS e.V. trägt pro Person rund 83 € Kosten. Wie viel Sie beitragen, entscheiden Sie selbst. Nur mit Konferenzticket vor Ort."
   - name: "Konferenz-T-Shirt"
@@ -190,8 +193,10 @@ extras:
     preis: "0 €"
     hinweis: "vor Ort am Welcome Desk; mit Onlineticket per Post für 35 €; als PDF ab März für alle auf der Website"
 
-# seite = Dateiname in content/ ohne Endung. Die Beschriftung ist nur die Navigation.
-# nur_cfp: true = Menüpunkt nur von fristen.cfp_start bis cfp_ende (auf der Seite selbst steht er immer).
+# menue: Hauptmenü, in dieser Reihenfolge; noch nicht veröffentlichte Seiten fehlen von selbst.
+#   seite    Pflicht: wie oben beschrieben (sponsor, nicht sponsoren)
+#   text     Pflicht: Beschriftung im Menü
+#   nur_cfp  true = nur von fristen.cfp_start bis cfp_ende
 menue:
   - seite: callforpapers
     text: Call for Participation
@@ -213,42 +218,40 @@ menue:
   - seite: faq
     text: FAQ
 
-# In Texten: [Ticketshop]({{% wert "links.shop" %}})
+# Im Text: [Ticketshop]({{% wert "links.shop" %}})
 links:
   shop: "https://pretix.eu/fossgis/2027/"
   pretalx: "https://pretalx.com/fossgis2027/"
-  # Nach der Konferenz: Aufzeichnungen und Tagungsband erscheinen auf der Programmseite.
   videos: "https://media.ccc.de/c/fossgis2027"
   videos_tib: "https://av.tib.eu/publisher/FOSSGIS_e.V."
   videos_youtube: "https://www.youtube.com/user/fossgis"
-  # Tagungsband als PDF; leer lassen, bis er veröffentlicht ist
+  # Tagungsband als PDF; leer, bis er veröffentlicht ist
   tagungsband: ""
-  # Umfrage nach der Konferenz; erscheint als Karte auf der Startseite (Phase „nach“), leer = keine Karte.
-  # Endet die Umfrage, unter fristen: feedback_ende eintragen; dann verschwindet die Karte von selbst.
+  # Umfrage nach der Konferenz, als Karte auf der Startseite; leer = keine. Ende: fristen: feedback_ende
   feedback: ""
-  # Für Helfende: Schichten buchen und Chat; stehen auf Helfen, Anmeldung, Apps und in der FAQ
+  # Für Helfende: Schichten buchen und Chat
   helfersystem: "https://helfen.fossgis.de/"
   helferchat: "https://matrix.to/#/#fossgis_helfen:matrix.org"
-  # Matrix-Raum für Fragen an das Orgateam (Anmeldung, FAQ)
+  # Matrix-Raum für Fragen an das Orgateam
   matrix: "https://matrix.to/#/!XajsOFLRhsznebfosT:matrix.org"
+  dienstleister: "https://dienstleister.fossgis.de/"  # Dienstleisterverzeichnis des FOSSGIS e.V. (make dienstleister)
   sponsoring_pdf: "https://files.fossgis.de/Konferenz/2027/Informationen_finanzielle_Unterstuetzung_FOSSGIS2027.pdf"
 
-# Nach der Konferenz (Phase „nach“)
-videos_online: false   # auf true setzen, sobald die Aufzeichnungen bei media.ccc.de stehen; bis dahin heißt es „erscheinen nach und nach“
+# Nach der Konferenz. Mehr: AUFGABEN.md#nach-der-konferenz
+videos_online: false   # true, sobald die Aufzeichnungen bei media.ccc.de stehen
 naechste_konferenz:    # Ausblick auf der Startseite; leer = kein Hinweis
   text: ""             # z. B. "Die FOSSGIS-Konferenz 2028 findet vom … in … statt."
   link: ""             # z. B. "https://www.fossgis-konferenz.de/2028/"
 
-# E-Mail-Adressen. Im Text: {{< mail an="orga" >}}, mit Betreff {{< mail an="orga" betreff="Rechnung" >}},
-# mit eigenem Linktext {{< mail an="programm" text="E-Mail an das Programmkomitee" >}}. orga steht auch in der Fußzeile.
+# E-Mail-Adressen. Im Text: {{< mail an="orga" >}}, auch mit betreff="…" und text="…" (REFERENZ.md#werte-im-text)
 kontakt:
   orga: "konferenz-orga@fossgis.de"       # Orgateam
   programm: "programm@fossgis.de"         # Programmkomitee
   helfen: "helfen@fossgis.de"             # Helfer:innenteam
 
+# dank: Satz über den Sponsorenlogos (Startseite, Sponsorenseite)
 dank: "Die FOSSGIS-Konferenz wird durch die freundliche Unterstützung dieser Sponsoren möglich."
-# veranstalter: Satz über den Logos von Veranstaltern und Kooperationspartnern (Startseite oben, Sponsorenseite).
-# veranstalter_kurz: Fußzeile jeder Seite, unter der Zeile „Eine Konferenz des“. Die Kooperationspartner (stufe: Kooperation
-#   in content/sponsor/) hängt die Website selbst an („…, in Kooperation mit …“); hier nicht eintragen.
+# veranstalter_kurz: Fußzeile, nach „Eine Konferenz des“; Kooperationspartner hängt die Website selbst an.
+# veranstalter: Satz über den Logos der Veranstalter und Kooperationspartner (Startseite, Sponsorenseite)
 veranstalter_kurz: "[FOSSGIS e.V.](https://www.fossgis.de/) ([OpenStreetMap](https://www.openstreetmap.de/) und [OSGeo](https://www.osgeo.org/) in Deutschland)."
 veranstalter: "Die FOSSGIS-Konferenz 2027 wird vom gemeinnützigen [FOSSGIS e.V.](https://www.fossgis.de/) und der [OpenStreetMap-Community](https://www.openstreetmap.de/) in Kooperation mit dem [Geographischen Institut, Abt. Geoinformatik](https://www.geog.uni-heidelberg.de/de) der Universität Heidelberg und der [HeiGIT gGmbH](https://heigit.org/de/) organisiert und findet auf dem Campus der Universität Heidelberg statt."

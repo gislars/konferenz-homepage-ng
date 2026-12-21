@@ -23,36 +23,88 @@ social:  # Social-Media-Kanäle (z. B. Mastodon, LinkedIn); keine? dann "" stehe
   url: https://github.com/terrestris
 - name: Mastodon
   url: https://bonn.social/@terrestris
-stand: "13"  # Standnummer in der Firmenausstellung, z. B. "12"
+stand: ""  # Standnummer in der Firmenausstellung, z. B. "12"
 jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
-- titel: "Lorem ipsum dolor (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-13-1/"
-- titel: "Consectetur adipiscing elit (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-13-2/"
-vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
-- code: BTFJXD
-  aktiv: true  # Vorschlag: basemap.de als P10 Vektor QGIS
-- code: GLGBYB
-  aktiv: true  # Vorschlag: Erstellen von BI-Dashboards mit Apache Superset
-- code: RFULXT
-  aktiv: true  # Vorschlag: KI in der Software-Entwicklung
-- code: K397QY
-  aktiv: true  # Vorschlag: Einführung GeoServer
-- code: G7U9HZ
-  aktiv: true  # Vorschlag: Hands on Masterportal: Erweiterte Konfiguration
-- code: 9TDWLS
-  aktiv: true  # Vorschlag: 20 Jahre OSGeo
-- code: A7XZKM
-  aktiv: true  # Vorschlag: OpenLayers im KI-Zeitalter – neue Features und Herausforderungen
-- code: NS7FZB
-  aktiv: true  # Vorschlag: GeoServer im Maßanzug: Von SSO bis GeoParquet
-- code: LFSWCK
-  aktiv: true  # Vorschlag: Nah am (Hoch-)Wasser gebaut? Mit GDA Wasser alles im Blick
-- code: NZWLGH
-  aktiv: true  # Vorschlag: Das Radverkehrsinformationssystems Schleswig-Holstein auf dem Weg zu Open Source
-dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; make dienstleister schlägt vor, aktiv: true zeigt das Open-Source-Engagement
-  name: terrestris
-  aktiv: false  # Vorschlag von make dienstleister: terrestris GmbH & Co. KG
+- titel: ""
+  url: ""
+vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag. Mit „# make fahrplan“
+            # hält es den Eintrag aktuell; von Hand ändern: Kennzeichen löschen, zurück: wieder anfügen
+- code: BTFJXD  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, prüfen: Firma nicht in der Biografie
+  titel: "basemap.de als P10 Vektor QGIS"
+  art: "Vortrag"
+  beginn: "2027-03-10 14:15"
+  raum: "HS2 (audiMAX 2)"
+- code: GLGBYB  # make fahrplan, 2026-12-21
+  aktiv: true
+  titel: "Erstellen von BI-Dashboards mit Apache Superset"
+  art: "Workshop (Präsenz)"
+  beginn: "2027-03-10 16:30"
+  raum: "WS3 (Math. SR C)"
+- code: RFULXT  # make fahrplan, 2026-12-21
+  aktiv: true
+  titel: "KI in der Software-Entwicklung"
+  art: "Vortrag"
+  beginn: "2027-03-10 16:30"
+  raum: "HS1 (audiMAX 1)"
+- code: K397QY  # make fahrplan, 2026-12-21
+  aktiv: true
+  titel: "Einführung GeoServer"
+  art: "Workshop (Präsenz)"
+  beginn: "2027-03-11 09:00"
+  raum: "WS2 (Math. SR B)"
+- code: G7U9HZ  # make fahrplan, 2026-12-21
+  aktiv: true
+  titel: "Hands on Masterportal: Erweiterte Konfiguration"
+  art: "Workshop (Präsenz)"
+  beginn: "2027-03-11 11:10"
+  raum: "WS1 (Math. SR A)"
+- code: 9TDWLS  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, prüfen: Firma nicht in der Biografie
+  titel: "20 Jahre OSGeo"
+  art: "Vortrag"
+  beginn: "2027-03-11 14:15"
+  raum: "HS1 (audiMAX 1)"
+- code: A7XZKM  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, prüfen: Firma nicht in der Biografie
+  titel: "OpenLayers im KI-Zeitalter – neue Features und Herausforderungen"
+  art: "Vortrag"
+  beginn: "2027-03-11 14:50"
+  raum: "HS1 (audiMAX 1)"
+- code: NS7FZB  # make fahrplan, 2026-12-21
+  aktiv: true
+  titel: "GeoServer im Maßanzug: Von SSO bis GeoParquet"
+  art: "Vortrag"
+  beginn: "2027-03-11 15:25"
+  raum: "HS1 (audiMAX 1)"
+- code: LFSWCK  # make fahrplan, 2026-12-21
+  aktiv: true
+  titel: "Nah am (Hoch-)Wasser gebaut? Mit GDA Wasser alles im Blick"
+  art: "Vortrag"
+  beginn: "2027-03-12 09:35"
+  raum: "HS4 (INF 306 HS 1)"
+- code: NZWLGH  # make fahrplan, 2026-12-21
+  aktiv: false  # Vorschlag, prüfen: Firma nicht in der Biografie
+  titel: "Das Radverkehrsinformationssystems Schleswig-Holstein auf dem Weg zu Open Source"
+  art: "Vortrag"
+  beginn: "2027-03-12 11:10"
+  raum: "HS1 (audiMAX 1)"
+dienstleister:  # Dienstleisterverzeichnis des FOSSGIS e.V.; aktiv: true zeigt das Open-Source-Engagement. Mit
+                # „# make dienstleister“ hält es make dienstleister aktuell; von Hand ändern: Kennzeichen löschen
+  name: terrestris  # make dienstleister, 2026-12-21
+  aktiv: false  # Vorschlag
+  betreut:
+  - {titel: "GeoStyler", url: "https://geostyler.org/"}
+  - {titel: "MapProxy", url: "https://mapproxy.org/"}
+  - {titel: "react-geo", url: "https://terrestris.github.io/react-geo/"}
+  - {titel: "SHOGun", url: "https://terrestris.github.io/shogun/"}
+  unterstuetzt:
+  - {titel: "Apache Superset", url: "https://superset.apache.org/"}
+  - {titel: "GeoServer", url: "https://geoserver.org/"}
+  - {titel: "GeoServer Cloud", url: "https://geoserver.org/geoserver-cloud/"}
+  - {titel: "Masterportal", url: "https://www.masterportal.org/"}
+  - {titel: "OpenLayers", url: "https://openlayers.org/"}
+  - {titel: "QGIS", url: "https://qgis.org/"}
 ---
 
 terrestris ist Dienstleister für maßgeschneiderte Geoinformationslösungen auf Basis Freier und Open-Source-Software. Wir entwickeln passgenaue Anwendungen, die den Anforderungen unserer Kundinnen und Kunden entsprechen – Grundlage für faire, transparente und oft langfristige Partnerschaften. Unser Leistungsspektrum reicht von Beratung und Konzeption über Entwicklung bis hin zu Wartung und Support und umfasst:

@@ -19,14 +19,18 @@ social:  # Social-Media-Kanäle (z. B. Mastodon, LinkedIn); keine? dann "" stehe
   url: ""
 stand: ""  # Standnummer in der Firmenausstellung, z. B. "12"
 jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
-- titel: "Lorem ipsum dolor (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-9-1/"
-- titel: "Consectetur adipiscing elit (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-9-2/"
-vortraege: []  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
-dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; make dienstleister schlägt vor, aktiv: true zeigt das Open-Source-Engagement
-  name: norbit
-  aktiv: false  # Vorschlag von make dienstleister: norBIT GmbH
+- titel: ""
+  url: ""
+vortraege: []  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag. Mit „# make fahrplan“
+               # hält es den Eintrag aktuell; von Hand ändern: Kennzeichen löschen, zurück: wieder anfügen
+dienstleister:  # Dienstleisterverzeichnis des FOSSGIS e.V.; aktiv: true zeigt das Open-Source-Engagement. Mit
+                # „# make dienstleister“ hält es make dienstleister aktuell; von Hand ändern: Kennzeichen löschen
+  name: norbit  # make dienstleister, 2026-12-21
+  aktiv: false  # Vorschlag
+  betreut: []
+  unterstuetzt:
+  - {titel: "GDAL/OGR", url: "https://gdal.org/"}
+  - {titel: "QGIS", url: "https://qgis.org/"}
 ---
 
 norBIT entwickelt GIS-Lösungen und Dienstleistungen für Ver- und Entsorgungsunternehmen und Kommunen zur Bestandsdokumentation und Digitalisierung von Arbeitsprozessen. Neben Eigenentwicklungen setzten wir auf Open-Source-Software, um flexible, nachhaltige und wirtschaftliche Lösungen zu bieten.

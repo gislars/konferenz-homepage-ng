@@ -30,6 +30,10 @@
 		{{- else -}}
 			{{- $text = printf "%s%s" $text $e.text -}}
 		{{- end -}}
+		{{- /* Preis aus der Liste der Extras (data/konferenz.yaml, Eintrag mit „rahmenprogramm: ANKER“) */ -}}
+		{{- range first 1 (where (hugo.Data.konferenz.extras | default slice) "rahmenprogramm" $e.anker) -}}
+			{{- $text = printf "%s\n\n**Preis:** %s%s" (strings.TrimRight "\n" $text) .preis (cond (ne (.hinweis | default "") "") (printf ". %s" .hinweis) "") -}}
+		{{- end -}}
 		{{- $html = printf "%s<article class=\"eintrag\" id=\"%s\">%s<h4 class=\"eintrag__titel\">%s%s</h4>\n%s</article>\n" $html .anker
 			(cond (ne $zeit "") (printf `<time class="zeit" datetime="%s">%s</time>` (replace .termin " " "T") $zeit) "")
 			($e.titel | $seite.RenderString) (cond (eq $e.abgesagt true) " – abgesagt" "")

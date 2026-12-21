@@ -1,6 +1,6 @@
 # 0008: Automatik schlägt vor, freigeschaltet wird von Hand
 
-- **Status:** angenommen
+- **Status:** angenommen, ergänzt durch [0064](0064-abgeholte-angaben-in-der-sponsordatei.md) (Kennzeichen für abgeholte Angaben)
 - **Datum:** vor 2026-12-18, nachgetragen am 2026-12-18
 
 ## Kontext

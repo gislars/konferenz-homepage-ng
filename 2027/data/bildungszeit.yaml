@@ -1,13 +1,9 @@
-# Bildungszeit (Bildungsurlaub): Stand der Anerkennung je Bundesland. Daraus entstehen die Listen auf
-# /anmeldung/bildungszeit/ (Shortcode {{% bildungszeit "anerkannt" %}} usw.), alphabetisch sortiert.
-#
-# Am einfachsten mit make (ändert diese Datei und legt den Bescheid ab):
-#   make bildungszeit LAND=Thüringen BESCHEID="~/Downloads/Bescheid Thüringen.pdf"   anerkannt, mit Bescheid
-#   make bildungszeit LAND=Hessen STATUS=abgelehnt                                    nur den Stand ändern
-#
-# Felder je Land (alle 16 stehen hier, jedes nur einmal):
-#   land      Name des Bundeslandes, nicht ändern
-#   status    anerkannt | beantragt | abgelehnt | kein_antrag | "" (leer = erscheint in keiner Liste)
+# Bildungszeit: Stand der Anerkennung je Bundesland, für /anmeldung/bildungszeit/.
+# Am einfachsten mit make bildungszeit LAND=… BESCHEID=… bzw. STATUS=…
+# Mehr: AUFGABEN.md#bildungszeit. Übrige Felder optional.
+#   land      Pflicht: Name des Bundeslandes, nicht ändern (jedes steht genau einmal)
+#   status    anerkannt | beantragt | abgelehnt | kein_antrag (nicht beantragt)
+#             | "" oder fehlt (Stand offen, in keiner Liste)
 #   bescheid  nur bei anerkannt: PDF unter static/, z. B. "data/2027-01-15-bescheid-bildungszeit-hessen.pdf"
 
 - land: "Baden-Württemberg"

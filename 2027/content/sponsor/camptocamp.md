@@ -25,32 +25,80 @@ social:  # Social-Media-Kanäle (z. B. Mastodon, LinkedIn); keine? dann "" stehe
   url: https://www.youtube.com/user/CamptocampOnline
 - name: Facebook
   url: https://www.facebook.com/camptocampsa
-stand: "2"  # Standnummer in der Firmenausstellung, z. B. "12"
+stand: ""  # Standnummer in der Firmenausstellung, z. B. "12"
 jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen kopieren
-- titel: "Lorem ipsum dolor (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-2-1/"
-- titel: "Consectetur adipiscing elit (m/w/d)"
-  url: "https://www.example.com/jobs/lorem-ipsum-2-2/"
-vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag
-- code: XYJV3R
-  aktiv: true  # Vorschlag: Von QGIS ins Feld und zurück ins Web – mit Mergin Maps
-- code: 9ZYEJX
-  aktiv: true  # Vorschlag: PostGIS: Ein Elefantengedächtnis, das räumlich denkt
-- code: T9SUXG
-  aktiv: true  # Vorschlag: Erstellen Sie ganz einfach Ihren eigenen Datenkatalog mit GeoNetwork
-- code: UPMHHA
-  aktiv: true  # Vorschlag: Geoportail.lu: Ein Geoportal im Umbau
-- code: B7MG8X
-  aktiv: true  # Vorschlag: Geht das nicht auch mit Open Source? FME-Transformer auf dem Prüfstand
-- code: BF93FE
-  aktiv: true  # Vorschlag: Ein weiteres Jahr mit GeoNetwork: gewonnene Erkenntnisse und der Weg nach vorne
-- code: 9GRMHS
-  aktiv: true  # Vorschlag: Papierlos ins Feld mit QGIS und Mergin Maps
-- code: ZPBVZE
-  aktiv: true  # Vorschlag: Virtual Ocean: eine neue Perspektive auf die Ozeane eröffnen
-dienstleister:  # Eintrag im Dienstleisterverzeichnis des FOSSGIS e.V.; make dienstleister schlägt vor, aktiv: true zeigt das Open-Source-Engagement
-  name: camptocamp
-  aktiv: false  # Vorschlag von make dienstleister: Camptocamp
+- titel: ""
+  url: ""
+vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag. Mit „# make fahrplan“
+            # hält es den Eintrag aktuell; von Hand ändern: Kennzeichen löschen, zurück: wieder anfügen
+- code: XYJV3R  # make fahrplan, 2026-12-21
+  aktiv: true
+  titel: "Von QGIS ins Feld und zurück ins Web – mit Mergin Maps"
+  art: "Langer Workshop am Dienstag"
+  beginn: "2027-03-09 14:00"
+  raum: "WS2 (Math. SR B)"
+- code: 9ZYEJX  # make fahrplan, 2026-12-21
+  aktiv: true
+  titel: "PostGIS: Ein Elefantengedächtnis, das räumlich denkt"
+  art: "Vortrag"
+  beginn: "2027-03-10 14:15"
+  raum: "HS3 (audiMAX 3)"
+- code: T9SUXG  # make fahrplan, 2026-12-21
+  aktiv: true
+  titel: "Erstellen Sie ganz einfach Ihren eigenen Datenkatalog mit GeoNetwork"
+  art: "Workshop (Präsenz)"
+  beginn: "2027-03-10 16:30"
+  raum: "WS2 (Math. SR B)"
+- code: UPMHHA  # make fahrplan, 2026-12-21
+  aktiv: true
+  titel: "Geoportail.lu: Ein Geoportal im Umbau"
+  art: "Lightning-Talk"
+  beginn: "2027-03-11 09:15"
+  raum: "HS2 (audiMAX 2)"
+- code: B7MG8X  # make fahrplan, 2026-12-21
+  aktiv: true
+  titel: "Geht das nicht auch mit Open Source? FME-Transformer auf dem Prüfstand"
+  art: "Vortrag"
+  beginn: "2027-03-11 09:35"
+  raum: "HS3 (audiMAX 3)"
+- code: BF93FE  # make fahrplan, 2026-12-21
+  aktiv: true
+  titel: "Ein weiteres Jahr mit GeoNetwork: gewonnene Erkenntnisse und der Weg nach vorne"
+  art: "Vortrag"
+  beginn: "2027-03-11 12:20"
+  raum: "HS3 (audiMAX 3)"
+- code: 9GRMHS  # make fahrplan, 2026-12-21
+  aktiv: true
+  titel: "Papierlos ins Feld mit QGIS und Mergin Maps"
+  art: "Vortrag"
+  beginn: "2027-03-12 10:10"
+  raum: "HS3 (audiMAX 3)"
+- code: ZPBVZE  # make fahrplan, 2026-12-21
+  aktiv: true
+  titel: "Virtual Ocean: eine neue Perspektive auf die Ozeane eröffnen"
+  art: "Vortrag"
+  beginn: "2027-03-12 14:55"
+  raum: "HS4 (INF 306 HS 1)"
+dienstleister:  # Dienstleisterverzeichnis des FOSSGIS e.V.; aktiv: true zeigt das Open-Source-Engagement. Mit
+                # „# make dienstleister“ hält es make dienstleister aktuell; von Hand ändern: Kennzeichen löschen
+  name: camptocamp  # make dienstleister, 2026-12-21
+  aktiv: false  # Vorschlag
+  betreut:
+  - {titel: "GeoMapFish", url: "https://geomapfish.org/"}
+  - {titel: "GeoNetwork UI", url: "https://github.com/geonetwork/geonetwork-ui"}
+  - {titel: "geOrchestra", url: "https://www.georchestra.org/"}
+  - {titel: "GeoServer Cloud", url: "https://github.com/geoserver/geoserver-cloud"}
+  - {titel: "MapFishPrint", url: "https://mapfish.github.io/mapfish-print-doc/index.html"}
+  unterstuetzt:
+  - {titel: "CesiumJS", url: "https://cesium.com/platform/cesiumjs/"}
+  - {titel: "GeoNetwork", url: "https://geonetwork-opensource.org/"}
+  - {titel: "GeoServer", url: "https://geoserver.org/"}
+  - {titel: "MapServer", url: "https://mapserver.org/"}
+  - {titel: "OpenLayers", url: "https://openlayers.org/"}
+  - {titel: "pgRouting", url: "https://pgrouting.org/"}
+  - {titel: "QGIS", url: "https://qgis.org/"}
+  - {titel: "QGIS Server", url: "https://qgis.org/"}
+  - {titel: "Valhalla", url: "https://github.com/valhalla/valhalla"}
 ---
 
 Camptocamp gehört zu den führenden Dienstleistern im Bereich Open Source GIS. Unsere Arbeit stützt sich auf über 20 Jahre Erfahrung in der Umsetzung von innovativen GIS-Lösungen für Behörden und Unternehmen. Das Besondere an Camptocamp sind die hochqualifizierten Mitarbeitenden und ihr Engagement im Ökosystem Open Source GIS. Wir sind Initiator und Hauptbeitragender der Open Source Projekte GeoServer-Cloud, GeoNetwork-UI und MapFish-Print. Für die anspruchsvollen Projekte unserer Kunden entwickeln wir massgeschneiderte Lösungen auf Basis modernster Open-Source-Technologien.
