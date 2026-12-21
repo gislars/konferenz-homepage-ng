@@ -22,5 +22,5 @@ Mit der QField-FOSSGIS-App greifen Sie auf das Programm zu und erkunden den Konf
 
 <div class="einbettung">
 <video controls="" height="360" width="640">
-<source src="https://files.fossgis.de/Konferenz/2026/fossgis26_QField-app-intro_final.mp4" type="video/mp4"> Ihr Browser unterstützt das Video-Tag nicht.</source></video>
+<source src="https://files.fossgis.de/Konferenz/2026/fossgis26_QField-app-intro_final.mp4" type="video/mp4">Ihr Browser unterstützt das Video-Tag nicht.</video>
 </div>

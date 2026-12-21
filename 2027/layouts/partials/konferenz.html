@@ -96,9 +96,14 @@
 		{{- $extras = $extras | append $x -}}
 	{{- end -}}
 {{- end -}}
+{{- /* shop und pretalx immer mit / am Ende: daran werden Pfade wie cfp oder schedule/ gehängt */ -}}
+{{- $shop := printf "%s/" (strings.TrimSuffix "/" $k.links.shop) -}}
+{{- $pretalx := printf "%s/" (strings.TrimSuffix "/" $k.links.pretalx) -}}
 {{- $links := merge $k.links (dict
-	"fahrplan" (printf "%sschedule/" $k.links.pretalx)
-	"pretix_css" (printf "%swidget/v2.css" $k.links.shop)) -}}
+	"shop" $shop
+	"pretalx" $pretalx
+	"fahrplan" (printf "%sschedule/" $pretalx)
+	"pretix_css" (printf "%swidget/v2.css" $shop)) -}}
 {{- return merge $k (dict
 	"jahr" $beginn.Year
 	"datum" $datum

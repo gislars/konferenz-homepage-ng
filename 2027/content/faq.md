@@ -3,6 +3,10 @@ title: "FAQ"
 description: "Häufige Fragen zur FOSSGIS-Konferenz: Tickets, Rechnung, Workshops, Barrierefreiheit, Sponsoring, Helfen und Kontakt."
 nav: faq
 layout: faq
+# Suchfeld über den Fragen: Beschriftung und Beispiel im leeren Feld
+suche:
+  label: "Fragen durchsuchen"
+  beispiel: "z. B. Rechnung, Workshop, Barrierefreiheit"
 ---
 
 Sollte Ihre Frage in diesem Text nicht beantwortet werden, senden Sie bitte eine E-Mail an {{< mail an="orga" betreff="Fragen_zur_FOSSGIS-Konferenz" >}}.

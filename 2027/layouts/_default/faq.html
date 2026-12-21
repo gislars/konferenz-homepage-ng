@@ -5,15 +5,16 @@
 <div class="inhalt seite-fragen">
 	<div class="einleitung">{{ index $bereiche 0 | safeHTML }}</div>
 	{{- /* Suchfeld erst nach der Einleitung */}}
-	{{ partial "fragen-werkzeug.html" (dict "label" "Fragen durchsuchen" "beispiel" "z. B. Rechnung, Workshop, Barrierefreiheit" "seite" .) }}
+	{{ partial "fragen-werkzeug.html" (merge (dict "label" "Fragen durchsuchen") (.Params.suche | default dict) (dict "seite" .)) }}{{/* suche: im Seitenkopf */}}
 	{{- range after 1 $bereiche }}
 	{{- $teile := split . "<h3" }}
-	{{- $bereich := index $teile 0 | replaceRE `(?s)^( id="[^"]*")?[^>]*>(.*?)</h2>` `<section class="teil teil--fragen"$1><h2 class="teil__titel">$2</h2>` }}
-	{{ $bereich | safeHTML }}
+	{{- $b := partial "ueberschrift.html" (dict "html" (printf "<h2%s" (index $teile 0)) "ebene" 2) }}
+	<section class="teil teil--fragen"{{ with $b.id }} id="{{ . }}"{{ end }}><h2 class="{{ trim (printf "teil__titel %s" $b.klasse) " " }}"{{ $b.attribute | safeHTMLAttr }}>{{ $b.titel | safeHTML }}</h2>{{ $b.danach | safeHTML }}
 	{{- if gt (len $teile) 1 }}
 	<ul>
 		{{- range after 1 $teile }}
-		<li class="frage-eintrag">{{ replaceRE `(?s)^( id="[^"]*")?[^>]*>(.*?)</h3>` `<details class="frage"$1><summary><h3 class="frage__titel">$2</h3></summary><div class="antwort">` . | safeHTML }}</div></details></li>
+		{{- $f := partial "ueberschrift.html" (dict "html" (printf "<h3%s" .) "ebene" 3) }}
+		<li class="frage-eintrag"><details class="frage"{{ with $f.id }} id="{{ . }}"{{ end }}><summary><h3 class="{{ trim (printf "frage__titel %s" $f.klasse) " " }}"{{ $f.attribute | safeHTMLAttr }}>{{ $f.titel | safeHTML }}</h3></summary><div class="antwort">{{ $f.danach | safeHTML }}</div></details></li>
 		{{- end }}
 	</ul>
 	{{- end }}

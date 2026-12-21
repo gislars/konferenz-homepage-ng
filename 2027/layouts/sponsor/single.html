@@ -26,10 +26,10 @@
 	<div class="inhalt seite-text profil__text">
 		{{- /* Erst „Auf der FOSSGIS“ (Stand, Vorträge, Stellen): das suchen Besucher hier; danach der Firmentext */ -}}
 		{{- /* nur bestätigte Vorträge (aktiv: true) mit Titel und Beginn; der Link führt zu pretalx */ -}}
-		{{- $pretalx := strings.TrimSuffix "/" hugo.Data.konferenz.links.pretalx -}}
+		{{- $pretalx := $k.links.pretalx -}}
 		{{- $vortraege := slice -}}
 		{{- if ne $zeigen.vortraege false }}{{ range $p.vortraege }}{{ if and (eq .aktiv true) .titel .beginn }}
-			{{- $vortraege = $vortraege | append (merge . (dict "url" (printf "%s/talk/%s/" $pretalx .code))) }}
+			{{- $vortraege = $vortraege | append (merge . (dict "url" (printf "%stalk/%s/" $pretalx .code))) }}
 		{{- end }}{{ end }}{{ end -}}
 		{{- if or $stand $vortraege $jobs }}
 		<h2 id="konferenz">Auf der FOSSGIS {{ $k.jahr }}</h2>

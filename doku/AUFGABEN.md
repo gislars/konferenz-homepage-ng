@@ -66,6 +66,8 @@ nav: standort
 
 `nav` ordnet die Seite einem Menüpunkt zu; sie erscheint dort als Unterseite. Eigener Menüpunkt: in `data/konferenz.yaml` unter `menue:` ergänzen. Seite entfernen: Datei löschen.
 
+Die Texte der Karten auf der Startseite (Teilnehmen, Fahrplan, Vor Ort, Danke …) stehen im Seitenkopf von `content/_index.md` unter `karten:`. Ein Suchfeld über aufklappbaren Einträgen bekommt eine Seite mit `suche:` im Seitenkopf (Beispiel: `content/helfen.md`).
+
 ## Seite verbergen oder freischalten
 
 - Seite verbergen: `draft: true` in den Seitenkopf. Freischalten: Zeile löschen.

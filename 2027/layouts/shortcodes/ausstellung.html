@@ -4,23 +4,22 @@
 	fehlen die Spalte „Stand“ und die Einträge, die nur wegen ihres Stands in der Tabelle stehen.
 	Aufruf auf der Sponsorenseite: {{< ausstellung >}} */ -}}
 {{- $stand := ne (hugo.Data.konferenz.sponsoren_zeigen | default dict).stand false -}}
-{{- $sponsoren := slice "Platin" "Gold" "Silber" "Bronze" -}}
-{{- $reihenfolge := $sponsoren | append (slice "Medienpartner" "Kooperation" "Veranstalter") -}}
+{{- $st := partialCached "stufen.html" "stufen" -}}
+{{- $sponsoren := $st.ausstellung -}}{{/* immer in der Tabelle; Reihenfolge und Stufen: stufen.html */}}
 {{- $liste := slice -}}
 {{- range $e := partialCached "sponsorenliste.html" "s" -}}
 	{{- if or (in $sponsoren $e.stufe) (and $stand $e.seite.Params.stand) }}{{ $liste = $liste | append $e }}{{ end -}}
 {{- end -}}
 {{- $sortiert := slice -}}
-{{- range $stufe := $reihenfolge -}}
+{{- range $stufe := $st.namen -}}
 	{{- range sort (where $liste "stufe" $stufe) "name" }}{{ $sortiert = $sortiert | append . }}{{ end -}}
 {{- end -}}
-{{- range $liste }}{{ if not (in $reihenfolge .stufe) }}{{ $sortiert = $sortiert | append . }}{{ end }}{{ end -}}
 <div class="tabelle-rahmen" role="region" aria-label="Sponsoren und Aussteller" tabindex="0">
 	<table class="ausstellung">
 		<thead><tr><th scope="col">Aussteller</th>{{ if $stand }}<th scope="col">Stand</th>{{ end }}<th scope="col">Stufe</th></tr></thead>
 		<tbody>
 			{{- range $sortiert }}
-			<tr><th scope="row"><a href="{{ partial "ziel.html" .url }}">{{ .name }}</a></th>{{ if $stand }}<td>{{ with .seite.Params.stand }}{{ . }}{{ else }}<span aria-label="kein Stand">–</span>{{ end }}</td>{{ end }}<td>{{ .stufe }}</td></tr>
+			<tr><th scope="row"><a href="{{ partial "ziel.html" .url }}">{{ .name }}</a></th>{{ if $stand }}<td>{{ with .seite.Params.stand }}{{ . }}{{ else }}<span aria-hidden="true">–</span><span class="nur-vorlesen">kein Stand</span>{{ end }}</td>{{ end }}<td>{{ .stufe }}</td></tr>
 			{{- end }}
 		</tbody>
 	</table>

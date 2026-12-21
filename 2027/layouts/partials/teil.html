@@ -1,15 +1,6 @@
-{{- $raw := . -}}
-{{- $id := "" -}}
-{{- $idm := findRESubmatch `<h3\b[^>]*\sid="([^"]*)"` $raw 1 -}}
-{{- if $idm }}{{ $id = index (index $idm 0) 1 }}{{ end -}}
-{{- $raw = replaceRE `(<h3\b[^>]*?)\s+id="[^"]*"` `${1}` $raw 1 -}}
-{{- if in (index (findRE `<h3\b[^>]*>` $raw 1) 0) `class="` -}}
-	{{- $raw = replaceRE `<h3([^>]*?) class="` `<h3$1 class="teil__titel ` $raw 1 -}}
-{{- else -}}
-	{{- $raw = replaceRE `<h3\b` `<h3 class="teil__titel"` $raw 1 -}}
-{{- end -}}
+{{- /* Ein Abschnitt aus aufbereiten.html: Überschrift ### und Text bis zur nächsten. Die id der Überschrift
+	wandert auf den Abschnitt, damit Links darauf den ganzen Abschnitt zeigen. */ -}}
+{{- $u := partial "ueberschrift.html" (dict "html" . "ebene" 3) -}}
 {{- $klasse := "teil" -}}
-{{- if in $raw `class="frage-eintrag"` }}{{ $klasse = printf "%s teil--fragen" $klasse }}{{ end -}}
-{{- $idattr := "" -}}
-{{- if $id }}{{ $idattr = printf ` id="%s"` $id }}{{ end -}}
-{{- return (printf `<section class="%s"%s>%s</section>` $klasse $idattr $raw) -}}
+{{- if in $u.danach `class="frage-eintrag"` }}{{ $klasse = printf "%s teil--fragen" $klasse }}{{ end -}}
+{{- return printf `<section class="%s"%s><h3 class="%s"%s>%s</h3>%s</section>` $klasse (cond (ne $u.id "") (printf ` id="%s"` $u.id) "") (trim (printf "teil__titel %s" $u.klasse) " ") $u.attribute $u.titel $u.danach -}}

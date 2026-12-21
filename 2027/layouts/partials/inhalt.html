@@ -1,7 +1,7 @@
-{{- $name := .File.ContentBaseName -}}
-{{- /* Seiten mit Suchfeld über den aufklappbaren Einträgen: Beschriftung und Beispiel. Die FAQ hat eine eigene Vorlage (faq.html). */ -}}
-{{- $suchen := dict "helfen" (dict "label" "Aufgaben durchsuchen" "beispiel" "z. B. Video, Catering, Welcome Desk") -}}
-{{- $s := index $suchen $name -}}
+{{- /* Ein Ordner unter content/ ohne _index.md ergibt eine Seite ohne Datei: verständlich abbrechen statt mit Hugos „File is nil“ */ -}}
+{{- if not .File }}{{ errorf "Im Ordner content%s fehlt die Datei _index.md. Bitte dort eine _index.md mit title im Seitenkopf anlegen (z. B. aus einem anderen Ordner kopieren)." .Path }}{{ end -}}
+{{- /* Suchfeld über den aufklappbaren Einträgen: suche: im Seitenkopf (label, beispiel). Die FAQ hat eine eigene Vorlage (faq.html). */ -}}
+{{- $s := .Params.suche -}}
 {{- $a := partial "aufbereiten.html" (dict "html" .Content "suche" (ne $s nil)) -}}
 <h1 class="seitenkopf">{{ .Title }}</h1>
 <div class="inhalt {{ $a.typ }}">

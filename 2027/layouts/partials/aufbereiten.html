@@ -1,4 +1,6 @@
-{{- /* Jede Überschrift ### wird ein Abschnitt; was davor steht, die Einleitung. */ -}}
+{{- /* Jede Überschrift ### wird ein Abschnitt; was davor steht, die Einleitung. Zerlegt wird das fertige HTML an
+	jedem <h3 und <h2: Shortcodes auf solchen Seiten dürfen deshalb keine <h2>/<h3> innerhalb eines Elements ausgeben,
+	und in phase/zeitraum sind Überschriften verboten (Fehler beim Bau). make pruefen meldet zerschnittenes HTML. */ -}}
 {{- $html := .html -}}
 {{- $bloecke := split $html "<h3" -}}
 {{- $einleitung := trim (index $bloecke 0) " \n\r\t" -}}

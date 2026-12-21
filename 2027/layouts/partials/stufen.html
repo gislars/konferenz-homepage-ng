@@ -1,0 +1,23 @@
+{{- /* Sponsorstufen an einer Stelle: Die Reihenfolge hier gilt überall (Logos, Tabellen, Blättern zwischen Profilen).
+	Je Stufe: name (wie stufe: in content/sponsor/*.md), text (auf der Profilseite), wo sie erscheint:
+	  logowand     Logos nach Stufe auf Startseite und Sponsorenseite (ADR 0027, Größe in site.css: .sponsorlogos--<name>)
+	  ausrichter   großes Logoband oben auf der Startseite (ADR 0026)
+	  ausstellung  immer in der Ausstellungstabelle; die übrigen nur mit Stand
+	Neue Stufe: hier, in SPONSOR_STUFEN (werkzeug/pruefung/basis.py) und bei logowand die Logogröße in site.css.
+	Aufruf: partialCached "stufen.html" "stufen" → namen, logowand, ausrichter, ausstellung (je Liste der Namen), text (Name → Text) */ -}}
+{{- $alle := slice
+	(dict "name" "Platin" "text" "Platin-Sponsor" "logowand" true "ausstellung" true)
+	(dict "name" "Gold" "text" "Gold-Sponsor" "logowand" true "ausstellung" true)
+	(dict "name" "Silber" "text" "Silber-Sponsor" "logowand" true "ausstellung" true)
+	(dict "name" "Bronze" "text" "Bronze-Sponsor" "logowand" true "ausstellung" true)
+	(dict "name" "Medienpartner" "text" "Medienpartner" "logowand" true)
+	(dict "name" "Veranstalter" "text" "Veranstalter" "ausrichter" true)
+	(dict "name" "Kooperation" "text" "Kooperationspartner" "ausrichter" true)
+-}}
+{{- $namen := slice }}{{ $text := dict -}}
+{{- $listen := dict "logowand" slice "ausrichter" slice "ausstellung" slice -}}
+{{- range $alle -}}
+	{{- $s := . }}{{ $namen = $namen | append .name }}{{ $text = merge $text (dict .name .text) -}}
+	{{- range $art, $liste := $listen }}{{ if index $s $art }}{{ $listen = merge $listen (dict $art ($liste | append $s.name)) }}{{ end }}{{ end -}}
+{{- end -}}
+{{- return merge $listen (dict "namen" $namen "text" $text) -}}

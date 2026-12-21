@@ -3,6 +3,8 @@
 {{- $erlaubt := slice "vor" "shop" "woche" "nach" -}}
 {{- if not .Params }}{{ errorf "{{%% phase %%}} in %s: Phase fehlt; so schreiben: {{%% phase \"shop\" %%}}" .Position }}{{ end -}}
 {{- range .Params }}{{ if not (in $erlaubt .) }}{{ errorf "{{%% phase %q %%}} in %s: diese Phase gibt es nicht; erlaubt sind vor, shop, woche, nach" . $.Position }}{{ end }}{{ end -}}
+{{- /* Überschriften würden die Abschnitte der Seite zerschneiden (aufbereiten.html) und in „Auf dieser Seite“ auch verborgen erscheinen */ -}}
+{{- if findRE `(?m)^ {0,3}#{1,6}\s|<h[1-6]\b` .Inner 1 }}{{ errorf "{{%% phase %%}} in %s: keine Überschriften (##, ###) hineinschreiben. Die Überschrift vor {{%% phase %%}} setzen oder fetten Text (**…**) nehmen." .Position }}{{ end -}}
 <div class="nur-phase" data-phase="{{ delimit .Params " " }}">
 {{ .Inner }}
 </div>

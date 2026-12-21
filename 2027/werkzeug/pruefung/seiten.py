@@ -3,6 +3,7 @@
 from collections import defaultdict
 import glob
 import html
+from html.parser import HTMLParser
 import os
 from pathlib import Path
 import re
@@ -137,6 +138,71 @@ def pruefe_kalender(ziel):
             )
 
 
+# Elemente, deren End-Tag Pflicht ist und die Abschnitte bilden; zerschnittene Abschnitte fallen hier auf
+GERUEST = {
+    "main",
+    "section",
+    "div",
+    "details",
+    "summary",
+    "nav",
+    "article",
+    "aside",
+    "header",
+    "footer",
+    "ul",
+    "ol",
+    "table",
+}
+LEERE_ELEMENTE = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+
+class Geruest(HTMLParser):
+    """Findet End-Tags, die nicht zum offenen Element passen, und End-Tags leerer Elemente (z. B. </source>)."""
+
+    def __init__(self):
+        """Leerer Stapel offener Elemente, noch keine Fehler."""
+        super().__init__()
+        self.offen, self.fehler = [], []
+
+    def handle_starttag(self, tag, attrs):
+        """Element des Gerüsts öffnen."""
+        if tag in GERUEST:
+            self.offen.append(tag)
+
+    def handle_endtag(self, tag):
+        """End-Tag mit dem zuletzt geöffneten Element vergleichen."""
+        if tag in LEERE_ELEMENTE:
+            self.fehler.append(f"</{tag}> gibt es nicht, {tag} hat kein End-Tag; </{tag}> im Text löschen")
+        elif tag in GERUEST:
+            if not self.offen or self.offen[-1] != tag:
+                offen = f"<{self.offen[-1]}>" if self.offen else "nichts"
+                self.fehler.append(
+                    f"</{tag}> schließt {offen}. Meist steht eine Überschrift (##, ###) in einem Shortcode oder ein "
+                    "Shortcode gibt eine Überschrift aus"
+                )
+                # bis zum passenden Element aufräumen, damit ein Fehler nicht viele nach sich zieht
+                if tag in self.offen:
+                    while self.offen.pop() != tag:
+                        pass
+            else:
+                self.offen.pop()
+
+
+def pruefe_geruest(u, s):
+    """HTML-Gerüst einer gebauten Seite: passt jedes End-Tag zum offenen Element?"""
+    g = Geruest()
+    g.feed(s)
+    g.close()
+    for f in g.fehler[:3]:
+        fund(
+            "Fehler",
+            u,
+            "html",
+            f"HTML-Gerüst kaputt: {f}",
+        )
+
+
 def pruefe_html(ziel, port, pfad):
     """Gebaute Seiten prüfen: Links, Anker, Überschriften, Bilder und Barrierefreiheit im HTML."""
     basis = f"http://127.0.0.1:{port}"
@@ -224,6 +290,15 @@ def pruefe_html(ziel, port, pfad):
                     "ueberschrift",
                     f"leere Überschrift h{ebene}; Text ergänzen oder die Überschrift entfernen",
                 )
+        pruefe_geruest(u, s)
+        for m in re.findall(r"<(?:span|div|p|b|i|strong|em)\b(?![^>]*\brole=)[^>]*\baria-label=[^>]*>", haupt):
+            fund(
+                "Fehler",
+                u,
+                "vorlesen",
+                f'aria-label ohne role wird oft nicht vorgelesen: {m[:80]}; Zeichen mit aria-hidden="true" und '
+                'Text in <span class="nur-vorlesen">…</span> daneben',
+            )
         if 'target="_blank"' in haupt or "target='_blank'" in haupt:
             fund(
                 "Fehler",

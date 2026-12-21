@@ -4,13 +4,14 @@
 	ohne weight (oder weight: 0) steht ein Eintrag hinter denen mit Zahl, nach Namen. Bei gleicher Zahl entscheidet der Name.
 	Je Eintrag: stufe, name (Anzeigename, sonst title), logo, url (Profilseite oder bei "build: render: never" die website), seite.
 */ -}}
-{{- $stufen := slice "Platin" "Gold" "Silber" "Bronze" "Medienpartner" "Veranstalter" "Kooperation" -}}
+{{- $stufen := (partialCached "stufen.html" "stufen").namen -}}{{/* Reihenfolge der Stufen: stufen.html */}}
 {{- $roh := slice -}}
 {{- range (site.GetPage "/sponsor").RegularPages -}}
 	{{- $profil := ne .Params.build.render "never" -}}
 	{{- $url := cond $profil (printf "%s/" .Path) (string .Params.website) -}}
 	{{- $name := or .Params.name .Title -}}
 	{{- $stufe := .Params.stufe -}}
+	{{- if and $stufe (not (in $stufen $stufe)) }}{{ errorf "%s: stufe: %q kennt die Website nicht; erlaubt: %s (neue Stufe: layouts/partials/stufen.html)" .File.Path $stufe (delimit $stufen ", ") }}{{ end -}}
 	{{- $rang := len $stufen -}}
 	{{- range $i, $s := $stufen }}{{ if eq $s $stufe }}{{ $rang = $i }}{{ end }}{{ end -}}
 	{{- $gewicht := cond (gt .Weight 0) .Weight 999999 -}}

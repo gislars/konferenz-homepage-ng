@@ -8,7 +8,9 @@
 	Beispiel: {{% zeitraum ab="voting_start" bis="voting_ende" kasten="ja" %}} … {{% /zeitraum %}}
 	Steht bei einer Frist nur der Monat, gilt ab dem 1. bzw. bis zum Monatsende. Entschieden wird beim Bau;
 	das Script in phase-links.html rechnet mit dem heutigen Tag nach (zum Testen ?heute=JJJJ-MM-TT).
-	Keine Überschriften (##) hineinschreiben: „Auf dieser Seite“ würde sie auch zeigen, wenn der Inhalt verborgen ist. */ -}}
+	Keine Überschriften (##) hineinschreiben; der Bau bricht sonst mit einer Meldung ab. */ -}}
+{{- /* Überschriften würden die Abschnitte der Seite zerschneiden (aufbereiten.html) und in „Auf dieser Seite“ auch verborgen erscheinen */ -}}
+{{- if findRE `(?m)^ {0,3}#{1,6}\s|<h[1-6]\b` .Inner 1 }}{{ errorf "{{%% zeitraum %%}} in %s: keine Überschriften (##, ###) hineinschreiben. Die Überschrift vor {{%% zeitraum %%}} setzen oder fetten Text (**…**) nehmen." .Position }}{{ end -}}
 {{- $werte := dict -}}
 {{- range $feld := slice "ab" "bis" "vor" "nach" }}
 	{{- with $.Get $feld }}
