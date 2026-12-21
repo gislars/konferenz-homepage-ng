@@ -24,31 +24,31 @@ jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen k
 vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag. Mit „# make fahrplan“
             # hält es den Eintrag aktuell; von Hand ändern: Kennzeichen löschen, zurück: wieder anfügen
 - code: PMWBUA  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "GRASS GIS für QGIS-Anwender – Von der eigenen Datenbank zur Rasteranalyse"
   art: "Workshop (Präsenz)"
   beginn: "2027-03-10 14:15"
   raum: "WS3 (Math. SR C)"
 - code: 9HPVYA  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "GBD WebSuite Anwendertreffen: grafisch konfigurieren, OSM Suche, QField ohne Cloud"
   art: "Community-Session"
   beginn: "2027-03-11 11:10"
   raum: "Comm2 (audiMAX SR 2)"
 - code: 8TJEWU  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "QGIS Grundlagen Workshop"
   art: "Workshop (Präsenz)"
   beginn: "2027-03-11 16:45"
   raum: "WS1 (Math. SR A)"
 - code: WZYTWK  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Glückauf, Open Source: das digitale Rissarchiv der Bergbehörde NRW zieht um"
   art: "Vortrag"
   beginn: "2027-03-12 10:10"
   raum: "HS4 (INF 306 HS 1)"
 - code: X8NDKP  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "KI-Agent für QGIS mit lokalem Sprachmodell – GBD SpatialAgents live auf dem Notebook"
   art: "Demo-Session"
   beginn: "2027-03-12 11:45"

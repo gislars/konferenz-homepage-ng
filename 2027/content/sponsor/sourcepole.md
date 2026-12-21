@@ -30,37 +30,37 @@ jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen k
 vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag. Mit „# make fahrplan“
             # hält es den Eintrag aktuell; von Hand ändern: Kennzeichen löschen, zurück: wieder anfügen
 - code: RHKHG3  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Das QGIS-Authentifizierungssystem"
   art: "Vortrag"
   beginn: "2027-03-10 11:45"
   raum: "HS2 (audiMAX 2)"
 - code: TVGRBX  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Sichere Plugin-Repositories für QGIS"
   art: "Vortrag"
   beginn: "2027-03-10 12:20"
   raum: "HS2 (audiMAX 2)"
 - code: DRNVT8  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "QGIS Web Client - Neues aus dem Projekt"
   art: "Vortrag"
   beginn: "2027-03-11 11:45"
   raum: "HS3 (audiMAX 3)"
 - code: 9TDWLS  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "20 Jahre OSGeo"
   art: "Vortrag"
   beginn: "2027-03-11 14:15"
   raum: "HS1 (audiMAX 1)"
 - code: LXNENH  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Cloud-native Geodaten als Ersatz für Geodienste"
   art: "Vortrag"
   beginn: "2027-03-11 17:20"
   raum: "HS3 (audiMAX 3)"
 - code: N9PQVB  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "QGIS Web Client Anwendertreffen"
   art: "Community-Session"
   beginn: "2027-03-12 11:10"

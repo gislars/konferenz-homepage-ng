@@ -28,7 +28,7 @@ jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen k
 vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag. Mit „# make fahrplan“
             # hält es den Eintrag aktuell; von Hand ändern: Kennzeichen löschen, zurück: wieder anfügen
 - code: QLWNXZ  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Punktlandung mit Open Source – GNSS-Vermessung in der Praxis"
   art: "Langer Workshop am Dienstag"
   beginn: "2027-03-09 14:00"

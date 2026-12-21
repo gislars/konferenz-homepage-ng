@@ -29,7 +29,7 @@ jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen k
 vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag. Mit „# make fahrplan“
             # hält es den Eintrag aktuell; von Hand ändern: Kennzeichen löschen, zurück: wieder anfügen
 - code: NZWLGH  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Das Radverkehrsinformationssystems Schleswig-Holstein auf dem Weg zu Open Source"
   art: "Vortrag"
   beginn: "2027-03-12 11:10"

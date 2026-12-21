@@ -32,31 +32,31 @@ jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen k
 vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag. Mit „# make fahrplan“
             # hält es den Eintrag aktuell; von Hand ändern: Kennzeichen löschen, zurück: wieder anfügen
 - code: YYST9C  # make fahrplan, 2026-12-21
-  aktiv: true  # Vorschlag
+  aktiv: true
   titel: "Geoanalysen per natürlicher Sprache: Erfahrungen aus einem Jahr actinia-copilot"
   art: "Vortrag"
   beginn: "2027-03-10 18:15"
   raum: "HS1 (audiMAX 1)"
 - code: 9F3ESC  # make fahrplan, 2026-12-21
-  aktiv: true  # Vorschlag
+  aktiv: true
   titel: "actinia-copilot URBAN: Effizientere Stadtanalysen in natürlicher Sprache mit FOSS"
   art: "Poster-Session"
   beginn: "2027-03-11 10:20"
   raum: "Posterausstellung"
 - code: BWB79W  # make fahrplan, 2026-12-21
-  aktiv: true  # Vorschlag
+  aktiv: true
   titel: "Automatisierte Detektion von Baumstandorten in urbanen Gebieten"
   art: "Vortrag"
   beginn: "2027-03-11 11:45"
   raum: "HS4 (INF 306 HS 1)"
 - code: T97BLL  # make fahrplan, 2026-12-21
-  aktiv: true  # Vorschlag
+  aktiv: true
   titel: "Homogenisierte OpenData-Beschaffung für ganz Deutschland"
   art: "Vortrag"
   beginn: "2027-03-12 11:45"
   raum: "HS4 (INF 306 HS 1)"
 - code: THRESC  # make fahrplan, 2026-12-21
-  aktiv: true  # Vorschlag
+  aktiv: true
   titel: "Bodenbewegungen aus dem All – InSAR-Monitoring mit Open-Source-Software"
   art: "Vortrag"
   beginn: "2027-03-12 14:20"

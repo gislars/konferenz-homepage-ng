@@ -34,19 +34,19 @@ jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen k
 vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag. Mit „# make fahrplan“
             # hält es den Eintrag aktuell; von Hand ändern: Kennzeichen löschen, zurück: wieder anfügen
 - code: 9YZKDK  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "(Einfach) QField: Die Daten sind draußen und wir suchen danach"
   art: "Langer Workshop am Dienstag"
   beginn: "2027-03-09 10:00"
   raum: "WS2 (Math. SR B)"
 - code: VJSUYY  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Ask me anything QGIS/QField"
   art: "Expert:innenfragestunde"
   beginn: "2027-03-11 14:15"
   raum: "Comm3 (audiMAX SR 3)"
 - code: WHUZBL  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Nach 3 folgt 4: Die Neuesten Features von QField und Anwendungsfälle"
   art: "Vortrag"
   beginn: "2027-03-12 09:00"

@@ -14,10 +14,11 @@ Was passiert:
    vortragenden Person steht; Links in der Biografie zählen nicht. Treffer werden vorgeschlagen, mit
    "aktiv: false" und einem Hinweis: "Arbeitgeber laut Biografie" oder, wenn im selben Satz z. B.
    "früher", "zuvor" oder "bis 2020" steht, "prüfen: frühere Stelle?". Offene Vorschläge (aktiv: false,
-   Kommentar nur "# Vorschlag") bekommen den Hinweis nachträglich. Den Beleg
-   (wer, welche Stelle der Biografie) zeigt nur die Ausgabe im Terminal; persönliche Daten landen nicht im
-   Repo. Auf der Website erscheint ein Vortrag erst, wenn die Konferenzorga "aktiv: true" setzt. Abgelehnte
-   Vorschläge bleiben mit "aktiv: false" stehen und werden nicht noch einmal vorgeschlagen.
+   Kommentar nur "# Vorschlag") bekommen den Hinweis nachträglich. Den Beleg (wer, welche Stelle der
+   Biografie) zeigt nur die Ausgabe im Terminal, für neue Vorschläge immer, für alle offenen (aktiv: false
+   mit "# Vorschlag…") mit make fahrplan-ansehen; persönliche Daten landen nicht im Repo. Auf der Website
+   erscheint ein Vortrag erst, wenn die Konferenzorga "aktiv: true" setzt. Abgelehnte Vorschläge bleiben mit
+   "aktiv: false" ohne "# Vorschlag…" stehen und werden nicht noch einmal vorgeschlagen.
 3. Unter "vortraege:" trägt das Werkzeug zu jedem Eintrag titel, art, beginn und raum ein, die die Website
    zeigt, und kennzeichnet ihn mit "# make fahrplan, DATUM" hinter dem Code (Datum der letzten Änderung).
    Einträge mit Kennzeichen hält es aktuell. Fehlt das Kennzeichen, wurde der Eintrag von Hand geändert:
@@ -252,10 +253,32 @@ def main():
     pflegen(daten["vortraege"], daten["personen"], a.ansehen)
 
 
+def offene_vorschlaege(text):
+    """Codes der Einträge, die noch auf Entscheidung warten: aktiv: false mit Kommentar „# Vorschlag…“."""
+    return set(re.findall(r"^- code: *(\S+)[^\n]*\n(?:  [^\n]*\n)*?  aktiv: false\s*# Vorschlag", text, re.MULTILINE))
+
+
+def belegzeile(code, v, hinweis, gefunden, personen, pretalx):
+    """Ausgabe im Terminal: Vortrag, Hinweis und Beleg (wer, welche Stelle der Biografie) oder die Vortragenden."""
+    kopf = f"  {code}  {v['beginn']}  {v['titel'][:60]}\n         {hinweis}: "
+    if gefunden:
+        p, treffer, _ = gefunden
+        zeile = kopf + f"{p.get('public_name')}: {beleg(ohne_links(p['biography']), treffer)}"
+        return zeile + (f"\n         nachlesen: {pretalx}/talk/{code}/" if hinweis.startswith("prüfen") else "")
+    namen = ", ".join(p.get("public_name") or "?" for p in personen) or "keine Angabe"
+    return kopf + f"{namen}; nachlesen: {pretalx}/talk/{code}/"
+
+
 def pflegen(vortraege, personen, ansehen):
-    """Alle Sponsordateien: Vorschläge suchen und Einträge unter vortraege: pflegen."""
+    """
+    Alle Sponsordateien: Vorschläge suchen und Einträge unter vortraege: pflegen.
+
+    Mit ansehen wird nichts geschrieben; dafür zeigt die Ausgabe auch die Belege der offenen Vorschläge.
+    """
     heute = datetime.date.today().isoformat()
-    summe = 0
+    k = yaml.safe_load(Path(f"{PROJEKT}/data/konferenz.yaml").read_text(encoding="utf-8"))
+    pretalx = k["links"]["pretalx"].rstrip("/")
+    summe = offen_summe = 0
     for d in sorted(os.listdir(f"{PROJEKT}/content/sponsor")):
         if not d.endswith(".md") or d == "_index.md":
             continue
@@ -275,43 +298,51 @@ def pflegen(vortraege, personen, ansehen):
             if namen_rx
             else None
         )
-        neu, anzeige, hinweise = [], [], {}
+        offen = offene_vorschlaege(text)
+        neu, anzeige, offen_anzeige, hinweise = [], [], [], {}
         for code, v in vortraege.items():
             gefunden = treffer_suchen(rx, personen.get(code, [])) if rx else None
             if code in bekannt:
                 hinweise[code] = HINWEIS[gefunden[2] if gefunden else None]
+                if ansehen and code in offen:
+                    offen_anzeige.append(belegzeile(code, v, hinweise[code], gefunden, personen.get(code, []), pretalx))
                 continue
             if not gefunden:
                 continue
-            p, treffer, ist_aktuell = gefunden
-            hinweis = HINWEIS[ist_aktuell]
+            hinweis = HINWEIS[gefunden[2]]
             # im Repo nur die Angaben aus dem Fahrplan und der Hinweis; der Beleg (Name, Biografie) nur im Terminal
             neu += [
                 f"- code: {code}  # {KENNZEICHEN}, {heute}",
                 f"  aktiv: false  # Vorschlag, {hinweis}",
                 *auto_zeilen(v),
             ]
-            anzeige.append(
-                f"  {code}  {v['beginn']}  {v['titel'][:60]}\n         {hinweis}: {p.get('public_name')}: "
-                f"{beleg(ohne_links(p['biography']), treffer)}"
-            )
+            anzeige.append(belegzeile(code, v, hinweis, gefunden, personen.get(code, []), pretalx))
         meldungen = []
         neuer_text = sponsor_pflegen(text, m, vortraege, neu, heute, meldungen, hinweise)
-        if anzeige or meldungen:
+        if anzeige or offen_anzeige or meldungen:
             print(f"{sk.get('name') or sk.get('title')}  ({os.path.relpath(pfad, PROJEKT)})")
-            print("\n".join(anzeige + meldungen))
+            if anzeige:
+                print("\n".join(["  neu:", *anzeige]))
+            if offen_anzeige:
+                print("\n".join(["  noch offen:", *offen_anzeige]))
+            if meldungen:
+                print("\n".join(meldungen))
             print()
         summe += len(anzeige)
+        offen_summe += len(offen_anzeige)
         if neuer_text != text and not ansehen:
             Path(pfad).write_text(neuer_text, encoding="utf-8")
 
     if ansehen:
-        print(f"{summe} {'neuer Vorschlag' if summe == 1 else 'neue Vorschläge'}. Nichts geschrieben (--ansehen).")
+        neu_text = "1 neuer Vorschlag" if summe == 1 else f"{summe} neue Vorschläge"
+        print(f"{neu_text}, {offen_summe} noch offen. Nichts geschrieben (--ansehen).")
     else:
         anzahl = "1 neuer Vorschlag" if summe == 1 else f"{summe} neue Vorschläge"
         print(f'{anzahl} eingetragen, alle mit "aktiv: false"; Angaben mit „# {KENNZEICHEN}“ aktuell.')
         print('Jetzt prüfen und bei passenden Vorträgen "aktiv: true" setzen; „prüfen: frühere Stelle?“ zuerst')
-        print("in pretalx nachlesen. Vorschau: make vorschau")
+        print(
+            "in pretalx nachlesen. Belege zu allen offenen Vorschlägen: make fahrplan-ansehen. Vorschau: make vorschau"
+        )
 
 
 if __name__ == "__main__":

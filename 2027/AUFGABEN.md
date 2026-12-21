@@ -208,8 +208,8 @@ Die Website führt: Den Text des Call for Participation nur auf der Website änd
 
 ## Vorträge von Sponsoren zuordnen
 
-1. `make fahrplan` (braucht Internet) lädt den Fahrplan aus pretalx und schlägt Vorträge vor, deren Vortragende laut Biografie beim Sponsor arbeiten. Die Vorschläge stehen in der Sponsorendatei, immer mit `aktiv: false`, dazu Titel, Art, Beginn und Raum. Den Beleg (wer, welche Stelle der Biografie) zeigt nur die Ausgabe im Terminal.
-2. Jeden Vorschlag prüfen: Passt er, `aktiv: true` setzen, sonst stehen lassen (er wird nicht noch einmal vorgeschlagen). Der Kommentar hinter `aktiv:` hilft dabei:
+1. `make fahrplan` (braucht Internet) lädt den Fahrplan aus pretalx und schlägt Vorträge vor, deren Vortragende laut Biografie beim Sponsor arbeiten. Die Vorschläge stehen in der Sponsorendatei, immer mit `aktiv: false`, dazu Titel, Art, Beginn und Raum. `aktiv: false`, weil die Zuordnung auf der Suche nach dem Firmennamen in der Biografie beruht und nicht immer stimmt: Eine Biografie kann auch einen früheren Arbeitgeber oder einen Kunden nennen. Auf die Website kommt ein Vortrag erst, wenn ihr ihn geprüft habt. Wer die Firma nennt und an welcher Stelle der Biografie, zeigt die Ausgabe im Terminal; `make fahrplan-ansehen` zeigt das für alle noch offenen Vorschläge, auch später. In die Sponsordatei kommt es nicht, weil es personenbezogene Angaben sind.
+2. Jeden Vorschlag prüfen: Passt er, `aktiv: true` setzen und den Kommentar `# Vorschlag…` löschen. Passt er nicht, `aktiv: false` lassen und nur den Kommentar löschen; der Vortrag wird nicht noch einmal vorgeschlagen und gilt nicht mehr als offen. Der Kommentar hilft beim Prüfen:
    - `# Vorschlag, Arbeitgeber laut Biografie`: Die Biografie nennt die Firma ohne Hinweis auf früher; meist passt es.
    - `# Vorschlag, prüfen: frühere Stelle?`: Im selben Satz steht z. B. „zuvor“ oder „bis 2020“; in pretalx nachlesen.
    - `# Vorschlag, prüfen: Firma nicht in der Biografie`: Die Firma steht dort (nicht mehr) oder nur in einem Link; in pretalx nachlesen.
@@ -232,7 +232,7 @@ Die Website führt: Den Text des Call for Participation nur auf der Website änd
 
 Die Profilseite kann im Abschnitt „Open Source“ zeigen, welche Open-Source-Projekte ein Sponsor betreut oder mit entwickelt. Die Angaben stammen aus der [Dienstleisterliste des FOSSGIS e.V.](https://dienstleister.fossgis.de/liste), wo die Firmen sie selbst eintragen.
 
-1. `make dienstleister` (braucht Internet) lädt die Liste und schlägt für jeden Sponsor, dessen `website:` zur selben Domain gehört, den passenden Eintrag vor. Der Vorschlag steht danach in der Sponsorendatei, immer mit `aktiv: false`, dazu die Projekte.
+1. `make dienstleister` (braucht Internet) lädt die Liste und schlägt für jeden Sponsor, dessen `website:` zur selben Domain gehört, den passenden Eintrag vor. Der Vorschlag steht danach in der Sponsorendatei, immer mit `aktiv: false`, dazu die Projekte. `aktiv: false`, weil eine gleiche Domain nicht sicher dieselbe Firma bedeutet (z. B. Tochterfirma) und noch offen ist, ob die Angaben aus dem Verzeichnis gezeigt werden dürfen (`OFFENE-FRAGEN.md`).
 2. Jeden Vorschlag prüfen: Passt er, `aktiv: true` setzen, sonst stehen lassen (er wird nicht noch einmal vorgeschlagen).
 
    ```yaml

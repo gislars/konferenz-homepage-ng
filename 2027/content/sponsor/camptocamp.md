@@ -32,49 +32,49 @@ jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen k
 vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag. Mit „# make fahrplan“
             # hält es den Eintrag aktuell; von Hand ändern: Kennzeichen löschen, zurück: wieder anfügen
 - code: XYJV3R  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Von QGIS ins Feld und zurück ins Web – mit Mergin Maps"
   art: "Langer Workshop am Dienstag"
   beginn: "2027-03-09 14:00"
   raum: "WS2 (Math. SR B)"
 - code: 9ZYEJX  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "PostGIS: Ein Elefantengedächtnis, das räumlich denkt"
   art: "Vortrag"
   beginn: "2027-03-10 14:15"
   raum: "HS3 (audiMAX 3)"
 - code: T9SUXG  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Erstellen Sie ganz einfach Ihren eigenen Datenkatalog mit GeoNetwork"
   art: "Workshop (Präsenz)"
   beginn: "2027-03-10 16:30"
   raum: "WS2 (Math. SR B)"
 - code: UPMHHA  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Geoportail.lu: Ein Geoportal im Umbau"
   art: "Lightning-Talk"
   beginn: "2027-03-11 09:15"
   raum: "HS2 (audiMAX 2)"
 - code: B7MG8X  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Geht das nicht auch mit Open Source? FME-Transformer auf dem Prüfstand"
   art: "Vortrag"
   beginn: "2027-03-11 09:35"
   raum: "HS3 (audiMAX 3)"
 - code: BF93FE  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Ein weiteres Jahr mit GeoNetwork: gewonnene Erkenntnisse und der Weg nach vorne"
   art: "Vortrag"
   beginn: "2027-03-11 12:20"
   raum: "HS3 (audiMAX 3)"
 - code: 9GRMHS  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Papierlos ins Feld mit QGIS und Mergin Maps"
   art: "Vortrag"
   beginn: "2027-03-12 10:10"
   raum: "HS3 (audiMAX 3)"
 - code: ZPBVZE  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Virtual Ocean: eine neue Perspektive auf die Ozeane eröffnen"
   art: "Vortrag"
   beginn: "2027-03-12 14:55"

@@ -28,61 +28,61 @@ jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen k
 vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag. Mit „# make fahrplan“
             # hält es den Eintrag aktuell; von Hand ändern: Kennzeichen löschen, zurück: wieder anfügen
 - code: JZE7C8  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Die OGC-API-Standardfamilie - aktueller Stand und Einsatz mit Open Source Software"
   art: "Vortrag"
   beginn: "2027-03-10 16:30"
   raum: "HS2 (audiMAX 2)"
 - code: UTNBAK  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Einführung in QGIS Server"
   art: "Workshop (Präsenz)"
   beginn: "2027-03-10 16:30"
   raum: "WS1 (Math. SR A)"
 - code: UAELDN  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Workshop Einführung Mapbender - WebGIS-Anwendungen einfach erstellen"
   art: "Workshop (Präsenz)"
   beginn: "2027-03-11 09:00"
   raum: "WS3 (Math. SR C)"
 - code: BPRY83  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "PostgreSQL-Performance-Audit mit pg_stats_statements"
   art: "Lightning-Talk"
   beginn: "2027-03-11 09:10"
   raum: "HS2 (audiMAX 2)"
 - code: GCWVT9  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "PostNAS-Suite Anwendertreffen"
   art: "Community-Session"
   beginn: "2027-03-11 11:10"
   raum: "Comm1 (audiMAX SR 1)"
 - code: VLMTPN  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "3D-Daten auf der Webkarte mit den three.js- und deck.gl-Paketen von MapComponents"
   art: "Workshop (Präsenz)"
   beginn: "2027-03-11 14:15"
   raum: "WS3 (Math. SR C)"
 - code: WJGPQA  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "PostgreSQL / PostGIS Workshop für Einsteiger"
   art: "Workshop (Präsenz)"
   beginn: "2027-03-11 14:15"
   raum: "WS2 (Math. SR B)"
 - code: DYWX9F  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Einführung in den QGIS-Ausdruckseditor"
   art: "Workshop (Präsenz)"
   beginn: "2027-03-11 16:45"
   raum: "WS2 (Math. SR B)"
 - code: YDGZCG  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Höhenprofile generieren in Mapbender auf Grundlage von öffentlichen WCS-Anfragen"
   art: "Lightning-Talk"
   beginn: "2027-03-12 09:00"
   raum: "HS2 (audiMAX 2)"
 - code: YDXU9T  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Austausch: Praktische QGIS-Plugins"
   art: "Community-Session"
   beginn: "2027-03-12 09:35"
@@ -94,25 +94,25 @@ vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den V
   beginn: "2027-03-12 12:20"
   raum: "HS4 (INF 306 HS 1)"
 - code: CS8FHL  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "BIM auf der Webkarte:  BIM/GIS Integration mit Web-IFC und Maplibre"
   art: "Vortrag"
   beginn: "2027-03-12 13:45"
   raum: "HS4 (INF 306 HS 1)"
 - code: SX7KSR  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Benutzerdefinierte Menüs und Werkzeugleisten mit QGIS 4"
   art: "Lightning-Talk"
   beginn: "2027-03-12 13:50"
   raum: "HS2 (audiMAX 2)"
 - code: A8SCHF  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "3D im Web-GIS mit MapLibre und deck.gl: hoch performant und Community-getrieben"
   art: "Vortrag"
   beginn: "2027-03-12 14:20"
   raum: "HS4 (INF 306 HS 1)"
 - code: Y3779D  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Eine länderübergreifende Softwareinitiative zur archäologischen Grabungsdokumentation"
   art: "Vortrag"
   beginn: "2027-03-12 14:55"

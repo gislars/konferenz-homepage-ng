@@ -35,19 +35,19 @@ jobs:  # Stellenangebote vom Sponsor; für jede weitere Stelle die zwei Zeilen k
 vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den Vortrag. Mit „# make fahrplan“
             # hält es den Eintrag aktuell; von Hand ändern: Kennzeichen löschen, zurück: wieder anfügen
 - code: N9TBYE  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Digitale Souveränität quo vadis? Open Source als strategischer Anker rund um das BKG"
   art: "Vortrag"
   beginn: "2027-03-10 14:15"
   raum: "HS1 (audiMAX 1)"
 - code: HNBY7T  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Projekt RoutingPlus: Vom Verwaltungsbedarf zum Open-Source Mehrwert"
   art: "Vortrag"
   beginn: "2027-03-10 17:05"
   raum: "HS3 (audiMAX 3)"
 - code: HDU3Y3  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Demo-Session zur OSM-Qualitätsanalyse mit dem ohsome Dashboard"
   art: "Demo-Session"
   beginn: "2027-03-11 09:35"

@@ -36,25 +36,25 @@ vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den V
   beginn: "2027-03-10 14:15"
   raum: "HS2 (audiMAX 2)"
 - code: GLGBYB  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Erstellen von BI-Dashboards mit Apache Superset"
   art: "Workshop (Präsenz)"
   beginn: "2027-03-10 16:30"
   raum: "WS3 (Math. SR C)"
 - code: RFULXT  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "KI in der Software-Entwicklung"
   art: "Vortrag"
   beginn: "2027-03-10 16:30"
   raum: "HS1 (audiMAX 1)"
 - code: K397QY  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Einführung GeoServer"
   art: "Workshop (Präsenz)"
   beginn: "2027-03-11 09:00"
   raum: "WS2 (Math. SR B)"
 - code: G7U9HZ  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Hands on Masterportal: Erweiterte Konfiguration"
   art: "Workshop (Präsenz)"
   beginn: "2027-03-11 11:10"
@@ -72,13 +72,13 @@ vortraege:  # pretalx-Codes; make fahrplan schlägt vor, aktiv: true zeigt den V
   beginn: "2027-03-11 14:50"
   raum: "HS1 (audiMAX 1)"
 - code: NS7FZB  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "GeoServer im Maßanzug: Von SSO bis GeoParquet"
   art: "Vortrag"
   beginn: "2027-03-11 15:25"
   raum: "HS1 (audiMAX 1)"
 - code: LFSWCK  # make fahrplan, 2026-12-21
-  aktiv: false  # Vorschlag, Arbeitgeber laut Biografie
+  aktiv: true
   titel: "Nah am (Hoch-)Wasser gebaut? Mit GDA Wasser alles im Blick"
   art: "Vortrag"
   beginn: "2027-03-12 09:35"
