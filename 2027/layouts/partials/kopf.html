@@ -121,7 +121,7 @@
 	"eventStatus" "https://schema.org/EventScheduled"
 	"location" ($orte | append (dict "@type" "VirtualLocation" "url" (absURL "anmeldung/")))
 	"image" (slice $bild (strings.TrimPrefix "/" $k.foto.datei | absURL) | uniq)
-	"organizer" (dict "@type" "Organization" "name" "FOSSGIS e.V." "url" "https://www.fossgis.de/")
+	"organizer" (dict "@type" "Organization" "name" site.Params.veranstalter.name "url" site.Params.veranstalter.url)
 	"offers" $angebote
 	"url" .Permalink
 	| jsonify (dict "indent" "  ") | safeJS }}

@@ -19,7 +19,7 @@
 <section class="abschnitt">
 	<h2>Wer die Konferenz ausrichtet</h2>
 	<p>{{ $k.veranstalter | markdownify }}</p>
-	{{ partial "logoband.html" (dict "stufen" (slice "Veranstalter" "Kooperation") "eintraege" (partialCached "sponsorenliste.html" "s")) }}
+	{{ partial "logoband.html" (dict "stufen" (partialCached "stufen.html" "stufen").ausrichter "eintraege" (partialCached "sponsorenliste.html" "s")) }}
 </section>
 <section class="abschnitt">
 	<h2>
@@ -39,40 +39,42 @@
 	</div>
 	<div class="nur-phase" data-phase="woche">
 		<h2>Während der Konferenz</h2>
+		{{- $t := .Params.karten }}{{/* Kartentexte: Seitenkopf von content/_index.md */}}
 		<div class="wege wege--vier">
 			<div>
 				<h3>Fahrplan</h3>
-				<p>Alle Vorträge und Workshops mit Zeit und Raum.</p>
+				{{ with $t.fahrplan }}<p>{{ . | markdownify }}</p>{{ end }}
 				<a href="{{ $k.links.fahrplan }}">Zum Fahrplan</a>
 			</div>
 			<div>
 				<h3>Vor Ort</h3>
-				<p>Hilfe, WLAN, Garderobe, Gebäude und Karte.</p>
+				{{ with $t.vor_ort }}<p>{{ . | markdownify }}</p>{{ end }}
 				<a href="{{ (site.GetPage "standort").RelPermalink }}#vor-ort">Hinweise für vor Ort</a>
 			</div>
 			{{- $rahmen := "" }}{{ with site.GetPage "rahmenprogramm" }}{{ $rahmen = .RelPermalink }}{{ end }}
 			{{- if $rahmen }}{{/* nur, wenn das Rahmenprogramm freigeschaltet ist; sonst die FAQ */}}
 			<div>
 				<h3>Rahmenprogramm</h3>
-				<p>Abendveranstaltung, Exkursionen und Treffen.</p>
+				{{ with $t.rahmenprogramm }}<p>{{ . | markdownify }}</p>{{ end }}
 				<a href="{{ $rahmen }}">Zum Rahmenprogramm</a>
 			</div>
 			{{- else }}
 			<div>
 				<h3>Fragen</h3>
-				<p>Antworten zu Ticket, Zugang und Ablauf.</p>
+				{{ with $t.fragen }}<p>{{ . | markdownify }}</p>{{ end }}
 				<a href="{{ (site.GetPage "faq").RelPermalink }}">Zu den häufigen Fragen</a>
 			</div>
 			{{- end }}
 			<div>
 				<h3>Online dabei?</h3>
-				<p>Den Zugang zum Livestream finden Sie in Ihrer Bestellung; der Link steht in jeder E-Mail des Bestellsystems.</p>
+				{{ with $t.online }}<p>{{ . | markdownify }}</p>{{ end }}
 				<a href="{{ (site.GetPage "faq").RelPermalink }}#online">Online teilnehmen</a>
 			</div>
 		</div>
 	</div>
 	<div class="nur-phase" data-phase="nach">
 		<h2>Nachlese</h2>
+		{{- $t := .Params.karten }}
 		<div class="wege">
 			<div>
 				<h3>Vorträge ansehen</h3>
@@ -86,7 +88,7 @@
 			</div>
 			<div>
 				<h3>Programm nachlesen</h3>
-				<p>Alle Vorträge, Workshops und Vortragenden im Fahrplan.</p>
+				{{ with $t.programm }}<p>{{ . | markdownify }}</p>{{ end }}
 				<a href="{{ $k.links.fahrplan }}">Zum Fahrplan</a>
 			</div>
 			{{- with $k.links.feedback }}
@@ -109,7 +111,7 @@
 			{{- end }}{{ end }}
 			<div>
 				<h3>Danke</h3>
-				<p>An alle Helfenden, Vortragenden, Sponsoren und Teilnehmenden.</p>
+				{{ with $t.danke }}<p>{{ . | markdownify }}</p>{{ end }}
 				<a href="{{ (site.GetPage "sponsor").RelPermalink }}">Unsere Sponsoren</a>
 			</div>
 		</div>
@@ -124,7 +126,7 @@
 <section class="abschnitt">
 	<h2>Sponsoren</h2>
 	<p>{{ $k.dank | markdownify }}</p>
-	{{ partial "sponsorlogos.html" (dict "stufen" (slice "Platin" "Gold" "Silber" "Bronze" "Medienpartner") "eintraege" (partialCached "sponsorenliste.html" "s")) }}
+	{{ partial "sponsorlogos.html" (dict "stufen" (partialCached "stufen.html" "stufen").logowand "eintraege" (partialCached "sponsorenliste.html" "s")) }}
 	<p><a href="{{ (site.GetPage "sponsor").RelPermalink }}#sponsor-werden">Sponsor werden</a></p>
 </section>
 {{- with site.GetPage "jobboerse" }}{{/* content/jobboerse.md; erscheint nur ohne draft: true */}}

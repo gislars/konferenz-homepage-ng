@@ -1,4 +1,5 @@
 {{- $k := partialCached "konferenz.html" "k" -}}
+{{- $t := site.Home.Params.karten -}}{{/* Kartentexte: Seitenkopf von content/_index.md */}}
 {{- /* Links nur auf freigeschaltete Seiten; ist eine Seite noch Entwurf, fehlt ihr Link (sonst href="") */ -}}
 <div class="wege">
 	{{- /* nur während des Call for Participation (fristen.cfp_start bis cfp_ende) */}}
@@ -9,7 +10,7 @@
 	</div>
 	<div>
 		<h3>Teilnehmen</h3>
-		<p>Tickets vor Ort und online, dazu Workshops und weitere Extras.</p>
+		{{ with $t.teilnehmen }}<p>{{ . | markdownify }}</p>{{ end }}
 		{{- with (site.GetPage "anmeldung").RelPermalink }}
 		<a href="{{ . }}">Preise und Anmeldung</a>
 		{{- else }}
@@ -23,7 +24,7 @@
 	</div>
 	<div>
 		<h3>Sponsern</h3>
-		<p>Sponsoring und Firmenausstellung finanzieren die Konferenz.</p>
+		{{ with $t.sponsern }}<p>{{ . | markdownify }}</p>{{ end }}
 		{{- with (site.GetPage "sponsor").RelPermalink }}<a href="{{ . }}#sponsor-werden">Sponsor werden</a>{{ end }}
 	</div>
 </div>

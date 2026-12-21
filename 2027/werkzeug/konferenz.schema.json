@@ -362,11 +362,11 @@
       "properties": {
         "shop": {
           "type": "string",
-          "description": "Ticketshop (pretix), endet mit /."
+          "description": "Ticketshop (pretix), z. B. https://pretix.eu/beispiel/2027/"
         },
         "pretalx": {
           "type": "string",
-          "description": "Programm bei pretalx, endet mit /."
+          "description": "Programm bei pretalx, z. B. https://pretalx.com/beispiel2027/"
         },
         "videos": {
           "type": "string",

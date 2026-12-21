@@ -2,6 +2,10 @@
 title: "Helfen"
 description: "Bei der FOSSGIS-Konferenz helfen: Aufgaben vor und während der Konferenz, Helfende nehmen kostenfrei teil."
 nav: helfen
+# Suchfeld über den aufklappbaren Einträgen: Beschriftung und Beispiel im leeren Feld
+suche:
+  label: "Aufgaben durchsuchen"
+  beispiel: "z. B. Video, Catering, Welcome Desk"
 ---
 
 Seit vielen Jahren findet die FOSSGIS-Konferenz im deutschsprachigen Raum an wechselnden Standorten statt, die Anzahl der Teilnehmenden steigt mit jedem Jahr. Die Konferenz wird vorwiegend durch ehrenamtliches Engagement getragen. Dies ermöglicht eine flexible Konferenzorganisation und vielfältiges Rahmenprogramm. Die Aufgaben werden auf mehrere Schultern verteilt. Ohne die Unterstützung durch zahlreiche ehrenamtlich Mitorganisierende vor der Veranstaltung und Helfer:innen während der Veranstaltung wäre eine FOSSGIS-Konferenz nicht möglich.

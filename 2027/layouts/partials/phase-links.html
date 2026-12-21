@@ -16,7 +16,11 @@
 		});
 	}
 {{- end }}
-	if (document.querySelector("pretalx-schedule")) {
+	// Fremde Widgets nur laden, wenn eines sichtbar ist: verborgene Phasen (Shortcode phase) laden nichts nach (ADR 0050)
+	function sichtbar(sel) {
+		return Array.prototype.some.call(document.querySelectorAll(sel), function (w) { return w.getClientRects().length > 0; });
+	}
+	if (sichtbar("pretalx-schedule")) {
 		var f = document.createElement("script");
 		f.src = {{ printf "%swidgets/schedule.js" (partialCached "konferenz.html" "k").links.pretalx | jsonify | safeJS }};
 		f.async = true;
@@ -51,7 +55,7 @@
 			f.focus();
 		});
 	});
-	if (document.querySelector("pretix-widget")) {
+	if (sichtbar("pretix-widget")) {
 		var l = document.createElement("link");
 		l.rel = "stylesheet";
 		l.href = {{ (partialCached "konferenz.html" "k").links.pretix_css | jsonify | safeJS }};

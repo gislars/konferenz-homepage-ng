@@ -18,6 +18,7 @@ buildExpired = true
 pretix_js = "https://pretix.eu/widget/v2.de.js"      # Skript des Ticketshop-Widgets
 impressum = "https://www.fossgis.de/impressum/"
 alle_konferenzen = "https://fossgis-konferenz.de/liste.html"
+veranstalter = { name = "FOSSGIS e.V.", url = "https://www.fossgis.de/" }  # für Suchmaschinen (JSON-LD)
 
 [markup.goldmark.renderer]
 unsafe = true

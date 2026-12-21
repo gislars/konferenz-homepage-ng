@@ -1,0 +1,10 @@
+{{- /* Zerlegt ein Stück fertiges HTML, das mit einer Überschrift beginnt („<h3 id="x" class="y">Titel</h3>Rest“),
+	für aufbereiten.html/teil.html und faq.html. Aufruf: partial "ueberschrift.html" (dict "html" "<h3…" "ebene" 3)
+	Rückgabe: id, klasse, attribute (alle übrigen Attribute, mit Leerzeichen davor), titel, danach (Text nach </hN>). */ -}}
+{{- $m := findRESubmatch (printf `(?s)^<h%d\b([^>]*)>(.*?)</h%d>(.*)$` .ebene .ebene) .html 1 -}}
+{{- if not $m }}{{ errorf "ueberschrift.html: kein <h%d> am Anfang von: %.80s" .ebene .html }}{{ end -}}
+{{- $m = index $m 0 -}}
+{{- $attr := index $m 1 -}}
+{{- $id := "" }}{{ with findRESubmatch `\sid="([^"]*)"` $attr 1 }}{{ $id = index (index . 0) 1 }}{{ end -}}
+{{- $klasse := "" }}{{ with findRESubmatch `\sclass="([^"]*)"` $attr 1 }}{{ $klasse = index (index . 0) 1 }}{{ end -}}
+{{- return dict "id" $id "klasse" $klasse "attribute" (replaceRE `\s(id|class)="[^"]*"` "" $attr) "titel" (index $m 2) "danach" (index $m 3) -}}

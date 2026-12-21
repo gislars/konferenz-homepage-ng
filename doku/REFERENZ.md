@@ -47,7 +47,8 @@ Keine Wörter wie „Anfang“ oder „bis zum“ davor; sie passen nicht zu bei
 | `nach` | danach |
 
 - Text nur in Phasen: `{{% phase "shop" "woche" %}} … {{% /phase %}}`.
-- Text nur in einem Zeitraum: `{{% zeitraum ab="voting_start" bis="voting_ende" %}} … {{% /zeitraum %}}`, auch `vor=` oder `nach=`. Keine Überschriften hineinschreiben.
+- Text nur in einem Zeitraum: `{{% zeitraum ab="voting_start" bis="voting_ende" %}} … {{% /zeitraum %}}`, auch `vor=` oder `nach=`.
+- In `phase` und `zeitraum` keine Überschriften (`##`, `###`) schreiben, sonst bricht der Bau ab; die Überschrift davor setzen.
 - Von `cfp_start` bis `cfp_ende` (beide mit Tag) zeigt die Startseite zusätzlich „Vortrag einreichen“.
 - Testen: In `make vorschau` und der Beta-Vorschau schaltet der Kasten „Test“ unten rechts Phase, Call for Participation und Datum um.
 
@@ -89,7 +90,7 @@ Jede Meldung nennt den Namen der Regel. Meldungen zu Handy, Kontrast und Gestalt
 | Angaben fest im Text statt per Shortcode | `doppelt`, `jahr`, `mail` |
 | Freischalten, Entwürfe | `freischalten`, `entwurf` |
 | Links, Überschriften | `link`, `sprunglink`, `neuer-tab`, `ueberschriften`, `ueberschrift` |
-| Barrierefreiheit | `alt-text`, `linktext`, `html` |
+| Barrierefreiheit, HTML | `alt-text`, `linktext`, `vorlesen`, `html` (auch zerschnittenes HTML, z. B. durch Überschriften in Shortcodes) |
 | Aussehen (nur mit Chromium) | `handy`, `kontrast`, `tippziel`, `gestaltung`, `bild`, `chromium` |
 | Sponsoren | `sponsor` |
 | Fremde Dienste (nur pretalx, pretix, uMap, files.fossgis.de) | `fremd`, `einbettung`, `offline` |

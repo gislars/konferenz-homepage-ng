@@ -1,1 +1,2 @@
-{{- if . -}}<span class="ja" aria-label="enthalten">✓</span>{{- else -}}<span class="nein" aria-label="nicht enthalten">–</span>{{- end -}}
+{{- /* Zeichen nur zum Sehen, für Screenreader steht der Text daneben (aria-label auf span wird oft nicht vorgelesen) */ -}}
+{{- if . -}}<span class="ja" aria-hidden="true">✓</span><span class="nur-vorlesen">enthalten</span>{{- else -}}<span class="nein" aria-hidden="true">–</span><span class="nur-vorlesen">nicht enthalten</span>{{- end -}}

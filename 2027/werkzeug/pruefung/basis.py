@@ -16,6 +16,7 @@ INHALT_NAME = re.compile(r"^([a-z0-9]+(-[a-z0-9]+)*|_index)\.md$")
 # Höchstlänge des Sponsorentextes je Stufe in Zeichen (für Programmheft und Tagungsband); andere Stufen ohne Grenze
 SPONSOR_TEXT_LAENGE = {"Platin": 2000, "Gold": 1050, "Silber": 700, "Bronze": 300}
 SPONSOR_PLATZHALTER = "Beschreibung des Unternehmens in Markdown."  # letzte Zeile von archetypes/sponsor.md
+# Stufen wie in layouts/partials/stufen.html (dort Reihenfolge, Anzeigetext und wo sie erscheinen)
 SPONSOR_STUFEN = {"Platin", "Gold", "Silber", "Bronze", "Medienpartner", "Veranstalter", "Kooperation"}
 NAV_OHNE_MENUE = {"start", "agb", "datenschutz"}  # Seiten, die nicht im Menü stehen
 ALT_OHNE_AUSSAGE = re.compile(r"^(firmenlogo|logo|bild|foto|image|grafik)$", re.IGNORECASE)
