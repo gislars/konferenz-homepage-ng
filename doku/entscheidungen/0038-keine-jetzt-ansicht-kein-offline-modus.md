@@ -6,7 +6,7 @@
 
 ## Kontext
 
-Das UX-Review vom 2026-12-18 (`doku/reviews/2026-12-18-ux-review.md`, Punkt T7) hat geprüft, ob die Website in der Konferenzwoche eine eigene Ansicht „Jetzt / gleich“ und einen Offline-Modus (Service Worker) bekommen soll. `data/fahrplan.json` wird nur mit `make fahrplan` erneuert, und gebaut wird nur von Hand ([0015](0015-veroeffentlichen-von-hand.md)). Die Seiten sind klein (HTML 8–38 KB, CSS 15 KB).
+Das UX-Review vom 2026-12-18 (Punkt T7, Bericht im Git-Verlauf) hat geprüft, ob die Website in der Konferenzwoche eine eigene Ansicht „Jetzt / gleich“ und einen Offline-Modus (Service Worker) bekommen soll. `data/fahrplan.json` wird nur mit `make fahrplan` erneuert, und gebaut wird nur von Hand ([0015](0015-veroeffentlichen-von-hand.md)). Die Seiten sind klein (HTML 8–38 KB, CSS 15 KB).
 
 ## Möglichkeiten
 
@@ -20,6 +20,6 @@ Möglichkeit 3: keine eigene Jetzt-Ansicht, kein Offline-Modus. Für den aktuell
 
 ## Folgen
 
-- Der Punkt ist in `doku/redesign.md` als entschieden vermerkt.
-- Eine grobe Programm-Übersicht ohne Uhrzeiten (offener Punkt in `doku/redesign.md`) ist davon nicht berührt.
+- Der Punkt ist in `doku/redesign.md` (abgeschlossen, im Git-Verlauf) als entschieden vermerkt.
+- Eine grobe Programm-Übersicht ohne Uhrzeiten (offener Punkt in `doku/redesign.md`, abgeschlossen, im Git-Verlauf) ist davon nicht berührt.
 - Nachteil: Wer die Website in der Konferenzwoche öffnet, braucht für „Was läuft gerade?“ ein zweites Angebot.

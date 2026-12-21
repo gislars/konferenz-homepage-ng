@@ -1,6 +1,6 @@
 # Bildungszeit: Stand der Anerkennung je Bundesland, für /anmeldung/bildungszeit/.
 # Am einfachsten mit make bildungszeit LAND=… BESCHEID=… bzw. STATUS=…
-# Mehr: AUFGABEN.md#bildungszeit. Übrige Felder optional.
+# Mehr: doku/AUFGABEN.md#bildungszeit. Übrige Felder optional.
 #   land      Pflicht: Name des Bundeslandes, nicht ändern (jedes steht genau einmal)
 #   status    anerkannt | beantragt | abgelehnt | kein_antrag (nicht beantragt)
 #             | "" oder fehlt (Stand offen, in keiner Liste)

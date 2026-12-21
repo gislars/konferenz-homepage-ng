@@ -1,6 +1,6 @@
 # Entscheidungen
 
-Hier steht, **was** für die Konferenz-Website entschieden wurde und **warum**. Jede Entscheidung ist eine kurze Datei (ein „Architecture Decision Record“, kurz ADR). Die Anleitung für die tägliche Pflege ist `2027/LIESMICH.md` (Nachschlagen: `2027/REFERENZ.md`, Betrieb: `doku/betrieb.md`, Entwicklung: `CONTRIBUTING.md`); hier steht der Hintergrund dazu.
+Hier steht, **was** für die Konferenz-Website entschieden wurde und **warum**. Jede Entscheidung ist eine kurze Datei (ein „Architecture Decision Record“, kurz ADR). Die Anleitung für die tägliche Pflege ist die [LIESMICH](../LIESMICH.md) (Nachschlagen: [Referenz](../REFERENZ.md), Betrieb: [betrieb.md](../betrieb.md), Entwicklung: [CONTRIBUTING.md](../../CONTRIBUTING.md)); hier steht der Hintergrund dazu.
 
 Die Entscheidungen gelten für alle Jahrgänge (`2027`, `2028`, …), solange keine neuere sie ablöst.
 
@@ -17,8 +17,6 @@ Eine angenommene Entscheidung wird nicht umgeschrieben. Ändert sich etwas, ents
 - „ergänzt durch NNNN“, wenn sie weiter gilt und die neue etwas hinzufügt.
 
 Die neue Datei nennt die alte in der Zeile „Ergänzt / löst ab“. Erlaubt sind an angenommenen Entscheidungen nur die Statuszeile und redaktionelle Korrekturen (Links, Pfade, Tippfehler), keine Nachträge mit neuen Festlegungen. Als Entscheider steht eine Rolle, nie ein Name; keine persönlichen Daten, nur Platzhalter (wie in der LIESMICH). Einzelheiten: [0035](0035-regeln-fuer-entscheidungen.md).
-
-Was erst mit dem Redesign entschieden wird, steht in [`doku/redesign.md`](../redesign.md).
 
 ## Übersicht
 
@@ -37,7 +35,7 @@ Was erst mit dem Redesign entschieden wird, steht in [`doku/redesign.md`](../red
 | [0011](0011-feste-hugo-version.md) | Feste Hugo-Version pro Jahrgang | angenommen |
 | [0012](0012-oeffentliche-beta-vorschau.md) | Öffentliche Beta-Vorschau auf GitHub Pages | angenommen, ergänzt durch 0039, 0046 |
 | [0013](0013-pretalx-widget-unveraendert.md) | pretalx-Widget bleibt unverändert | angenommen |
-| [0014](0014-schrittweise-freischalten.md) | Menüpunkte und Seiten werden schrittweise nach Planungsstand freigeschaltet | angenommen, ergänzt durch 0057 |
+| [0014](0014-schrittweise-freischalten.md) | Menüpunkte und Seiten werden schrittweise nach Planungsstand freigeschaltet | angenommen, ergänzt durch 0057, 0063 |
 | [0015](0015-veroeffentlichen-von-hand.md) | Veröffentlichen von Hand, ohne Zeitsteuerung | angenommen, ergänzt durch 0023 |
 | [0016](0016-konferenzdaten-ohne-darstellung.md) | Konferenzdaten beschreiben Inhalt, nicht Darstellung | angenommen, ergänzt durch 0053 |
 | [0017](0017-aufklappbare-eintraege-per-shortcode.md) | Aufklappbare Einträge per Shortcode `frage` | angenommen |
@@ -55,7 +53,7 @@ Was erst mit dem Redesign entschieden wird, steht in [`doku/redesign.md`](../red
 | [0029](0029-handy-kopfzeile-und-menue.md) | Auf dem Handy schmale Kopfzeile mit Knopf „Menü“, Seitenleiste nach dem Inhalt | angenommen, ergänzt durch 0036, 0052, 0055, teilweise abgelöst durch 0031, 0054 |
 | [0030](0030-seitenleiste-desktop.md) | Seitenleiste am Desktop: Abschnitte im Menü, Ticketstatus darunter, Werbezone unten | angenommen, teilweise abgelöst durch 0055 |
 | [0031](0031-mitlaufende-kopfzeile-auf-dem-handy.md) | Auf dem Handy bleibt die Kopfzeile im Hochformat oben stehen | angenommen, löst 0029 teilweise ab |
-| 0032 | Eigene Handy-Schriftskala | verworfen, keine Datei (`doku/redesign.md`) |
+| 0032 | Eigene Handy-Schriftskala | verworfen, keine Datei |
 | [0033](0033-anleitung-in-drei-dateien.md) | Doku nach Zielgruppe: README, LIESMICH, Aufgaben, Referenz, Betrieb, CONTRIBUTING | angenommen |
 | [0034](0034-open-source-engagement-aus-dienstleisterliste.md) | Open-Source-Engagement der Sponsoren per Abgleich mit der Dienstleisterliste | angenommen, teilweise abgelöst durch 0064 |
 | [0035](0035-regeln-fuer-entscheidungen.md) | Regeln für Status, Änderungen und Umfang der Entscheidungen | angenommen |
@@ -85,7 +83,7 @@ Was erst mit dem Redesign entschieden wird, steht in [`doku/redesign.md`](../red
 | [0059](0059-sponsorenreihenfolge-je-stufe.md) | Reihenfolge der Sponsoren je Stufe, weight freiwillig | angenommen, ergänzt 0005, 0027 |
 | [0060](0060-hinweise-nach-phase.md) | Hinweise in der Seitenleiste auch nach Phase | angenommen, ergänzt 0006 |
 | [0061](0061-bildungszeit-als-daten.md) | Bildungszeit als Daten je Bundesland | angenommen, ergänzt 0044 |
-| [0062](0062-befehle-fuer-die-haeufigsten-aufgaben.md) | Befehle für die häufigsten Aufgaben | angenommen |
+| [0062](0062-befehle-fuer-die-haeufigsten-aufgaben.md) | Befehle für die häufigsten Aufgaben | angenommen, ohne `make finden` |
 | [0063](0063-sponsorenangaben-global-schalten.md) | Angaben der Sponsoren für alle auf einmal ein- und ausblenden | angenommen, ergänzt 0014, 0028 |
 | [0064](0064-abgeholte-angaben-in-der-sponsordatei.md) | Angaben aus pretalx und der Dienstleisterliste in der Sponsordatei, mit Kennzeichen | angenommen, löst 0034 teilweise ab, ergänzt 0008, 0058, ergänzt durch 0065 |
 | [0065](0065-zwischenspeicher-fuer-downloads.md) | Zwischenspeicher für heruntergeladene Daten, bis zum Löschen | angenommen, ergänzt 0058, 0064 |

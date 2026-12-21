@@ -20,7 +20,7 @@ Offen war, ob der Ticketknopf in den Phasen `shop` und `woche` zusätzlich klein
 
 Möglichkeit 2: **kein Ticketknopf in der Kopfzeile**, auch nicht im Verkauf und in der Konferenzwoche.
 
-Die Kopfzeile trägt schon Name, Ort, Datum und „Menü“; bei 320 px ist kein Platz für einen zweiten Knopf in voller Tippgröße. Ohne mitlaufenden Kopf wäre er nur am Seitenanfang zu sehen, wo auf der Startseite schon der Ticketstatus steht und auf Unterseiten der Inhalt beginnen soll. Zwei Knöpfe nebeneinander würden mit „Menü“ konkurrieren. Der Ticketstatus steht auf jeder Unterseite nach dem Inhalt, „Anmeldung“ im Menü. Begründung und Vergleich mit anderen Hugo-Themes: [Recherche vom 2026-12-19](../reviews/2026-12-19-hugo-vorlagen-mobil.md), Abschnitt 4.
+Die Kopfzeile trägt schon Name, Ort, Datum und „Menü“; bei 320 px ist kein Platz für einen zweiten Knopf in voller Tippgröße. Ohne mitlaufenden Kopf wäre er nur am Seitenanfang zu sehen, wo auf der Startseite schon der Ticketstatus steht und auf Unterseiten der Inhalt beginnen soll. Zwei Knöpfe nebeneinander würden mit „Menü“ konkurrieren. Der Ticketstatus steht auf jeder Unterseite nach dem Inhalt, „Anmeldung“ im Menü. Begründung und Vergleich mit anderen Hugo-Themes: Recherche vom 2026-12-19 (Bericht im Git-Verlauf), Abschnitt 4.
 
 ## Folgen
 

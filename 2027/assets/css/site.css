@@ -29,7 +29,7 @@
 	--border-nav: 5px;
 	--schritt-kreis: 1.75rem;  /* Kreis mit Schrittnummer im Wegweiser, etwas höher als die Titelzeile */
 }
-/* Dunkelmodus (doku/redesign.md): dieselben Variablen mit dunklen Werten, sonst nichts Eigenes. Eingeschaltet über
+/* Dunkelmodus (ADR 0047): dieselben Variablen mit dunklen Werten, sonst nichts Eigenes. Eingeschaltet über
    data-farbe="dunkel" am <html>; das setzt das Script in kopf.html nach der Einstellung des Geräts oder nach der Wahl in der
    Fußzeile (fuss.html). Ohne JavaScript bleibt die Seite hell. --orange bleibt (nur Linien und Flächen mit --auf-orange). */
 :root[data-farbe="dunkel"] {

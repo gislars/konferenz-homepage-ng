@@ -16,7 +16,7 @@
 - Verweise auf umbenannte Dateien mussten in angenommenen Entscheidungen nachgezogen werden; ob das erlaubt ist, war offen.
 - Wer entschieden hat, stand nirgends; einzelne Dateien sprachen von „Vorgabe des Nutzers“.
 - Nummern werden auf verschiedenen Branches vergeben; ohne Hinweis entstehen scheinbare Lücken in der Übersicht.
-- 0001 verlangt für offene technische Entscheidungen den Status „vorgeschlagen“; tatsächlich stehen offene Punkte des Redesigns in `doku/redesign.md`.
+- 0001 verlangt für offene technische Entscheidungen den Status „vorgeschlagen“; tatsächlich stehen offene Punkte des Redesigns in `doku/redesign.md` (abgeschlossen, im Git-Verlauf).
 
 Worauf es ankommt: Die Regeln müssen ohne Werkzeug und ohne Vorwissen anwendbar sein, und die Geschichte einer Entscheidung soll nachvollziehbar bleiben (vgl. Nygard, MADR).
 
@@ -39,7 +39,7 @@ Möglichkeit 3.
 - **Überprüfen bei:** ausdrücklich vorläufige Entscheidungen nennen den Anlass, zu dem sie neu angesehen werden (z. B. „Redesign 2028“).
 - **Möglichkeiten** sind Pflicht für neue Entscheidungen. Bei nachgetragenen Entscheidungen steht dort, dass sie nicht festgehalten sind.
 - **Nummern auf anderen Branches:** Wird eine Nummer auf einem anderen Branch vergeben, steht sie in der Übersicht als „reserviert (Branch …)“, bis sie angenommen oder verworfen ist.
-- **Offene Punkte:** Was erst mit dem Redesign entschieden wird, bleibt in `doku/redesign.md`. Eine Entscheidung mit Status „vorgeschlagen“ entsteht, sobald ein Punkt konkret zur Entscheidung ansteht. Das präzisiert die letzte Folge von [0001](0001-entscheidungen-als-adr.md).
+- **Offene Punkte:** Was erst mit dem Redesign entschieden wird, bleibt in `doku/redesign.md` (abgeschlossen, im Git-Verlauf). Eine Entscheidung mit Status „vorgeschlagen“ entsteht, sobald ein Punkt konkret zur Entscheidung ansteht. Das präzisiert die letzte Folge von [0001](0001-entscheidungen-als-adr.md).
 
 ## Folgen
 

@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../werkzeug/konferenz.schema.json
 # (Zeile oben: Editoren wie VS Code zeigen damit erlaubte Felder und Tippfehler an; nicht löschen.)
-# Eckdaten des Jahrgangs; jede Angabe steht nur hier. Mehr: AUFGABEN.md#eckdaten-und-werte-im-text
-# Im Text: {{% wert "name" %}} (REFERENZ.md#werte-im-text); Wochentage und „9.–13. März 2027“ berechnet die Website.
+# Eckdaten des Jahrgangs; jede Angabe steht nur hier. Mehr: doku/AUFGABEN.md#eckdaten-und-werte-im-text
+# Im Text: {{% wert "name" %}} (doku/REFERENZ.md#werte-im-text); Wochentage und „9.–13. März 2027“ rechnet die Website.
 ort:
   name: Heidelberg                     # Stadt
   detail: "Universität, audiMAX und Mathematikon"  # kurz, welche Gebäude
@@ -20,7 +20,7 @@ foto:
   alt: "Das audiMAX der Universität Heidelberg"  # was zu sehen ist (für Screenreader)
   nachweis: "Foto: HeiGIT"
 
-# Datum als "JJJJ-MM-TT"; bestimmen auch die Phasen (REFERENZ.md#phasen).
+# Datum als "JJJJ-MM-TT"; bestimmen auch die Phasen (doku/REFERENZ.md#phasen).
 # shop_start anfangs auch nur "JJJJ-MM"; der Ticketshop erscheint erst, wenn der Tag eingetragen ist.
 shop_start: "2027-01-07"
 konferenz_beginn: "2027-03-09"
@@ -29,7 +29,7 @@ storno_tage: 14                        # so viele Tage vor konferenz_beginn kost
 
 # Fristen, nach Thema: "JJJJ-MM-TT", solange nur der Monat feststeht "JJJJ-MM". Im Text: {{% frist "cfp_ende" %}}
 # Neue Frist: Zeile mit eigenem Namen (klein, mit _). Vergangene dürfen stehen bleiben.
-# Mehr: AUFGABEN.md#frist-eintragen-oder-ändern, Schreibweisen: REFERENZ.md#fristen-im-text
+# Mehr: doku/AUFGABEN.md#frist-eintragen-oder-ändern, Schreibweisen: doku/REFERENZ.md#fristen-im-text
 fristen:
   # Programmkomitee
   programmkomitee_melden: "2026-07-31"      # bis dann Interesse an der Mitarbeit im Programmkomitee melden
@@ -60,7 +60,7 @@ fristen:
 beschreibung: "Freie Software für Geoinformationssysteme, Open Data und OpenStreetMap, vor Ort und online."
 
 # In woche, tickets, leistungen, extras, dank, veranstalter ist Markdown erlaubt; Text mit seite: wird selbst ein Link,
-# darin also keine Links. Mehr: REFERENZ.md#worauf-man-in-datakonferenzyaml-achten-muss
+# darin also keine Links. Mehr: doku/REFERENZ.md#worauf-man-in-datakonferenzyaml-achten-muss
 # seite (in tickets, leistungen, extras, menue): Pfad unter content/ ohne .md, bei Ordnern nur der Ordner
 #   (sponsor, nicht sponsoren); anker: Marke aus {#…} der Zielseite, Groß-/Kleinschreibung beachten (Kostenfrei)
 
@@ -92,7 +92,7 @@ woche:
     was: OSM-Samstag
     detail: "und Community Sprint, Mathematikon, kostenfrei"
 
-# Anmeldeseite. Mehr: AUFGABEN.md#ticketverkauf-und-anmeldeseite
+# Anmeldeseite. Mehr: doku/AUFGABEN.md#ticketverkauf-und-anmeldeseite
 vor_ort_ausgebucht: false   # true = Hinweis auf Onlinetickets und Warteliste
 helfen_stunden: 10          # ab so vielen Stunden Mithilfe ein kostenfreies Ticket
 
@@ -150,7 +150,7 @@ leistungen:
 
 # sponsoren_zeigen: false blendet die Angabe bei allen Sponsoren aus, auch wenn sie in der Sponsordatei steht;
 #   fehlt ein Schalter, wird angezeigt. make pruefen nennt die betroffenen Sponsoren.
-#   Mehr: AUFGABEN.md#sponsor-ändern-oder-entfernen
+#   Mehr: doku/AUFGABEN.md#sponsor-ändern-oder-entfernen
 sponsoren_zeigen:
   platin_leiste: false    # Platin-Logos unten in der Seitenleiste
   stellen: false          # Stellen: Seite des Sponsors und „Offene Stellen“ (Jobbörse nicht betroffen)
@@ -237,13 +237,13 @@ links:
   dienstleister: "https://dienstleister.fossgis.de/"  # Dienstleisterverzeichnis des FOSSGIS e.V. (make dienstleister)
   sponsoring_pdf: "https://files.fossgis.de/Konferenz/2027/Informationen_finanzielle_Unterstuetzung_FOSSGIS2027.pdf"
 
-# Nach der Konferenz. Mehr: AUFGABEN.md#nach-der-konferenz
+# Nach der Konferenz. Mehr: doku/AUFGABEN.md#nach-der-konferenz
 videos_online: false   # true, sobald die Aufzeichnungen bei media.ccc.de stehen
 naechste_konferenz:    # Ausblick auf der Startseite; leer = kein Hinweis
   text: ""             # z. B. "Die FOSSGIS-Konferenz 2028 findet vom … in … statt."
   link: ""             # z. B. "https://www.fossgis-konferenz.de/2028/"
 
-# E-Mail-Adressen. Im Text: {{< mail an="orga" >}}, auch mit betreff="…" und text="…" (REFERENZ.md#werte-im-text)
+# E-Mail-Adressen. Im Text: {{< mail an="orga" >}}, auch mit betreff="…" und text="…" (doku/REFERENZ.md#werte-im-text)
 kontakt:
   orga: "konferenz-orga@fossgis.de"       # Orgateam
   programm: "programm@fossgis.de"         # Programmkomitee

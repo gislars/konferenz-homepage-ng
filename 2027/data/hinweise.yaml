@@ -1,5 +1,5 @@
 # Hinweise in der Seitenleiste (Handy: nach dem Inhalt), in dieser Reihenfolge.
-# Mehr, auch Ausblenden und Vorab-Ansehen: AUFGABEN.md#hinweis-in-der-seitenleiste. Übrige Felder optional.
+# Mehr, auch Ausblenden und Vorab-Ansehen: doku/AUFGABEN.md#hinweis-in-der-seitenleiste. Übrige Felder optional.
 #   titel     Pflicht: fette Hauptzeile
 #   link      Pflicht: "https://…" oder Adresse wie im Browser, z. B. "/anmeldung/"; die ganze Box ist der Link
 #   absender  kleine Zeile darüber, z. B. "Neu vom FOSSGIS e.V."
@@ -7,7 +7,7 @@
 #   linktext  sichtbare Adresse; fehlt sie, wird sie aus link gebildet
 #   bild      Symbol aus static/, klein vor absender bzw. titel
 #   ab, bis   "JJJJ-MM-TT": nur in diesem Zeitraum, beide Tage eingeschlossen
-#   phase     statt ab/bis: vor, shop, woche, nach (REFERENZ.md#phasen); mehrere: [shop, woche]
+#   phase     statt ab/bis: vor, shop, woche, nach (doku/REFERENZ.md#phasen); mehrere: [shop, woche]
 #             Ohne bis und phase endet ein Hinweis mit konferenz_ende; länger: bis oder phase: nach
 #   ausser    Seiten ohne den Hinweis, Pfad unter content/ ohne .md (nicht die Adresse): "/faq", "/" (Startseite),
 #             "/sponsor/*" (alle Sponsorseiten), "/sponsor" (Übersicht /sponsoren/)

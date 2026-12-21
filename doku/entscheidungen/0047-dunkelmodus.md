@@ -25,4 +25,4 @@ Möglichkeit 3. Die Website folgt der Einstellung des Geräts; ein Umschalter in
 - Dieselben Farbvariablen mit dunklen Werten (`:root[data-farbe="dunkel"]` in `assets/css/site.css`); neue Farben brauchen immer beide Werte (`CONTRIBUTING.md`). Text auf Orange hat eine eigene Variable, damit Knöpfe lesbar bleiben.
 - `make pruefen` misst den Kontrast in beiden Modi.
 - `prefers-reduced-motion`: nichts zu tun, die Seite hat keine Animationen.
-- Die Speicherung der Wahl im Browser gehört in die Datenschutzerklärung (offen, `2027/OFFENE-FRAGEN.md`).
+- Die Speicherung der Wahl im Browser gehört in die Datenschutzerklärung (offen, `doku/OFFENE-FRAGEN.md`).

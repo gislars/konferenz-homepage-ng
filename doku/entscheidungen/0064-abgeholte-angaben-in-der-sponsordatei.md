@@ -31,5 +31,5 @@ Links bilden die Vorlagen aus `links.pretalx` bzw. `links.dienstleister` in `dat
 
 - `data/fahrplan.json` und `data/dienstleister.json` entfallen; die bisherigen Angaben wurden übertragen.
 - Ein bestätigter Vortrag erscheint erst, wenn `titel` und `beginn` eingetragen sind; `make pruefen` warnt, solange sie fehlen. Die Prüfung, ob ein Code noch im Fahrplan steht, macht jetzt `make fahrplan` (braucht Internet).
-- Code: `werkzeug/fahrplan.py`, `werkzeug/dienstleister.py`, `layouts/sponsor/single.html`, `archetypes/sponsor.md`, `werkzeug/pruefen.py` (Felder; Datum im Kennzeichen zählt nicht als Vorjahr).
+- Code: `werkzeug/fahrplan.py`, `werkzeug/dienstleister.py`, `layouts/sponsor/single.html`, `archetypes/sponsor.md`, `werkzeug/pruefung/sponsoren.py` (Felder; Datum im Kennzeichen zählt nicht als Vorjahr).
 - Anleitung: `AUFGABEN.md` (Vorträge von Sponsoren zuordnen, Open-Source-Engagement), `doku/betrieb.md` (neuer Jahrgang).

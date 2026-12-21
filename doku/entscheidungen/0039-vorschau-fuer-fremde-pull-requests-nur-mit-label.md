@@ -22,5 +22,5 @@ Nicht festgehalten (nachgetragene Entscheidung). Erkennbare Alternativen: Vorsch
 ## Folgen
 
 - Umsetzung: `.github/workflows/website-vorschau.yml` (Prüfung von Rolle und Label), `website-hugo.yml` startet auch beim Setzen eines Labels neu.
-- Beschrieben in `2027/LIESMICH.md`, „Ablauf einer Änderung“.
+- Beschrieben in `doku/LIESMICH.md`, „So läuft eine Änderung“.
 - Nachteil: Wer von außen beiträgt, wartet auf ein Mitglied, bevor es eine Vorschau gibt.

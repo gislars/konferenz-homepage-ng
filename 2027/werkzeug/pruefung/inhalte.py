@@ -321,15 +321,14 @@ PLATZHALTER = re.compile(
 
 def pruefe_personendaten():
     """Projektregel: keine persönlichen Daten in Doku und Code (siehe CONTRIBUTING.md, ADR 0010)."""
-    dateien = [f"{PROJEKT}/LIESMICH.md", f"{PROJEKT}/REFERENZ.md", f"{PROJEKT}/Makefile", f"{PROJEKT}/hugo.toml"]
+    dateien = [f"{PROJEKT}/Makefile", f"{PROJEKT}/hugo.toml", *glob.glob(f"{PROJEKT}/archetypes/*.md")]
     dateien += glob.glob(f"{PROJEKT}/werkzeug/*.py") + glob.glob(f"{PROJEKT}/layouts/**/*.html", recursive=True)
     dateien += glob.glob(f"{os.path.dirname(PROJEKT)}/.github/workflows/website-*.yml")
-    dateien += glob.glob(f"{os.path.dirname(PROJEKT)}/doku/**/*.md", recursive=True)
+    # doku/reviews/ liegt nur lokal (.gitignore) und wird nicht geprüft
     dateien += [
-        f"{os.path.dirname(PROJEKT)}/README.md",
-        f"{os.path.dirname(PROJEKT)}/CONTRIBUTING.md",
-        f"{PROJEKT}/AUFGABEN.md",
+        d for d in glob.glob(f"{os.path.dirname(PROJEKT)}/doku/**/*.md", recursive=True) if "/reviews/" not in d
     ]
+    dateien += [f"{os.path.dirname(PROJEKT)}/{name}" for name in ("README.md", "CONTRIBUTING.md", "CLAUDE.md")]
     for pd in dateien:
         if not os.path.isfile(pd):
             continue

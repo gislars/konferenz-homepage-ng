@@ -34,5 +34,5 @@ Ein größeres Datum in der Kopfzeile ist abgelehnt. Knopf und Menü regeln [005
 - Code: `layouts/partials/leiste.html` (Messen der Höhe als `--kopf-h`), `assets/css/site.css` (Block `orientation: portrait`).
 - „Nach oben zum Menü“ ist ausgeblendet, solange die Kopfzeile stehen bleibt; im Querformat und ohne JavaScript bleibt es.
 - `make pruefen` (Regel `handy`) prüft Mitlaufen im Hochformat, Wegscrollen im Querformat, die Höhe (Warnung über 15 % des Bildschirms) und ob Sprungziele verdeckt sind.
-- Nachteil: Ein schmaler Streifen des Bildschirms ist dauerhaft belegt. Ein Test auf dem iPhone steht noch aus (`2027/OFFENE-FRAGEN.md`).
+- Nachteil: Ein schmaler Streifen des Bildschirms ist dauerhaft belegt. Ein Test auf dem iPhone steht noch aus (`doku/OFFENE-FRAGEN.md`).
 - Die zweite reservierte Nummer 0032 (eigene Handy-Schriftskala) ist verworfen und hat keine Datei; es gilt [0051](0051-schriftgroessen-in-rem.md).

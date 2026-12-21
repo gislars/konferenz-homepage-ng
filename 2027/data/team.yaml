@@ -1,5 +1,5 @@
 # Team, in dieser Reihenfolge auf /team/. Neue Person: make team NAME=… ROLLE=… FOTO=…
-# Mehr: AUFGABEN.md#team. Übrige Felder optional.
+# Mehr: doku/AUFGABEN.md#team. Übrige Felder optional.
 #   name   Pflicht: wie auf der Seite
 #   rolle  Pflicht: kurz, mehrere mit Komma
 #   foto   Pfad unter static/; ohne foto erscheint das Konferenzlogo

@@ -23,5 +23,5 @@ Möglichkeit 3. Jede Angabe wird an genau einer Stelle gepflegt. Erscheinen darf
 
 - Werkzeuge: `{{% wert %}}` und `{{% frist %}}` (Daten in `data/konferenz.yaml`), `{{< mail an="…" >}}` (Adressen unter `kontakt:`), `data/formate.yaml` mit Shortcode `formate`, Textbausteine in `content/bausteine/` mit `{{% baustein "name" %}}`, Termine aus `data/rahmenprogramm.yaml`.
 - `make pruefen` meldet E-Mail-Adressen aus `kontakt:`, die fest im Text stehen, als Fehler (auch in AGB und Datenschutz) und feste Daten im Text, die einer Frist entsprechen, als Warnung.
-- Nachteil: Neue Mitglieder im Orgateam müssen die Shortcodes kennen; sie stehen in `2027/REFERENZ.md`.
+- Nachteil: Neue Mitglieder im Orgateam müssen die Shortcodes kennen; sie stehen in `doku/REFERENZ.md`.
 - Ergänzt durch [0045](0045-website-fuehrt-beim-cfp.md) (Text des Call for Participation) und [0048](0048-kalender-abo-fuer-das-rahmenprogramm.md) (Kalenderdatei aus denselben Terminen).

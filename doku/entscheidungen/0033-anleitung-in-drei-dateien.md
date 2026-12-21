@@ -6,7 +6,7 @@
 
 ## Kontext
 
-`2027/LIESMICH.md` war auf rund 4750 Wörter gewachsen. Sie mischte Rezepte für das Orgateam, Nachschlagetabellen, Gestaltungsregeln, Einrichtung für Admins und den Übergang von PHP. Ein Review (`doku/reviews/2026-12-19-liesmich-review.md`) fand außerdem Lücken für Neue: kein Einrichten, kein vollständiger Ablauf mit Git, nichts zu Links, Bildern, Sponsor ändern und Fehlermeldungen.
+`2027/LIESMICH.md` war auf rund 4750 Wörter gewachsen. Sie mischte Rezepte für das Orgateam, Nachschlagetabellen, Gestaltungsregeln, Einrichtung für Admins und den Übergang von PHP. Ein Review (Bericht im Git-Verlauf) fand außerdem Lücken für Neue: kein Einrichten, kein vollständiger Ablauf mit Git, nichts zu Links, Bildern, Sponsor ändern und Fehlermeldungen.
 
 ## Möglichkeiten
 
@@ -18,9 +18,9 @@
 Möglichkeit 2:
 
 - `README.md`: Einstieg auf GitHub, verweist auf die übrigen Dateien.
-- `2027/LIESMICH.md`: Anleitung für alle, die Inhalte pflegen. Aufbau, Ablauf einer Änderung, einmal einrichten, geführte erste Änderung, Tabelle „Was ändere ich wo?“ mit Links in die Aufgaben, Fehlerhilfe, Glossar.
-- `2027/AUFGABEN.md`: eine Anleitung je Aufgabe, nach Häufigkeit geordnet, jede mit Codebeispiel.
-- `2027/REFERENZ.md`: Bausteine, Fristen-Schreibweisen, Phasen, Felder, Sponsoren-Details, Bildregeln, was `make pruefen` prüft.
+- `doku/LIESMICH.md`: Anleitung für alle, die Inhalte pflegen. Aufbau, Ablauf einer Änderung, einmal einrichten, geführte erste Änderung, Tabelle „Was ändere ich wo?“ mit Links in die Aufgaben, Fehlerhilfe, Glossar.
+- `doku/AUFGABEN.md`: eine Anleitung je Aufgabe, nach Häufigkeit geordnet, jede mit Codebeispiel.
+- `doku/REFERENZ.md`: Bausteine, Fristen-Schreibweisen, Phasen, Felder, Sponsoren-Details, Bildregeln, was `make pruefen` prüft.
 - `doku/betrieb.md`: Veröffentlichen, neuer Jahrgang, Hugo-Version, Beta-Vorschau und Branch-Schutz, PHP-Übergang.
 - `CONTRIBUTING.md`: Aufbau des Codes, Grundsätze, Gestaltung, neue Felder und Prüfregeln, Regel zu persönlichen Daten, Commits und Entscheidungen.
 

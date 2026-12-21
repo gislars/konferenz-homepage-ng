@@ -1,5 +1,5 @@
 # Formate des Call for Participation. Beschreibung, Dauer und Ticket nur hier ändern; pretalx bekommt eine Kopie.
-# Mehr: AUFGABEN.md#call-for-participation-und-pretalx-abgleichen. Übrige Felder optional.
+# Mehr: doku/AUFGABEN.md#call-for-participation-und-pretalx-abgleichen. Übrige Felder optional.
 #   name     Pflicht: Name des Formats
 #   anker    Pflicht: für Links, z. B. /callforpapers/#workshop (klein, Bindestriche, nie ändern)
 #   pretalx  Name der Einreichungsart in pretalx, bei mehreren eine Liste; fehlt es, gilt name

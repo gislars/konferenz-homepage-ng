@@ -18,7 +18,7 @@ Eingebettete Karten (uMap) luden beim Seitenaufruf Inhalte von fremden Servern, 
 
 Möglichkeit 3, als ein Grundsatz: Fremde Dienste werden nur eingebunden, wenn sie geprüft und freigegeben sind, und laden erst, wenn die Besuchenden es wollen.
 
-- Freigegeben sind nur die Dienste auf der Liste in `werkzeug/pruefen.py` (`FREMDE_HOSTS`). Neue Dienste nur nach Rücksprache mit Orgateam und Vorstand und mit Eintrag in der Datenschutzerklärung.
+- Freigegeben sind nur die Dienste auf der Liste in `werkzeug/pruefung/basis.py` (`FREMDE_HOSTS`). Neue Dienste nur nach Rücksprache mit Orgateam und Vorstand und mit Eintrag in der Datenschutzerklärung.
 - Wo es ohne den Dienst geht, lädt er erst nach Klick: Karten nach „Karte hier anzeigen“, ohne Freigabe für den Standort; der Link zur Karte steht immer daneben.
 
 ## Folgen
@@ -26,4 +26,4 @@ Möglichkeit 3, als ein Grundsatz: Fremde Dienste werden nur eingebunden, wenn s
 - Code: Shortcode `karte`, Laden im Browser in `layouts/partials/phase-links.html`; ohne JavaScript bleibt nur der Link ([0041](0041-ohne-javascript-nutzbar.md)).
 - `make pruefen` meldet jeden fremden Dienst, der nicht auf der Liste steht.
 - Fahrplan- und Ticket-Widget laden weiter direkt, weil die Seite ohne sie ihren Zweck nicht erfüllt ([0013](0013-pretalx-widget-unveraendert.md), Ausnahme in [0041](0041-ohne-javascript-nutzbar.md)); beide Dienste stehen auf der Liste.
-- Die Datenschutzerklärung nennt noch nicht alle Dienste der Liste (offen, `2027/OFFENE-FRAGEN.md`).
+- Die Datenschutzerklärung nennt noch nicht alle Dienste der Liste (offen, `doku/OFFENE-FRAGEN.md`).
