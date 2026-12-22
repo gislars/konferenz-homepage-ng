@@ -34,7 +34,7 @@
   anker: karten-menschen-wandel
   termine: ["2027-03-10 15:30"]
   exkursion:
-    treffpunkt: "Brückenstraße 26, 69120 Heidelberg"
+    treffpunkt: "[Brückenstraße 26, 69120 Heidelberg](https://www.openstreetmap.org/?mlat=49.415428&mlon=8.692208#map=19/49.415428/8.692208)"
     betreuung: "Lisa Shkredova"
     dauer: "90 Minuten"
     anmeldung: "erforderlich, Schutzgebühr 5 €"
@@ -66,16 +66,6 @@
     - Adresse: Marlene-Dietrich-Platz 3, 69126 Heidelberg
     - Angebot: Buffet und Getränke
 
-- titel: "Besuch der Kartensammlung"
-  anker: kartensammlung
-  termine: ["2027-03-11 09:00", "2027-03-12 17:00"]
-  exkursion:
-    treffpunkt: "[Südausgang audiMAX](https://www.openstreetmap.org/?mlat=49.416722&mlon=8.671657#map=19/49.416722/8.671657)"
-    betreuung: "Livi Szamek"
-    anmeldung: "erforderlich, Schutzgebühr 5 €"
-  text: |
-    Beschreibung für TN folgt.
-
 - titel: "Gruppenfoto"
   anker: gruppenfoto
   termine: ["2027-03-11 15:30"]
@@ -88,8 +78,9 @@
   termine: ["2027-03-11 17:00"]
   exkursion:
     treffpunkt: "TBD"
-    betreuung: "Livi Szamek"
-    anmeldung: "nicht erforderlich"
+    betreuung: "Levi Szamek"
+    dauer: "Ende offen"
+    anmeldung: "nicht erforderlich, unverbindlich im Ticketshop möglich"
   kurz: "OpenStreetMap-Daten sind die Grundlage vieler Anwendungen …"
   text: |
     Bitte eigenen Rechner mitbringen.
@@ -109,7 +100,8 @@
   termine: ["2027-03-12 09:30"]
   exkursion:
     treffpunkt: "[Kornmarkt Heidelberg](https://www.openstreetmap.org/?mlat=49.411726&mlon=8.711726#map=19/49.411726/8.711726)"
-    betreuung: "Jakob Schnell"
+    betreuung: "Jochen Stier, Veit Ulrich"
+    dauer: "90 Minuten"
     anmeldung: "erforderlich, Gebühr 17,40 €"
   kurz: "Inbegriff deutscher Romantik: Wer diese Führung durch die Innenräume des Heidelberger Schlosses miterlebt …"
   text: |
@@ -138,6 +130,18 @@
 
     [![Eindruck von der Wanderung: Ausblick vom Steinbruch](/rahmenprogramm/img/foto-wanderung-img-1242.jpg)](https://files.fossgis.de/Konferenz/2027/Wanderung.mp4)\
     *Eindruck zur Wanderung (Klick auf das Bild zeigt einen Kurzfilm)*
+
+- titel: "Besuch der Kartensammlung"
+  anker: kartensammlung
+  termine: ["2027-03-12 17:00"]
+  exkursion:
+    treffpunkt: "[Südausgang audiMAX](https://www.openstreetmap.org/?mlat=49.416722&mlon=8.671657#map=19/49.416722/8.671657)"
+    betreuung: "Levi Szamek"
+    dauer: "90 Minuten"
+    anmeldung: "erforderlich, Schutzgebühr 5 €"
+  kurz: "Die Kartensammlung des Geographischen Instituts der Universität Heidelberg vereint Karten aus nahezu allen Regionen der Welt …"
+  text: |
+    Die Kartensammlung des Geographischen Instituts der Universität Heidelberg vereint Karten aus nahezu allen Regionen der Welt und zu einer großen thematischen Bandbreite. Die Sammlung wurde vermutlich bereits mit der Institutsgründung 1895 angelegt; heute umfasst die Sammlung schätzungsweise 75.000 bis 100.000 Karten. Für Digitalisierungen steht ein großformatiger Kartenscanner zur Verfügung.
 
 - titel: "OSM-Event am Freitagabend"
   anker: osm-freitag
