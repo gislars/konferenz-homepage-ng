@@ -106,7 +106,7 @@ Onlinebefragung für Konferenz und Workshops + Auswertung.
 {{< /frage >}}
 
 {{< frage "Bildungszeit" >}}
-Die Konferenz als Bildungszeit zu bewerben, kann es für viele Arbeitnehmer:innen attraktiver machen. Es muss für alle Bundesländer ein Antrag gestellt werden. Im ersten Schritt die kostenfreien, bei entsprechendem Bedarf können auch die kostenpflichtigen beantragt werden. TN bekommen im Ticketsystem die Frage, ob sie Bildungsurlaub in Anspruch nehmen möchten, es wird nach Bundesland gefragt. Am Ende muss es gegenüber dem genehmigenden Bundesland abgerechnet werden.
+Die Konferenz als Bildungszeit zu bewerben, kann es für viele Arbeitnehmer:innen attraktiver machen. Es muss für alle Bundesländer ein Antrag gestellt werden. Im ersten Schritt die kostenfreien, bei entsprechendem Bedarf können auch die kostenpflichtigen beantragt werden. TN bekommen im Ticketshop die Frage, ob sie Bildungsurlaub in Anspruch nehmen möchten, es wird nach Bundesland gefragt. Am Ende muss es gegenüber dem genehmigenden Bundesland abgerechnet werden.
 {{< /frage >}}
 
 Bei Interesse mitzumachen oder Fragen, freuen wir uns über eine {{< mail an="orga" betreff="Anfrage_Konferenz_vorbereiten" text="E-Mail" >}}.

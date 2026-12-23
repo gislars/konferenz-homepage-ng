@@ -24,17 +24,9 @@ Lose Sammlung von Punkten, die für die Website noch geklärt werden müssen. Is
 - [ ] **Teilnahmebescheinigung:** Die FAQ sagt „auf Anfrage“ und zugleich „über den Bestelllink“. Muss man sie anfragen?
 - [ ] **Öffnungszeit 9–18 Uhr:** Nur Garderobe oder ganzer Welcome Desk?
 - [ ] **Stornierung:** Bis 14 Tage vorher (23.02.) oder bis zum Versand der Teilnahmeinfos (04.03.)? FAQ nennt beides, AGB nichts.
-- [ ] **AGB, Streitbeilegung:** Die EU-Plattform ist wohl seit Juli 2025 eingestellt. Absatz in `content/agb.md` streichen? Vorstand oder juristisch prüfen.
-- [ ] **Bildungszeit:** Thüringen und Sachsen-Anhalt standen unter „Anerkennung“ und „im Antragsverfahren“; vorläufig nur anerkannt. Gilt der Bescheid Sachsen-Anhalt von 2024 auch 2027? Welchen Stand hat Hamburg (stand in keiner Liste)?
+- [ ] **AGB, Streitbeilegung:** Die EU-Plattform ist wohl seit Juli 2025 eingestellt. Absatz in `content/agb.md` streichen? Dort steht außerdem noch „Anmeldesystem“ statt „Ticketshop“. Vorstand oder juristisch prüfen.
 - [ ] **CfP-Formate:** Wie lang ist ein Vortrag in der Studi- und Azubi-Session? Gibt es eine Länge für Abstracts? Bekommen Azubis ein Ticket wie Studierende? (`data/formate.yaml`)
 - [ ] **Helfen:** Auf `content/helfen.md` fehlen Termine für Schulung und Infotreffen.
-- [ ] **Begriffe:** Welches Wort für den Ticketshop? Heute sechs verschiedene:
-  - „Ticketshop“: `content/anmeldung/_index.md` (mehrfach), `content/rahmenprogramm/exkursionen.md`, `content/bausteine/gutschein-einloesen.md`, `layouts/shortcodes/ticketshop.html`
-  - „Bestellsystem“: `content/faq.md` (2×), `content/anmeldung/_index.md`, `layouts/index.html`
-  - „Anmeldesystem“: `content/agb.md`, `data/rahmenprogramm.yaml` (OSM-Samstag, Community Sprint)
-  - „Buchungssystem“: `content/faq.md` (Online-Plattform)
-  - „Ticketbuchung“: `content/faq.md` (Workshops), `data/rahmenprogramm.yaml`
-  - „Ticketsystem“: `content/helfen.md` (Bildungszeit)
 - [ ] **Fristen:** Bitte `fristen:` in `data/konferenz.yaml` einmal durchsehen; fehlt eine?
 
 ## Apps-Seite (`content/programm/apps.md`)

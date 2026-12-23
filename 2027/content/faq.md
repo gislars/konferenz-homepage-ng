@@ -31,7 +31,7 @@ Ja. {{% baustein "reisekosten" %}}
 
 ### Bekomme ich eine Teilnahmebescheinigung?
 
-Ja, auf Anfrage. Die Bescheinigung wird am Ende bzw. nach der Konferenz ausgestellt. Sie können sie dann über den persönlichen Link zu Ihrer Bestellung herunterladen, dort, wo auch Ihre Rechnung liegt. Den Link finden Sie in jeder Mail, die Ihnen vom Bestellsystem gesendet wird.
+Ja, auf Anfrage. Die Bescheinigung wird am Ende bzw. nach der Konferenz ausgestellt. Sie können sie dann über den persönlichen Link zu Ihrer Bestellung herunterladen, dort, wo auch Ihre Rechnung liegt. Den Link finden Sie in jeder E-Mail aus dem Ticketshop.
 
 ### Welche Verpflegung ist im Ticket enthalten?
 
@@ -97,11 +97,11 @@ Nein. Es gibt Konferenztickets zum reduzierten Preis für u.a. Studierende, Rent
 
 ### Wie bekomme ich eine Rechnung?
 
-Sie erhalten eine Rechnung mit Abschluss Ihrer Buchung, diese steht in der Bestellung zum Download bereit, den Link zur Bestellung finden Sie in jeder Mail, die Ihnen vom Bestellsystem gesendet wird.
+Sie erhalten eine Rechnung mit Abschluss Ihrer Buchung, diese steht in der Bestellung zum Download bereit, den Link zur Bestellung finden Sie in jeder E-Mail aus dem Ticketshop.
 
 ### Wie ändere ich meine Rechnungsadresse?
 
-Ändern Sie Ihre Rechnungsadresse bitte im Webinterface Ihrer Bestellung (unter "Ihre Informationen" "Details bearbeiten") und geben uns einen Hinweis {{< mail an="orga" betreff="Rechnung_neu_generieren" text="per E-Mail" >}}, damit wir die Rechnung neu generieren.
+Ändern Sie Ihre Rechnungsadresse bitte in Ihrer Bestellung (unter "Ihre Informationen" "Details bearbeiten") und geben uns einen Hinweis {{< mail an="orga" betreff="Rechnung_neu_generieren" text="per E-Mail" >}}, damit wir die Rechnung neu generieren.
 
 ### Welche Zahlungsmöglichkeiten gibt es?
 
@@ -135,7 +135,7 @@ Wenn die Veranstaltung ausverkauft ist und absehbar ist, dass Rückläuferticket
 
 ### Sind die Workshops im Konferenzticket enthalten?
 
-Nein, jeder Workshop wird einzeln gebucht und berechnet. Die Workshops werden ausschließlich vor Ort durchgeführt. Nähere Informationen zum jeweiligen Workshop finden Sie im Programm sowie bei der Ticketbuchung.
+Nein, jeder Workshop wird einzeln gebucht und berechnet. Die Workshops werden ausschließlich vor Ort durchgeführt. Nähere Informationen zum jeweiligen Workshop finden Sie im Programm und im Ticketshop.
 
 ### Ich buche drei oder mehr Workshops. Gibt es einen Mengenrabatt?
 
@@ -179,7 +179,7 @@ Fundsachen können Sie am Help Desk abgeben. Wenn Sie etwas verloren haben, frag
 
 ### Wie komme ich auf die Online-Veranstaltung?
 
-Kurz vor Beginn der Konferenz, spätestens am {{% wert "beginn_text" %}} wird der Zugang zur Online-Plattform in Ihrer Bestellung auftauchen. Den Link zu Ihrer Bestellung finden Sie in der Fußzeile jeder E-Mail, die Ihnen aus dem Buchungssystem zugestellt wird.
+Kurz vor Beginn der Konferenz, spätestens am {{% wert "beginn_text" %}} wird der Zugang zur Online-Plattform in Ihrer Bestellung auftauchen. Den Link zu Ihrer Bestellung finden Sie in der Fußzeile jeder E-Mail aus dem Ticketshop.
 
 ### Welche Technik kommt bei der Konferenz zum Einsatz?
 

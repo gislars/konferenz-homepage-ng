@@ -11,7 +11,7 @@ karten:
   vor_ort: "Hilfe, WLAN, Garderobe, Gebäude und Karte."
   rahmenprogramm: "Abendveranstaltung, Exkursionen und Treffen."  # solange das Rahmenprogramm Entwurf ist, steht hier die Karte „Fragen“
   fragen: "Antworten zu Ticket, Zugang und Ablauf."
-  online: "Den Zugang zum Livestream finden Sie in Ihrer Bestellung; der Link steht in jeder E-Mail des Bestellsystems."
+  online: "Den Zugang zum Livestream finden Sie in Ihrer Bestellung; der Link steht in jeder E-Mail aus dem Ticketshop."
   # nach der Konferenz
   programm: "Alle Vorträge, Workshops und Vortragenden im Fahrplan."
   danke: "An alle Helfenden, Vortragenden, Sponsoren und Teilnehmenden."
