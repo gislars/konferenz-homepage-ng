@@ -4,61 +4,54 @@ description: "Bildungszeit (Bildungsurlaub) für die FOSSGIS-Konferenz: in welch
 nav: anmeldung
 ---
 
+### Ist die Konferenz in Ihrem Bundesland anerkannt? {#Stand}
+
+Mit Bildungszeit, auch Bildungsurlaub genannt, besuchen Sie die FOSSGIS-Konferenz während der Arbeitszeit, ohne Erholungsurlaub zu nehmen. Voraussetzung ist, dass die Konferenz in dem Bundesland anerkannt ist, **in dem Sie arbeiten**. Wo die Konferenz stattfindet, spielt keine Rolle.
+
+{{< bildungszeit-karte >}}
+
+{{< bildungszeit >}}
+
+\* Bis dahin beim Arbeitgeber beantragen. Angaben ohne Gewähr, Näheres auf [bildungsurlaub.de](https://www.bildungsurlaub.de/).
+
+### Was heißt das für Sie?
+
+#### Anerkannt {#Anerkennung}
+
+Laden Sie den Anerkennungsbescheid aus der Tabelle herunter und reichen Sie ihn mit Ihrem Antrag beim Arbeitgeber ein. Wie das geht, steht unter [Beantragung](#Beantragung).
+
+#### Im Antragsverfahren {#Antrag}
+
+Wir haben die Anerkennung beantragt, der Bescheid steht noch aus. Sobald er da ist, finden Sie ihn in der Tabelle. Achten Sie auf die Frist und sprechen Sie Ihren Arbeitgeber früh an.
+
+#### Abgelehnt {#Ablehnung}
+
+Die Konferenz ist hier leider nicht als Bildungszeit anerkannt, von einem erneuten Antrag sehen wir ab. Ein Rechtsanspruch auf Freistellung besteht daher nicht, Ihr Arbeitgeber kann Sie aber freiwillig freistellen.
+
+#### Kein Antrag {#keinAntrag}
+
+Hier ist eine Anerkennung für uns zu aufwendig oder nicht möglich: Baden-Württemberg und Nordrhein-Westfalen erkennen nur Bildungseinrichtungen mit Gütesiegel an, keine einzelnen Veranstaltungen. In Bayern gibt es kein Gesetz zur Bildungszeit. Auch hier kann Ihr Arbeitgeber Sie freiwillig freistellen.
+
+### Wie läuft die Beantragung beim Arbeitgeber? {#Beantragung}
+
+Stellen Sie den Antrag, bevor Sie Ihr Ticket buchen. Reichen Sie bei Ihrem Arbeitgeber folgende Unterlagen ein:
+
+- **Formloses Schreiben:** „Hiermit mache ich meinen Anspruch auf Freistellung für Bildungszeit vom {{% wert "beginn_text" %}} bis {{% wert "ende_text" %}} geltend. Beigefügt sind Ablaufplan und Anerkennungsbescheid.“
+- **Ablaufplan:** das [Programm](/programm/)
+- **Anerkennungsbescheid:** in der [Tabelle](#Stand) bei Ihrem Bundesland. Nennt er eine Anzahl von Tagen, beantragen Sie höchstens so viele.
+
+Möchte Ihr Arbeitgeber auch einen Nachweis der Anmeldung, reichen Sie nach der Buchung die Bestellbestätigung nach.
+
+Für einige Bundesländer gibt es Vordrucke für Antrag und Abrechnung, siehe [bildungsurlaub.de](https://www.bildungsurlaub.de/).
+
+Nach der Konferenz laden Sie die Teilnahmebescheinigung in Ihrer Bestellung herunter und geben sie bei Ihrem Arbeitgeber ab.
+
 ### Was ist Bildungszeit? {#Bildungszeit}
 
-Bildungszeit, umgangssprachlich auch Bildungsurlaub ist der gesetzlich verbriefte Anspruch auf Weiterbildung für Arbeitnehmer:innen im Rahmen der Arbeitszeit. Mit der Bildungszeit fördert der Staat die Initiative von Arbeitnehmer:innen zum lebenslangen Lernen.
+Bildungszeit, umgangssprachlich auch Bildungsurlaub, ist der gesetzlich verbriefte Anspruch von Arbeitnehmer:innen auf Weiterbildung während der Arbeitszeit, bei weiterlaufendem Gehalt. In den meisten Bundesländern sind es 5 Tage pro Jahr, in Sachsen 3. In Bayern gibt es keinen gesetzlichen Anspruch. Bei Teilzeit sind es entsprechend weniger Tage; für Auszubildende, Beamt:innen, kleine Betriebe und neue Arbeitsverhältnisse gelten teils eigene Regeln.
 
-Weiterbildung ist ständig notwendig, da Wissen veraltet oder seine Gültigkeit oder Bedeutsamkeit verlieren kann, neues oder aufbauendes Wissen ist notwendig. Die digitalisierte Arbeitswelt fordert immer wieder neue technische, organisatorische oder kommunikative Kompetenzen.
+Der Staat fördert damit das lebenslange Lernen: Wissen veraltet, und die digitalisierte Arbeitswelt fordert immer wieder neue technische, organisatorische oder kommunikative Kompetenzen.
 
-Eine Anerkennung als Bildungszeit gibt Arbeitnehmenden das Recht, die Veranstaltung während der Arbeitszeit zu besuchen und sich dafür freistellen zu lassen.\
-Der Mehrwert besteht darin, dass Arbeitnehmer:innen pro Jahr bis zu 5 Tage Bildungszeit zustehen, unter Weiterzahlung des Gehalts.
+### Haben Sie noch Fragen? {#Kontakt}
 
-Das heißt, für die FOSSGIS-Konferenz müssen Sie keinen Erholungsurlaub nehmen, sondern können sie als Weiterbildungsveranstaltung nutzen.
-
-### Wie läuft die Beantragung beim Arbeitgeber?
-
-Es ist jeweils das Bundesland zuständig, wo sich der Arbeitsort befindet. Die genauen Regelungen zu jedem Bundesland sind in jeweiligen Landesgesetzen geregelt. Nähere Erläuterungen sind auf der Website [*Bildungsurlaub.de*](https://www.bildungsurlaub.de/) zu finden.
-
-Reichen Sie bei Ihrem Arbeitgeber, am besten dort, wo Sie auch Ihren Antrag auf Erholungsurlaub anmelden, folgende Unterlagen ein:
-
-- Formloses Schreiben: “Hiermit mache ich meinen Anspruch auf Freistellung für Bildungszeit vom {{% wert "beginn_text" %}} bis {{% wert "ende_text" %}} geltend. Beigefügt sind Ablaufplan, Anerkennungsbescheid und Anmeldebestätigung”.
-
-Den inhaltlichen Ablaufplan finden Sie im [Programm](/programm/). Für die notwendige Anmeldebestätigung nutzen Sie entweder die Bestell-Email oder Ihre Rechnung, die Sie bei Konferenzticketbuchung erhalten. Anerkennungsbescheid siehe jeweiliges Bundesland.
-
-Nach dem Bildungsurlaub: Sie laden die Teilnahmebescheinigung, die wir Ihnen in Ihrer Bestellung zur Verfügung stellen, herunter und geben diese bei Ihrem Arbeitgeber ab.
-
-Für einige Länder gibt es Vordrucke für die Beantragung und Abrechnung beim Arbeitgeber. Hierzu informieren Sie sich bitte auf [bildungsurlaub.de](https://www.bildungsurlaub.de/).
-
-### Anerkennung {#Anerkennung}
-
-Folgende Bundesländer erkennen die FOSSGIS-Konferenz als Bildungsurlaub an:
-
-{{% bildungszeit "anerkannt" %}}
-
-Weitere folgen, sobald die Anerkennung da ist.
-
-Nutzen Sie für Ihre Beantragung Ihrer Bildungsfreistellung beim Arbeitgeber den jeweils verlinkten Anerkennungsbescheid. Ihre Teilnahmebestätigung ist nach der Konferenz in Ihrer Bestellung downloadbar.
-
-### im Antragsverfahren {#Antrag}
-
-Für folgende Bundesländer läuft die Beantragung für die Anerkennung der FOSSGIS-Konferenz als Bildungszeit:
-
-{{% bildungszeit "beantragt" %}}
-
-### Ablehnung {#Ablehnung}
-
-Folgende Bundesländer haben die FOSSGIS-Konferenz leider nicht als Bildungszeit anerkannt, von einem erneuten Antrag wird abgesehen:
-
-{{% bildungszeit "abgelehnt" %}}
-
-### kein Antrag {#keinAntrag}
-
-Für folgende Bundesländer ist die Anerkennung der FOSSGIS-Konferenz als Bildungszeit zu teuer, zu kompliziert oder gar nicht möglich
-
-{{% bildungszeit "kein_antrag" %}}
-
-Kontakt\
-Webseite:\
-[/anmeldung](/anmeldung/)\
-E-Mail:\
-{{< mail an="orga" >}}
+Schreiben Sie uns an {{< mail an="orga" >}}.

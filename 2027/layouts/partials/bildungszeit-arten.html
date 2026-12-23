@@ -1,0 +1,8 @@
+{{- /* Stände der Bildungszeit mit ihrem Text, in der Reihenfolge der Kartenlegende; für Karte und Tabelle.
+	frist: true, wo die Antragsfrist beim Arbeitgeber eine Rolle spielt. */ -}}
+{{- return slice
+	(dict "status" "anerkannt" "text" "anerkannt" "frist" true)
+	(dict "status" "beantragt" "text" "im Antragsverfahren" "frist" true)
+	(dict "status" "abgelehnt" "text" "abgelehnt" "frist" false)
+	(dict "status" "kein_antrag" "text" "kein Antrag" "frist" false)
+	(dict "status" "offen" "text" "noch offen" "frist" true) -}}

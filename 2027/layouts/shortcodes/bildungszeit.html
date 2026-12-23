@@ -1,10 +1,29 @@
-{{- /* Bundesländer mit einem Stand der Bildungszeit aus data/bildungszeit.yaml, als Liste (ADR 0061).
-	Aufruf mit Prozentzeichen: {{% bildungszeit "anerkannt" %}}; außerdem "beantragt", "abgelehnt", "kein_antrag". */ -}}
-{{- $status := .Get 0 -}}
-{{- if not (in (slice "anerkannt" "beantragt" "abgelehnt" "kein_antrag") $status) }}{{ errorf "{{%% bildungszeit %q %%}} in %s: erlaubt sind anerkannt, beantragt, abgelehnt, kein_antrag" $status .Position }}{{ end -}}
-{{- $liste := where (hugo.Data.bildungszeit | default slice) "status" $status -}}
-{{- range sort $liste "land" }}
-- **{{ .land }}**{{ with .bescheid }} – [Anerkennungsbescheid (PDF)](/{{ . }}){{ end }}
-{{- else }}
-- derzeit keines
-{{- end }}
+{{- /* Tabelle der Bundesländer mit Stand der Bildungszeit, Antragsfrist und Bescheid aus data/bildungszeit.yaml (ADR 0061).
+	Aufruf: {{< bildungszeit >}}. Die Frist steht nur, wo eine Anerkennung da oder noch möglich ist;
+	das Sternchen erklärt der Text unter der Tabelle (content/anmeldung/bildungszeit.md).
+	„(abgelaufen)“ setzt der Bau, das Script in phase-links.html rechnet mit dem heutigen Tag nach (wie bei zeitraum).
+	Bei wenig Platz stehen die Angaben untereinander, dann mit kurzer Beschriftung (@container in site.css). Die role-Angaben
+	erhalten die Tabelle dabei für Screenreader. */ -}}
+{{- $k := partialCached "konferenz.html" "k" -}}
+{{- $beginn := time.AsTime $k.konferenz_beginn -}}
+{{- $arten := partialCached "bildungszeit-arten.html" "arten" -}}
+<div class="bildungszeit-rahmen">
+<table class="bildungszeit" role="table">
+	<caption>Stand der Bildungszeit je Bundesland</caption>
+	<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Bundesland</th><th scope="col" role="columnheader">Stand</th><th scope="col" role="columnheader">Frist*</th><th scope="col" role="columnheader">Bescheid</th></tr></thead>
+	<tbody role="rowgroup">
+		{{- range sort (hugo.Data.bildungszeit | default slice) "land" }}
+		{{- $land := . }}
+		{{- $status := .status | default "offen" }}
+		{{- range where $arten "status" $status }}
+		<tr role="row">
+			<th scope="row" role="rowheader">{{ $land.land }}</th>
+			<td role="cell"><span class="bildungszeit__stand bildungszeit__stand--{{ $status }}"><svg width="20" height="20" viewBox="0 0 44 44" aria-hidden="true"><rect class="laenderkarte__land laenderkarte__land--{{ $status }}" x="2" y="2" width="40" height="40"/></svg> {{ .text }}</span></td>
+			<td role="cell">{{ if .frist }}{{ with $land.frist_wochen }}<span class="bildungszeit__schmal">Frist*: </span>{{ $frist := $beginn.AddDate 0 0 (mul -7 .) }}{{ $frist | time.Format "02.01.2006" }}{{ $tag := $frist.Format "2006-01-02" }} <span class="zeitraum" data-nach="{{ $tag }}"{{ if le (now.Format "2006-01-02") $tag }} hidden{{ end }}>(abgelaufen)</span>{{ end }}{{ end }}</td>
+			<td role="cell">{{ if eq $status "anerkannt" }}{{ with $land.bescheid }}<a href="{{ . | relURL }}" aria-label="Bescheid (PDF) {{ $land.land }}"><span class="bildungszeit__schmal">Bescheid (</span>PDF<span class="bildungszeit__schmal">)</span></a>{{ end }}{{ end }}</td>
+		</tr>
+		{{- end }}
+		{{- end }}
+	</tbody>
+</table>
+</div>

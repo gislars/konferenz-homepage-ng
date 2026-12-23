@@ -5,6 +5,9 @@
 ort:
   name: Heidelberg                     # Stadt
   detail: "Universität, audiMAX und Mathematikon"  # kurz, welche Gebäude
+  # Koordinaten für den Kompass auf der Bildungszeit-Karte; nach einer Änderung: make bildungszeit-karte
+  breite: 49.4167
+  laenge: 8.6717
   # gebaeude: je Gebäude name, strasse, plz; das erste ist der Hauptort
   gebaeude:
     - name: "audiMAX der Universität Heidelberg"

@@ -3,54 +3,73 @@
 # Mehr: doku/AUFGABEN.md#bildungszeit. Übrige Felder optional.
 #   land      Pflicht: Name des Bundeslandes, nicht ändern (jedes steht genau einmal)
 #   status    anerkannt | beantragt | abgelehnt | kein_antrag (nicht beantragt)
-#             | "" oder fehlt (Stand offen, in keiner Liste)
+#             | "" oder fehlt (erscheint als „noch offen“)
 #   bescheid  nur bei anerkannt: PDF unter static/, z. B. "data/2027-01-15-bescheid-bildungszeit-hessen.pdf"
+#   frist_wochen  so viele Wochen vor Beginn müssen Beschäftigte den Antrag beim Arbeitgeber stellen; das Datum rechnet
+#             die Website aus konferenz_beginn. Ohne Angabe: kein gesetzlicher Anspruch (Bayern).
+#             Einmal im Jahr mit der amtlichen Länderübersicht vergleichen (Stand hier: Oktober 2025, Sachsen 2027):
+#             https://lsjv.rlp.de/fileadmin/lsjv/Themen/Arbeit/Bildungsfreistellung/Bildungsfreistellung_in_den_Laendern_2026-2025.pdf
 
 - land: "Baden-Württemberg"
   status: "kein_antrag"
   bescheid: ""
+  frist_wochen: 9
 - land: "Bayern"
   status: "kein_antrag"
   bescheid: ""
 - land: "Berlin"
   status: "abgelehnt"
   bescheid: ""
+  frist_wochen: 6
 - land: "Brandenburg"
   status: "abgelehnt"
   bescheid: ""
+  frist_wochen: 6
 - land: "Bremen"
   status: "abgelehnt"
   bescheid: ""
+  frist_wochen: 4
 - land: "Hamburg"
   status: "beantragt"
   bescheid: ""
+  frist_wochen: 6
 - land: "Hessen"
   status: "abgelehnt"
   bescheid: ""
+  frist_wochen: 6
 - land: "Mecklenburg-Vorpommern"
   status: "beantragt"
   bescheid: ""
+  frist_wochen: 8
 - land: "Niedersachsen"
   status: "beantragt"
   bescheid: ""
+  frist_wochen: 4
 - land: "Nordrhein-Westfalen"
   status: "kein_antrag"
   bescheid: ""
+  frist_wochen: 6
 - land: "Rheinland-Pfalz"
   status: "anerkannt"
   bescheid: "data/2026-12-23-bescheid-bildungszeit-rheinland-pfalz.pdf"
+  frist_wochen: 6
 - land: "Saarland"
   status: "abgelehnt"
   bescheid: ""
+  frist_wochen: 6
 - land: "Sachsen"
   status: "beantragt"
   bescheid: ""
+  frist_wochen: 12
 - land: "Sachsen-Anhalt"
   status: "anerkannt"
   bescheid: "data/2024-12-03-bescheid-anerkennung-bildungsveranstaltung-sachsen-anhalt.pdf"
+  frist_wochen: 6
 - land: "Schleswig-Holstein"
   status: "beantragt"
   bescheid: ""
+  frist_wochen: 6
 - land: "Thüringen"
   status: "anerkannt"
   bescheid: "data/2026-05-20-aenderungsbescheid-thueringen-anerkennung-bildungszeit-fossgis2027.pdf"
+  frist_wochen: 8

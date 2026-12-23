@@ -1,5 +1,5 @@
 # Befehle für die Konferenz-Website. Aufruf im Jahrgangsordner (z. B. 2027): make pruefen
-.PHONY: hilfe vorschau vorschau-entwuerfe pruefen bild bilder bilder-ansehen sponsor bildungszeit team logo fahrplan fahrplan-ansehen dienstleister dienstleister-ansehen pretalx-text pretalx-abgleich bauen hugo-version hugo-installieren code-pruefen code-formatieren
+.PHONY: hilfe vorschau vorschau-entwuerfe pruefen bild bilder bilder-ansehen sponsor bildungszeit bildungszeit-karte team logo fahrplan fahrplan-ansehen dienstleister dienstleister-ansehen pretalx-text pretalx-abgleich bauen hugo-version hugo-installieren code-pruefen code-formatieren
 
 # Pfad des Jahrgangs aus hugo.toml, z. B. /2027/
 PFAD := $(shell sed -nE 's|^baseURL = "https?://[^/]+(/[^"]*)"|\1|p' hugo.toml)
@@ -44,6 +44,9 @@ team:             ## Person ins Team eintragen, mit Foto: make team NAME="Vornam
 
 bildungszeit:     ## Stand der Bildungszeit eintragen: make bildungszeit LAND=Thüringen BESCHEID=~/Downloads/bescheid.pdf (oder STATUS=abgelehnt)
 	@python3 werkzeug/bildungszeit.py '$(subst ','\'',$(LAND))' --bescheid '$(subst ','\'',$(BESCHEID))' $(if $(filter command line,$(origin STATUS)),--status '$(subst ','\'',$(STATUS))') $(OHNE_MAKE_FEHLER)
+
+bildungszeit-karte: ## Karte neu erzeugen, nur nach neuem Konferenzort (neue OSM-Daten: GRENZEN=… KUESTE=…)
+	@python3 werkzeug/bildungszeit-karte.py --grenzen '$(subst ','\'',$(GRENZEN))' --kueste '$(subst ','\'',$(KUESTE))' $(OHNE_MAKE_FEHLER)
 
 ##@ Programm und pretalx
 

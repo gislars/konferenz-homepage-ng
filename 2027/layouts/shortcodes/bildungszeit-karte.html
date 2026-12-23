@@ -1,0 +1,61 @@
+{{- /* Deutschlandkarte, gefärbt nach dem Stand der Bildungszeit aus data/bildungszeit.yaml. Aufruf: {{< bildungszeit-karte >}}
+	Den Platz für den Kompass am Konferenzort sucht das Skript (ort.breite und ort.laenge in data/konferenz.yaml).
+	Die Umrisse stehen in assets/karten/bundeslaender.json (make bildungszeit-karte, OSM-Daten); fehlt die Datei, erscheint nichts.
+	Landesgrenzen reichen in OSM ins Meer, daher auf die Landfläche zugeschnitten. Die Tabelle auf der Seite nennt dasselbe als Text. */ -}}
+{{- with resources.Get "karten/bundeslaender.json" -}}
+{{- $karte := . | transform.Unmarshal -}}
+{{- $stand := dict }}{{ range hugo.Data.bildungszeit }}{{ $stand = merge $stand (dict .land (.status | default "offen")) }}{{ end -}}
+{{- $arten := partialCached "bildungszeit-arten.html" "arten" -}}
+{{- $ort := $karte.ort }}{{ $kompass := "img/fossgis-kompass.svg" | relURL -}}
+{{- $ortsname := "" }}{{ with $ort -}}
+	{{- $ortsname = printf "Konferenzort %s" hugo.Data.konferenz.ort.name -}}
+	{{- if ne .land hugo.Data.konferenz.ort.name }}{{ $ortsname = printf "%s (%s)" $ortsname .land }}{{ end -}}
+{{- end -}}
+<figure class="laenderkarte">
+	<svg viewBox="0 0 {{ $karte.breite }} {{ $karte.hoehe }}" role="img" aria-label="Deutschlandkarte: Stand der Bildungszeit je Bundesland, als Text in der Tabelle auf dieser Seite">
+		<defs>
+			<clipPath id="karte-land"><path d="{{ $karte.land }}" clip-rule="evenodd"/></clipPath>
+			<clipPath id="karte-laender">{{ range $land, $d := $karte.laender }}<use href="#karte-{{ anchorize $land }}"/>{{ end }}</clipPath>
+		</defs>
+		<g clip-path="url(#karte-land)">
+			{{- range $land, $d := $karte.laender }}
+			{{- $status := index $stand $land | default "offen" }}
+			{{- $text := "" }}{{ range $arten }}{{ if eq .status $status }}{{ $text = .text }}{{ end }}{{ end }}
+			<path id="karte-{{ anchorize $land }}" class="laenderkarte__land laenderkarte__land--{{ $status }}" fill-rule="evenodd" d="{{ $d }}"><title>{{ $land }}: {{ $text }}</title></path>
+			{{- end }}
+		</g>
+		<g clip-path="url(#karte-laender)"><path class="laenderkarte__kueste" d="{{ $karte.land }}"/></g>
+		{{- with $ort }}
+		<g>
+			<title>{{ $ortsname }}</title>
+			{{- with .punkt }}
+			<line class="laenderkarte__ortslinie" x1="{{ $ort.x }}" y1="{{ $ort.y }}" x2="{{ .x }}" y2="{{ .y }}"/>
+			<circle class="laenderkarte__ortspunkt" cx="{{ .x }}" cy="{{ .y }}" r="{{ .radius }}"/>
+			{{- end }}
+			{{- /* Mitte des Rings in der Grafik: -52.9, -110.6 (Radius 14.4). Der helle Rand folgt der Form, damit er überall gleich breit ist; die feine Linie darum trennt den Kompass von jeder Landesfarbe. */}}
+			<g transform="translate({{ .x }} {{ .y }}) scale({{ div .radius 18.0 }}) translate(52.9 110.6)">
+				{{- $form := printf `<circle cx="-52.9" cy="-110.6" r="14.4"/>%s` (delimit (findRE `(?s)<path [^>]*/>` (readFile "static/img/fossgis-kompass.svg")) "") | safeHTML }}
+				<g class="laenderkarte__ortsrand">{{ $form }}</g>
+				<g class="laenderkarte__ort">{{ $form }}</g>
+				<image href="{{ $kompass }}" x="-69.4" y="-128.85" width="33" height="33"/>
+			</g>
+		</g>
+		{{- end }}
+	</svg>
+	<figcaption>
+		<ul class="laenderkarte__legende">
+			{{- range $arten }}
+			{{- $status := .status }}
+			{{- $zahl := 0 }}{{ range $land, $d := $karte.laender }}{{ if eq (index $stand $land | default "offen") $status }}{{ $zahl = add $zahl 1 }}{{ end }}{{ end }}
+			{{- if $zahl }}
+			<li><svg width="22" height="22" viewBox="0 0 44 44" aria-hidden="true"><rect class="laenderkarte__land laenderkarte__land--{{ $status }}" x="2" y="2" width="40" height="40"/></svg> {{ .text }} ({{ $zahl }})</li>
+			{{- end }}
+			{{- end }}
+			{{- with $ort }}
+			<li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><image href="{{ $kompass }}" width="22" height="22"/></svg> {{ $ortsname }}</li>
+			{{- end }}
+		</ul>
+		<p class="laenderkarte__quelle">Kartendaten: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a></p>
+	</figcaption>
+</figure>
+{{- end -}}

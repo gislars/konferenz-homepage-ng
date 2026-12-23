@@ -144,6 +144,8 @@ make bildungszeit LAND=Thüringen BESCHEID=~/Downloads/bescheid.pdf
 make bildungszeit LAND=Hessen STATUS=beantragt     # oder abgelehnt, kein_antrag, leer
 ```
 
+Karte und Tabelle auf der Seite richten sich danach von selbst. Die Antragsfrist beim Arbeitgeber steht je Bundesland als `frist_wochen` in `data/bildungszeit.yaml`; das Datum rechnet die Website aus. Die Erklärungen zu den Ständen und die Zahl der Tage stehen als Text in `content/anmeldung/bildungszeit.md`.
+
 ## Nach der Konferenz
 
 Die Website schaltet am Tag nach `konferenz_ende` selbst um. In `data/konferenz.yaml` eintragen: `links.videos`, `links.tagungsband`, `links.feedback` mit `fristen.feedback_ende` und `naechste_konferenz`. Sind die Videos wirklich online: `videos_online: true`.
