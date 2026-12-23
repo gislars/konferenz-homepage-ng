@@ -12,8 +12,8 @@ Im Hauptverzeichnis des Repositorys; der alte Jahrgang bleibt, wie er ist.
 
 1. `cp -r 2027 2028 && rm -rf 2028/public 2028/resources 2028/zwischenspeicher`, dann in `2028` weiterarbeiten.
 2. `hugo.toml`: Jahreszahl in `baseURL` ändern.
-3. `data/konferenz.yaml` von oben nach unten durchgehen (Ort, Logo, Foto, Daten, Fristen, Woche, Preise, Menü, Links).
-4. `rahmenprogramm.yaml`, `team.yaml`, `hinweise.yaml` neu füllen; `bildungszeit.yaml` zurücksetzen und alte Bescheide aus `static/data/` löschen.
+3. `data/konferenz.yaml` von oben nach unten durchgehen (Ort, Logo, Foto, Daten, Fristen, Woche, Preise, Menü, Links). Nach neuen Koordinaten unter `ort` einmal `make bildungszeit-karte` aufrufen, damit der Kompass auf der Bildungszeit-Karte am neuen Ort steht.
+4. `rahmenprogramm.yaml`, `team.yaml`, `hinweise.yaml` neu füllen; in `bildungszeit.yaml` `status` und `bescheid` leeren, alte Bescheide aus `static/data/` löschen. `frist_wochen` bleibt; einmal mit der amtlichen Länderübersicht vergleichen (Link oben in der Datei), ebenso die Zahl der Tage im Text der Bildungszeit-Seite.
 5. In `content/sponsor/` alle Dateien außer `_index.md` und die Logos in `static/img/s/` löschen; Veranstalter wieder anlegen.
 6. Texte überarbeiten; `make pruefen` zeigt unter `vorjahr`, wo noch das alte Jahr steht.
 

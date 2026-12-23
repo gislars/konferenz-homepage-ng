@@ -9,9 +9,9 @@ Aufruf im Jahrgangsordner:
 
 Mit BESCHEID wird das PDF nach static/data/ kopiert (Name: Datum von heute, „bescheid-bildungszeit“ und das Land,
 z. B. data/2027-01-15-bescheid-bildungszeit-thueringen.pdf) und das Land auf „anerkannt“ gesetzt.
-Mit STATUS nur den Stand ändern: anerkannt, beantragt, abgelehnt, kein_antrag oder leer (erscheint nirgends).
-Geändert wird nur der Eintrag des Landes in data/bildungszeit.yaml; die Seite /anmeldung/bildungszeit/ baut ihre
-Listen daraus. Alles wird geprüft, bevor etwas geschrieben wird. Danach: make pruefen.
+Mit STATUS nur den Stand ändern: anerkannt, beantragt, abgelehnt, kein_antrag oder leer (noch offen).
+Geändert wird nur der Eintrag des Landes in data/bildungszeit.yaml; die Seite /anmeldung/bildungszeit/ baut
+Karte und Tabelle daraus. Alles wird geprüft, bevor etwas geschrieben wird. Danach: make pruefen.
 """
 
 import argparse
@@ -26,7 +26,7 @@ from gemeinsam import feld_setzen, PROJEKT
 from bild import kurzname
 
 DATEI = os.path.join(PROJEKT, "data", "bildungszeit.yaml")
-STATUS = ("anerkannt", "beantragt", "abgelehnt", "kein_antrag", "leer")  # leer: Feld leer, erscheint nirgends
+STATUS = ("anerkannt", "beantragt", "abgelehnt", "kein_antrag", "leer")  # leer: Feld leer, „noch offen“
 STATUS_TEXT = "anerkannt, beantragt, abgelehnt, kein_antrag oder leer"
 
 
@@ -113,8 +113,7 @@ def main():
     Path(DATEI).write_text(neu_text, encoding="utf-8")
     neu = ziel or (alt if status == "anerkannt" else "")
     print(
-        f"{land}: {'(leer, erscheint nirgends)' if status == 'leer' else status}"
-        + (f", Bescheid static/{neu}" if neu else "")
+        f"{land}: {'leer (noch offen)' if status == 'leer' else status}" + (f", Bescheid static/{neu}" if neu else "")
     )
     if alt and alt != neu:
         print(f"Der alte Bescheid static/{alt} wird nicht mehr verlinkt; löschen, wenn er nicht mehr gebraucht wird.")

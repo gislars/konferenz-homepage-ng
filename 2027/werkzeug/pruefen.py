@@ -35,7 +35,7 @@ import yaml
 
 from pruefung.basis import ausgabe, fund, PROJEKT
 from pruefung.browser import pruefe_browser
-from pruefung.daten import pruefe_bildungszeit, pruefe_hinweise, pruefe_quellen
+from pruefung.daten import pruefe_bildungszeit, pruefe_hinweise, pruefe_karte, pruefe_quellen
 from pruefung.inhalte import (
     pruefe_doppelte_felder,
     pruefe_einbettungen,
@@ -104,6 +104,7 @@ def main():
         pruefe_quellen(daten)
         pruefe_hinweise(daten["hinweise"], str((daten["konferenz"] or {}).get("konferenz_ende", "")))
         pruefe_bildungszeit(daten["bildungszeit"])
+        pruefe_karte((daten["konferenz"] or {}).get("ort"))
         pruefe_sponsorseiten()
         pruefe_doppelte_felder()
         pruefe_entwuerfe()

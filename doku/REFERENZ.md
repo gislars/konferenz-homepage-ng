@@ -19,7 +19,8 @@ Angaben aus `data/konferenz.yaml` kommen per Shortcode in den Text. Ein falscher
 | `{{< mail an="orga" >}}` | E-Mail-Link aus `kontakt:`; dazu `betreff="…"` oder `text="…"` |
 | `{{< adresse >}}`, `{{< adresse 2 >}}` | Postadresse des ersten bzw. zweiten Gebäudes aus `ort.gebaeude` |
 | `{{% baustein "NAME" %}}` | Textbaustein aus `content/bausteine/NAME.md` |
-| `{{% bildungszeit "anerkannt" %}}` | Bundesländer mit diesem Stand; ebenso `beantragt`, `abgelehnt`, `kein_antrag` |
+| `{{< bildungszeit >}}` | Tabelle aller Bundesländer mit Stand, Bescheid und Antragsfrist aus `data/bildungszeit.yaml` |
+| `{{< bildungszeit-karte >}}` | Deutschlandkarte, gefärbt nach dem Stand der Bildungszeit, mit Kompass am Konferenzort (`ort.breite`, `ort.laenge`) |
 | `{{% formate-mit-ticket %}}` | Namen der Formate mit `ticket: "ja"` |
 | `{{< karte titel="…" adresse="https://…" >}}` | Karte (z. B. uMap), lädt erst nach Klick |
 

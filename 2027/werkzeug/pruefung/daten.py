@@ -3,6 +3,7 @@
 from collections import defaultdict
 from datetime import datetime
 import glob
+import json
 import os
 from pathlib import Path
 import re
@@ -67,7 +68,7 @@ def pruefe_bildungszeit(eintraege):
             continue
         land = str(e.get("land", ""))
         wo = zeile(f"{PROJEKT}/{ort}", f'land: "{land}"')
-        felder_pruefen(e, wo, "bildungszeit", {"land"}, {"land", "status", "bescheid"}, "Bildungszeit")
+        felder_pruefen(e, wo, "bildungszeit", {"land"}, {"land", "status", "bescheid", "frist_wochen"}, "Bildungszeit")
         if land not in BUNDESLAENDER:
             fund("Fehler", wo, "bildungszeit", f"„{land}“ ist kein Bundesland; Schreibweise wie {BUNDESLAENDER[-1]}")
         elif land in gesehen:
@@ -92,11 +93,36 @@ def pruefe_bildungszeit(eintraege):
                 f"bescheid „{bescheid}“ gibt es nicht unter static/; am einfachsten neu ablegen mit "
                 f'make bildungszeit LAND={land} BESCHEID="~/Downloads/bescheid.pdf"',
             )
+        frist = e.get("frist_wochen")
+        if frist not in (None, "") and (type(frist) is not int or not 1 <= frist <= 26):
+            fund(
+                "Fehler",
+                wo,
+                "bildungszeit",
+                f"{land}: frist_wochen „{frist}“ muss eine ganze Zahl von 1 bis 26 sein (ohne Anführungszeichen)",
+            )
         if status == "anerkannt" and not bescheid:
             fund("Hinweis", wo, "bildungszeit", f"{land} ist anerkannt, aber ohne Bescheid zum Herunterladen")
     for land in BUNDESLAENDER:
         if land not in gesehen:
             fund("Warnung", ort, "bildungszeit", f'{land} fehlt; mit status: "" eintragen, wenn der Stand offen ist')
+
+
+def pruefe_karte(ort):
+    """Der Kompass auf der Bildungszeit-Karte steht am Konferenzort aus data/konferenz.yaml."""
+    datei = Path(PROJEKT, "assets", "karten", "bundeslaender.json")
+    if not datei.is_file():
+        return
+    ort = ort if isinstance(ort, dict) else {}
+    karte = json.loads(datei.read_text(encoding="utf-8")).get("ort") or {}
+    if any(ort.get(feld) != karte.get(feld) for feld in ("breite", "laenge")):
+        fund(
+            "Fehler",
+            "data/konferenz.yaml",
+            "bildungszeit",
+            "ort: breite oder laenge geändert, der Kompass auf der Karte steht noch am alten Ort; "
+            "bitte make bildungszeit-karte aufrufen",
+        )
 
 
 def pruefe_hinweise(hinweise, konferenz_ende=""):

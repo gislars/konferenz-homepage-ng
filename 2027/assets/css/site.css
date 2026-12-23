@@ -21,6 +21,7 @@
 	--orange: #ee7f00; --orange-text: #a85800; --orange-light: #ffd097; --ink: #333333; --stone: #737373;
 	--hinweis-flaeche: #acdb8b; --hinweis-text: #2c5712;
 	--pavement: #d5d5d5; --break: #dddddd; --surface: #ffffff; --surface-alt: #f4f4f4; --overlay: rgba(0, 0, 0, .75);
+	--karte-anerkannt: var(--orange); --karte-beantragt: #ffe99a; --karte-abgelehnt: #a8443c; --karte-kein-antrag: #d5d5d5;  /* Bildungszeit-Karte und -Tabelle; auch bei Farbsehschwäche unterscheidbar, deshalb nur zusammen ändern */
 	--auf-orange: #333333;  /* Schrift auf oranger Fläche (Knöpfe); bleibt im Dunkelmodus dunkel */
 	--overlay-text: #ffffff;  /* Schrift auf --overlay (Fotonachweis) */
 	color-scheme: light;
@@ -36,6 +37,7 @@
 	--orange-text: #ffa64d; --orange-light: #6b4300; --ink: #e8e8e8; --stone: #a8a8a8;
 	--hinweis-flaeche: #2f4d1c; --hinweis-text: #d4efc0;
 	--pavement: #4d4d4d; --break: #3a3a3a; --surface: #181818; --surface-alt: #262626;
+	--karte-beantragt: #e8d48a; --karte-abgelehnt: #8f2a2a; --karte-kein-antrag: #7a7a7a;
 	--auf-orange: #181818; --bild-flaeche: #ffffff;
 	color-scheme: dark;
 }
@@ -492,4 +494,51 @@ mark.treffer { background: var(--orange-light); color: inherit; padding: 0 1px; 
 @media (max-width: 43.75em) {
 	.blaettern { grid-template-columns: 1fr 1fr; }
 	.blaettern__mitte { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* Karte mit dem Stand der Bildungszeit (shortcodes/bildungszeit-karte.html) */
+.laenderkarte { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-5); margin: var(--space-5) 0; }
+.laenderkarte > svg { flex: 0 1 24rem; min-width: 0; width: 100%; height: auto; }
+.laenderkarte > figcaption { flex: 1 1 14rem; }
+.laenderkarte__land, .laenderkarte__kueste { stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.laenderkarte__kueste { fill: none; pointer-events: none; }
+.laenderkarte__land--anerkannt { fill: var(--karte-anerkannt); }
+.laenderkarte__land--beantragt { fill: var(--karte-beantragt); }
+.laenderkarte__land--abgelehnt { fill: var(--karte-abgelehnt); }
+.laenderkarte__land--kein_antrag { fill: var(--karte-kein-antrag); }
+.laenderkarte__land--offen { fill: var(--surface); }
+.laenderkarte__ort { fill: var(--surface); stroke: var(--surface); stroke-width: 3; stroke-linejoin: round; }
+.laenderkarte__ortsrand { fill: var(--ink); stroke: var(--ink); stroke-width: 5.5; stroke-linejoin: round; }  /* feine Linie um den Rand, damit der orange Kompass auch auf einem orangen Land absteht */
+.laenderkarte__ortslinie { stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.laenderkarte__ortspunkt { fill: var(--ink); }
+.laenderkarte__legende { list-style: none; margin: 0; padding: 0; }
+.laenderkarte__legende svg { flex: none; }
+.laenderkarte__legende li { display: flex; align-items: center; gap: var(--space-2); margin: var(--space-1) 0; }
+.laenderkarte__quelle { margin: var(--space-3) 0 0; font-size: var(--text-xs); color: var(--stone); }
+
+/* Bildungszeit: Tabelle der Bundesländer, Farbfelder wie auf der Karte. Bei wenig Platz stehen Frist und Bescheid unter dem Stand. */
+.bildungszeit-rahmen { container-type: inline-size; margin: var(--space-4) 0; }
+.inhalt .bildungszeit-rahmen + p { max-width: none; hyphens: manual; }  /* Erklärung zum Sternchen: so breit wie die Tabelle, „bildungsurlaub.de“ nicht trennen */
+table.bildungszeit { width: 100%; border-collapse: collapse; }
+table.bildungszeit caption { text-align: left; font-weight: 700; padding: 0 0 var(--space-2); }
+table.bildungszeit th, table.bildungszeit td { text-align: left; vertical-align: top; padding: var(--space-1) var(--space-3) var(--space-1) 0; }
+table.bildungszeit tr { border-bottom: 1px solid var(--pavement); }
+table.bildungszeit thead th { vertical-align: bottom; }
+table.bildungszeit tbody th { font-weight: 400; }
+table.bildungszeit a { display: inline-block; min-width: 1.5rem; }
+.bildungszeit__stand { display: flex; align-items: flex-start; gap: var(--space-2); }
+.bildungszeit__stand svg { flex: none; margin-top: .15em; }
+.bildungszeit__stand--anerkannt { font-weight: 700; }
+@container (min-width: 38rem) {
+	.bildungszeit__schmal { display: none; }
+	.bildungszeit__stand { white-space: nowrap; }
+}
+@container (max-width: 37.99rem) {
+	table.bildungszeit, table.bildungszeit caption, table.bildungszeit thead, table.bildungszeit tbody { display: block; }
+	table.bildungszeit tr { display: grid; grid-template-columns: minmax(7.75rem, 38%) 1fr; padding: var(--space-1) 0; }
+	table.bildungszeit th, table.bildungszeit td { padding-block: 2px; }
+	table.bildungszeit tbody th { grid-row: 1 / span 3; padding-right: var(--space-2); }
+	table.bildungszeit td { grid-column: 2; padding-right: 0; }
+	.bildungszeit__stand { gap: var(--space-1); }
+	table.bildungszeit td:empty, table.bildungszeit thead th:nth-child(n + 3) { display: none; }
 }

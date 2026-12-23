@@ -16,6 +16,18 @@
           "type": "string",
           "description": "Kurz, welche Gebäude; steht oben auf der Anmeldeseite. Markdown erlaubt."
         },
+        "breite": {
+          "type": "number",
+          "minimum": 47,
+          "maximum": 56,
+          "description": "Geografische Breite des Konferenzorts in Grad, z. B. 51.5; für den Kompass auf der Bildungszeit-Karte, danach make bildungszeit-karte."
+        },
+        "laenge": {
+          "type": "number",
+          "minimum": 5,
+          "maximum": 16,
+          "description": "Geografische Länge des Konferenzorts in Grad, z. B. 10.5; gehört zu breite."
+        },
         "gebaeude": {
           "type": "array",
           "minItems": 1,
