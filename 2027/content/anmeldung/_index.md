@@ -56,7 +56,7 @@ Haben Sie einen Gutscheincode? Den lösen Sie unten im Ticketshop ein. Falls der
 {{% /phase %}}
 
 {{% phase "nach" %}}
-Der Ticketshop ist geschlossen. Rechnung und Bestellung finden Sie weiterhin über den Link in den E-Mails des Bestellsystems.
+Der Ticketshop ist geschlossen. Rechnung und Bestellung finden Sie weiterhin über den Link in den E-Mails aus dem Ticketshop.
 {.kasten}
 {{% /phase %}}
 
