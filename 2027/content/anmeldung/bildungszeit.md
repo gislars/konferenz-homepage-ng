@@ -18,7 +18,7 @@ Mit Bildungszeit, auch Bildungsurlaub genannt, besuchen Sie die FOSSGIS-Konferen
 
 #### Anerkannt {#Anerkennung}
 
-Laden Sie den Anerkennungsbescheid aus der Tabelle herunter und reichen Sie ihn mit Ihrem Antrag beim Arbeitgeber ein. Wie das geht, steht unter [Beantragung](#Beantragung).
+Laden Sie den Anerkennungsbescheid aus der Tabelle herunter und reichen Sie ihn mit Ihrem Antrag beim Arbeitgeber ein. Mehr dazu: [Wie läuft die Beantragung beim Arbeitgeber?](#Beantragung)
 
 #### Im Antragsverfahren {#Antrag}
 

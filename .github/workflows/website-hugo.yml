@@ -69,6 +69,7 @@ jobs:
           PR: ${{ github.event.pull_request.number || 'main' }}
           SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           HUGO_ENVIRONMENT: vorschau
+          TZ: Europe/Berlin  # Phasen richten sich nach dem Tag des Baus
         run: |
           BASIS="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/"
           [ "$PR" = "main" ] || BASIS="${BASIS}pr-${PR}/"

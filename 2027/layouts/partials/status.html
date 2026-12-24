@@ -8,9 +8,10 @@
 		{{- end }}
 	</div>
 	<div class="nur-phase" data-phase="shop">
-		<p class="status__kopf">Ticketshop offen</p>
+		<p class="status__kopf nicht-starttag">Ticketshop offen</p>
+		<p class="status__kopf nur-starttag">Der Ticketshop öffnet am {{ $k.shop_start_text }}, im Laufe des Tages</p>
 		{{- with (site.GetPage "anmeldung").RelPermalink }}
-		<a class="knopf" href="{{ . }}#Anmeldeformular">Jetzt anmelden</a>
+		<a class="knopf" href="{{ . }}#Anmeldeformular"><span class="nicht-starttag">Jetzt anmelden</span><span class="nur-starttag">Zur Anmeldung</span></a>
 		{{- end }}
 	</div>
 	<div class="nur-phase" data-phase="woche">

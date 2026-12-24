@@ -34,10 +34,16 @@ Im Anschluss an die Konferenz folgen am {{% wert "ende_wochentag" %}}, {{% wert 
 
 ## Bestellen und bezahlen {#Anmeldeformular data-schritt="3 von 3"}
 
+{{% phase "vor" "shop" "woche" %}}
 - Zahlung per Überweisung oder PayPal
-- kostenfrei stornierbar bis {{% frist "storno_ende" %}} ({{% wert "storno_tage" %}} Tage vor der Konferenz)
 - Rechnung zum Download
 {.haken}
+{{% /phase %}}
+
+{{% zeitraum bis="storno_ende" %}}
+- kostenfrei stornierbar bis {{% frist "storno_ende" %}} ({{% wert "storno_tage" %}} Tage vor der Konferenz)
+{.haken}
+{{% /zeitraum %}}
 
 {{% ausgebucht %}}
 Die Konferenz vor Ort ist ausgebucht. Onlinetickets sind weiterhin erhältlich. Wenn die Warteliste aktiv ist, können Sie sich im Ticketshop für ein Vor-Ort-Ticket eintragen.
@@ -50,13 +56,21 @@ Der Ticketshop wird hier ab {{% wert "shop_start_text" %}} freigeschaltet.
 {{% /phase %}}
 
 {{% phase "shop" "woche" %}}
-Haben Sie einen Gutscheincode? Den lösen Sie unten im Ticketshop ein. Falls der Ticketshop nicht angezeigt wird, öffnen Sie ihn [direkt bei pretix]({{% wert "links.shop" %}}).
+Haben Sie einen Gutscheincode? Den lösen Sie direkt im Ticketshop ein.
+
+{{% zeitraum ab="shop_start" bis="shop_start" kasten="ja" %}}
+**Der Ticketshop öffnet am {{% wert "shop_start_text" %}}, im Laufe des Tages.** Ist er noch geschlossen, laden Sie die Seite bitte später neu oder öffnen Sie ihn [direkt bei pretix]({{% wert "links.shop" %}}).
+{{% /zeitraum %}}
+
+{{% zeitraum nach="shop_start" kasten="ja" %}}
+**Der Ticketshop wird nicht angezeigt?** Öffnen Sie ihn [direkt bei pretix]({{% wert "links.shop" %}}). Klappt auch das nicht, schreiben Sie an {{< mail an="orga" betreff="Ticketshop" >}}.
+{{% /zeitraum %}}
 
 {{< ticketshop >}}
 {{% /phase %}}
 
 {{% phase "nach" %}}
-Der Ticketshop ist geschlossen. Rechnung und Bestellung finden Sie weiterhin über den Link in den E-Mails aus dem Ticketshop.
+Der Ticketshop ist geschlossen.
 {.kasten}
 {{% /phase %}}
 
