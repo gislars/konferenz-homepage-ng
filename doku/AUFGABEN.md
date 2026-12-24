@@ -94,7 +94,7 @@ In `data/konferenz.yaml` unter `fristen:`, als `"JJJJ-MM-TT"` oder nur `"JJJJ-MM
 
 ## Ticketverkauf und Anmeldeseite
 
-- **Ticketstart:** `shop_start`; erst nur der Monat, mit dem Tag öffnet die Website den Ticketshop.
+- **Ticketstart:** `shop_start`; erst nur der Monat, mit dem Tag schaltet die Website um. Am Starttag selbst steht dort „öffnet im Laufe des Tages“, ab dem Folgetag „Ticketshop offen“. Verschiebt sich der Start, `shop_start` ändern.
 - **Vor Ort ausgebucht:** `vor_ort_ausgebucht: true`.
 - **Preise, Leistungen, Extras:** `tickets`, `leistungen`, `extras` in `data/konferenz.yaml`; Preise in Anführungszeichen:
 

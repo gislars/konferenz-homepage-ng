@@ -12,7 +12,10 @@
 {{- $fristen := hugo.Data.konferenz.fristen | default dict -}}
 {{- $cs := string ($fristen.cfp_start | default "") }}{{ $ce := string ($fristen.cfp_ende | default "") -}}
 {{- $cfp := cond (and (eq (len $cs) 10) (eq (len $ce) 10) (ge $heute $cs) (le $heute $ce)) "offen" "zu" }}
-<html lang="de" data-phase="{{ $phase }}" data-cfp="{{ $cfp }}">
+{{- /* Tag des Verkaufsstarts: Der Ticketshop wird von Hand im Laufe des Tages geöffnet, deshalb eigene Texte
+	(class="nur-starttag" bzw. "nicht-starttag"); das Script in kopf.html rechnet mit dem heutigen Tag nach. */ -}}
+{{- $starttag := cond (eq $heute $k.shop_start) "ja" "nein" }}
+<html lang="de" data-phase="{{ $phase }}" data-cfp="{{ $cfp }}" data-starttag="{{ $starttag }}">
 <head>
 	{{ partial "kopf.html" . }}
 </head>

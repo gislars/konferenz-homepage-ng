@@ -11,7 +11,7 @@
 {{- $wert := "" -}}
 {{- if and $k.fristen (isset $k.fristen $name) }}{{ $wert = index $k.fristen $name -}}
 {{- else if in (slice "shop_start" "konferenz_beginn" "konferenz_ende") $name }}{{ $wert = index $k $name -}}
-{{- else if eq $name "storno_ende" }}{{ $wert = (time.AsTime $k.konferenz_beginn).AddDate 0 0 (mul -1 (int $k.storno_tage)) | time.Format "2006-01-02" -}}
+{{- else if eq $name "storno_ende" }}{{ $wert = partial "frist-datum.html" (dict "name" $name "ort" "frist-text.html") -}}
 {{- else }}{{ errorf "{{%% frist %q %%}} in %s: diese Frist gibt es nicht; in data/konferenz.yaml unter fristen: eintragen" $name .ort }}{{ end -}}
 {{- $wert = string $wert -}}
 {{- $monat := eq (len $wert) 7 -}}

@@ -82,6 +82,7 @@ html[data-phase="vor"] .nur-phase[data-phase~="vor"],
 html[data-phase="shop"] .nur-phase[data-phase~="shop"],
 html[data-phase="woche"] .nur-phase[data-phase~="woche"],
 html[data-phase="nach"] .nur-phase[data-phase~="nach"] { display: block; }
+html:not([data-starttag="ja"]) .nur-starttag, html[data-starttag="ja"] .nicht-starttag { display: none; }  /* Tag des Verkaufsstarts (baseof.html) */
 html[data-phase="vor"] span.nur-phase[data-phase~="vor"],
 html[data-phase="shop"] span.nur-phase[data-phase~="shop"],
 html[data-phase="woche"] span.nur-phase[data-phase~="woche"],

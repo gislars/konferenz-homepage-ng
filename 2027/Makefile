@@ -80,7 +80,7 @@ bilder-ansehen:   ## wie bilder, zeigt nur an, was sich ändern würde
 GITINFO := $(if $(shell git rev-parse --is-inside-work-tree 2>/dev/null),--enableGitInfo)
 
 bauen: hugo-version ## fertige Seite nach public/ bauen (alte Dateien dort werden entfernt)
-	hugo --minify --noBuildLock --cleanDestinationDir --environment production $(GITINFO)
+	TZ=Europe/Berlin hugo --minify --noBuildLock --cleanDestinationDir --environment production $(GITINFO)
 
 hugo-version:     ## prüfen, ob die richtige Hugo-Version installiert ist
 	@if [ "$(HUGO_IST)" != "$(HUGO_SOLL)" ]; then \

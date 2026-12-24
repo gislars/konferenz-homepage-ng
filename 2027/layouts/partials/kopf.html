@@ -29,6 +29,10 @@
 {{- end }}
 	var d = new Date();
 	var heute = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+	try {  // überall gilt deutsche Zeit, nicht die des Geräts (sv-SE schreibt JJJJ-MM-TT); ohne Unterstützung bleibt die Gerätezeit
+		var berlin = new Intl.DateTimeFormat("sv-SE", {timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit"}).format(d);
+		if (/^\d{4}-\d{2}-\d{2}$/.test(berlin)) heute = berlin;
+	} catch (e) {}
 	if (/^\d{4}-\d{2}-\d{2}$/.test(qh || "")) heute = qh;  // zum Testen: so tun, als wäre heute dieser Tag
 	document.documentElement.dataset.heute = heute;
 	var phase = (q === "vor" || q === "shop" || q === "woche" || q === "nach") ? q : "";
@@ -39,6 +43,7 @@
 	var cfp = (qc === "offen" || qc === "zu") ? qc : ((cfpStart.length === 10 && cfpEnde.length === 10 && heute >= cfpStart && heute <= cfpEnde) ? "offen" : "zu");
 	document.documentElement.dataset.phase = phase;
 	document.documentElement.dataset.cfp = cfp;
+	document.documentElement.dataset.starttag = (!q && heute === start) ? "ja" : "nein";  // Shop öffnet erst im Laufe des Tages (baseof.html)
 	document.documentElement.classList.add("js");  // Handy-Menü: erst mit JavaScript zuklappen (leiste.html)
 	// Dunkelmodus (site.css): gespeicherte Wahl aus der Fußzeile („hell“, „dunkel“) oder sonst die Einstellung des Geräts
 	var dunkel = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;

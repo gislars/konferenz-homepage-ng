@@ -2,12 +2,13 @@
 	Datum einer Frist als JJJJ-MM-TT zum Vergleichen (Shortcodes zeitraum und zeitleiste):
 	partial "frist-datum.html" (dict "name" "cfp_ende" "ende" false "ort" "Datei, für Fehlermeldungen")
 	Steht nur der Monat (JJJJ-MM), gilt der 1. bzw. mit "ende" true der 31. (nur zum Vergleichen).
-	Namen wie bei frist-text.html, außer storno_ende.
+	Namen wie bei frist-text.html; storno_ende ist konferenz_beginn minus storno_tage.
 */ -}}
 {{- $k := hugo.Data.konferenz -}}
 {{- $w := "" -}}
 {{- if and $k.fristen (isset $k.fristen .name) }}{{ $w = index $k.fristen .name -}}
 {{- else if in (slice "shop_start" "konferenz_beginn" "konferenz_ende") .name }}{{ $w = index $k .name -}}
+{{- else if eq .name "storno_ende" }}{{ $w = (time.AsTime $k.konferenz_beginn).AddDate 0 0 (mul -1 (int $k.storno_tage)) | time.Format "2006-01-02" -}}
 {{- else }}{{ errorf "Frist %q in %s gibt es nicht; in data/konferenz.yaml unter fristen: eintragen" .name .ort }}{{ end -}}
 {{- $w = string $w -}}
 {{- if eq (len $w) 7 }}{{ $w = printf "%s-%s" $w (cond .ende "31" "01") }}{{ end -}}

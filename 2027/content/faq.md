@@ -51,7 +51,17 @@ TODO Orga: Wer fotografiert, wofür werden die Fotos genutzt, und wie kann man z
 
 ### Ab wann werden Tickets verkauft?
 
-Ab {{% frist "shop_start" %}}.
+{{% zeitraum bis="shop_start" %}}
+Ab {{% frist "shop_start" %}} auf der Seite [Anmeldung](/anmeldung/).
+{{% /zeitraum %}}
+
+{{% zeitraum nach="shop_start" bis="konferenz_ende" %}}
+Der Ticketshop ist offen, Sie finden ihn auf der Seite [Anmeldung](/anmeldung/#Anmeldeformular).
+{{% /zeitraum %}}
+
+{{% zeitraum nach="konferenz_ende" %}}
+Der Ticketverkauf für diese Konferenz ist beendet.
+{{% /zeitraum %}}
 
 ### Wird es Videoaufzeichnungen von Vorträgen geben?
 
